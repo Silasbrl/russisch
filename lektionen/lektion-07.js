@@ -1,0 +1,206 @@
+// Lektion 7: Präsens I (е-Konjugation). Titel, Ziel, Niveau und Block stehen in index.js.
+// Wörter: Block 8 (де́лать, знать, чита́ть, рабо́тать, понима́ть, ду́мать, гуля́ть, отдыха́ть, слу́шать, игра́ть,
+// жить, ждать, писа́ть, пра́вильно, наприме́р, споко́йно, почти́ …) und früher.
+// Neu eingeführt: die Präsensformen.
+(window.LEKTIONEN = window.LEKTIONEN || []).push({
+  id: "7",
+  einleitung:
+    "<p>Jetzt kommen die <strong>Verben</strong>. Im Präsens (Gegenwart) bekommt das Verb eine Endung, die zur Person passt, wie im Deutschen „ich lese, du liest“. " +
+    "Es gibt zwei große Gruppen. Diese Lektion zeigt die erste, die <strong>е-Konjugation</strong>, zu der fast alle Verben auf <strong>-ать</strong> und <strong>-ять</strong> gehören.</p>" +
+    "<p>Das russische Präsens deckt „ich lese“, „ich lese gerade“ und „ich lese oft“ ab. Eine Verlaufsform wie im Englischen gibt es nicht.</p>",
+  abschnitte: [
+    {
+      titel: "Das Grundmuster",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Nimm die Grundform, streiche <strong>-ть</strong> und hänge die Endung an: чита́ть → чита́- → чита́ю.</p>"
+        },
+        {
+          typ: "tabelle",
+          titel: "чита́ть (lesen)",
+          kopf: ["Person", "Form", "Endung"],
+          zeilen: [
+            ["я", "чита́ю", "-ю"],
+            ["ты", "чита́ешь", "-ешь"],
+            ["он / она́", "чита́ет", "-ет"],
+            ["мы", "чита́ем", "-ем"],
+            ["вы", "чита́ете", "-ете"],
+            ["они́", "чита́ют", "-ют"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Die Betonung bleibt bei diesen Verben immer auf derselben Silbe. Die ты-Form endet immer auf <strong>-шь</strong> mit ь, das spricht man aber nicht mit.</p>"
+        }
+      ],
+      merke: [
+        "-ть weg, dann: -ю, -ешь, -ет, -ем, -ете, -ют.",
+        "ты-Form immer mit -шь: чита́ешь.",
+        "Ein Präsens für „ich lese“ und „ich lese gerade“."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Я ___ .", frage: "„Ich lese.“ Welche Form passt?", optionen: ["чита́ю", "чита́ет", "чита́ешь", "чита́ют"], richtig: 0, erklaerung: "я → Endung -ю: чита́ю." },
+        { typ: "mc", satz: "Ты ___ ?", frage: "„Liest du?“ Welche Form passt?", optionen: ["чита́ешь", "чита́ю", "чита́ет", "чита́ете"], richtig: 0, erklaerung: "ты → Endung -ешь: чита́ешь." },
+        { typ: "mc", satz: "Она́ ___ .", frage: "„Sie liest.“ Welche Form passt?", optionen: ["чита́ет", "чита́ешь", "чита́ют", "чита́ем"], richtig: 0, erklaerung: "он/она́ → Endung -ет: чита́ет." },
+        { typ: "mc", satz: "Мы ___ .", frage: "„Wir lesen.“ Welche Form passt?", optionen: ["чита́ем", "чита́ете", "чита́ют", "чита́ю"], richtig: 0, erklaerung: "мы → Endung -ем: чита́ем." },
+        { typ: "mc", satz: "Они́ ___ .", frage: "„Sie lesen.“ Welche Form passt?", optionen: ["чита́ют", "чита́ет", "чита́ем", "чита́ете"], richtig: 0, erklaerung: "они́ → Endung -ют: чита́ют." },
+        { typ: "reihenfolge", frage: "Bilde „ihr lest“ aus Stamm und Endung.", teile: ["чита́", "ете"], erklaerung: "вы чита́ете: Stamm чита́- + Endung -ете." },
+        { typ: "reihenfolge", frage: "Bilde „ich arbeite“ aus Stamm und Endung.", teile: ["рабо́та", "ю"], erklaerung: "я рабо́таю: Stamm рабо́та- + Endung -ю." },
+        { typ: "input", satz: "Я чита́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich lese", "Ich lese gerade"], erklaerung: "чита́ю = ich lese, auch „ich lese gerade“." },
+        { typ: "mc", frage: "Fehler finden: Welche Form ist falsch geschrieben?", optionen: ["ты чита́еш", "он чита́ет", "мы чита́ем", "они́ чита́ют"], richtig: 0, erklaerung: "Die ты-Form endet immer auf -шь mit ь: чита́ешь." }
+      ]
+    },
+    {
+      titel: "Mehr Verben nach diesem Muster",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Grundform", "Deutsch", "я", "он / она́"],
+          zeilen: [
+            ["де́лать", "machen", "де́лаю", "де́лает"],
+            ["рабо́тать", "arbeiten", "рабо́таю", "рабо́тает"],
+            ["знать", "wissen", "зна́ю", "зна́ет"],
+            ["понима́ть", "verstehen", "понима́ю", "понима́ет"],
+            ["ду́мать", "denken", "ду́маю", "ду́мает"],
+            ["слу́шать", "zuhören", "слу́шаю", "слу́шает"],
+            ["игра́ть", "spielen", "игра́ю", "игра́ет"],
+            ["отдыха́ть", "sich ausruhen", "отдыха́ю", "отдыха́ет"],
+            ["гуля́ть", "spazieren gehen", "гуля́ю", "гуля́ет"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>гуля́ть endet auf -ять und geht genauso: гуля́ю, гуля́ешь … гуля́ют.</p>" +
+            "<p>Die wichtigste Frage dazu: <strong>Что ты де́лаешь?</strong> (Was machst du?) – <strong>Я отдыха́ю.</strong> (Ich ruhe mich aus.)</p>"
+        }
+      ],
+      merke: [
+        "Fast alle Verben auf -ать/-ять gehen wie чита́ть.",
+        "Что ты де́лаешь? – Я рабо́таю / отдыха́ю / гуля́ю."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Что ты ___ ?", frage: "„Was machst du?“ Welche Form passt?", optionen: ["де́лаешь", "де́лаю", "де́лает", "де́лают"], richtig: 0, erklaerung: "ты → де́лаешь." },
+        { typ: "mc", satz: "Он ___ .", frage: "„Er arbeitet.“ Welche Form passt?", optionen: ["рабо́тает", "рабо́таю", "рабо́таешь", "рабо́тают"], richtig: 0, erklaerung: "он → рабо́тает." },
+        { typ: "mc", satz: "Мы ___ .", frage: "„Wir gehen spazieren.“ Welche Form passt?", optionen: ["гуля́ем", "гуля́ют", "гуля́ете", "гуля́ю"], richtig: 0, erklaerung: "мы → гуля́ем." },
+        { typ: "mc", satz: "Де́ти ___ .", frage: "„Die Kinder spielen.“ Welche Form passt?", optionen: ["игра́ют", "игра́ет", "игра́ем", "игра́ешь"], richtig: 0, erklaerung: "де́ти = они́ → игра́ют." },
+        { typ: "mc", satz: "Вы ___ ?", frage: "„Verstehen Sie?“ Welche Form passt?", optionen: ["понима́ете", "понима́ем", "понима́ет", "понима́ю"], richtig: 0, erklaerung: "вы → понима́ете." },
+        { typ: "input", satz: "Я зна́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß", "Ich weiss"], erklaerung: "знать = wissen, я зна́ю = ich weiß." },
+        { typ: "input", satz: "Ба́бушка отдыха́ет.", frage: "Übersetze ins Deutsche.", antworten: ["Oma ruht sich aus", "Die Oma ruht sich aus", "Großmutter ruht sich aus", "Die Großmutter ruht sich aus", "Oma entspannt", "Die Oma entspannt", "Oma erholt sich", "Die Oma erholt sich"], erklaerung: "отдыха́ть = sich ausruhen, entspannen." },
+        { typ: "input", satz: "Что ты де́лаешь?", frage: "Übersetze ins Deutsche.", antworten: ["Was machst du", "Was tust du", "Was machst du gerade", "Was machst du da"], erklaerung: "что = was, де́лаешь = machst (du)." },
+        { typ: "reihenfolge", frage: "Bilde: „Papa und Mama arbeiten.“", teile: ["Па́па", "и", "ма́ма", "рабо́тают."], erklaerung: "Zwei Personen = они́, also рабо́тают." }
+      ]
+    },
+    {
+      titel: "Verben mit verändertem Stamm",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Einige häufige Verben verändern im Präsens ihren Stamm. Die Endungen sind fast dieselben, nur heißen sie nach einem Konsonanten " +
+            "<strong>-у</strong> und <strong>-ут</strong> statt -ю und -ют. Ist die Endung betont, wird е zu <strong>ё</strong>.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "жить (wohnen, leben)", "ждать (warten)", "писа́ть (schreiben)"],
+          zeilen: [
+            ["я", "живу́", "жду", "пишу́"],
+            ["ты", "живёшь", "ждёшь", "пи́шешь"],
+            ["он / она́", "живёт", "ждёт", "пи́шет"],
+            ["мы", "живём", "ждём", "пи́шем"],
+            ["вы", "живёте", "ждёте", "пи́шете"],
+            ["они́", "живу́т", "ждут", "пи́шут"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Bei писа́ть wird с zu ш und die Betonung springt ab der ты-Form nach vorn: пишу́, aber пи́шешь. Solche Verben lernst du am besten mit den Formen я und ты.</p>"
+        }
+      ],
+      merke: [
+        "Nach Konsonant: -у und -ут (живу́, живу́т).",
+        "Betonte Endung: ё statt е (живёшь, ждёт).",
+        "Merkformen: живу́/живёшь, жду/ждёшь, пишу́/пи́шешь."
+      ],
+      links: [{ typ: "detail", ziel: "formen", text: "Ausführlich erklärt: warum manche Verben anders aussehen" }],
+      aufgaben: [
+        { typ: "mc", satz: "Я ___ здесь.", frage: "„Ich wohne hier.“ Welche Form passt?", optionen: ["живу́", "живёт", "живёшь", "жить"], richtig: 0, erklaerung: "я живу́: der Stamm wird zu жив-, Endung -у." },
+        { typ: "mc", satz: "Где ты ___ ?", frage: "„Wo wohnst du?“ Welche Form passt?", optionen: ["живёшь", "живу́", "живёт", "живу́т"], richtig: 0, erklaerung: "ты живёшь: betonte Endung, deshalb ё." },
+        { typ: "mc", satz: "Мы ___ .", frage: "„Wir warten.“ Welche Form passt?", optionen: ["ждём", "ждут", "жду", "ждёте"], richtig: 0, erklaerung: "мы ждём." },
+        { typ: "mc", satz: "Он ___ письмо́.", frage: "„Er schreibt einen Brief.“ Welche Form passt?", optionen: ["пи́шет", "писа́ет", "пишу́", "пи́шут"], richtig: 0, erklaerung: "писа́ть → пи́шет. Nicht писа́ет: der Stamm ändert sich." },
+        { typ: "mc", satz: "Они́ ___ там.", frage: "„Sie wohnen dort.“ Welche Form passt?", optionen: ["живу́т", "живёт", "живю́т", "живём"], richtig: 0, erklaerung: "Nach dem Konsonanten в: -ут, also живу́т." },
+        { typ: "input", satz: "Я жду.", frage: "Übersetze ins Deutsche.", antworten: ["Ich warte", "Ich warte gerade"], erklaerung: "ждать = warten, я жду." },
+        { typ: "input", satz: "Где ты живёшь?", frage: "Übersetze ins Deutsche.", antworten: ["Wo wohnst du", "Wo lebst du"], erklaerung: "где = wo, живёшь = wohnst (du)." },
+        { typ: "mc", frage: "Fehler finden: Welche Form ist falsch?", optionen: ["я писа́ю", "я пишу́", "ты пи́шешь", "они́ пи́шут"], richtig: 0, erklaerung: "писа́ть ändert den Stamm: richtig ist я пишу́." },
+        { typ: "reihenfolge", frage: "Bilde: „Wir wohnen hier.“", teile: ["Мы", "живём", "здесь."], erklaerung: "Мы живём здесь." }
+      ]
+    },
+    {
+      titel: "Kurze Gespräche mit Verben",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["Что вы де́лаете?", "Was machen Sie? / Was macht ihr?"],
+            ["Мы гуля́ем.", "Wir gehen spazieren."],
+            ["Ты понима́ешь?", "Verstehst du?"],
+            ["Да, понима́ю.", "Ja, ich verstehe."],
+            ["Ты зна́ешь?", "Weißt du (es)?"],
+            ["Пра́вильно!", "Richtig!"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>In kurzen Antworten kann man я weglassen, weil die Endung schon zeigt, wer gemeint ist: Да, понима́ю. In ganzen Sätzen steht das Pronomen meist dabei.</p>"
+        }
+      ],
+      merke: [
+        "Die Endung zeigt die Person, in kurzen Antworten fällt я oft weg.",
+        "Ja-Nein-Frage: gleicher Satz, Stimme geht hoch. Ты понима́ешь?"
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Ты понима́ешь?", frage: "Welche Antwort passt?", optionen: ["Да, понима́ю.", "Да, понима́ет.", "Да, понима́ешь."], richtig: 0, erklaerung: "Du antwortest über dich selbst: (я) понима́ю." },
+        { typ: "mc", satz: "Что вы де́лаете?", frage: "Welche Antwort passt?", optionen: ["Мы отдыха́ем.", "Мы отдыха́ют.", "Мы отдыха́ешь."], richtig: 0, erklaerung: "мы → отдыха́ем." },
+        { typ: "input", satz: "Мы гуля́ем.", frage: "Übersetze ins Deutsche.", antworten: ["Wir gehen spazieren", "Wir spazieren", "Wir machen einen Spaziergang", "Wir bummeln"], erklaerung: "гуля́ть = spazieren gehen." },
+        { typ: "input", wort: "пра́вильно", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["richtig", "korrekt", "stimmt"], erklaerung: "пра́вильно = richtig." },
+        { typ: "reihenfolge", frage: "Bring den Mini-Dialog in die richtige Reihenfolge.", teile: ["Что ты де́лаешь?", "Я чита́ю. А ты?", "Я отдыха́ю."], erklaerung: "Frage, Antwort mit Rückfrage, Antwort." },
+        { typ: "mc", satz: "Ма́ма слу́шает, а па́па ___ .", frage: "„Mama hört zu, und Papa denkt nach.“ Welche Form passt?", optionen: ["ду́мает", "ду́маю", "ду́мают"], richtig: 0, erklaerung: "па́па = он → ду́мает." }
+      ]
+    }
+  ],
+  details: {
+    formen: {
+      titel: "Warum manche Verben anders aussehen",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Bei den meisten Verben auf -ать siehst du den Präsensstamm schon in der Grundform. Bei einigen alten, sehr häufigen Verben hat sich der Stamm im Lauf der Zeit verändert. " +
+            "Darum gilt: Bei neuen Verben in Anki immer auch auf die я- und ты-Form achten. Aus diesen beiden kannst du alle anderen Formen ableiten.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Aus …", "folgt …"],
+          zeilen: [
+            ["я пишу́", "они́ пи́шут (gleicher Konsonant, -ут)"],
+            ["ты пи́шешь", "он пи́шет, мы пи́шем, вы пи́шете (gleicher Stamm und Betonung)"]
+          ]
+        }
+      ],
+      merke: ["Mit der я- und ты-Form kennst du das ganze Verb."]
+    }
+  },
+  festigung: {
+    runde: 12,
+    aufgaben: [
+      { typ: "mc", frage: "Welche Reihe ist richtig?", optionen: ["я зна́ю, ты зна́ешь, они́ зна́ют", "я зна́ю, ты зна́еш, они́ зна́ет", "я зна́ет, ты зна́ю, они́ зна́ем"], richtig: 0, erklaerung: "-ю, -ешь, -ют." },
+      { typ: "mc", satz: "Ле́на ___ письмо́.", frage: "„Lena schreibt einen Brief.“ Welche Form passt?", optionen: ["пи́шет", "писа́ет", "пи́шут"], richtig: 0, erklaerung: "писа́ть → она́ пи́шет." },
+      { typ: "input", satz: "Они́ живу́т здесь.", frage: "Übersetze ins Deutsche.", antworten: ["Sie wohnen hier", "Sie leben hier"], erklaerung: "живу́т = (sie) wohnen." }
+    ]
+  },
+  wiederholung: [
+    { lektion: "6", typ: "mc", satz: "___ сестра́", frage: "„meine Schwester“: Was passt?", optionen: ["моя́", "мой", "моё", "мои́"], richtig: 0, erklaerung: "сестра́ ist weiblich: моя́." },
+    { lektion: "6", typ: "mc", satz: "Где телефо́н? – Вот ___.", frage: "Welches Pronomen passt?", optionen: ["он", "она́", "оно́", "они́"], richtig: 0, erklaerung: "телефо́н ist männlich, also он. Auf Deutsch „es“, auf Russisch „er“." },
+    { lektion: "5", typ: "mc", wort: "кни́га", frage: "Wie lautet die Mehrzahl?", optionen: ["кни́ги", "кни́гы", "кни́га", "кни́гов"], richtig: 0, erklaerung: "Nach г steht nie ы, deshalb кни́ги." },
+    { lektion: "4", typ: "mc", frage: "Du sprichst mit der Ärztin. Was sagst du?", optionen: ["вы", "ты"], richtig: 0, erklaerung: "Fremde und Menschen im Beruf spricht man mit вы an." }
+  ]
+});

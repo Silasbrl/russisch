@@ -1,0 +1,163 @@
+// Lektion 8: Präsens II (и-Konjugation, Sonderverben). Titel, Ziel, Niveau und Block stehen in index.js.
+// Wörter: Block 9 (говори́ть, люби́ть, смотре́ть, ви́деть, сиде́ть, стоя́ть, спать, звони́ть, хоте́ть, есть, пить, мочь,
+// учи́ть, гото́вить, родно́й, отве́т …) und früher.
+// Neu eingeführt: die Präsensformen, есть (essen) mit seinen Formen, по-ру́сски / по-неме́цки.
+(window.LEKTIONEN = window.LEKTIONEN || []).push({
+  id: "8",
+  einleitung:
+    "<p>Die zweite große Verbgruppe ist die <strong>и-Konjugation</strong>. Zu ihr gehören die meisten Verben auf <strong>-ить</strong> und einige auf -еть. " +
+    "Danach lernst du die vier wichtigsten <strong>Sonderverben</strong>: wollen, können, trinken und essen.</p>",
+  abschnitte: [
+    {
+      titel: "Das и-Muster",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Streiche <strong>-ить</strong> (oder -еть) und hänge Endungen mit <strong>и</strong> an. Nur я und они́ fallen aus der Reihe.</p>"
+        },
+        {
+          typ: "tabelle",
+          titel: "говори́ть (sprechen)",
+          kopf: ["Person", "Form", "Endung"],
+          zeilen: [
+            ["я", "говорю́", "-ю"],
+            ["ты", "говори́шь", "-ишь"],
+            ["он / она́", "говори́т", "-ит"],
+            ["мы", "говори́м", "-им"],
+            ["вы", "говори́те", "-ите"],
+            ["они́", "говоря́т", "-ят"]
+          ]
+        },
+        {
+          typ: "tabelle",
+          titel: "Vergleich mit Lektion 7",
+          kopf: ["", "е-Konjugation", "и-Konjugation"],
+          zeilen: [
+            ["ты", "чита́ешь", "говори́шь"],
+            ["он / она́", "чита́ет", "говори́т"],
+            ["они́", "чита́ют", "говоря́т"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Damit kannst du sagen: <strong>Я говорю́ по-ру́сски.</strong> (Ich spreche Russisch.) und <strong>Ты говори́шь по-неме́цки?</strong> (Sprichst du Deutsch?).</p>"
+        }
+      ],
+      merke: [
+        "-ить weg, dann: -ю, -ишь, -ит, -им, -ите, -ят.",
+        "е-Gruppe: -ешь/-ют, и-Gruppe: -ишь/-ят.",
+        "Я говорю́ по-ру́сски. Ты говори́шь по-неме́цки?"
+      ],
+      links: [{ typ: "lektion", ziel: "7", text: "Siehe auch: Lektion 7 · Präsens I" }],
+      aufgaben: [
+        { typ: "mc", satz: "Я ___ по-ру́сски.", frage: "„Ich spreche Russisch.“ Welche Form passt?", optionen: ["говорю́", "говори́т", "говори́шь", "говоря́т"], richtig: 0, erklaerung: "я → говорю́." },
+        { typ: "mc", satz: "Ты ___ по-неме́цки?", frage: "„Sprichst du Deutsch?“ Welche Form passt?", optionen: ["говори́шь", "говоре́шь", "говорю́", "говори́т"], richtig: 0, erklaerung: "и-Konjugation: ты говори́шь, nicht говоре́шь." },
+        { typ: "mc", satz: "Они́ ___ .", frage: "„Sie sprechen.“ Welche Form passt?", optionen: ["говоря́т", "говоря́ют", "говори́т", "говори́м"], richtig: 0, erklaerung: "они́ → -ят: говоря́т." },
+        { typ: "mc", satz: "Ба́бушка ___ .", frage: "„Oma ruft an.“ Welche Form passt?", optionen: ["звони́т", "звоне́т", "звоню́", "звоня́т"], richtig: 0, erklaerung: "звони́ть geht wie говори́ть: она́ звони́т." },
+        { typ: "mc", satz: "Мы ___ .", frage: "„Wir rufen an.“ Welche Form passt?", optionen: ["звони́м", "звони́те", "звоня́т", "звоне́м"], richtig: 0, erklaerung: "мы → -им: звони́м." },
+        { typ: "reihenfolge", frage: "Bilde „ihr sprecht“ aus Stamm und Endung.", teile: ["говор", "и́те"], erklaerung: "вы говори́те." },
+        { typ: "input", satz: "Я говорю́ по-ру́сски.", frage: "Übersetze ins Deutsche.", antworten: ["Ich spreche Russisch", "Ich rede Russisch", "Ich spreche russisch"], erklaerung: "по-ру́сски = auf Russisch." },
+        { typ: "input", satz: "Ты говори́шь по-неме́цки?", frage: "Übersetze ins Deutsche.", antworten: ["Sprichst du Deutsch", "Sprichst du deutsch", "Redest du Deutsch"], erklaerung: "по-неме́цки = auf Deutsch." },
+        { typ: "mc", frage: "Fehler finden: Welche Form von говори́ть ist falsch?", optionen: ["они́ говоря́ют", "они́ говоря́т", "мы говори́м", "ты говори́шь"], richtig: 0, erklaerung: "и-Konjugation: они́ говоря́т." }
+      ]
+    },
+    {
+      titel: "Besonderheiten in der я-Form",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Bei manchen и-Verben ändert sich <strong>nur die я-Form</strong>. Alle anderen Formen sind regelmäßig.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Grundform", "я", "ты", "Was passiert?"],
+          zeilen: [
+            ["люби́ть (lieben, mögen)", "люблю́", "лю́бишь", "б + л"],
+            ["гото́вить (kochen, zubereiten)", "гото́влю", "гото́вишь", "в + л"],
+            ["спать (schlafen)", "сплю", "спишь", "п + л"],
+            ["ви́деть (sehen)", "ви́жу", "ви́дишь", "д → ж"],
+            ["сиде́ть (sitzen)", "сижу́", "сиди́шь", "д → ж"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Nach б, в, п (Lippenlaute) kommt in der я-Form ein <strong>л</strong> dazu. д wird in der я-Form zu <strong>ж</strong>.</p>" +
+            "<p>Bei einigen Verben wandert die Betonung ab der ты-Form nach vorn: люблю́, aber лю́бишь; смотрю́, aber смо́тришь. " +
+            "Nach ч steht -у und -ат statt -ю und -ят: учу́, у́чат (die Regel kennst du aus Lektion 5).</p>"
+        }
+      ],
+      merke: [
+        "б, в, п + л in der я-Form: люблю́, гото́влю, сплю.",
+        "д → ж in der я-Form: ви́жу, сижу́.",
+        "Alle anderen Formen bleiben regelmäßig: лю́бишь, ви́дишь."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Я ___ чай.", frage: "„Ich mag Tee.“ Welche Form passt?", optionen: ["люблю́", "любю́", "лю́бит", "лю́бишь"], richtig: 0, erklaerung: "Nach б kommt л dazu: люблю́." },
+        { typ: "mc", satz: "Ма́ма ___ .", frage: "„Mama kocht.“ Welche Form passt?", optionen: ["гото́вит", "гото́влит", "гото́влю", "гото́вят"], richtig: 0, erklaerung: "Das л gibt es nur in der я-Form: она́ гото́вит." },
+        { typ: "mc", satz: "Я ___ .", frage: "„Ich sehe.“ Welche Form passt?", optionen: ["ви́жу", "ви́дю", "ви́дит", "ви́дишь"], richtig: 0, erklaerung: "д → ж in der я-Form: ви́жу." },
+        { typ: "mc", satz: "Де́душка ___ .", frage: "„Opa schläft.“ Welche Form passt?", optionen: ["спит", "сплит", "сплю", "спят"], richtig: 0, erklaerung: "Nur die я-Form hat л (сплю). он спит." },
+        { typ: "mc", satz: "Ты ___ ?", frage: "„Siehst du (zu)? / Schaust du?“ Welche Form passt?", optionen: ["смо́тришь", "смотри́шь", "смотрю́", "смо́трит"], richtig: 0, erklaerung: "Die Betonung springt nach vorn: смотрю́, aber смо́тришь." },
+        { typ: "mc", satz: "Я ___ здесь.", frage: "„Ich sitze hier.“ Welche Form passt?", optionen: ["сижу́", "сидю́", "сиди́т", "сиди́шь"], richtig: 0, erklaerung: "д → ж: сижу́." },
+        { typ: "input", satz: "Я тебя́ люблю́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich liebe dich", "Ich hab dich lieb", "Ich habe dich lieb"], erklaerung: "тебя́ kennst du aus Как тебя́ зову́т. Я тебя́ люблю́ = Ich liebe dich." },
+        { typ: "input", satz: "Де́ти спят.", frage: "Übersetze ins Deutsche.", antworten: ["Die Kinder schlafen", "Kinder schlafen", "Die Kinder schlafen gerade"], erklaerung: "спят = (sie) schlafen." },
+        { typ: "mc", frage: "Fehler finden: Welche Form von гото́вить ist falsch?", optionen: ["он гото́влит", "я гото́влю", "ты гото́вишь", "они́ гото́вят"], richtig: 0, erklaerung: "Das л steht nur in der я-Form: он гото́вит." }
+      ]
+    },
+    {
+      titel: "Sonderverben: wollen, können, trinken, essen",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["", "хоте́ть (wollen)", "мочь (können)", "пить (trinken)", "есть (essen)"],
+          zeilen: [
+            ["я", "хочу́", "могу́", "пью", "ем"],
+            ["ты", "хо́чешь", "мо́жешь", "пьёшь", "ешь"],
+            ["он / она́", "хо́чет", "мо́жет", "пьёт", "ест"],
+            ["мы", "хоти́м", "мо́жем", "пьём", "еди́м"],
+            ["вы", "хоти́те", "мо́жете", "пьёте", "еди́те"],
+            ["они́", "хотя́т", "мо́гут", "пьют", "едя́т"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Diese vier sind unregelmäßig und so häufig, dass es sich lohnt, sie auswendig zu lernen. хоте́ть mischt beide Gruppen: " +
+            "Einzahl wie е-Verben (хо́чешь), Mehrzahl wie и-Verben (хоти́м).</p>" +
+            "<p>Achtung: есть heißt auch „es gibt“. Was gemeint ist, zeigt der Satz. Beides kommt später noch genauer.</p>" +
+            "<p>Nach хоте́ть und мочь folgt oft die Grundform: <strong>Я хочу́ спать.</strong> (Ich will schlafen.) <strong>Ты мо́жешь говори́ть?</strong> (Kannst du sprechen?)</p>"
+        }
+      ],
+      merke: [
+        "хочу́, хо́чешь … хоти́м, хотя́т.",
+        "могу́, мо́жешь … мо́гут. пью, пьёшь … пьют. ем, ешь, ест … едя́т.",
+        "Я хочу́ + Grundform: Я хочу́ спать."
+      ],
+      links: [{ typ: "lektion", ziel: "14", text: "Vorschau: Lektion 14 · у меня́ есть (es gibt, ich habe)" }],
+      aufgaben: [
+        { typ: "mc", satz: "Я ___ чай.", frage: "„Ich will Tee.“ Welche Form passt?", optionen: ["хочу́", "хо́чет", "хоте́ю", "хоти́м"], richtig: 0, erklaerung: "я хочу́." },
+        { typ: "mc", satz: "Ты ___ сок?", frage: "„Willst du Saft?“ Welche Form passt?", optionen: ["хо́чешь", "хоти́шь", "хочу́", "хо́чет"], richtig: 0, erklaerung: "Einzahl wie die е-Gruppe: ты хо́чешь." },
+        { typ: "mc", satz: "Мы ___ .", frage: "„Wir wollen.“ Welche Form passt?", optionen: ["хоти́м", "хо́чем", "хотя́т", "хочу́"], richtig: 0, erklaerung: "Mehrzahl wie die и-Gruppe: мы хоти́м." },
+        { typ: "mc", satz: "Я не ___ .", frage: "„Ich kann nicht.“ Welche Form passt?", optionen: ["могу́", "мо́жу", "мо́жет", "мо́гут"], richtig: 0, erklaerung: "я могу́ (mit г), aber ты мо́жешь (mit ж)." },
+        { typ: "mc", satz: "Он ___ чай.", frage: "„Er trinkt Tee.“ Welche Form passt?", optionen: ["пьёт", "пит", "пьёшь", "пьют"], richtig: 0, erklaerung: "пить → он пьёт." },
+        { typ: "mc", satz: "Что ты ___ ?", frage: "„Was isst du?“ Welche Form passt?", optionen: ["ешь", "ест", "ем", "еди́шь"], richtig: 0, erklaerung: "есть → ты ешь." },
+        { typ: "input", satz: "Я хочу́ спать.", frage: "Übersetze ins Deutsche.", antworten: ["Ich will schlafen", "Ich möchte schlafen", "Ich bin müde"], erklaerung: "хочу́ + Grundform: Ich will schlafen." },
+        { typ: "input", satz: "Ты мо́жешь?", frage: "Übersetze ins Deutsche.", antworten: ["Kannst du", "Kannst du das", "Kannst du es"], erklaerung: "мочь → ты мо́жешь = du kannst." },
+        { typ: "reihenfolge", frage: "Bilde: „Wir trinken Tee.“", teile: ["Мы", "пьём", "чай."], erklaerung: "пить → мы пьём." },
+        { typ: "mc", frage: "Fehler finden: Welche Form von мочь ist falsch?", optionen: ["они́ мо́жут", "они́ мо́гут", "я могу́", "ты мо́жешь"], richtig: 0, erklaerung: "я und они́ haben г: могу́, мо́гут. Die anderen ж." }
+      ]
+    }
+  ],
+  festigung: {
+    runde: 12,
+    aufgaben: [
+      { typ: "mc", frage: "Welches Verb gehört zur и-Konjugation?", optionen: ["говори́ть", "чита́ть", "рабо́тать", "гуля́ть"], richtig: 0, erklaerung: "-ить: говори́ть. Die anderen enden auf -ать/-ять." },
+      { typ: "mc", satz: "Ма́ма гото́вит, а па́па ___ .", frage: "„Mama kocht, und Papa liest.“ Welche Form passt?", optionen: ["чита́ет", "чита́ит", "чита́ю"], richtig: 0, erklaerung: "чита́ть gehört zur е-Gruppe: он чита́ет." },
+      { typ: "input", satz: "Я люблю́ чай.", frage: "Übersetze ins Deutsche.", antworten: ["Ich liebe Tee", "Ich mag Tee", "Ich trinke gern Tee"], erklaerung: "люби́ть = lieben, mögen." }
+    ]
+  },
+  wiederholung: [
+    { lektion: "7", typ: "mc", satz: "Где ты ___ ?", frage: "„Wo wohnst du?“ Welche Form passt?", optionen: ["живёшь", "живу́", "живёт", "живу́т"], richtig: 0, erklaerung: "ты живёшь: betonte Endung, deshalb ё." },
+    { lektion: "7", typ: "mc", satz: "Де́ти ___ .", frage: "„Die Kinder spielen.“ Welche Form passt?", optionen: ["игра́ют", "игра́ет", "игра́ем", "игра́ешь"], richtig: 0, erklaerung: "де́ти = они́ → игра́ют." },
+    { lektion: "6", typ: "mc", satz: "___ роди́тели", frage: "„meine Eltern“: Was passt?", optionen: ["мои́", "моя́", "мой", "моё"], richtig: 0, erklaerung: "роди́тели ist Mehrzahl: мои́." },
+    { lektion: "5", typ: "mc", wort: "ребёнок", frage: "Wie lautet die Mehrzahl?", optionen: ["де́ти", "ребёнки", "ребёнка", "ребёнокы"], richtig: 0, erklaerung: "Die Mehrzahl ist ein ganz anderes Wort: де́ти." }
+  ]
+});
