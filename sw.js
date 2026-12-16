@@ -1,9 +1,32 @@
-// Einfacher Service Worker: erst Netzwerk (damit Änderungen sofort ankommen),
-// bei fehlender Verbindung aus dem Cache. So läuft die App auch offline,
-// sobald alle Seiten einmal geladen wurden.
-const CACHE = "russisch-v7";
+// Service Worker: erst Netzwerk (damit Änderungen sofort ankommen),
+// ohne Verbindung aus dem Cache. Die Kerndateien werden schon beim Installieren
+// gespeichert, damit die App auch nach dem allerersten Besuch offline startet.
+// Neue Lektionsdatei? Hier in KERN eintragen und CACHE hochzählen.
+const CACHE = "russisch-v9";
+const KERN = [
+  "./",
+  "index.html",
+  "style.css",
+  "app.js",
+  "manifest.webmanifest",
+  "lektionen/index.js",
+  "lektionen/bloecke.js",
+  "lektionen/lektion-01.js",
+  "lektionen/lektion-02.js",
+  "daten/anki_stand.json",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png"
+];
 
-self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((c) => c.addAll(KERN.map((u) => new Request(u, { cache: "no-cache" }))))
+      .then(() => self.skipWaiting())
+  );
+});
+
 // Alte Cache-Versionen aufräumen, dann sofort die offenen Seiten übernehmen
 self.addEventListener("activate", (event) => event.waitUntil(
   caches.keys()
@@ -18,10 +41,15 @@ self.addEventListener("fetch", (event) => {
     // no-cache: beim Server nachfragen statt eine alte Datei aus dem HTTP-Cache zu nehmen
     fetch(req, { cache: "no-cache" })
       .then((res) => {
-        const kopie = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, kopie));
+        if (res.ok) {
+          const kopie = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, kopie));
+        }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((treffer) =>
+          // Seitenaufruf ohne genauen Treffer (z. B. Startadresse mit Zusatz): Startseite liefern
+          treffer || (req.mode === "navigate" ? caches.match("./") : undefined)))
   );
 });

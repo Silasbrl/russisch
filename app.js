@@ -435,7 +435,7 @@
     if (!nav) return;
     const inFehlerRunde = zustand.runde && zustand.runde.art === "fehler" && /^(uebung|ergebnis)$/.test(zustand.ansicht);
     const aktiv = inFehlerRunde ? "wiederholen" : REITER_VON[zustand.ansicht];
-    nav.replaceChildren.apply(nav, [el("div", { class: "marke", lang: "ru" }, "Русский")].concat(
+    nav.replaceChildren.apply(nav, [el("div", { class: "marke" }, "Russisch")].concat(
       REITER.map(function (r) {
         return el("button", { "aria-current": String(r.id === aktiv), onclick: function () { gehe(r.id); } },
           icon(r.id), r.text);

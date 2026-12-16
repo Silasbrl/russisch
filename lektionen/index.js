@@ -11,7 +11,7 @@ window.LEHRPLAN = {
   ],
   lektionen: [
     { id: "1", modul: "m0", niveau: "Vor A1", block: 1, titel: "Alphabet und Lesen", ziel: "Du liest kyrillische Wörter und weißt, wie die Buchstaben klingen." },
-    { id: "2", modul: "m0", niveau: "Vor A1", block: 2, status: "geplant", titel: "Zahlen 0 bis 20 und erste Sätze", ziel: "Du zählst bis 20 und fragst „Кто э́то?“ und „Что э́то?“." },
+    { id: "2", modul: "m0", niveau: "Vor A1", block: 2, titel: "Zahlen 0 bis 20 und erste Sätze", ziel: "Du zählst bis 20 und fragst „Кто э́то?“ und „Что э́то?“." },
     { id: "3", modul: "m0", niveau: "Vor A1", block: 3, status: "geplant", titel: "Grammatik-Überblick", ziel: "Du weißt, was Genus, Fälle und Verbarten im Russischen sind." },
     { id: "4", modul: "m1", niveau: "A1", block: 4, status: "geplant", titel: "Vorstellen, Grüße, ты/вы", ziel: "Du begrüßt, stellst dich vor und wählst zwischen ты und вы." },
     { id: "D1", modul: "m1", niveau: "A1", block: 5, status: "geplant", titel: "Begrüßen und sich vorstellen", ziel: "Du führst ein erstes kurzes Kennenlern-Gespräch." },
