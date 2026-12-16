@@ -1,0 +1,259 @@
+// Lektion 1: Alphabet und Lesen. Titel, Ziel, Niveau und Block stehen in index.js.
+(window.LEKTIONEN = window.LEKTIONEN || []).push({
+  id: "1",
+  einleitung:
+    "<p>Russisch schreibt man kyrillisch. Das sieht fremd aus, aber viele Buchstaben kennst du schon. " +
+    "Es gibt drei Gruppen: Buchstaben, die aussehen <strong>und</strong> klingen wie bei uns, " +
+    "<strong>falsche Freunde</strong> (sehen bekannt aus, klingen anders) und echte Neuheiten.</p>" +
+    "<p>Die Aussprache hörst du in Anki. Hier trainierst du das Lesen.</p>",
+  abschnitte: [
+    {
+      titel: "Echte Freunde",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Buchstabe", "Laut", "Beispiel"],
+          zeilen: [
+            ["А а", "a", "банк (Bank)"],
+            ["К к", "k", "кот (Kater)"],
+            ["М м", "m", "ма́ма (Mama)"],
+            ["О о", "o", "дом (Haus)"],
+            ["Т т", "t", "теа́тр (Theater)"]
+          ]
+        }
+      ],
+      merke: [
+        "А, К, М, О und Т sehen aus und klingen wie im Deutschen.",
+        "Mit ihnen liest du schon ма́ма, кот und дом."
+      ],
+      links: [{ typ: "detail", ziel: "betonung", text: "Ausführlich erklärt: Betonung und unbetontes о" }],
+      aufgaben: [
+        {
+          typ: "input", wort: "банк", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Bank"], erklaerung: "б-а-н-к = „bank“. Б ist neu, alles andere kennst du."
+        },
+        {
+          typ: "input", wort: "дом", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Haus", "Zuhause", "zu Hause", "Heim"], erklaerung: "д-о-м = „dom“, das Haus."
+        },
+        {
+          typ: "input", wort: "кот", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Kater", "Katze"], erklaerung: "к-о-т = „kot“, der Kater."
+        },
+        {
+          typ: "mc", wort: "ма́ма", frage: "Was bedeutet dieses Wort?",
+          optionen: ["Mama", "Papa", "Oma", "Kind"], richtig: 0,
+          erklaerung: "ма́ма besteht nur aus echten Freunden: „mama“."
+        }
+      ]
+    },
+    {
+      titel: "Falsche Freunde",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Buchstabe", "Laut", "Beispiel"],
+          zeilen: [
+            ["В в", "w (nicht b!)", "вода́ (Wasser)"],
+            ["Н н", "n (nicht h!)", "нос (Nase)"],
+            ["Р р", "r, vorne gerollt (nicht p!)", "парк (Park)"],
+            ["С с", "s, scharf wie in „Haus“ (nicht k!)", "сок (Saft)"],
+            ["У у", "u (nicht y!)", "суп (Suppe)"],
+            ["Х х", "ch wie in „Bach“ (nicht x!)", "хлеб (Brot)"]
+          ]
+        }
+      ],
+      merke: [
+        "В = w, Н = n, Р = r, С = s, У = u, Х = ch",
+        "Diese sechs Buchstaben sehen bekannt aus, klingen aber anders."
+      ],
+      aufgaben: [
+        {
+          typ: "mc", wort: "В", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["w", "b", "f", "n"], richtig: 0,
+          erklaerung: "В sieht aus wie ein B, ist aber ein W: вода́ (Wasser)."
+        },
+        {
+          typ: "mc", wort: "Н", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["h", "n", "m", "p"], richtig: 1,
+          erklaerung: "Н ist ein N: нос heißt Nase."
+        },
+        {
+          typ: "mc", wort: "Р", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["p", "r (vorne gerollt)", "b", "f"], richtig: 1,
+          erklaerung: "Р sieht aus wie ein P, ist aber ein gerolltes R: парк = „park“."
+        },
+        {
+          typ: "mc", wort: "С", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["k", "s", "z", "ch"], richtig: 1,
+          erklaerung: "С ist ein scharfes S: сок (Saft) = „sok“."
+        },
+        {
+          typ: "mc", wort: "У", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["u", "y", "ü", "j"], richtig: 0,
+          erklaerung: "У ist ein U: суп (Suppe) = „sup“."
+        },
+        {
+          typ: "mc", wort: "Х", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["x (wie in Hexe)", "ch (wie in Bach)", "h (wie in Haus)", "k"], richtig: 1,
+          erklaerung: "Х ist ein ch-Laut: хлеб (Brot) = „chlep“."
+        },
+        {
+          typ: "input", wort: "парк", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Park"], erklaerung: "п-а-р-к = „park“. Р ist hier ein R, kein P."
+        },
+        {
+          typ: "input", wort: "нос", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Nase"], erklaerung: "н-о-с = „nos“. Н ist ein N, С ist ein S."
+        },
+        {
+          typ: "input", wort: "суп", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Suppe"], erklaerung: "с-у-п = „sup“. У ist ein U."
+        },
+        {
+          typ: "input", wort: "вода́", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Wasser"], erklaerung: "В = w, also „wada“: das unbetonte о klingt wie а."
+        },
+        {
+          typ: "input", wort: "хлеб", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Brot"], erklaerung: "Х = ch, also „chlep“. Am Wortende klingt б wie „p“."
+        }
+      ]
+    },
+    {
+      titel: "Neue Buchstaben",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Buchstabe", "Laut"],
+          zeilen: [
+            ["Б б", "b"],
+            ["Г г", "g"],
+            ["Д д", "d"],
+            ["Е е", "je (wie in „Jena“)"],
+            ["Ё ё", "jo"],
+            ["Ж ж", "stimmhaftes sch (wie in „Journal“)"],
+            ["З з", "stimmhaftes s (wie in „Sonne“)"],
+            ["И и", "i (wie in „Biene“)"],
+            ["Й й", "kurzes j (чай = „tschaj“)"],
+            ["Л л", "l"],
+            ["П п", "p"],
+            ["Ф ф", "f"],
+            ["Ц ц", "z (wie in „Zahn“)"],
+            ["Ч ч", "tsch (wie in „Tschüss“)"],
+            ["Ш ш", "sch (wie in „Schule“)"],
+            ["Щ щ", "weiches sch, kommt selten vor"],
+            ["Э э", "e (wie in „Bett“)"],
+            ["Ю ю", "ju"],
+            ["Я я", "ja"]
+          ]
+        }
+      ],
+      merke: [
+        "Ч = tsch, Ш = sch, Ж = stimmhaftes sch, Ц = z, З = stimmhaftes s",
+        "Я = ja, Ю = ju, Е = je, Ё = jo"
+      ],
+      links: [{ typ: "lektion", ziel: "2", text: "Vorschau: Lektion 2 (Zahlen und erste Sätze)" }],
+      aufgaben: [
+        {
+          typ: "mc", wort: "Ш", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["sch", "tsch", "z", "s"], richtig: 0,
+          erklaerung: "Ш ist „sch“. Ч dagegen ist „tsch“."
+        },
+        {
+          typ: "mc", wort: "Ч", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["sch", "tsch", "z", "ch"], richtig: 1,
+          erklaerung: "Ч ist „tsch“: чай (Tee) = „tschaj“."
+        },
+        {
+          typ: "mc", wort: "Ц", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["z (wie in Zahn)", "tsch", "s", "k"], richtig: 0,
+          erklaerung: "Ц ist ein z-Laut („ts“), wie in „Zahn“."
+        },
+        {
+          typ: "mc", wort: "Ж", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["stimmhaftes sch (wie in Journal)", "z", "stimmhaftes s (wie in Sonne)", "tsch"], richtig: 0,
+          erklaerung: "Ж ist das stimmhafte „sch“ aus „Journal“. Das „s“ aus „Sonne“ ist З."
+        },
+        {
+          typ: "mc", wort: "Я", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["ja", "ra", "ä", "ju"], richtig: 0,
+          erklaerung: "Я sieht aus wie ein gespiegeltes R, klingt aber „ja“."
+        },
+        {
+          typ: "input", wort: "ко́фе", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Kaffee"], erklaerung: "ко́фе („kofje“): Ф ist ein F, Е klingt „je“."
+        },
+        {
+          typ: "mc", wort: "спаси́бо", frage: "Was bedeutet dieses Wort?",
+          optionen: ["Danke", "Bitte", "Hallo", "Tschüss"], richtig: 0,
+          erklaerung: "спаси́бо heißt „danke“."
+        },
+        {
+          typ: "mc", wort: "приве́т", frage: "Was bedeutet dieses Wort?",
+          optionen: ["Hallo (locker)", "Danke", "Auf Wiedersehen", "Entschuldigung"], richtig: 0,
+          erklaerung: "приве́т heißt „Hallo“ oder „Hi“. Du sagst es zu Freunden und Familie, nicht zu Fremden."
+        },
+        {
+          typ: "reihenfolge", frage: "Bring die Buchstaben in die richtige Reihenfolge: „Tee“",
+          teile: ["ч", "а", "й"], trenner: "",
+          erklaerung: "чай: Ч = tsch, А = a, Й = kurzes j, also „tschaj“."
+        }
+      ]
+    },
+    {
+      titel: "Zeichen ohne eigenen Laut",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Zeichen", "Bedeutung"],
+          zeilen: [
+            ["Ь ь", "Weichheitszeichen, macht den Konsonanten davor weich"],
+            ["Ъ ъ", "Härtezeichen, selten, trennt Wortteile"],
+            ["Ы ы", "dumpfes i, Zunge weiter hinten als bei „и“"]
+          ]
+        },
+        {
+          typ: "text",
+          html:
+            "<p><strong>Tipp fürs iPad:</strong> Füge die russische Tastatur hinzu (Einstellungen, " +
+            "Allgemein, Tastatur, Tastaturen), damit du später kyrillisch tippen kannst.</p>"
+        }
+      ],
+      merke: [
+        "Ь und Ъ haben keinen eigenen Laut.",
+        "Ы ist ein dumpfes i."
+      ],
+      aufgaben: [
+        {
+          typ: "mc", frage: "Welches dieser Zeichen hat keinen eigenen Laut?",
+          optionen: ["Ь", "Ы", "Э", "Й"], richtig: 0,
+          erklaerung: "Ь ist das Weichheitszeichen. Es macht den Konsonanten davor weich und hat selbst keinen Laut."
+        },
+        {
+          typ: "mc", wort: "Ы", frage: "Wie wird dieser Buchstabe gesprochen?",
+          optionen: ["dumpfes i", "u", "e", "gar nicht"], richtig: 0,
+          erklaerung: "Ы ist ein dumpfes i, die Zunge liegt weiter hinten als bei И."
+        }
+      ]
+    }
+  ],
+  details: {
+    betonung: {
+      titel: "Betonung und unbetontes о",
+      erklaerung: [
+        {
+          typ: "text",
+          html:
+            "<p>Jedes russische Wort hat eine betonte Silbe. Im Alltag wird sie nicht aufgeschrieben. " +
+            "In Anki und in dieser App steht sie als Zeichen über dem Vokal: ма́ма, вода́.</p>" +
+            "<p>Unbetontes <em>о</em> klingt wie <em>а</em>: вода́ spricht man „wada“, nicht „woda“.</p>" +
+            "<p>Die Betonung lernst du mit jedem Wort in Anki mit, dort hörst du sie auch.</p>"
+        }
+      ],
+      merke: ["Betonungszeichen gibt es nur im Lernmaterial.", "Unbetontes о klingt wie а."]
+    }
+  },
+  festigung: { runde: 12 },
+  wiederholung: []
+});

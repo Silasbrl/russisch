@@ -1,0 +1,1105 @@
+(function (root) {
+  "use strict";
+
+  // ======================================================================
+  // Teil 1: Logik ohne Oberfläche (wird auch per Node getestet)
+  // ======================================================================
+
+  // Vergleichsform für Eingaben: Betonungszeichen, Groß/Klein, ё/е und
+  // Satzzeichen spielen keine Rolle.
+  function normalisiere(s) {
+    return String(s == null ? "" : s)
+      .normalize("NFD")
+      .replace(/́/g, "")
+      .normalize("NFC")
+      .toLowerCase()
+      .replace(/ё/g, "е")
+      .replace(/[.!?,;:"„“”'’]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // Deutsche Artikel am Anfang zählen nicht: „die Bank“ = „Bank“.
+  const ARTIKEL = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)\s+/;
+  function vergleichsform(s) {
+    return normalisiere(s).replace(ARTIKEL, "");
+  }
+
+  // Reihenfolge-Aufgaben: richtige Lösung(en) als Text
+  function reihenfolgeLoesungen(a) {
+    const trenner = a.trenner == null ? " " : a.trenner;
+    return [a.teile].concat(a.alternativ || []).map(function (t) { return t.join(trenner); });
+  }
+
+  // mc: eingabe ist der Index der gewählten Option. input: Text.
+  // reihenfolge: Liste der Teile in der gewählten Reihenfolge.
+  function pruefe(aufgabe, eingabe) {
+    if (aufgabe.typ === "mc") return Number(eingabe) === aufgabe.richtig;
+    if (aufgabe.typ === "reihenfolge") {
+      const trenner = aufgabe.trenner == null ? " " : aufgabe.trenner;
+      const gegeben = normalisiere((eingabe || []).join(trenner));
+      return reihenfolgeLoesungen(aufgabe).some(function (l) { return normalisiere(l) === gegeben; });
+    }
+    const gegeben = vergleichsform(eingabe);
+    if (!gegeben) return false;
+    return aufgabe.antworten.some(function (a) { return vergleichsform(a) === gegeben; });
+  }
+
+  function mische(liste, zufall) {
+    const z = zufall || Math.random;
+    const a = liste.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(z() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function mischeOptionen(aufgabe, zufall) {
+    const reihenfolge = mische(aufgabe.optionen.map(function (_, i) { return i; }), zufall);
+    return Object.assign({}, aufgabe, {
+      optionen: reihenfolge.map(function (i) { return aufgabe.optionen[i]; }),
+      richtig: reihenfolge.indexOf(aufgabe.richtig)
+    });
+  }
+
+  // Teile durcheinanderbringen, aber nie schon in richtiger Reihenfolge anbieten
+  function mischeTeile(aufgabe, zufall) {
+    let gemischt = mische(aufgabe.teile, zufall);
+    for (let versuch = 0; versuch < 10 && aufgabe.teile.length > 1 &&
+         gemischt.join("\u0000") === aufgabe.teile.join("\u0000"); versuch++) {
+      gemischt = mische(aufgabe.teile, zufall);
+    }
+    if (aufgabe.teile.length > 1 && gemischt.join("\u0000") === aufgabe.teile.join("\u0000")) {
+      gemischt = aufgabe.teile.slice(1).concat(aufgabe.teile[0]);
+    }
+    return Object.assign({}, aufgabe, { gemischt: gemischt });
+  }
+
+  function bereiteAufgabe(a, zufall) {
+    if (a.typ === "mc") return mischeOptionen(a, zufall);
+    if (a.typ === "reihenfolge") return mischeTeile(a, zufall);
+    return a;
+  }
+
+  // Aufgaben einer Runde: art = "abschnitt" (mit Index), "festigung" oder "wiederholung"
+  function aufgabenPool(lektion, art, index) {
+    const abschnitte = lektion.abschnitte || [];
+    if (art === "abschnitt") return (abschnitte[index] || {}).aufgaben || [];
+    if (art === "wiederholung") return lektion.wiederholung || [];
+    const alle = [];
+    abschnitte.forEach(function (ab) { alle.push.apply(alle, ab.aufgaben || []); });
+    return alle.concat((lektion.festigung || {}).aufgaben || []);
+  }
+
+  function rundenGroesse(lektion, art, pool) {
+    const n = art === "festigung" ? ((lektion.festigung || {}).runde || 12) : pool.length;
+    return Math.min(n, pool.length);
+  }
+
+  function bereiteRunde(lektion, art, index, zufall) {
+    const pool = aufgabenPool(lektion, art, index);
+    return mische(pool, zufall).slice(0, rundenGroesse(lektion, art, pool)).map(function (a) {
+      return bereiteAufgabe(a, zufall);
+    });
+  }
+
+  function richtigeAntwort(a) {
+    if (a.typ === "mc") return a.optionen[a.richtig];
+    if (a.typ === "reihenfolge") return reihenfolgeLoesungen(a)[0];
+    return a.antworten[0];
+  }
+
+  // Lehrplan-Einträge mit Inhalt verbinden. status: "fertig" oder "geplant".
+  function verbindeLehrplan(lehrplan, inhalte) {
+    const nachId = {};
+    (inhalte || []).forEach(function (l) { nachId[String(l.id)] = l; });
+    return ((lehrplan || {}).lektionen || []).map(function (e, pos) {
+      const inhalt = nachId[e.id] || null;
+      return Object.assign({}, e, {
+        position: pos,
+        inhalt: inhalt,
+        status: inhalt && e.status !== "geplant" ? "fertig" : "geplant"
+      });
+    });
+  }
+
+  function anzeigeName(eintrag) {
+    return eintrag.id.charAt(0) === "D" ? "Dialog " + eintrag.id.slice(1) : "Lektion " + eintrag.id;
+  }
+
+  function fehlerEintrag(lektionId, aufgabe, gegeben, jetzt) {
+    const richtig = richtigeAntwort(aufgabe);
+    const vorne = (aufgabe.wort ? aufgabe.wort + "\n" : "") + (aufgabe.satz ? aufgabe.satz + "\n" : "") + aufgabe.frage;
+    const hinten = richtig + (aufgabe.erklaerung ? "\n\n" + aufgabe.erklaerung : "");
+    return {
+      lektion: String(lektionId),
+      typ: aufgabe.typ,
+      frage: aufgabe.frage,
+      wort: aufgabe.wort || aufgabe.satz || "",
+      gegeben: String(gegeben),
+      richtig: richtig,
+      erklaerung: aufgabe.erklaerung || "",
+      vorne: vorne,
+      hinten: hinten,
+      zeit: (jetzt || new Date()).toISOString()
+    };
+  }
+
+  function fehlerSchluessel(f) { return f.lektion + "|" + f.wort + "|" + f.frage; }
+
+  // Pro Frage nur der letzte Fehler, damit Anki keine Dubletten bekommt.
+  function eindeutigeFehler(liste) {
+    const karte = new Map();
+    (liste || []).forEach(function (f) { karte.set(fehlerSchluessel(f), f); });
+    return Array.from(karte.values());
+  }
+
+  // Noch nicht behobene Fehler. Ein Fehler gilt als behoben, wenn er in der
+  // Fehler-Runde richtig beantwortet wurde; ein neuer Fehler öffnet ihn wieder.
+  function offeneFehler(liste) {
+    return eindeutigeFehler(liste).filter(function (f) { return !f.behoben; });
+  }
+
+  function markiereBehoben(liste, schluessel) {
+    return (liste || []).map(function (f) {
+      return fehlerSchluessel(f) === schluessel ? Object.assign({}, f, { behoben: true }) : f;
+    });
+  }
+
+  // Alle Aufgaben einer Lektion, auch Festigung und Wiederholung
+  function alleAufgaben(lektion) {
+    return aufgabenPool(lektion, "festigung").concat(lektion.wiederholung || []);
+  }
+
+  // Zu einem gespeicherten Fehler die ursprüngliche Aufgabe suchen.
+  // Wurde sie geändert oder gelöscht, entsteht eine einfache Eingabe-Aufgabe.
+  function aufgabeZuFehler(inhalte, f) {
+    const lektion = (inhalte || []).find(function (l) { return String(l.id) === String(f.lektion); });
+    const treffer = lektion && alleAufgaben(lektion).find(function (a) {
+      return a.typ === f.typ && a.frage === f.frage && (a.wort || a.satz || "") === (f.wort || "");
+    });
+    if (treffer) return treffer;
+    return { typ: "input", frage: f.frage, wort: f.wort || undefined, antworten: [f.richtig], erklaerung: f.erklaerung || "" };
+  }
+
+  // Fehler-Runde: höchstens max offene Fehler, gemischt, jede Aufgabe weiß,
+  // aus welcher Lektion sie stammt und welcher Fehler zu ihr gehört.
+  function bereiteFehlerRunde(inhalte, liste, max, zufall) {
+    return mische(offeneFehler(liste), zufall).slice(0, max || 12).map(function (f) {
+      return Object.assign(bereiteAufgabe(aufgabeZuFehler(inhalte, f), zufall),
+        { herkunft: String(f.lektion), fehlerSchluessel: fehlerSchluessel(f) });
+    });
+  }
+
+  // ---------- Speichermodell (Version 2) ----------
+  // stand = { version: 2, lektionen: { id: { erledigt, beste, von, zuletzt } },
+  //           tage: ["JJJJ-MM-TT", …] (Tage mit abgeschlossener Runde), laengste, blockGelernt }
+  function leererStand() { return { version: 2, lektionen: {}, tage: [], laengste: 0, blockGelernt: 0 }; }
+
+  // Übernimmt den alten Fortschritt (rus.fortschritt: { id: { beste, von, zuletzt } }).
+  function migriere(stand, alt) {
+    const s = Object.assign(leererStand(), stand || {});
+    s.lektionen = Object.assign({}, s.lektionen);
+    s.tage = (s.tage || []).slice();
+    Object.keys(alt || {}).forEach(function (id) {
+      const a = alt[id];
+      if (!a || typeof a !== "object") return;
+      const l = Object.assign({}, s.lektionen[id]);
+      if (a.beste != null && (l.beste == null || a.beste > l.beste)) { l.beste = a.beste; l.von = a.von; }
+      if (a.zuletzt) {
+        l.zuletzt = l.zuletzt && l.zuletzt > a.zuletzt ? l.zuletzt : a.zuletzt;
+        const tag = tagVon(new Date(a.zuletzt));
+        if (s.tage.indexOf(tag) < 0) s.tage.push(tag);
+      }
+      s.lektionen[id] = l;
+    });
+    s.tage.sort();
+    return s;
+  }
+
+  // Lokales Datum als JJJJ-MM-TT (nicht UTC, sonst springt der Tag abends um)
+  function tagVon(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function tagPlus(tag, n) {
+    const t = tag.split("-").map(Number);
+    return tagVon(new Date(t[0], t[1] - 1, t[2] + n));
+  }
+
+  // Streak: Tage in Folge bis heute. Ist heute noch nichts geübt, zählt die Serie bis gestern weiter.
+  function streak(tage, heute) {
+    const menge = new Set(tage || []);
+    let tag = menge.has(heute) ? heute : tagPlus(heute, -1);
+    let aktuell = 0;
+    while (menge.has(tag)) { aktuell++; tag = tagPlus(tag, -1); }
+    let laengste = 0, lauf = 0, vorher = null;
+    Array.from(menge).sort().forEach(function (t) {
+      lauf = vorher && tagPlus(vorher, 1) === t ? lauf + 1 : 1;
+      laengste = Math.max(laengste, lauf);
+      vorher = t;
+    });
+    return { aktuell: aktuell, laengste: laengste };
+  }
+
+  // Eine abgeschlossene Runde eintragen: Tag merken, bei Festigung den Bestwert.
+  function rundeEintragen(stand, lektionId, art, richtige, von, jetzt) {
+    const s = migriere(stand, null);
+    const tag = tagVon(jetzt);
+    if (s.tage.indexOf(tag) < 0) { s.tage.push(tag); s.tage.sort(); }
+    s.tage = s.tage.slice(-800);
+    s.laengste = Math.max(s.laengste || 0, streak(s.tage, tag).laengste);
+    if (lektionId != null && art === "festigung") {
+      const l = Object.assign({}, s.lektionen[lektionId]);
+      if (l.beste == null || richtige >= l.beste) { l.beste = richtige; l.von = von; }
+      l.zuletzt = jetzt.toISOString();
+      s.lektionen[lektionId] = l;
+    }
+    return s;
+  }
+
+  function setzeErledigt(stand, lektionId, erledigt, jetzt) {
+    const s = migriere(stand, null);
+    const l = Object.assign({}, s.lektionen[lektionId]);
+    l.erledigt = erledigt ? (jetzt || new Date()).toISOString() : null;
+    s.lektionen[lektionId] = l;
+    return s;
+  }
+
+  function istErledigt(stand, id) { return !!(stand && stand.lektionen && stand.lektionen[id] && stand.lektionen[id].erledigt); }
+
+  // Geschätztes Niveau: Eine Stufe ist erreicht, wenn mindestens 80 % ihrer Lektionen
+  // erledigt sind und die vorige Stufe erreicht ist. status: erreicht, jetzt, offen, leer (keine Lektionen).
+  function niveau(niveaus, eintraege, stand) {
+    let weiter = true;
+    let geschaetzt = null;
+    let jetztGesetzt = false;
+    const stufen = niveaus.map(function (name) {
+      const eigene = eintraege.filter(function (e) { return e.niveau === name; });
+      if (!eigene.length) return { name: name, status: "leer", erledigt: 0, gesamt: 0 };
+      const erledigt = eigene.filter(function (e) { return istErledigt(stand, e.id); }).length;
+      const erreicht = weiter && erledigt / eigene.length >= 0.8;
+      if (erreicht) geschaetzt = name; else weiter = false;
+      let status = erreicht ? "erreicht" : "offen";
+      if (!erreicht && !jetztGesetzt) { status = "jetzt"; jetztGesetzt = true; }
+      return { name: name, status: status, erledigt: erledigt, gesamt: eigene.length };
+    });
+    // Ohne erreichte Stufe ist man am Anfang der ersten Stufe
+    return { stufen: stufen, geschaetzt: geschaetzt || niveaus[0], erreicht: !!geschaetzt };
+  }
+
+  // Sicherung: alles in einer Datei. Prüft beim Einlesen grob die Form.
+  function sicherung(stand, fehler, jetzt) {
+    return { app: "russisch-arbeitsheft", version: 2, exportiert: (jetzt || new Date()).toISOString(), stand: stand, fehler: fehler || [] };
+  }
+  function liesSicherung(text) {
+    let d;
+    try { d = JSON.parse(text); } catch (e) { return { fehler: "Die Datei ist kein gültiges JSON." }; }
+    if (!d || d.app !== "russisch-arbeitsheft" || !d.stand || typeof d.stand.lektionen !== "object" || !Array.isArray(d.stand.tage)) {
+      return { fehler: "Das ist keine Sicherung dieser App." };
+    }
+    return { stand: migriere(d.stand, null), fehler_liste: Array.isArray(d.fehler) ? d.fehler : [] };
+  }
+
+  // ---------- Anki-Stand (app/daten/anki_stand.json, vom PC geschrieben) ----------
+  function ankiBlock(anki, nr) {
+    const b = anki && anki.bloecke && anki.bloecke[String(nr)];
+    return b && b.gesamt ? b : null;
+  }
+  // Ein Block gilt als gelernt, wenn ihn der Nutzer abgehakt hat oder in Anki
+  // mindestens 80 % seiner Karten gelernt sind. Gezählt wird lückenlos von Block 1 an.
+  function gelernteBloecke(stand, anki) {
+    const manuell = (stand && stand.blockGelernt) || 0;
+    let nr = 0;
+    for (;;) {
+      const b = ankiBlock(anki, nr + 1);
+      if (nr + 1 <= manuell || (b && b.gelernt / b.gesamt >= 0.8)) nr++; else break;
+    }
+    return nr;
+  }
+  function vorTagen(iso, jetzt) {
+    const d = new Date(iso);
+    if (isNaN(d)) return "unbekannt";
+    const tage = Math.round((new Date(tagVon(jetzt) + "T00:00:00") - new Date(tagVon(d) + "T00:00:00")) / 86400000);
+    return tage <= 0 ? "heute" : tage === 1 ? "gestern" : "vor " + tage + " Tagen";
+  }
+
+  const logik = {
+    normalisiere: normalisiere, vergleichsform: vergleichsform, pruefe: pruefe, mische: mische,
+    mischeOptionen: mischeOptionen, mischeTeile: mischeTeile, aufgabenPool: aufgabenPool,
+    bereiteRunde: bereiteRunde, richtigeAntwort: richtigeAntwort, verbindeLehrplan: verbindeLehrplan,
+    anzeigeName: anzeigeName, fehlerEintrag: fehlerEintrag, eindeutigeFehler: eindeutigeFehler,
+    fehlerSchluessel: fehlerSchluessel, offeneFehler: offeneFehler, markiereBehoben: markiereBehoben,
+    aufgabeZuFehler: aufgabeZuFehler, bereiteFehlerRunde: bereiteFehlerRunde,
+    leererStand: leererStand, migriere: migriere, tagVon: tagVon, tagPlus: tagPlus, streak: streak,
+    rundeEintragen: rundeEintragen, setzeErledigt: setzeErledigt, istErledigt: istErledigt,
+    niveau: niveau, sicherung: sicherung, liesSicherung: liesSicherung,
+    ankiBlock: ankiBlock, gelernteBloecke: gelernteBloecke, vorTagen: vorTagen
+  };
+  root.RusLogik = logik;
+  if (typeof module !== "undefined" && module.exports) module.exports = logik;
+
+  if (typeof document === "undefined") return;
+
+  // ======================================================================
+  // Teil 2: Oberfläche
+  // ======================================================================
+
+  const SCHLUESSEL_FORTSCHRITT = "rus.fortschritt"; // alt (bis 4c), wird nur noch gelesen
+  const SCHLUESSEL_STAND = "rus.stand";
+  const SCHLUESSEL_FEHLER = "rus.fehler";
+
+  // Der Browserspeicher kann leer sein oder Fehler werfen (privates Fenster,
+  // gelöschte Websitedaten). Die App muss trotzdem laufen.
+  function laden(schluessel, vorgabe) {
+    try {
+      const v = localStorage.getItem(schluessel);
+      return v ? JSON.parse(v) : vorgabe;
+    } catch (e) { return vorgabe; }
+  }
+  function speichern(schluessel, wert) {
+    try { localStorage.setItem(schluessel, JSON.stringify(wert)); return true; }
+    catch (e) { return false; }
+  }
+
+  const KYRILLISCH = /[Ѐ-ӿ́]+/g;
+
+  // Kyrillische Teile bekommen lang="ru", damit Vorlesefunktionen des Geräts
+  // sie richtig aussprechen.
+  function textKnoten(text) {
+    const teile = [];
+    let ende = 0;
+    String(text).replace(KYRILLISCH, function (treffer, pos) {
+      if (pos > ende) teile.push(document.createTextNode(text.slice(ende, pos)));
+      const s = document.createElement("span");
+      s.lang = "ru";
+      s.textContent = treffer;
+      teile.push(s);
+      ende = pos + treffer.length;
+      return treffer;
+    });
+    if (ende < text.length) teile.push(document.createTextNode(text.slice(ende)));
+    return teile;
+  }
+
+  function el(tag, attrs) {
+    const n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      const v = attrs[k];
+      if (k === "class") n.className = v;
+      else if (k === "html") n.innerHTML = v;
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) n.setAttribute(k, v);
+    });
+    Array.prototype.slice.call(arguments, 2).flat().forEach(function (kind) {
+      if (kind == null || kind === false) return;
+      if (kind.nodeType) n.append(kind);
+      else n.append.apply(n, textKnoten(String(kind)));
+    });
+    return n;
+  }
+
+  // ---------- Icons (eigene Linien-Icons, Stärke 1,8, currentColor) ----------
+  const ICONS = {
+    lernen: '<path d="M3 5.5C5 4.5 8 4.5 12 6c4-1.5 7-1.5 9-.5V19c-2-1-5-1-9 .5-4-1.5-7-1.5-9-.5z"/><path d="M12 6v13.5"/>',
+    wiederholen: '<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
+    fortschritt: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 15l4-4 3 3 5-6"/>',
+    mehr: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    flamme: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+    haken: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    pfeil: '<path d="M9 5l7 7-7 7"/>',
+    zurueck: '<path d="M15 5l-7 7 7 7"/>',
+    schloss: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+  };
+  function icon(name, groesse) {
+    const g = groesse || 24;
+    return el("span", { class: "ico", "aria-hidden": "true", html:
+      '<svg viewBox="0 0 24 24" width="' + g + '" height="' + g + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">' + ICONS[name] + "</svg>" });
+  }
+
+  const lehrplan = root.LEHRPLAN || { lektionen: [], module: [] };
+  const eintraege = verbindeLehrplan(lehrplan, root.LEKTIONEN);
+  const zustand = { ansicht: "lernen", eintrag: null, detail: null, runde: null, meldung: "", anki: null };
+
+  // Welcher Reiter leuchtet bei welcher Ansicht
+  const REITER = [
+    { id: "lernen", text: "Lernen" },
+    { id: "wiederholen", text: "Wiederholen" },
+    { id: "fortschritt", text: "Fortschritt" },
+    { id: "mehr", text: "Mehr" }
+  ];
+  const REITER_VON = { lernen: "lernen", geplant: "lernen", lektion: "lernen", detail: "lernen", uebung: "lernen", ergebnis: "lernen", wiederholen: "wiederholen", fortschritt: "fortschritt", mehr: "mehr" };
+
+  function zeichneNav() {
+    const nav = document.getElementById("nav");
+    if (!nav) return;
+    const inFehlerRunde = zustand.runde && zustand.runde.art === "fehler" && /^(uebung|ergebnis)$/.test(zustand.ansicht);
+    const aktiv = inFehlerRunde ? "wiederholen" : REITER_VON[zustand.ansicht];
+    nav.replaceChildren.apply(nav, [el("div", { class: "marke", lang: "ru" }, "Русский")].concat(
+      REITER.map(function (r) {
+        return el("button", { "aria-current": String(r.id === aktiv), onclick: function () { gehe(r.id); } },
+          icon(r.id), r.text);
+      })));
+  }
+
+  function gehe(ansicht, daten) {
+    zustand.ansicht = ansicht;
+    if (daten) Object.assign(zustand, daten);
+    zeichne(true);
+  }
+
+  function zeichne(nachOben) {
+    const app = document.getElementById("app");
+    const knoten = ansichten[zustand.ansicht]().flat(Infinity).filter(Boolean);
+    app.replaceChildren.apply(app, knoten);
+    zeichneNav();
+    if (nachOben) window.scrollTo(0, 0);
+  }
+
+  function oeffne(eintrag) {
+    gehe(eintrag.status === "fertig" ? "lektion" : "geplant", { eintrag: eintrag });
+  }
+
+  function zurueckKnopf(text, ziel) {
+    return el("button", { class: "zurueck", onclick: function () { gehe(ziel); } }, icon("zurueck", 18), text);
+  }
+
+  function btn(text, klick, klasse, aus) {
+    return el("button", { class: "btn" + (klasse ? " " + klasse : ""), disabled: aus ? "disabled" : false, onclick: klick }, text);
+  }
+
+  // ---------- Stand (Fortschritt, Streak, erledigt, Wortblock) ----------
+  // Beim ersten Start nach dem Umbau wird rus.fortschritt übernommen (der alte Schlüssel bleibt liegen).
+  function ladeStand() {
+    const s = laden(SCHLUESSEL_STAND, null);
+    if (s && s.version === 2) return migriere(s, null);
+    const neu = migriere(null, laden(SCHLUESSEL_FORTSCHRITT, {}));
+    speichern(SCHLUESSEL_STAND, neu);
+    return neu;
+  }
+  function speichereStand(s) { return speichern(SCHLUESSEL_STAND, s); }
+  function heute() { return tagVon(new Date()); }
+
+  function tageText(n) { return n + (n === 1 ? " Tag" : " Tage"); }
+  function blockName(nr) { return "Russisch::Block " + String(nr).padStart(2, "0"); }
+  function blockInfo(nr) { return (root.BLOECKE || {})[nr] || { woerter: 0, beispiele: [] }; }
+  function blockTitel(nr) {
+    const e = eintraege.find(function (x) { return x.block === nr; });
+    return e ? e.titel : "";
+  }
+
+  function streakPille(stand) {
+    const st = streak(stand.tage, heute());
+    return el("span", { class: "pille streak", title: "Tage in Folge mit mindestens einer Übungsrunde" },
+      icon("flamme", 16), tageText(st.aktuell));
+  }
+  function niveauPille(stand) {
+    return el("span", { class: "pille" }, "Geschätzt: " + niveau(lehrplan.niveaus || [], eintraege, stand).geschaetzt);
+  }
+
+  function erledigtKnopf(e) {
+    const stand = ladeStand();
+    const fertig = istErledigt(stand, e.id);
+    return el("div", { class: "knoepfe" },
+      btn(fertig ? "Erledigt (zurücknehmen)" : "Als erledigt markieren", function () {
+        speichereStand(setzeErledigt(ladeStand(), e.id, !fertig));
+        zeichne(false);
+      }, fertig ? "klein erledigt-knopf" : "klein"));
+  }
+
+  function ankiStandText() {
+    return zustand.anki ? "Stand von Anki: " + vorTagen(zustand.anki.erstellt, new Date()) : "";
+  }
+
+  // Weicher Hinweis zum Wortstand, nie eine Sperre
+  function wortHinweis(e, stand) {
+    if (e.block <= gelernteBloecke(stand, zustand.anki)) return null;
+    const b = ankiBlock(zustand.anki, e.block);
+    const info = blockInfo(e.block);
+    const k = stand.blockGelernt || 0;
+    const text = b
+      ? "Für diese Lektion sind " + b.gesamt + " Wörter vorgesehen (Wortblock " + e.block + "), " + b.gelernt +
+        " hast du in Anki gelernt (" + ankiStandText().replace("Stand von Anki: ", "Stand: ") + "). Du kannst trotzdem weitermachen."
+      : "Die Wörter dieser Lektion sind Wortblock " + e.block + (info.woerter ? " (" + info.woerter + " Wörter, Anki-Deck „" + blockName(e.block) + "“)" : "") +
+        ". " + (k ? "Abgehakt hast du bis Block " + k + "." : "Noch kein Block abgehakt.") + " Du kannst trotzdem weitermachen.";
+    return el("div", { class: "hinweis" }, el("span", {}, text));
+  }
+
+  // ---------- Lernen ----------
+  function ansichtLernen() {
+    const stand = ladeStand();
+    const fertige = eintraege.filter(function (e) { return e.status === "fertig"; });
+    const naechste = fertige.find(function (e) { return !istErledigt(stand, e.id); });
+    const k = gelernteBloecke(stand, zustand.anki);
+    const blockJetzt = k + 1;
+    const info = blockInfo(blockJetzt);
+    const ab = ankiBlock(zustand.anki, blockJetzt);
+    return [
+      el("div", { class: "kopfzeile" },
+        el("h1", {}, "Lernen"),
+        el("div", { class: "pillen" }, streakPille(stand), niveauPille(stand))),
+      naechste ? el("div", { class: "karte" },
+        el("h3", {}, "Weiter mit " + anzeigeName(naechste)),
+        el("p", { class: "leise" }, naechste.titel),
+        btn("Weitermachen", function () { oeffne(naechste); }, "haupt"))
+        : el("div", { class: "karte" },
+          el("h3", {}, "Alle fertigen Lektionen sind erledigt"),
+          el("p", { class: "leise" }, "Neue Lektionen kommen nach und nach. Bis dahin: Fehler wiederholen oder Wörter in Anki lernen.")),
+      info.woerter ? el("div", { class: "karte" },
+        el("h3", {}, "Wortblock " + blockJetzt + " · " + blockTitel(blockJetzt)),
+        el("p", { class: "leise" }, info.woerter + " Wörter, z. B. " + info.beispiele.slice(0, 3).join(", ") +
+          ". In Anki steht er im Deck „" + blockName(blockJetzt) + "“. Ab etwa 80 % gilt er als gelernt" + (zustand.anki ? "." : ", dann hake ihn hier ab.")),
+        ab ? el("div", {},
+          el("div", { class: "zeile-oben" }, el("span", {}, "In Anki: " + ab.gelernt + " von " + ab.gesamt + " gelernt"), el("span", { class: "leise" }, ab.gesehen + " gesehen")),
+          el("div", { class: "balken" }, el("i", { style: "width:" + Math.round(100 * ab.gelernt / ab.gesamt) + "%" })),
+          el("p", { class: "leise klein-text" }, ankiStandText() + " · Stand am PC mit tools/anki_stand.py aktualisieren")) : null,
+        btn("Block " + blockJetzt + " ist gelernt", function () {
+          const s = ladeStand(); s.blockGelernt = blockJetzt; speichereStand(s); zeichne(false);
+        })) : null,
+      (lehrplan.module || []).map(function (m) {
+        return [
+          el("div", { class: "modul" }, m.titel),
+          el("div", { class: "liste" },
+            eintraege.filter(function (e) { return e.modul === m.id; }).map(function (e) {
+              const geplant = e.status === "geplant";
+              const erledigt = istErledigt(stand, e.id);
+              const l = stand.lektionen[e.id] || {};
+              const b = ankiBlock(zustand.anki, e.block);
+              let zeile = geplant ? "Geplant" : b ? "Wörter: " + b.gelernt + " von " + b.gesamt + " gelernt" : "Wortblock " + e.block + (e.block <= k ? " gelernt" : "");
+              if (erledigt) zeile = "Erledigt" + (l.beste != null ? " · Festigung " + l.beste + " von " + l.von : "");
+              return el("button", { class: "lek" + (geplant ? " geplant" : "") + (erledigt ? " erledigt" : ""), onclick: function () { oeffne(e); } },
+                el("span", { class: "nr" }, erledigt ? icon("haken", 22) : e.id),
+                el("span", { class: "t" }, el("b", {}, e.titel), el("small", {}, zeile)),
+                el("span", { class: "pfeil" }, icon("pfeil", 20)));
+            }))
+        ];
+      })
+    ];
+  }
+
+  // ---------- Geplante Lektion ----------
+  function ansichtGeplant() {
+    const e = zustand.eintrag;
+    return [
+      zurueckKnopf("Lektionen", "lernen"),
+      el("h1", {}, e.titel),
+      el("p", { class: "leise" }, anzeigeName(e) + " · Ziel: " + (e.ziel || "")),
+      el("div", { class: "karte" },
+        el("h3", {}, "Geplant"),
+        el("p", {}, "Diese Lektion wird noch gebaut."),
+        el("p", { class: "leise klein-text" }, "Niveau (geschätzt): " + e.niveau + " · Wortblock " + e.block + " (Anki-Deck „" + blockName(e.block) + "“)")),
+      el("p", { class: "leise klein-text" }, "Kannst du das schon? Dann markiere die Lektion als erledigt, sie zählt dann für das geschätzte Niveau."),
+      erledigtKnopf(e)
+    ];
+  }
+
+  // ---------- Erklärblöcke ----------
+  function zeigeBloecke(bloecke) {
+    return (bloecke || []).map(function (b) {
+      if (b.typ === "tabelle") {
+        return el("div", { class: "tabelle" },
+          b.titel ? el("h3", {}, b.titel) : null,
+          el("table", {},
+            b.kopf ? el("thead", {}, el("tr", {}, b.kopf.map(function (k) { return el("th", {}, k); }))) : null,
+            el("tbody", {}, b.zeilen.map(function (z) {
+              return el("tr", {}, z.map(function (c) { return el("td", {}, c); }));
+            }))));
+      }
+      if (b.typ === "merke") return zeigeMerke(b.zeilen);
+      return el("div", { class: "text", html: b.html });
+    });
+  }
+
+  function zeigeMerke(zeilen) {
+    if (!zeilen || !zeilen.length) return null;
+    return el("div", { class: "merke" }, el("strong", {}, "Merke"),
+      el("ul", {}, zeilen.map(function (z) { return el("li", {}, z); })));
+  }
+
+  function zeigeLinks(links, lektion) {
+    if (!links || !links.length) return null;
+    return el("div", { class: "links" }, links.map(function (lk) {
+      return el("button", { class: "lnk", onclick: function () {
+        if (lk.typ === "detail") {
+          gehe("detail", { detail: lektion.details[lk.ziel] });
+        } else {
+          const ziel = eintraege.find(function (e) { return e.id === String(lk.ziel); });
+          if (ziel) oeffne(ziel);
+        }
+      } }, lk.text + " ›");
+    }));
+  }
+
+  // ---------- Lektion ----------
+  function ansichtLektion() {
+    const e = zustand.eintrag;
+    const l = e.inhalt;
+    const festigung = bereiteRunde(l, "festigung").length;
+    const wiederholung = (l.wiederholung || []).length;
+    return [
+      zurueckKnopf("Lektionen", "lernen"),
+      el("p", { class: "leise", style: "margin:4px 0 0" }, anzeigeName(e)),
+      el("h1", {}, e.titel),
+      e.ziel ? el("p", { class: "leise" }, "Ziel: " + e.ziel) : null,
+      wortHinweis(e, ladeStand()),
+      l.einleitung ? el("div", { class: "text", style: "margin-top:16px", html: l.einleitung }) : null,
+      (l.abschnitte || []).map(function (ab, i) {
+        const n = (ab.aufgaben || []).length;
+        return el("section", { class: "abschnitt" },
+          el("h2", {}, (i + 1) + ". " + ab.titel),
+          zeigeBloecke(ab.erklaerung),
+          zeigeMerke(ab.merke),
+          zeigeLinks(ab.links, l),
+          n ? btn("Aufgaben zu diesem Abschnitt (" + n + ")", function () { starteRunde("abschnitt", i); }, "haupt") : null);
+      }),
+      (festigung || wiederholung) ? el("section", { class: "abschnitt" },
+        el("h2", {}, "Festigung und Wiederholung"),
+        el("p", { class: "leise" }, "Die Festigungsrunde mischt Aufgaben aus allen Abschnitten."),
+        el("div", { class: "knoepfe" },
+          festigung ? btn("Festigungsrunde (" + festigung + " Aufgaben)", function () { starteRunde("festigung"); }, "haupt") : null,
+          wiederholung ? btn("Wiederholung früherer Lektionen (" + wiederholung + ")", function () { starteRunde("wiederholung"); }) : null)) : null,
+      el("section", { class: "abschnitt" }, erledigtKnopf(e))
+    ];
+  }
+
+  // ---------- Ausführliche Erklärung ----------
+  function ansichtDetail() {
+    const d = zustand.detail;
+    return [
+      zurueckKnopf("Zurück zur Lektion", "lektion"),
+      el("h1", {}, d.titel),
+      el("p", { class: "leise" }, "Ausführliche Erklärung"),
+      el("div", { style: "margin-top:16px" }, zeigeBloecke(d.erklaerung)),
+      zeigeMerke(d.merke),
+      btn("Zurück zur Lektion", function () { gehe("lektion"); }, "haupt")
+    ];
+  }
+
+  const RUNDEN_NAME = { abschnitt: "Abschnitt", festigung: "Festigungsrunde", wiederholung: "Wiederholung", fehler: "Fehler-Runde" };
+
+  // art: "abschnitt" (mit index), "festigung", "wiederholung" oder "fehler"
+  function starteRunde(art, index) {
+    const fragen = art === "fehler"
+      ? bereiteFehlerRunde(root.LEKTIONEN, laden(SCHLUESSEL_FEHLER, []), 12)
+      : bereiteRunde(zustand.eintrag.inhalt, art, index);
+    if (!fragen.length) { gehe(art === "fehler" ? "wiederholen" : "lektion"); return; }
+    zustand.runde = { art: art, abschnitt: index, fragen: fragen, index: 0, richtige: 0, falsche: [] };
+    gehe("uebung");
+  }
+
+  function rundenTitel(r) {
+    if (r.art === "fehler") return RUNDEN_NAME.fehler;
+    return anzeigeName(zustand.eintrag) + " · " + (r.art === "abschnitt" ? "Abschnitt " + (r.abschnitt + 1) : RUNDEN_NAME[r.art]);
+  }
+
+  // ---------- Übung ----------
+  function ansichtUebung() {
+    const e = zustand.eintrag;
+    const r = zustand.runde;
+    const a = r.fragen[r.index];
+    const rueck = el("div");
+    let beantwortet = false;
+
+    function beantworte(eingabe, angezeigt) {
+      if (beantwortet) return false;
+      beantwortet = true;
+      const ok = pruefe(a, eingabe);
+      if (ok) {
+        r.richtige++;
+        if (a.fehlerSchluessel) speichern(SCHLUESSEL_FEHLER, markiereBehoben(laden(SCHLUESSEL_FEHLER, []), a.fehlerSchluessel));
+      } else {
+        // Herkunft: bei Fehler-Runde und Wiederholung die Lektion, aus der die Aufgabe stammt
+        const eintrag = fehlerEintrag(a.herkunft || a.lektion || e.id, a, angezeigt);
+        r.falsche.push(eintrag);
+        const alle = laden(SCHLUESSEL_FEHLER, []);
+        alle.push(eintrag);
+        speichern(SCHLUESSEL_FEHLER, alle.slice(-500));
+      }
+      const letzte = r.index === r.fragen.length - 1;
+      const weiter = btn(letzte ? "Ergebnis ansehen" : "Weiter", function () {
+        if (letzte) beendeRunde(); else { r.index++; zeichne(true); }
+      }, "haupt");
+      rueck.append(
+        el("div", { class: "rueck " + (ok ? "gut" : "schlecht"), role: "status" },
+          el("strong", {}, ok ? "Richtig." : "Nicht ganz."),
+          ok ? null : el("p", {}, "Richtig wäre: " + richtigeAntwort(a)),
+          a.erklaerung ? el("p", {}, a.erklaerung) : null),
+        el("div", { class: "knoepfe" }, weiter));
+      setTimeout(function () { weiter.focus(); }, 60);
+      return ok;
+    }
+
+    const bedienung = [];
+    if (a.typ === "mc") {
+      bedienung.push(el("div", { class: "opts" }, a.optionen.map(function (text, i) {
+        const knopf = el("button", { class: "opt", onclick: function () {
+          const ok = beantworte(i, text);
+          Array.prototype.forEach.call(knopf.parentNode.children, function (k, j) {
+            k.disabled = true;
+            if (j === a.richtig) k.classList.add("richtig");
+          });
+          if (!ok) knopf.classList.add("falsch");
+        } }, text);
+        return knopf;
+      })));
+    } else if (a.typ === "reihenfolge") {
+      const trenner = a.trenner == null ? " " : a.trenner;
+      const gewaehlt = [];
+      const zeile = el("div", { class: "antwortzeile", "aria-label": "Deine Reihenfolge" });
+      const vorrat = el("div", { class: "teile" });
+      const pruefen = btn("Prüfen", function () {
+        if (beantwortet) return;
+        const text = gewaehlt.map(function (g) { return g.text; });
+        const ok = beantworte(text, text.join(trenner));
+        Array.prototype.forEach.call(vorrat.children, function (k) { k.disabled = true; });
+        zurueck.disabled = true;
+        pruefen.disabled = true;
+        zeile.classList.add(ok ? "richtig" : "falsch");
+      }, "haupt", true);
+      const zurueck = btn("Letztes zurück", function () {
+        if (beantwortet || !gewaehlt.length) return;
+        const g = gewaehlt.pop();
+        g.knopf.disabled = false;
+        zeichneZeile();
+      });
+      function zeichneZeile() {
+        zeile.textContent = gewaehlt.length ? gewaehlt.map(function (g) { return g.text; }).join(trenner) : "…";
+        pruefen.disabled = gewaehlt.length !== a.gemischt.length;
+      }
+      a.gemischt.forEach(function (text) {
+        const knopf = el("button", { class: "teil", onclick: function () {
+          if (beantwortet) return;
+          knopf.disabled = true;
+          gewaehlt.push({ text: text, knopf: knopf });
+          zeichneZeile();
+        } }, text);
+        vorrat.append(knopf);
+      });
+      zeichneZeile();
+      bedienung.push(zeile, vorrat, el("div", { class: "knoepfe", style: "grid-template-columns:1fr 2fr" }, zurueck, pruefen));
+    } else {
+      const feld = el("input", {
+        type: "text", autocomplete: "off", autocapitalize: "none", autocorrect: "off",
+        spellcheck: "false", enterkeyhint: "done", "aria-label": "Deine Antwort"
+      });
+      const pruefen = btn("Prüfen", abschicken, "haupt");
+      function abschicken() {
+        if (beantwortet || !feld.value.trim()) return;
+        const ok = beantworte(feld.value, feld.value.trim());
+        feld.disabled = true;
+        pruefen.disabled = true;
+        feld.classList.add(ok ? "richtig" : "falsch");
+      }
+      // preventDefault: sonst löst derselbe Tastendruck gleich den "Weiter"-Knopf aus
+      feld.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") { ev.preventDefault(); abschicken(); }
+      });
+      bedienung.push(feld, el("div", { class: "knoepfe" }, pruefen));
+      setTimeout(function () { feld.focus(); }, 0);
+    }
+
+    const prozent = Math.round((r.index / r.fragen.length) * 100);
+    const abbrechen = el("button", { class: "zurueck", onclick: function () {
+      const schonGeuebt = r.index > 0 || beantwortet;
+      if (schonGeuebt && !window.confirm("Runde abbrechen? Bisher gemerkte Fehler bleiben gespeichert.")) return;
+      gehe(r.art === "fehler" ? "wiederholen" : "lektion");
+    } }, icon("zurueck", 18), "Abbrechen");
+    return [
+      abbrechen,
+      el("p", { class: "leise klein-text", style: "margin:0" }, rundenTitel(r)),
+      el("div", { class: "aufgaben-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(r.fragen.length), "aria-valuenow": String(r.index) },
+        el("i", { style: "width:" + prozent + "%" })),
+      el("p", { class: "leise", style: "margin:0" }, "Aufgabe " + (r.index + 1) + " von " + r.fragen.length),
+      el("p", { class: "frage" }, a.frage),
+      a.wort ? el("div", { class: "wort" }, a.wort) : null,
+      a.satz ? el("p", { class: "satz" }, a.satz) : null,
+      bedienung,
+      rueck
+    ];
+  }
+
+  function beendeRunde() {
+    const r = zustand.runde;
+    const id = r.art === "fehler" ? null : zustand.eintrag.id;
+    speichereStand(rundeEintragen(ladeStand(), id, r.art, r.richtige, r.fragen.length, new Date()));
+    gehe("ergebnis");
+  }
+
+  // ---------- Ergebnis ----------
+  function ansichtErgebnis() {
+    const r = zustand.runde;
+    const quote = r.richtige / r.fragen.length;
+    const offen = offeneFehler(laden(SCHLUESSEL_FEHLER, [])).length;
+    const urteil = quote === 1 ? "Perfekt." : quote >= 0.75 ? "Gut gemacht." : quote >= 0.5 ? "Ordentlich, eine Wiederholung lohnt sich." : "Noch wackelig, schau dir die Erklärung nochmal an.";
+    return [
+      el("p", { class: "leise klein-text", style: "margin:0" }, rundenTitel(r)),
+      el("h1", {}, "Runde geschafft"),
+      el("p", { class: "leise" }, urteil),
+      el("div", { class: "zahlen" },
+        el("div", { class: "karte" }, el("b", {}, r.richtige + " / " + r.fragen.length), el("span", { class: "leise" }, "richtig")),
+        el("div", { class: "karte" }, el("b", {}, String(r.falsche.length)), el("span", { class: "leise" }, "Fehler gemerkt")),
+        el("div", { class: "karte" }, el("b", { class: "streak-zahl" }, icon("flamme", 24), String(streak(ladeStand().tage, heute()).aktuell)), el("span", { class: "leise" }, "Tage in Folge"))),
+      r.falsche.length ? el("div", { class: "tabelle" },
+        el("h3", {}, "Das solltest du wiederholen"),
+        el("table", {}, el("tbody", {}, r.falsche.map(function (f) {
+          return el("tr", {},
+            el("td", {}, (f.wort ? f.wort + ": " : "") + f.frage),
+            el("td", {}, f.richtig));
+        })))) : null,
+      el("div", { class: "knoepfe" },
+        r.art === "fehler"
+          ? (offen ? btn("Weitere Fehler üben (" + offen + " offen)", function () { starteRunde("fehler"); }, "haupt") : null)
+          : btn("Nochmal üben", function () { starteRunde(r.art, r.abschnitt); }, "haupt"),
+        r.art !== "fehler" && offen ? btn("Fehler jetzt wiederholen (" + offen + ")", function () { starteRunde("fehler"); }) : null,
+        r.art === "fehler"
+          ? btn("Zurück zu Wiederholen", function () { gehe("wiederholen"); }, offen ? "" : "haupt")
+          : btn("Zur Lektion", function () { gehe("lektion"); }),
+        btn("Zur Lektionsliste", function () { gehe("lernen"); }))
+    ];
+  }
+
+  // ---------- Wiederholen (Fehler) ----------
+  function exportJson() {
+    const fehler = eindeutigeFehler(laden(SCHLUESSEL_FEHLER, []));
+    return JSON.stringify({ version: 1, exportiert: new Date().toISOString(), fehler: fehler }, null, 2);
+  }
+
+  function ansichtWiederholen() {
+    const gespeichert = laden(SCHLUESSEL_FEHLER, []);
+    const anzahl = eindeutigeFehler(gespeichert).length;
+    const offen = offeneFehler(gespeichert);
+    const lektionen = Array.from(new Set(offen.map(function (f) { return f.lektion; })));
+    const namen = lektionen.map(function (id) {
+      const e = eintraege.find(function (x) { return x.id === id; });
+      return e ? anzeigeName(e) : "Lektion " + id;
+    });
+    const platz = el("div");
+
+    function zeigeTextfeld(json) {
+      platz.replaceChildren(
+        el("p", { class: "leise klein-text" }, "Text lang antippen, alles auswählen und kopieren:"),
+        el("textarea", { readonly: "readonly", rows: "10" }, json));
+    }
+    function melde(text) { zustand.meldung = text; meldungBox.textContent = text; }
+    const meldungBox = el("p", { class: "leise klein-text", role: "status" }, zustand.meldung);
+
+    function alsDatei() {
+      try {
+        const blob = new Blob([exportJson()], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = el("a", { href: url, download: "fehler.json" });
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        melde("Datei fehler.json wurde angeboten. Wenn nichts passiert, nimm „Kopieren“.");
+      } catch (e) {
+        zeigeTextfeld(exportJson());
+      }
+    }
+    function kopieren() {
+      const json = exportJson();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(json).then(
+          function () { melde("In die Zwischenablage kopiert."); },
+          function () { zeigeTextfeld(json); });
+      } else {
+        zeigeTextfeld(json);
+      }
+    }
+    function leeren() {
+      if (!window.confirm("Fehlerliste wirklich leeren? Das geht nicht rückgängig.")) return;
+      speichern(SCHLUESSEL_FEHLER, []);
+      gehe("wiederholen", { meldung: "Fehlerliste geleert." });
+    }
+
+    return [
+      el("h1", { style: "margin-bottom:16px" }, "Wiederholen"),
+      el("div", { class: "karte" },
+        el("h3", {}, "Deine Fehler"),
+        el("p", { class: "leise" }, offen.length === 0
+          ? (anzahl === 0 ? "Noch keine Fehler gesammelt." : "Alle Fehler sind behoben. Gut gemacht.")
+          : offen.length + (offen.length === 1 ? " Aufgabe wartet" : " Aufgaben warten") + ", aus " + namen.join(", ") + "."),
+        el("p", { class: "leise klein-text" }, "Eine Runde hat bis zu 12 Aufgaben. Richtig beantwortete Fehler verschwinden aus der Runde, für den Anki-Export bleiben sie gespeichert."),
+        btn("Fehler-Runde starten", function () { starteRunde("fehler"); }, "haupt", offen.length === 0)),
+      el("div", { class: "karte" },
+        el("h3", {}, "Als Anki-Karten speichern"),
+        el("p", { class: "leise" }, "Exportiert die Fehler als Datei. Am PC kommt sie in den Ordner fehler/, dann legt fehler_zu_anki.py daraus Karten an. Erst nach erfolgreichem Import die Liste leeren."),
+        el("div", { class: "knoepfe" },
+          btn("Fehler als Datei speichern", alsDatei, "haupt", anzahl === 0),
+          btn("Kopieren", kopieren, "", anzahl === 0)),
+        meldungBox,
+        platz),
+      el("div", { class: "knoepfe" }, btn("Fehlerliste leeren", leeren, "klein", anzahl === 0))
+    ];
+  }
+
+  // ---------- Datei anbieten (Export), mit Textfeld als Rückfall ----------
+  function bieteDatei(name, text, melde, platz) {
+    try {
+      const blob = new Blob([text], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = el("a", { href: url, download: name });
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      melde("Datei " + name + " wurde angeboten. Auf dem iPad: „In Dateien sichern“ wählen.");
+    } catch (e) {
+      platz.replaceChildren(
+        el("p", { class: "leise klein-text" }, "Text lang antippen, alles auswählen und kopieren:"),
+        el("textarea", { readonly: "readonly", rows: "8" }, text));
+    }
+  }
+
+  // ---------- Fortschritt ----------
+  const WOCHENTAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+
+  function ansichtFortschritt() {
+    const stand = ladeStand();
+    const nv = niveau(lehrplan.niveaus || [], eintraege, stand);
+    const st = streak(stand.tage, heute());
+    const laengste = Math.max(st.laengste, stand.laengste || 0);
+    const erledigt = eintraege.filter(function (e) { return istErledigt(stand, e.id); }).length;
+    const k = gelernteBloecke(stand, zustand.anki);
+    const anki = zustand.anki;
+    const ankiSumme = anki ? Object.keys(anki.bloecke || {}).reduce(function (s, nr) { return s + (anki.bloecke[nr].gelernt || 0); }, 0) : 0;
+    const bloeckeGesamt = Object.keys(root.BLOECKE || {}).length || eintraege.length;
+    const woerterGelernt = Array.from({ length: k }, function (_, i) { return blockInfo(i + 1).woerter; }).reduce(function (x, y) { return x + y; }, 0);
+    // Woche ab Montag
+    const jetzt = new Date();
+    const montag = tagPlus(heute(), -((jetzt.getDay() + 6) % 7));
+    const tage = new Set(stand.tage);
+    const ohne = nv.stufen.filter(function (s) { return s.status === "leer"; }).map(function (s) { return s.name; });
+    return [
+      el("h1", { style: "margin-bottom:16px" }, "Fortschritt"),
+      el("div", { class: "karte" },
+        el("h3", {}, "Geschätztes Niveau: " + nv.geschaetzt + (nv.erreicht ? "" : " (am Anfang)")),
+        el("div", { class: "stufen", role: "list", "aria-label": "Niveauskala" }, nv.stufen.map(function (s) {
+          return el("span", { role: "listitem", class: s.status, title: s.gesamt ? s.erledigt + " von " + s.gesamt + " Lektionen erledigt" : "noch keine Lektionen" }, s.name);
+        })),
+        el("p", { class: "leise klein-text" }, nv.stufen.filter(function (s) { return s.gesamt; }).map(function (s) {
+          return s.name + ": " + s.erledigt + " von " + s.gesamt + " erledigt";
+        }).join(" · ")),
+        el("p", { class: "leise klein-text" }, "Grobe Schätzung aus den als erledigt markierten Lektionen (eine Stufe zählt ab 80 %), kein offizielles Niveau. " +
+          (ohne.length ? ohne[0] + " bis " + ohne[ohne.length - 1] + " haben noch keine Lektionen." : ""))),
+      el("div", { class: "zahlen" },
+        el("div", { class: "karte" }, el("b", { class: "streak-zahl" }, icon("flamme", 24), String(st.aktuell)), el("span", { class: "leise" }, "Tage in Folge")),
+        el("div", { class: "karte" }, el("b", {}, String(laengste)), el("span", { class: "leise" }, "längste Serie")),
+        el("div", { class: "karte" }, el("b", {}, erledigt + " / " + eintraege.length), el("span", { class: "leise" }, "Lektionen erledigt")),
+        anki ? el("div", { class: "karte" }, el("b", {}, String(ankiSumme)), el("span", { class: "leise" }, "Wörter in Anki gelernt")) : null),
+      el("div", { class: "karte" },
+        el("h3", {}, "Diese Woche"),
+        el("div", { class: "woche" }, WOCHENTAGE.map(function (name, i) {
+          const tag = tagPlus(montag, i);
+          return el("span", { class: (tage.has(tag) ? "an" : "") + (tag === heute() ? " heute" : ""), title: tag }, name);
+        })),
+        el("p", { class: "leise klein-text" }, "Ein Tag zählt, sobald du eine Übungsrunde abgeschlossen hast. Eine Lücke ist kein Problem, es geht einfach neu los.")),
+      el("div", { class: "karte" },
+        el("h3", {}, "Wortblöcke"),
+        el("div", { class: "zeile-oben" }, el("span", {}, "Gelernt: " + k + " von " + bloeckeGesamt + " Blöcken"), el("span", { class: "leise" }, "etwa " + woerterGelernt + " Wörter")),
+        el("div", { class: "balken" }, el("i", { style: "width:" + Math.round(100 * k / bloeckeGesamt) + "%" })),
+        // Einzelne Blöcke: die gelernten und die nächsten zwei
+        anki ? Array.from({ length: Math.min(bloeckeGesamt, k + 2) }, function (_, i) { return i + 1; }).map(function (nr) {
+          const b = ankiBlock(anki, nr);
+          if (!b) return null;
+          return el("div", { style: "margin-top:12px" },
+            el("div", { class: "zeile-oben" }, el("span", {}, "Block " + nr + " · " + blockTitel(nr)), el("span", { class: "leise" }, b.gelernt + " / " + b.gesamt)),
+            el("div", { class: "balken" }, el("i", { style: "width:" + Math.round(100 * b.gelernt / b.gesamt) + "%" })));
+        }) : null,
+        el("p", { class: "leise klein-text" }, anki
+          ? ankiStandText() + " (Karte gelernt ab " + anki.min_ivl + " Tagen Intervall). Von Hand abgehakte Blöcke zählen auch."
+          : "Stand: von dir in der App abgehakt. Für die Zahlen aus Anki am PC tools/anki_stand.py ausführen und die App neu veröffentlichen."))
+    ];
+  }
+
+  // ---------- Mehr ----------
+  function ansichtMehr() {
+    const stand = ladeStand();
+    const k = stand.blockGelernt || 0;
+    const platz = el("div");
+    const meldungBox = el("p", { class: "leise klein-text", role: "status" }, zustand.meldung);
+    function melde(text) { zustand.meldung = text; meldungBox.textContent = text; }
+
+    function setzeBlock(n) {
+      const s = ladeStand(); s.blockGelernt = Math.max(0, Math.min(n, Object.keys(root.BLOECKE || {}).length || 99));
+      speichereStand(s); zustand.meldung = ""; zeichne(false);
+    }
+    function exportieren() {
+      const text = JSON.stringify(sicherung(ladeStand(), laden(SCHLUESSEL_FEHLER, [])), null, 2);
+      bieteDatei("russisch-sicherung-" + heute() + ".json", text, melde, platz);
+    }
+    const dateiFeld = el("input", { type: "file", accept: ".json,application/json", hidden: "hidden", onchange: function () {
+      const datei = dateiFeld.files && dateiFeld.files[0];
+      if (!datei) return;
+      const leser = new FileReader();
+      leser.onload = function () {
+        const d = liesSicherung(String(leser.result));
+        dateiFeld.value = "";
+        if (d.fehler) { melde(d.fehler); return; }
+        const erl = Object.keys(d.stand.lektionen).filter(function (id) { return d.stand.lektionen[id].erledigt; }).length;
+        if (!window.confirm("Sicherung einspielen? Sie ersetzt den jetzigen Stand (" + erl + " Lektionen erledigt, " +
+            d.stand.tage.length + " Übungstage, " + d.fehler_liste.length + " Fehlereinträge in der Datei).")) return;
+        speichereStand(d.stand);
+        speichern(SCHLUESSEL_FEHLER, d.fehler_liste);
+        gehe("mehr", { meldung: "Sicherung eingespielt." });
+      };
+      leser.onerror = function () { melde("Die Datei ließ sich nicht lesen."); };
+      leser.readAsText(datei);
+    } });
+
+    const zeile = function (text, rechts) { return el("div", { class: "zeile" }, el("span", {}, text), rechts); };
+    return [
+      el("h1", { style: "margin-bottom:16px" }, "Mehr"),
+      el("div", { class: "karte" },
+        el("h3", {}, "Wortblöcke"),
+        el("p", { class: "leise" }, k ? "Abgehakt bis Block " + k + " (" + blockTitel(k) + ")." : "Noch kein Block abgehakt."),
+        el("div", { class: "knoepfe", style: "grid-template-columns:1fr 1fr" },
+          btn("Letzten Haken zurück", function () { setzeBlock(k - 1); }, "klein", k === 0),
+          btn("Block " + (k + 1) + " abhaken", function () { setzeBlock(k + 1); }, "klein", !blockInfo(k + 1).woerter))),
+      el("div", { class: "karte" },
+        el("h3", {}, "Sicherung"),
+        el("p", { class: "leise" }, "Der Browser kann gespeicherte Daten löschen. Sichere ab und zu erledigte Lektionen, Streak, Wortblöcke und Fehler als Datei."),
+        el("div", { class: "knoepfe" },
+          btn("Fortschritt sichern", exportieren, "haupt"),
+          btn("Sicherung einspielen", function () { dateiFeld.click(); })),
+        dateiFeld, meldungBox, platz),
+      el("div", { class: "karte" },
+        zeile("Schreiben mit Apple Pencil", el("span", { class: "leise" }, "später")),
+        zeile("Darstellung", el("span", { class: "leise" }, "automatisch hell/dunkel")))
+    ];
+  }
+
+  const ansichten = {
+    lernen: ansichtLernen, geplant: ansichtGeplant, lektion: ansichtLektion, detail: ansichtDetail,
+    uebung: ansichtUebung, ergebnis: ansichtErgebnis, wiederholen: ansichtWiederholen,
+    fortschritt: ansichtFortschritt, mehr: ansichtMehr
+  };
+
+
+  // Tastatur (PC, iPad mit Tastatur): Ziffer 1 bis 9 wählt bei Auswahlaufgaben die Antwort
+  document.addEventListener("keydown", function (ev) {
+    if (zustand.ansicht !== "uebung" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
+    const n = Number(ev.key);
+    if (!n) return;
+    const opts = document.querySelectorAll("#app .opt");
+    if (opts[n - 1] && !opts[n - 1].disabled) { ev.preventDefault(); opts[n - 1].click(); }
+  });
+
+  zeichne(false);
+
+  // Anki-Stand nachladen (fehlt die Datei oder ist man offline, bleibt es beim Abhaken von Hand)
+  if (typeof fetch === "function" && /^https?:$/.test(location.protocol)) {
+    fetch("daten/anki_stand.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.bloecke && d.erstellt) { zustand.anki = d; if (zustand.ansicht !== "uebung") zeichne(false); }
+      })
+      .catch(function () { /* kein Stand vorhanden */ });
+  }
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(function () { /* offline-Betrieb optional */ });
+  }
+})(typeof window !== "undefined" ? window : globalThis);
