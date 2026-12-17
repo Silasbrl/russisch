@@ -33,7 +33,7 @@
         }
       ],
       merke: [
-        "Что с ва́ми / с тобо́й? = Was fehlt dir / Ihnen?",
+        "Что с ва́ми / с тобо́й? = Was fehlt Ihnen / dir?",
         "У меня́ боли́т голова́. = Ich habe Kopfschmerzen.",
         "лека́рство от … (Genitiv) = Medikament gegen …",
         "Выздора́вливай(те)! = Gute Besserung!"

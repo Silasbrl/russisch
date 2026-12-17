@@ -172,7 +172,7 @@
   festigung: {
     runde: 12,
     aufgaben: [
-      { typ: "mc", frage: "Welcher Satz ist richtig?", optionen: ["Я ду́маю, что е́сли бу́дет тепло́, мы пое́дем на да́чу.", "Я ду́маю что е́сли есть тепло́ мы пое́дем на да́чу.", "Я ду́маю, потому́ что бу́дет тепло́, хотя́ мы пое́дем."], richtig: 0, erklaerung: "что = dass, е́сли + Zukunft, Kommas." },
+      { typ: "mc", frage: "Welcher Satz ist richtig?", optionen: ["Я ду́маю, что, е́сли бу́дет тепло́, мы пое́дем на да́чу.", "Я ду́маю что е́сли есть тепло́ мы пое́дем на да́чу.", "Я ду́маю, потому́ что бу́дет тепло́, хотя́ мы пое́дем."], richtig: 0, erklaerung: "что = dass, е́сли + Zukunft. Kommas: auch zwischen что und е́сли, weil der е́сли-Satz eingeschoben ist." },
       { typ: "input", satz: "Я не зна́ю, когда́ он придёт.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß nicht, wann er kommt", "Ich weiß nicht, wann er kommen wird"], erklaerung: "Indirekte Frage mit когда́." }
     ]
   },

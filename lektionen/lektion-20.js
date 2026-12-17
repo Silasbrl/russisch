@@ -62,7 +62,7 @@
         {
           typ: "text",
           html: "<p>Wie im Deutschen: <strong>wem</strong> im Dativ, <strong>was</strong> im Akkusativ. Я даю́ <em>бра́ту</em> (wem) <em>кни́гу</em> (was).</p>" +
-            "<p>Achtung bei <strong>звони́ть</strong> und <strong>помога́ть</strong>: im Deutschen „jemanden anrufen“ (Akkusativ), im Russischen Dativ.</p>"
+            "<p>Achtung bei <strong>звони́ть</strong>: im Deutschen „jemanden anrufen“ (Akkusativ), im Russischen Dativ: Я звоню́ ма́ме. <strong>помога́ть</strong> nimmt wie „helfen“ den Dativ.</p>"
         }
       ],
       merke: [

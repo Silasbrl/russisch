@@ -84,7 +84,7 @@
         { typ: "mc", satz: "Мы покупа́ем ___ .", frage: "„Wir kaufen Wein.“ Welche Form passt?", optionen: ["вино́", "вину́", "вина́", "вине́"], richtig: 0, erklaerung: "Sächlich: bleibt вино́." },
         { typ: "mc", satz: "Она́ ___ телефо́н.", frage: "„Sie nimmt das Telefon.“ Welche Form passt?", optionen: ["берёт", "бра́ет", "беру́", "беру́т"], richtig: 0, erklaerung: "брать → она́ берёт." },
         { typ: "mc", satz: "Я покупа́ю ___ .", frage: "„Ich kaufe Bücher.“ Welche Form passt?", optionen: ["кни́ги", "кни́гу", "кни́га", "кни́гах"], richtig: 0, erklaerung: "Dinge in der Mehrzahl bleiben gleich: кни́ги." },
-        { typ: "input", satz: "Он пи́шет письмо́.", frage: "Übersetze ins Deutsche.", antworten: ["Er schreibt einen Brief", "Er schreibt den Brief", "Er schreibt Brief"], erklaerung: "письмо́ bleibt im Akkusativ gleich." },
+        { typ: "input", satz: "Он пи́шет письмо́.", frage: "Übersetze ins Deutsche.", antworten: ["Er schreibt einen Brief", "Er schreibt den Brief"], erklaerung: "письмо́ bleibt im Akkusativ gleich." },
         { typ: "input", satz: "Я беру́ де́ньги.", frage: "Übersetze ins Deutsche.", antworten: ["Ich nehme das Geld", "Ich nehme Geld", "Ich nehme mir Geld", "Ich hole Geld", "Ich hole das Geld"], erklaerung: "де́ньги (Geld) gibt es nur in der Mehrzahl. Als Ding bleibt es gleich." },
         { typ: "reihenfolge", frage: "Bilde: „Wir schauen einen Film.“", teile: ["Мы", "смо́трим", "фильм."], erklaerung: "смотре́ть → мы смо́трим. фильм bleibt gleich." }
       ]

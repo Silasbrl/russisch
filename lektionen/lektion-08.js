@@ -83,7 +83,7 @@
           typ: "text",
           html: "<p>Nach б, в, п (Lippenlaute) kommt in der я-Form ein <strong>л</strong> dazu. д wird in der я-Form zu <strong>ж</strong>.</p>" +
             "<p>Bei einigen Verben wandert die Betonung ab der ты-Form nach vorn: люблю́, aber лю́бишь; смотрю́, aber смо́тришь. " +
-            "Nach ч steht -у und -ат statt -ю und -ят: учу́, у́чат (die Regel kennst du aus Lektion 5).</p>"
+            "Nach ж, ш, ч, щ schreibt man nie ю oder я, sondern у und а: учу́, у́чат, слы́шат.</p>"
         }
       ],
       merke: [

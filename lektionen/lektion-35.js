@@ -31,7 +31,7 @@
         { typ: "mc", satz: "Ле́том я ___ мно́го пла́вать.", frage: "„Im Sommer werde ich viel schwimmen.“ Was passt?", optionen: ["бу́ду", "бу́дет", "поплыву́"], richtig: 0, erklaerung: "Dauer in der Zukunft: бу́ду + Infinitiv." },
         { typ: "mc", satz: "Я ___ письмо́ и пошёл на по́чту.", frage: "„Ich schrieb den Brief (fertig) und ging zur Post.“ Was passt?", optionen: ["написа́л", "писа́л", "пишу́"], richtig: 0, erklaerung: "Nacheinander, Ergebnis: perfektiv." },
         { typ: "mc", satz: "Ра́ньше мы ча́сто ___ в Ташке́нте.", frage: "„Früher haben wir oft in Taschkent gefeiert.“ (пра́здновать) Was passt?", optionen: ["пра́здновали", "отпра́здновали", "пра́зднуем"], richtig: 0, erklaerung: "ча́сто: imperfektiv." },
-        { typ: "mc", satz: "Не ___ , пожа́луйста!", frage: "„Bitte vergiss es nicht!“ Was passt?", optionen: ["забыва́й", "забу́дь", "забыва́ешь"], richtig: 0, erklaerung: "Verbot mit не: imperfektiv." },
+        { typ: "mc", satz: "Не ___ мне так ра́но!", frage: "„Ruf mich nicht so früh an!“ Was passt?", optionen: ["звони́", "позвони́", "звони́шь"], richtig: 0, erklaerung: "Verbot mit не: imperfektiv (звони́)." },
         { typ: "mc", satz: "За́втра я тебе́ ___ .", frage: "„Morgen rufe ich dich an.“ Was passt?", optionen: ["позвоню́", "бу́ду позвони́ть", "звони́л"], richtig: 0, erklaerung: "Einmal, Zukunft: perfektiv." },
         { typ: "input", satz: "Я впервы́е в Москве́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich bin zum ersten Mal in Moskau", "Ich bin das erste Mal in Moskau"], erklaerung: "впервы́е = zum ersten Mal." },
         { typ: "reihenfolge", frage: "Bilde: „Ich habe das Buch schon gelesen.“ (fertig)", teile: ["Я", "уже́", "прочита́л", "кни́гу."], erklaerung: "уже́ + perfektiv." },

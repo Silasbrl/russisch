@@ -62,7 +62,7 @@
           typ: "text",
           html: "<p>Das Datum ist eine sächliche Ordnungszahl (gemeint ist число́, die Zahl) und der Monat im <strong>Genitiv</strong>: пе́рвое ма́я. " +
             "„Am …“ heißt: die Ordnungszahl auch in den <strong>Genitiv</strong>, ohne Präposition: <strong>пе́рвого ма́я</strong>. " +
-            "Monate auf -ь und -й: январь → января́, май → ма́я.</p>"
+            "Monate auf -ь und -й: янва́рь → января́, май → ма́я.</p>"
         }
       ],
       merke: [

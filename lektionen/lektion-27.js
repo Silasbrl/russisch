@@ -12,17 +12,17 @@
       erklaerung: [
         {
           typ: "text",
-          html: "<p>Ausgangspunkt ist die <strong>они́-Form</strong>. Streiche die Endung (-ют, -ут, -ят, -ат) und hänge an:</p>"
+          html: "<p>Ausgangspunkt ist die <strong>они́-Form</strong>. Streiche die Endung (-ют, -ут, -ят, -ат). Endet der Stamm auf einen Vokal, kommt -й dazu. Endet er auf einen Konsonanten, entscheidet die Betonung der <strong>я-Form</strong>: endbetont (пишу́, смотрю́) → -и, stammbetont (гото́влю) → -ь.</p>"
         },
         {
           typ: "tabelle",
-          kopf: ["они́-Form", "Stamm endet …", "ты", "вы"],
+          kopf: ["они́-Form", "Regel", "ты", "вы"],
           zeilen: [
             ["чита́-ют", "auf Vokal → -й", "чита́й", "чита́йте"],
-            ["говор-я́т", "auf Konsonant → -и", "говори́", "говори́те"],
-            ["пи́ш-ут", "auf Konsonant → -и", "пиши́", "пиши́те"],
-            ["смо́тр-ят", "auf Konsonant → -и", "смотри́", "смотри́те"],
-            ["гото́в-ят", "Betonung auf dem Stamm → -ь", "гото́вь", "гото́вьте"]
+            ["говор-я́т", "Konsonant, я-Form говорю́ endbetont → -и", "говори́", "говори́те"],
+            ["пи́ш-ут", "Konsonant, я-Form пишу́ endbetont → -и", "пиши́", "пиши́те"],
+            ["смо́тр-ят", "Konsonant, я-Form смотрю́ endbetont → -и", "смотри́", "смотри́те"],
+            ["гото́в-ят", "Konsonant, я-Form гото́влю stammbetont → -ь", "гото́вь", "гото́вьте"]
           ]
         },
         {
@@ -42,18 +42,18 @@
         }
       ],
       merke: [
-        "они́-Form ohne Endung: Vokal → -й (чита́й), Konsonant → -и (говори́).",
+        "они́-Form ohne Endung: Vokal → -й (чита́й). Konsonant: я-Form endbetont → -и (говори́), stammbetont → -ь (гото́вь).",
         "вы: + -те (чита́йте, говори́те).",
         "Unregelmäßig: дава́й, ешь, пей, да́йте."
       ],
       links: [{ typ: "detail", ziel: "impformen", text: "Ausführlich erklärt: häufige Imperative als Liste" }],
       aufgaben: [
         { typ: "mc", wort: "чита́ть", frage: "Wie lautet der Imperativ für ты?", optionen: ["чита́й", "чита́и", "чить", "чита́йте"], richtig: 0, erklaerung: "Stamm auf Vokal: + й." },
-        { typ: "mc", wort: "говори́ть", frage: "Wie lautet der Imperativ für ты?", optionen: ["говори́", "говоря́й", "говорь", "говори́й"], richtig: 0, erklaerung: "Stamm auf Konsonant: + и." },
+        { typ: "mc", wort: "говори́ть", frage: "Wie lautet der Imperativ für ты?", optionen: ["говори́", "говоря́й", "говорь", "говори́й"], richtig: 0, erklaerung: "Stamm auf Konsonant, я-Form говорю́ endbetont: + и." },
         { typ: "mc", wort: "писа́ть", frage: "Wie lautet der Imperativ für ты?", optionen: ["пиши́", "писа́й", "пиш", "писа́"], richtig: 0, erklaerung: "они́ пи́шут → пиш- + и." },
         { typ: "mc", wort: "слу́шать", frage: "Wie lautet der Imperativ für вы?", optionen: ["слу́шайте", "слу́шите", "слу́шаете", "слу́шай"], richtig: 0, erklaerung: "слу́шай + те." },
         { typ: "mc", wort: "пить", frage: "Wie lautet der Imperativ für ты?", optionen: ["пей", "пи", "пьй", "пи́те"], richtig: 0, erklaerung: "Unregelmäßig: пей." },
-        { typ: "mc", wort: "гото́вить", frage: "Wie lautet der Imperativ für ты?", optionen: ["гото́вь", "гото́ви", "гото́вай", "гото́вьте"], richtig: 0, erklaerung: "Betonung auf dem Stamm: -ь." },
+        { typ: "mc", wort: "гото́вить", frage: "Wie lautet der Imperativ für ты?", optionen: ["гото́вь", "гото́ви", "гото́вай", "гото́вьте"], richtig: 0, erklaerung: "я-Form гото́влю ist stammbetont: -ь." },
         { typ: "input", satz: "Смотри́!", frage: "Übersetze ins Deutsche.", antworten: ["Schau", "Sieh", "Guck", "Schau mal", "Sieh mal", "Guck mal"], erklaerung: "смотре́ть → смотри́." },
         { typ: "reihenfolge", frage: "Bilde: „Schreibt (ihr) bitte!“", teile: ["Пиши́те,", "пожа́луйста!"], erklaerung: "пиши́ + те." },
         { typ: "mc", frage: "Fehler finden: Welcher Imperativ ist falsch gebildet?", optionen: ["де́лаи", "де́лай", "говори́", "смотри́"], richtig: 0, erklaerung: "де́лают: Stamm auf Vokal, also де́лай." }
