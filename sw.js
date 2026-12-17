@@ -2,7 +2,7 @@
 // ohne Verbindung aus dem Cache. Die Kerndateien werden schon beim Installieren
 // gespeichert, damit die App auch nach dem allerersten Besuch offline startet.
 // Neue Lektionsdatei? Hier in KERN eintragen und CACHE hochzählen.
-const CACHE = "russisch-v23";
+const CACHE = "russisch-v24";
 const KERN = [
   "./",
   "index.html",
@@ -52,6 +52,8 @@ const KERN = [
   "lektionen/lektion-32.js",
   "lektionen/lektion-d8.js",
   "lektionen/lektion-33.js",
+  "lektionen/lektion-34.js",
+  "lektionen/lektion-35.js",
   "daten/anki_stand.json",
   "icons/icon-180.png",
   "icons/icon-192.png",
