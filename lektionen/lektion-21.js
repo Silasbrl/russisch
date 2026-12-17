@@ -1,6 +1,7 @@
 // Lektion 21: Instrumental (с, Beruf). Titel, Ziel, Niveau und Block stehen in index.js.
 // Wörter: Block 25 (с, ме́жду, над, под, пе́ред, за, врач, учи́тель, води́тель, профе́ссия, де́вушка, еда́ …) und früher.
 // Neu eingeführt: Instrumentalformen, Pronomen мной … ни́ми, мы с бра́том, рабо́тать / быть + Instrumental.
+// Abschnitt „Namen deklinieren“: Vornamen (auch usbekische) in allen Fällen, Nachnamen auf -ов/-ин (с Ива́новым).
 (window.LEKTIONEN = window.LEKTIONEN || []).push({
   id: "21",
   einleitung:
@@ -154,6 +155,47 @@
         { typ: "reihenfolge", frage: "Bilde: „Die Katze ist unter dem Tisch.“", teile: ["Ко́шка", "под", "столо́м."], erklaerung: "под + Instrumental." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit Ortsangabe ist falsch?", optionen: ["Маши́на пе́ред до́ме.", "Маши́на пе́ред до́мом.", "Маши́на за до́мом.", "Маши́на в до́ме."], richtig: 0, erklaerung: "пе́ред + Instrumental: до́мом. в до́ме ist richtig (Präpositiv)." }
       ]
+    },
+    {
+      titel: "Namen deklinieren",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Fall", "Ма́ша", "Ива́н", "Ло́ла", "Руста́м"],
+          zeilen: [
+            ["Nominativ", "Ма́ша", "Ива́н", "Ло́ла", "Руста́м"],
+            ["Genitiv (у …)", "Ма́ш<b>и</b>", "Ива́н<b>а</b>", "Ло́л<b>ы</b>", "Руста́м<b>а</b>"],
+            ["Dativ (кому́?)", "Ма́ш<b>е</b>", "Ива́н<b>у</b>", "Ло́л<b>е</b>", "Руста́м<b>у</b>"],
+            ["Akkusativ (кого́?)", "Ма́ш<b>у</b>", "Ива́н<b>а</b>", "Ло́л<b>у</b>", "Руста́м<b>а</b>"],
+            ["Instrumental (с кем?)", "Ма́ш<b>ей</b>", "Ива́н<b>ом</b>", "Ло́л<b>ой</b>", "Руста́м<b>ом</b>"],
+            ["Präpositiv (о ком?)", "о Ма́ш<b>е</b>", "об Ива́н<b>е</b>", "о Ло́л<b>е</b>", "о Руста́м<b>е</b>"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Vornamen verhalten sich genau wie Nomen: auf <strong>-а/-я</strong> wie ма́ма, auf Konsonant wie брат. " +
+            "Männliche Namen sind belebt, deshalb ist der Akkusativ gleich dem Genitiv: Я ви́жу Ива́на. " +
+            "Nach ш steht и statt ы (Ма́ши) und unbetont -ей statt -ой (Ма́шей). " +
+            "Usbekische Namen folgen denselben Regeln: Ло́ла → у Ло́лы, с Ло́лой; Руста́м → Руста́му.</p>" +
+            "<p><strong>Nachnamen</strong> auf -ов/-ин gehen meist wie Nomen (у Ива́нова, Ива́нову), aber im Instrumental mit <strong>-ым</strong>: с Ива́новым. " +
+            "Die Frau heißt Ива́нова, in den meisten Fällen Ива́нов<b>ой</b> (у Ива́новой, с Ива́новой), im Akkusativ Ива́нов<b>у</b>.</p>"
+        }
+      ],
+      merke: [
+        "Namen auf -а/-я wie ма́ма: Ма́ши, Ма́ше, Ма́шу, Ма́шей.",
+        "Männliche Namen auf Konsonant wie брат: Ива́на, Ива́ну, Ива́ном; Akkusativ = Genitiv.",
+        "Usbekische Namen genauso: Руста́му, с Ло́лой.",
+        "Nachname: с Ива́новым (Instrumental -ым)."
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Setze Ма́ша in die Fälle.", kopf: ["Satz", "Form"], zeilen: [["у … (Genitiv)", ["Ма́ши"]], ["Я звоню́ … (Dativ)", ["Ма́ше"]], ["Я ви́жу … (Akkusativ)", ["Ма́шу"]], ["с … (Instrumental)", ["Ма́шей"]]], erklaerung: "Wie ма́ма, aber nach ш: и statt ы (Ма́ши) und unbetont -ей (Ма́шей)." },
+        { typ: "raster", frage: "Setze Руста́м in die Fälle.", kopf: ["Satz", "Form"], zeilen: [["у … (Genitiv)", ["Руста́ма"]], ["Я пишу́ … (Dativ)", ["Руста́му"]], ["Я ви́жу … (Akkusativ)", ["Руста́ма"]], ["с … (Instrumental)", ["Руста́мом"]]], erklaerung: "Wie брат. Belebt: Akkusativ = Genitiv (Руста́ма)." },
+        { typ: "luecken", frage: "„Ich rufe Lola an, und dann spreche ich mit Iwan.“ Ergänze die Namen.", text: "Я звоню́ {1}, а пото́м говорю́ с {2}.", luecken: [["Ло́ле"], ["Ива́ном"]], erklaerung: "звони́ть + Dativ: Ло́ле. с + Instrumental: Ива́ном." },
+        { typ: "input", satz: "У ___ есть сестра́.", frage: "„Lola hat eine Schwester.“ Ergänze Ло́ла.", antworten: ["Ло́лы"], erklaerung: "у + Genitiv: -а → -ы." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я ви́жу Руста́м.", "Я ви́жу Руста́ма.", "Я ви́жу Ло́лу.", "Я звоню́ Руста́му."], richtig: 0, erklaerung: "Männliche Namen sind belebt: Akkusativ = Genitiv, Руста́ма." },
+        { typ: "mc", satz: "Я рабо́таю с ___ .", frage: "„Ich arbeite mit Herrn Iwanow.“ Welche Form passt?", optionen: ["Ива́новым", "Ива́новом", "Ива́нова", "Ива́нову"], richtig: 0, erklaerung: "Nachnamen auf -ов haben im Instrumental -ым: с Ива́новым." },
+        { typ: "reihenfolge", frage: "Bilde: „Wir sprechen über Mascha.“", teile: ["Мы", "говори́м", "о", "Ма́ше."], erklaerung: "о + Präpositiv: Ма́ше." }
+      ]
     }
   ],
   details: {},
@@ -161,7 +203,8 @@
     runde: 12,
     aufgaben: [
       { typ: "mc", frage: "Welche Reihe zeigt nur Instrumentalformen?", optionen: ["с бра́том, с ма́мой, со мной", "с бра́та, с ма́мы, с меня́", "с бра́ту, с ма́ме, с мне"], richtig: 0, erklaerung: "-ом, -ой, мной." },
-      { typ: "input", satz: "Мы с сестро́й рабо́таем врача́ми.", frage: "Übersetze ins Deutsche.", antworten: ["Meine Schwester und ich arbeiten als Ärzte", "Meine Schwester und ich arbeiten als Ärztinnen", "Ich und meine Schwester arbeiten als Ärzte", "Ich und meine Schwester arbeiten als Ärztinnen", "Meine Schwester und ich sind Ärzte", "Meine Schwester und ich sind Ärztinnen"], erklaerung: "Мы с сестро́й = meine Schwester und ich, врача́ми = Instrumental Mehrzahl." }
+      { typ: "input", satz: "Мы с сестро́й рабо́таем врача́ми.", frage: "Übersetze ins Deutsche.", antworten: ["Meine Schwester und ich arbeiten als Ärzte", "Meine Schwester und ich arbeiten als Ärztinnen", "Ich und meine Schwester arbeiten als Ärzte", "Ich und meine Schwester arbeiten als Ärztinnen", "Meine Schwester und ich sind Ärzte", "Meine Schwester und ich sind Ärztinnen"], erklaerung: "Мы с сестро́й = meine Schwester und ich, врача́ми = Instrumental Mehrzahl." },
+      { typ: "input", satz: "Мы говори́м о ___ .", frage: "„Wir sprechen über Lola.“ Ergänze Ло́ла.", antworten: ["Ло́ле"], erklaerung: "о + Präpositiv: Ло́ла → Ло́ле, wie о ма́ме." }
     ]
   },
   wiederholung: [

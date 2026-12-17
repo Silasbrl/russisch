@@ -1,6 +1,7 @@
 // Lektion 33: Nebensätze (что, когда́, потому́ что, е́сли). Titel, Ziel, Niveau und Block stehen in index.js.
 // Wörter: Block 41 (хотя́, оши́бка, про́шлый, вы́глядеть, тру́дно, потеря́ть, продава́ть …) und früher.
 // Neu eingeführt: что = dass, indirekte Fragen mit где/кто/куда́, Zukunft nach когда́/е́сли, хотя́, е́сли бы (nur Detailseite).
+// Abschnitt „кото́рый, чей und ли“: Relativsatz mit кото́рый (Nominativ, Akkusativ), ob = ли, чей/чья/чьё/чьи kurz wiederholt.
 (window.LEKTIONEN = window.LEKTIONEN || []).push({
   id: "33",
   einleitung:
@@ -142,6 +143,44 @@
         { typ: "reihenfolge", frage: "Bilde: „Wenn du willst, komm vorbei.“", teile: ["Е́сли", "хо́чешь,", "приходи́."], erklaerung: "Komma nach dem е́сли-Satz." },
         { typ: "mc", frage: "Fehler finden: Welcher е́сли-Satz über morgen ist falsch?", optionen: ["Е́сли за́втра есть дождь, мы бу́дем до́ма.", "Е́сли за́втра бу́дет дождь, мы бу́дем до́ма.", "Е́сли хо́чешь, приходи́.", "Е́сли у тебя́ бу́дет вре́мя, позвони́."], richtig: 0, erklaerung: "Zukunft im е́сли-Satz: бу́дет дождь." }
       ]
+    },
+    {
+      titel: "кото́рый, чей und ли",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          titel: "кото́рый = der, die, das (Relativsatz)",
+          kopf: ["Bezugswort", "Nominativ (wer?)", "Akkusativ (wen? was?)"],
+          zeilen: [
+            ["друг, дом (männlich)", "друг, кото́р<b>ый</b> живёт в Ташке́нте", "дом, кото́р<b>ый</b> я ви́жу; друг, кото́р<b>ого</b> я жду"],
+            ["кни́га (weiblich)", "сестра́, кото́р<b>ая</b> рабо́тает врачо́м", "кни́га, кото́р<b>ую</b> я чита́ю"],
+            ["письмо́ (sächlich)", "письмо́, кото́р<b>ое</b> лежи́т на столе́", "письмо́, кото́р<b>ое</b> я пишу́"],
+            ["друзья́ (Plural)", "друзья́, кото́р<b>ые</b> живу́т в Москве́", "кни́ги, кото́р<b>ые</b> я чита́ю"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p><strong>кото́рый</strong> geht wie ein Adjektiv (но́вый). Genus und Zahl kommen vom Bezugswort, der Fall von der Rolle im Nebensatz: " +
+            "кни́га, кото́р<b>ая</b> лежи́т (sie liegt: Nominativ), aber кни́га, кото́р<b>ую</b> я чита́ю (ich lese sie: Akkusativ). " +
+            "Bei Lebewesen im Akkusativ männlich: кото́рого (друг, кото́рого я жду).</p>" +
+            "<p><strong>ob</strong> heißt <strong>ли</strong>, nie е́сли: Я не зна́ю, придёт <strong>ли</strong> он. Das wichtige Wort (meist das Verb) kommt zuerst, ли direkt danach: Не зна́ю, до́ма ли ма́ма.</p>" +
+            "<p><strong>Чей?</strong> (wessen?) kennst du aus Lektion 9. Es richtet sich nach dem Besitz: <strong>Чей</strong> э́то телефо́н? <strong>Чья</strong> э́то кни́га? <strong>Чьё</strong> э́то письмо́? <strong>Чьи</strong> э́то де́ти?</p>"
+        }
+      ],
+      merke: [
+        "кото́рый / кото́рая / кото́рое / кото́рые nach dem Bezugswort; Akkusativ weiblich: кото́рую.",
+        "ob = ли nach dem wichtigen Wort: Я не зна́ю, придёт ли он.",
+        "Чей? Чья? Чьё? Чьи? = wessen?, nach dem Besitz."
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Ergänze кото́рый in der richtigen Form (Nominativ).", kopf: ["Bezugswort", "кото́рый"], zeilen: [["друг, … живёт в Ташке́нте", ["кото́рый"]], ["сестра́, … рабо́тает врачо́м", ["кото́рая"]], ["письмо́, … лежи́т на столе́", ["кото́рое"]], ["друзья́, … живу́т в Москве́", ["кото́рые"]]], erklaerung: "Genus und Zahl vom Bezugswort: -ый, -ая, -ое, -ые wie bei но́вый." },
+        { typ: "luecken", frage: "„Das ist das Buch, das ich lese, und das Haus, das ich sehe.“ Ergänze кото́рый.", text: "Э́то кни́га, {1} я чита́ю, и дом, {2} я ви́жу.", luecken: [["кото́рую"], ["кото́рый"]], erklaerung: "Akkusativ: weiblich кото́рую, männlich unbelebt wie Nominativ: кото́рый." },
+        { typ: "input", satz: "Я не зна́ю, ___ ли он.", frage: "„Ich weiß nicht, ob er kommt.“ Ergänze прийти́ in der Zukunft.", antworten: ["придёт"], erklaerung: "ob = ли, direkt nach dem Verb: придёт ли он." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich weiß nicht, ob Mama zu Hause ist.“", teile: ["Я", "не", "зна́ю,", "до́ма", "ли", "ма́ма."], erklaerung: "Das wichtige Wort (до́ма) zuerst, ли direkt danach." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я не зна́ю, е́сли он придёт.", "Я не зна́ю, придёт ли он.", "Я зна́ю, что он придёт.", "Е́сли он придёт, мы бу́дем пить чай."], richtig: 0, erklaerung: "ob heißt ли, nicht е́сли: придёт ли он." },
+        { typ: "mc", satz: "___ э́то кни́га?", frage: "„Wessen Buch ist das?“ Was passt?", optionen: ["Чья", "Чей", "Чьё", "Чьи"], richtig: 0, erklaerung: "кни́га ist weiblich: Чья." },
+        { typ: "input", satz: "Э́то друг, кото́рый живёт в Ташке́нте.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist ein Freund, der in Taschkent wohnt", "Das ist der Freund, der in Taschkent wohnt", "Das ist ein Freund, der in Taschkent lebt", "Das ist der Freund, der in Taschkent lebt", "Das ist mein Freund, der in Taschkent wohnt", "Das ist mein Freund, der in Taschkent lebt"], erklaerung: "кото́рый = der (Relativpronomen), Nominativ männlich." }
+      ]
     }
   ],
   details: {
@@ -173,7 +212,8 @@
     runde: 12,
     aufgaben: [
       { typ: "mc", frage: "Welcher Satz ist richtig?", optionen: ["Я ду́маю, что, е́сли бу́дет тепло́, мы пое́дем на да́чу.", "Я ду́маю что е́сли есть тепло́ мы пое́дем на да́чу.", "Я ду́маю, потому́ что бу́дет тепло́, хотя́ мы пое́дем."], richtig: 0, erklaerung: "что = dass, е́сли + Zukunft. Kommas: auch zwischen что und е́сли, weil der е́сли-Satz eingeschoben ist." },
-      { typ: "input", satz: "Я не зна́ю, когда́ он придёт.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß nicht, wann er kommt", "Ich weiß nicht, wann er kommen wird"], erklaerung: "Indirekte Frage mit когда́." }
+      { typ: "input", satz: "Я не зна́ю, когда́ он придёт.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß nicht, wann er kommt", "Ich weiß nicht, wann er kommen wird"], erklaerung: "Indirekte Frage mit когда́." },
+      { typ: "input", satz: "Я не зна́ю, до́ма ли он.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß nicht, ob er zu Hause ist", "Ich weiß nicht, ob er daheim ist"], erklaerung: "ли = ob, steht direkt nach dem wichtigen Wort (до́ма)." }
     ]
   },
   wiederholung: [

@@ -313,3 +313,12 @@ input.luecke.richtig { border-color: var(--gut); background: var(--gut-bg); }
 input.luecke.falsch { border-color: var(--schlecht); background: var(--schlecht-bg); }
 .raster td { font-size: 20px; vertical-align: middle; }
 .raster input.luecke { margin: 0; font-size: 20px; text-align: left; }
+
+/* ---------- Lesetext ---------- */
+.lesetext { margin: 12px 0; }
+.lese-satz { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--rand); }
+.lese-ru { margin: 0; font-size: 20px; line-height: 1.6; }
+.lese-de { grid-column: 1 / -1; margin: 0; color: var(--leise); }
+.lese-de-knopf { min-width: 44px; min-height: 44px; border: 1px solid var(--rand); border-radius: 8px; background: var(--karte); color: var(--leise); font: inherit; font-size: 13px; cursor: pointer; }
+.lese-wort { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted var(--akzent); text-underline-offset: 4px; cursor: pointer; }
+.lese-gloss { color: var(--akzent); font-size: 16px; }

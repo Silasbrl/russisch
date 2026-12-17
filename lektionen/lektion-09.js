@@ -2,6 +2,7 @@
 // Wörter: Block 11 (где, куда́, отку́да, когда́, почему́, заче́м, ско́лько, како́й, чей, не, ни, никто́, ничто́, никогда́, ли,
 // наоборо́т, расска́зывать, я́сно, сра́зу, поня́тный …) und früher.
 // Neu als feste Form eingeführt: ничего́ (nichts, in verneinten Sätzen).
+// Abschnitt „Satzmelodie“: Ja-Nein-Frage nur durch die Stimme (Ма́ма до́ма. / Ма́ма до́ма?), GROSS = Stimme steigt.
 (window.LEKTIONEN = window.LEKTIONEN || []).push({
   id: "9",
   einleitung:
@@ -154,6 +155,46 @@
         { typ: "input", wort: "я́сно", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["klar", "verstanden", "alles klar", "verständlich"], erklaerung: "я́сно = klar, verstanden." },
         { typ: "reihenfolge", frage: "Bring den Mini-Dialog in die richtige Reihenfolge.", teile: ["Где ма́ма?", "Не зна́ю.", "Я́сно."], erklaerung: "Frage, kurze Antwort ohne я, Reaktion." }
       ]
+    },
+    {
+      titel: "Satzmelodie: Frage oder Aussage?",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Eine Ja-Nein-Frage ohne Fragewort sieht aus wie eine Aussage: <strong>gleiche Wörter, gleiche Reihenfolge</strong>. Den Unterschied macht nur die Stimme, in der Schrift nur das Fragezeichen.</p>" +
+            "<p>In der Frage <strong>steigt die Stimme deutlich auf der betonten Silbe des erfragten Wortes</strong> und fällt danach wieder. Anders als im Deutschen geht sie nicht einfach am Satzende hoch. " +
+            "In den Beispielen steht das Wort, auf dem die Stimme steigt, in GROSSBUCHSTABEN.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Satz", "Stimme", "Bedeutung"],
+          zeilen: [
+            ["Ма́ма до́ма.", "fällt am Ende", "Mama ist zu Hause."],
+            ["Ма́ма ДО́МА?", "steigt auf до́ма", "Ist Mama zu Hause?"],
+            ["МА́МА до́ма?", "steigt auf ма́ма", "Ist Mama zu Hause (und nicht jemand anders)?"],
+            ["Ты рабо́таешь СЕГО́ДНЯ?", "steigt auf сего́дня", "Arbeitest du heute (und nicht morgen)?"],
+            ["ТЫ рабо́таешь сего́дня?", "steigt auf ты", "Arbeitest du heute (und nicht jemand anders)?"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Bei Fragen <strong>mit</strong> Fragewort (Где ма́ма?) trägt das Fragewort den Ton, am Ende geht die Stimme nach unten.</p>"
+        }
+      ],
+      merke: [
+        "Ja-Nein-Frage = Aussage + Stimme, die Wörter bleiben gleich.",
+        "Die Stimme steigt auf dem erfragten Wort und fällt danach: Ма́ма ДО́МА?",
+        "Antwort: Да, до́ма. / Нет, не до́ма."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Ма́ма ДО́МА?", frage: "Die Stimme steigt auf до́ма. Was wird gefragt?", optionen: ["Ist Mama zu Hause?", "Ist Mama zu Hause (und nicht jemand anders)?", "Mama ist zu Hause."], richtig: 0, erklaerung: "Erfragt wird до́ма: Ist sie zu Hause oder nicht?" },
+        { typ: "mc", satz: "МА́МА до́ма?", frage: "Die Stimme steigt auf ма́ма. Was wird gefragt?", optionen: ["Ist Mama zu Hause (und nicht jemand anders)?", "Ist Mama zu Hause oder unterwegs?", "Wo ist Mama?"], richtig: 0, erklaerung: "Erfragt wird ма́ма: Ist es Mama, die zu Hause ist?" },
+        { typ: "input", satz: "Па́па рабо́тает сего́дня?", frage: "Du willst wissen, ob Papa heute arbeitet (und nicht morgen). Auf welchem Wort steigt die Stimme? Schreib das Wort.", antworten: ["сего́дня"], erklaerung: "Erfragt wird der Tag, also steigt die Stimme auf сего́дня." },
+        { typ: "input", satz: "Ты понима́ешь?", frage: "Übersetze ins Deutsche.", antworten: ["Verstehst du", "Verstehst du das", "Verstehst du mich"], erklaerung: "Gleiche Wörter wie Ты понима́ешь. (Du verstehst.), nur die Stimme steigt auf понима́ешь." },
+        { typ: "input", frage: "Übersetze ins Russische: „Ist Oma zu Hause?“", antworten: ["Ба́бушка до́ма", "До́ма ба́бушка", "До́ма ли ба́бушка"], erklaerung: "Einfach die Aussage Ба́бушка до́ма mit Fragezeichen. Beim Sprechen steigt die Stimme auf до́ма." },
+        { typ: "luecken", frage: "„Ist Mama zu Hause?“ – „Ja, sie ist zu Hause.“ Ergänze die kurze Antwort.", text: "Ма́ма до́ма? – {1}, {2}.", luecken: [["Да"], ["до́ма"]], erklaerung: "Kurz antworten: das erfragte Wort wiederholen, Да, до́ма." },
+        { typ: "mc", frage: "Ein Satz ohne Fragewort, die Stimme fällt am Ende. Was ist das?", optionen: ["eine Aussage", "eine Ja-Nein-Frage", "eine Frage mit Fragewort"], richtig: 0, erklaerung: "Fällt die Stimme ohne Fragewort, ist es eine Aussage. Bei der Ja-Nein-Frage steigt sie auf dem erfragten Wort." }
+      ]
     }
   ],
   details: {
@@ -189,7 +230,8 @@
     runde: 12,
     aufgaben: [
       { typ: "input", satz: "___ ты не рабо́таешь? – Я сего́дня отдыха́ю.", frage: "Schreib das passende Fragewort.", antworten: ["Почему́"], erklaerung: "Die Antwort nennt einen Grund: почему́ = warum." },
-      { typ: "input", satz: "Где ты живёшь? – Я не зна́ю!", frage: "Übersetze die Antwort ins Deutsche.", antworten: ["Ich weiß nicht", "Ich weiß es nicht", "Ich weiss nicht", "Ich weiss es nicht", "Keine Ahnung"], erklaerung: "не зна́ю = weiß nicht." }
+      { typ: "input", satz: "Где ты живёшь? – Я не зна́ю!", frage: "Übersetze die Antwort ins Deutsche.", antworten: ["Ich weiß nicht", "Ich weiß es nicht", "Ich weiss nicht", "Ich weiss es nicht", "Keine Ahnung"], erklaerung: "не зна́ю = weiß nicht." },
+      { typ: "input", satz: "Ты рабо́таешь СЕГО́ДНЯ?", frage: "Die Stimme steigt auf сего́дня. Übersetze ins Deutsche.", antworten: ["Arbeitest du heute", "Arbeitest du heute oder nicht", "Arbeitest du denn heute"], erklaerung: "Ja-Nein-Frage ohne Fragewort, erfragt wird сего́дня (heute)." }
     ]
   },
   wiederholung: [

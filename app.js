@@ -899,8 +899,33 @@
             }))));
       }
       if (b.typ === "merke") return zeigeMerke(b.zeilen);
+      if (b.typ === "lesetext") return zeigeLesetext(b);
       return el("div", { class: "text", html: b.html });
     });
+  }
+
+  // Lesetext: Sätze mit einblendbarer Übersetzung, schwierige Wörter (b.woerter) zum Antippen
+  function zeigeLesetext(b) {
+    const glossar = {};
+    Object.keys(b.woerter || {}).forEach(function (w) { glossar[vergleichsform(w)] = b.woerter[w]; });
+    return el("div", { class: "lesetext" },
+      b.titel ? el("h3", {}, b.titel) : null,
+      el("p", { class: "leise klein-text" }, "Unterstrichene Wörter antippen für die Bedeutung, „DE“ zeigt die Übersetzung des Satzes."),
+      (b.saetze || []).map(function (s) {
+        const de = el("p", { class: "lese-de", hidden: "" }, s[1]);
+        const woerter = s[0].split(/([А-Яа-яЁё\u0301-]+)/).map(function (teil, i) {
+          const bedeutung = i % 2 ? glossar[vergleichsform(teil)] : null;
+          if (!bedeutung) return teil;
+          const hinweis = el("span", { class: "lese-gloss", hidden: "" }, " (" + bedeutung + ")");
+          return [el("button", { class: "lese-wort", "aria-expanded": "false", onclick: function () {
+            const auf = hinweis.hidden; hinweis.hidden = !auf; this.setAttribute("aria-expanded", String(auf));
+          } }, teil), hinweis];
+        });
+        return el("div", { class: "lese-satz" },
+          el("p", { class: "lese-ru" }, woerter.flat()),
+          el("button", { class: "lese-de-knopf", "aria-label": "Übersetzung zeigen", onclick: function () { de.hidden = !de.hidden; } }, "DE"),
+          de);
+      }));
   }
 
   function zeigeMerke(zeilen) {

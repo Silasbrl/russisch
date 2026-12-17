@@ -2,6 +2,7 @@
 // Wörter: Block 9 (говори́ть, люби́ть, смотре́ть, ви́деть, сиде́ть, стоя́ть, спать, звони́ть, хоте́ть, есть, пить, мочь,
 // учи́ть, гото́вить, родно́й, отве́т …) und früher.
 // Neu eingeführt: die Präsensformen, есть (essen) mit seinen Formen, по-ру́сски / по-неме́цки.
+// Abschnitt „Verben auf -ся (erster Blick)“: -ся/-сь, neu занима́ться und учи́ться (находи́ться, остава́ться aus Block 5/9).
 (window.LEKTIONEN = window.LEKTIONEN || []).push({
   id: "8",
   einleitung:
@@ -145,6 +146,49 @@
         { typ: "reihenfolge", frage: "Bilde: „Wir trinken Tee.“", teile: ["Мы", "пьём", "чай."], erklaerung: "пить → мы пьём." },
         { typ: "mc", frage: "Fehler finden: Welche Form von мочь ist falsch?", optionen: ["они́ мо́жут", "они́ мо́гут", "я могу́", "ты мо́жешь"], richtig: 0, erklaerung: "я und они́ haben г: могу́, мо́гут. Die anderen ж." }
       ]
+    },
+    {
+      titel: "Verben auf -ся (erster Blick)",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Manche Verben haben am Ende ein <strong>-ся</strong>, oft entspricht es dem deutschen „sich“. Du kennst schon <strong>находи́ться</strong> (sich befinden) und <strong>остава́ться</strong> (bleiben). " +
+            "Neu sind <strong>занима́ться</strong> (sich beschäftigen, lernen, üben) und <strong>учи́ться</strong> (lernen, studieren, zur Schule gehen).</p>" +
+            "<p>Konjugiert wird ganz normal, danach kommt <strong>-ся</strong> nach einem Konsonanten und <strong>-сь</strong> nach einem Vokal.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "занима́ться (е-Gruppe)", "учи́ться (и-Gruppe)"],
+          zeilen: [
+            ["я", "занима́ю<b>сь</b>", "учу́<b>сь</b>"],
+            ["ты", "занима́ешь<b>ся</b>", "у́чишь<b>ся</b>"],
+            ["он / она́", "занима́ет<b>ся</b>", "у́чит<b>ся</b>"],
+            ["мы", "занима́ем<b>ся</b>", "у́чим<b>ся</b>"],
+            ["вы", "занима́ете<b>сь</b>", "у́чите<b>сь</b>"],
+            ["они́", "занима́ют<b>ся</b>", "у́чат<b>ся</b>"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>-тся und -ться spricht man gleich, ungefähr „-zza“: занима́ется, учи́ться. " +
+            "Beispiel: <strong>Где нахо́дится банк?</strong> (Wo ist die Bank?) Ausführlich kommen die Verben auf -ся in Lektion 30.</p>"
+        }
+      ],
+      merke: [
+        "Erst normal konjugieren, dann -ся anhängen.",
+        "Nach Konsonant -ся (занима́ешься), nach Vokal -сь (занима́юсь, занима́етесь).",
+        "-тся / -ться klingt wie „-zza“."
+      ],
+      links: [{ typ: "lektion", ziel: "30", text: "Vorschau: Lektion 30 · Reflexive Verben" }],
+      aufgaben: [
+        { typ: "raster", frage: "Ergänze die Formen von занима́ться.", kopf: ["Person", "Form"], zeilen: [["я", ["занима́юсь"]], ["ты", ["занима́ешься"]], ["он / она́", ["занима́ется"]], ["они́", ["занима́ются"]]], erklaerung: "е-Gruppe plus -ся/-сь: занима́ю + сь (nach Vokal), занима́ешь + ся (nach Konsonant)." },
+        { typ: "mc", satz: "Я занима́ю___ .", frage: "Welche Endung passt?", optionen: ["-сь", "-ся", "-тся"], richtig: 0, erklaerung: "занима́ю endet auf einen Vokal, also -сь: занима́юсь." },
+        { typ: "input", satz: "Я ___ .", frage: "„Ich lerne / Ich gehe zur Schule.“ Schreib die passende Form von учи́ться.", antworten: ["учу́сь"], erklaerung: "я учу́ (wie учи́ть) + сь nach Vokal: учу́сь." },
+        { typ: "luecken", frage: "„Lernst du (gehst du zur Schule)?“ – „Ja, ich lerne.“ Ergänze die Formen von учи́ться.", text: "Ты {1}? – Да, я {2}.", luecken: [["у́чишься"], ["учу́сь"]], erklaerung: "ты у́чишь + ся (nach Konsonant), я учу́ + сь (nach Vokal)." },
+        { typ: "reihenfolge", frage: "Bilde „du beschäftigst dich“ aus den Teilen.", teile: ["занима́", "ешь", "ся"], trenner: "", erklaerung: "Stamm + Endung -ешь + -ся: занима́ешься." },
+        { typ: "input", satz: "Где нахо́дится банк?", frage: "Übersetze ins Deutsche.", antworten: ["Wo befindet sich die Bank", "Wo ist die Bank", "Wo befindet sich eine Bank", "Wo ist eine Bank", "Wo liegt die Bank"], erklaerung: "нахо́дится = befindet sich. Im Deutschen sagt man meist einfach „Wo ist …?“." },
+        { typ: "mc", frage: "Fehler finden: Welche Form ist falsch?", optionen: ["я занима́юся", "я занима́юсь", "ты занима́ешься", "они́ занима́ются"], richtig: 0, erklaerung: "Nach einem Vokal steht -сь: я занима́юсь." }
+      ]
     }
   ],
   festigung: {
@@ -152,7 +196,9 @@
     aufgaben: [
       { typ: "mc", frage: "Welches Verb gehört zur и-Konjugation?", optionen: ["говори́ть", "чита́ть", "рабо́тать", "гуля́ть"], richtig: 0, erklaerung: "-ить: говори́ть. Die anderen enden auf -ать/-ять und gehören zur е-Gruppe (Ausnahme: спать gehört trotz -ать zur и-Gruppe)." },
       { typ: "luecken", frage: "„Mama kocht, und Papa liest.“ Ergänze die Verben.", text: "Ма́ма {1}, а па́па {2}.", luecken: [["гото́вит"], ["чита́ет"]], erklaerung: "гото́вить (и-Gruppe, л nur bei я): она́ гото́вит. чита́ть (е-Gruppe): он чита́ет." },
-      { typ: "input", satz: "Я люблю́ чай.", frage: "Übersetze ins Deutsche.", antworten: ["Ich liebe Tee", "Ich mag Tee", "Ich trinke gern Tee"], erklaerung: "люби́ть = lieben, mögen." }
+      { typ: "input", satz: "Я люблю́ чай.", frage: "Übersetze ins Deutsche.", antworten: ["Ich liebe Tee", "Ich mag Tee", "Ich trinke gern Tee"], erklaerung: "люби́ть = lieben, mögen." },
+      { typ: "input", satz: "Ты ___ ?", frage: "„Lernst du (gerade)?“ Schreib die passende Form von занима́ться.", antworten: ["занима́ешься"], erklaerung: "ты занима́ешь + ся (nach Konsonant): занима́ешься." },
+      { typ: "mc", satz: "Я ___ здесь.", frage: "„Ich bleibe hier.“ Welche Form von остава́ться passt?", optionen: ["остаю́сь", "остаю́ся", "остаётся", "остаёшься"], richtig: 0, erklaerung: "я остаю́ + сь (nach Vokal): остаю́сь." }
     ]
   },
   wiederholung: [

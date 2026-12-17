@@ -1,4 +1,5 @@
 // Lektion 1: Alphabet und Lesen. Titel, Ziel, Niveau und Block stehen in index.js.
+// Abschnitt „stimmhaft wird stimmlos“: neu eingeführt друг, год, ло́жка, авто́бус (nur zum Lesen).
 (window.LEKTIONEN = window.LEKTIONEN || []).push({
   id: "1",
   einleitung:
@@ -238,6 +239,75 @@
           erklaerung: "Ы ist ein dumpfes i, die Zunge liegt weiter hinten als bei И."
         }
       ]
+    },
+    {
+      titel: "Aussprache: stimmhaft wird stimmlos",
+      erklaerung: [
+        {
+          typ: "text",
+          html:
+            "<p>Wie im Deutschen („Hund“ spricht man „Hunt“) werden stimmhafte Konsonanten manchmal stimmlos gesprochen. " +
+            "<strong>Geschrieben wird aber immer der ursprüngliche Buchstabe.</strong> Du musst das nur beim Lesen erkennen.</p>"
+        },
+        {
+          typ: "tabelle",
+          titel: "Paare: stimmhaft und stimmlos",
+          kopf: ["stimmhaft", "б", "в", "г", "д", "ж", "з"],
+          zeilen: [["stimmlos", "п", "ф", "к", "т", "ш", "с"]]
+        },
+        {
+          typ: "tabelle",
+          titel: "Wann passiert das?",
+          kopf: ["Regel", "Wort", "klingt wie"],
+          zeilen: [
+            ["am Wortende", "хле<b>б</b> (Brot)", "„chlep“"],
+            ["am Wortende", "дру<b>г</b> (Freund, neu)", "„druk“"],
+            ["am Wortende", "го<b>д</b> (Jahr, neu)", "„got“"],
+            ["vor einem stimmlosen Konsonanten", "ло́<b>ж</b>ка (Löffel, neu)", "„loschka“ (ж vor к wie ш)"],
+            ["vor einem stimmlosen Konsonanten", "ав<b>т</b>о́бус (Bus, neu)", "„aftobus“ (в vor т wie ф)"]
+          ]
+        }
+      ],
+      merke: [
+        "Am Wortende: б → p, в → f, г → k, д → t, ж → sch, з → s.",
+        "Vor stimmlosen Konsonanten genauso: ло́жка = „loschka“, авто́бус = „aftobus“.",
+        "Die Schreibung bleibt immer gleich: хлеб, nicht хлеп."
+      ],
+      aufgaben: [
+        {
+          typ: "raster", frage: "Wie klingen diese Buchstaben am Wortende? Schreibe den Laut mit lateinischen Buchstaben.",
+          kopf: ["Buchstabe", "klingt wie"],
+          zeilen: [["б (хлеб)", ["p"]], ["г (друг)", ["k"]], ["д (год)", ["t"]], ["з", ["s", "ss"]]],
+          erklaerung: "Am Wortende wird stimmhaft zu stimmlos: б → p, г → k, д → t, з → s."
+        },
+        {
+          typ: "input", wort: "друг", frage: "Wie klingt der letzte Laut? (lateinischer Buchstabe)",
+          antworten: ["k"], erklaerung: "г am Wortende klingt wie k: друг = „druk“."
+        },
+        {
+          typ: "input", wort: "авто́бус", frage: "Wie klingt das в in diesem Wort? (lateinischer Buchstabe)",
+          antworten: ["f"], erklaerung: "в steht vor dem stimmlosen т und klingt deshalb wie f: „aftobus“."
+        },
+        {
+          typ: "mc", wort: "ло́жка", frage: "Wie klingt das ж in diesem Wort?",
+          optionen: ["sch (wie in Schule)", "stimmhaftes sch (wie in Journal)", "s", "z"], richtig: 0,
+          erklaerung: "ж steht vor dem stimmlosen к und klingt wie ш: „loschka“."
+        },
+        {
+          typ: "mc", frage: "Du hörst „got“ und es bedeutet „Jahr“. Wie schreibt man das Wort?",
+          optionen: ["год", "гот", "кот"], richtig: 0,
+          erklaerung: "Man schreibt год, gesprochen wird „got“. кот (Kater) ist ein anderes Wort."
+        },
+        {
+          typ: "mc", frage: "Fehler finden: Welches Wort ist falsch geschrieben?",
+          optionen: ["хлеп", "хлеб", "друг", "год"], richtig: 0,
+          erklaerung: "Man hört „chlep“, schreibt aber хлеб. Die Schreibung ändert sich nie."
+        },
+        {
+          typ: "input", wort: "друг", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Freund"], erklaerung: "друг = Freund, gesprochen „druk“."
+        }
+      ]
     }
   ],
   details: {
@@ -256,6 +326,18 @@
       merke: ["Betonungszeichen gibt es nur im Lernmaterial.", "Unbetontes о klingt ungefähr wie а."]
     }
   },
-  festigung: { runde: 12 },
+  festigung: {
+    runde: 12,
+    aufgaben: [
+      {
+        typ: "input", wort: "хлеб", frage: "Wie klingt der letzte Laut? (lateinischer Buchstabe)",
+        antworten: ["p"], erklaerung: "б am Wortende klingt wie p: „chlep“."
+      },
+      {
+        typ: "input", wort: "год", frage: "Wie klingt der letzte Laut? (lateinischer Buchstabe)",
+        antworten: ["t"], erklaerung: "д am Wortende klingt wie t: „got“."
+      }
+    ]
+  },
   wiederholung: []
 });

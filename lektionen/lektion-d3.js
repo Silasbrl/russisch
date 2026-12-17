@@ -2,6 +2,8 @@
 // Nur Grammatik aus Lektion 1 bis 12. Wörter: Block 1 bis 15 (neu aus Block 15: мя́со, рис, плов, сала́т, ко́фе, таре́лка,
 // ча́шка, ло́жка, ви́лка, нож, вку́сно, обе́д, у́жин, ку́шать, лепёшка, голо́дный, сы́тый).
 // Als feste Wendungen eingeführt: Сади́тесь, Бери́те, Ку́шайте, Прия́тного аппети́та, сыт/сыта́, Ещё?
+// Abschnitt „Bitten am Tisch“: Дай(те), Возьми́(те), Попро́буй(те), Переда́й(те), Сади́сь/Сади́тесь als Wendungen;
+// Vorschau Vergangenheit (был, была́, бы́ло, бы́ли, ел/е́ла, пил/пила́) nur zum Erkennen.
 // Personen und Namen sind erfunden.
 (window.LEKTIONEN = window.LEKTIONEN || []).push({
   id: "D3",
@@ -102,6 +104,64 @@
         { typ: "reihenfolge", frage: "Bilde: „Die Gabel liegt auf dem Tisch.“", teile: ["Ви́лка", "на", "столе́."], erklaerung: "на столе́ (Präpositiv). „liegt“ fällt weg." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я ем мя́су.", "Я ем мя́со.", "Я беру́ лепёшку.", "Я пью ко́фе."], richtig: 0, erklaerung: "мя́со ist sächlich und bleibt im Akkusativ gleich: Я ем мя́со." }
       ]
+    },
+    {
+      titel: "Bitten am Tisch: Imperativ (erster Blick)",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Am Tisch bittet man ständig um etwas. Lerne diese Aufforderungen als <strong>feste Wendungen</strong>, wie man sie bildet, kommt in Lektion 27. " +
+            "Für ты ohne Endung, für вы (oder mehrere Personen) mit <strong>-те</strong>. Mit пожа́луйста wird jede Bitte freundlich.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["ты", "вы", "Deutsch", "Beispiel"],
+          zeilen: [
+            ["Дай", "Да́й<b>те</b>", "Gib / Geben Sie", "Дай ло́жку, пожа́луйста."],
+            ["Возьми́", "Возьми́<b>те</b>", "Nimm / Nehmen Sie", "Возьми́те лепёшку!"],
+            ["Попро́буй", "Попро́буй<b>те</b>", "Probier / Probieren Sie", "Попро́буйте плов!"],
+            ["Переда́й", "Переда́й<b>те</b>", "Reich / Reichen Sie", "Переда́йте, пожа́луйста, хлеб."],
+            ["Сади́<b>сь</b>", "Сади́те<b>сь</b>", "Setz dich / Setzen Sie sich", "Сади́тесь, пожа́луйста!"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Сади́сь endet auf -сь wie die Verben auf -ся aus Lektion 8. Возьми́те und Бери́те (aus dem Dialog oben) heißen beide „Nehmen Sie“, den Unterschied lernst du später.</p>"
+        },
+        {
+          typ: "tabelle",
+          titel: "Vorschau Vergangenheit (nur erkennen)",
+          kopf: ["", "er / ich (Mann)", "sie / ich (Frau)", "es", "Mehrzahl"],
+          zeilen: [
+            ["sein", "был", "был<b>а́</b>", "бы́л<b>о</b>", "бы́л<b>и</b>"],
+            ["essen", "ел", "е́л<b>а</b>", "е́л<b>о</b>", "е́л<b>и</b>"],
+            ["trinken", "пил", "пил<b>а́</b>", "пи́л<b>о</b>", "пи́л<b>и</b>"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Formen auf <strong>-л, -ла, -ло, -ли</strong> erzählen, was war: <strong>Я ел плов.</strong> (Ich habe Plov gegessen, Mann.) <strong>Я е́ла плов.</strong> (Frau.) " +
+            "<strong>Бы́ло вку́сно.</strong> (Es war lecker.) Hier musst du das nur erkennen, das Präteritum kommt in Lektion 19.</p>"
+        }
+      ],
+      merke: [
+        "Да́йте, Возьми́те, Попро́буйте, Переда́йте, Сади́тесь: höflich (вы), ohne -те für ты.",
+        "Переда́йте, пожа́луйста, хлеб. = Reichen Sie bitte das Brot.",
+        "-л / -ла / -ли = Vergangenheit: Я ел (Frau: е́ла). Бы́ло вку́сно."
+      ],
+      links: [
+        { typ: "lektion", ziel: "27", text: "Vorschau: Lektion 27 · Imperativ und Höflichkeit" },
+        { typ: "lektion", ziel: "19", text: "Vorschau: Lektion 19 · Präteritum" }
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Переда́йте, пожа́луйста, хлеб.", frage: "Was bedeutet das?", optionen: ["Reichen Sie bitte das Brot.", "Nehmen Sie bitte Brot.", "Probieren Sie bitte das Brot."], richtig: 0, erklaerung: "Переда́йте = Reichen Sie (herüber)." },
+        { typ: "raster", frage: "Ergänze die fehlende Form (ты ohne -те, вы mit -те).", kopf: ["ты", "вы"], zeilen: [["Дай", ["Да́йте"]], [["Попро́буй"], "Попро́буйте"], ["Сади́сь", ["Сади́тесь"]], [["Переда́й"], "Переда́йте"]], erklaerung: "вы = ты-Form + -те: Да́йте, Попро́буйте, Переда́йте. Bei Сади́сь kommt -те vor das -сь: Сади́тесь." },
+        { typ: "input", satz: "___ лепёшку!", frage: "Zu einem Gast (вы): „Nehmen Sie Fladenbrot!“ Schreib die passende Aufforderung.", antworten: ["Возьми́те", "Бери́те"], erklaerung: "Höflich mit -те: Возьми́те (oder Бери́те) лепёшку!" },
+        { typ: "luecken", frage: "„Dima, reich mir bitte das Brot.“ – „Hier. Und probier den Plov!“ Ergänze die Aufforderungen (ты).", text: "Ди́ма, {1}, пожа́луйста, хлеб. – Вот. И {2} плов!", luecken: [["переда́й", "дай"], ["попро́буй"]], erklaerung: "Dima wird geduzt, also ohne -те: переда́й (oder дай), попро́буй." },
+        { typ: "reihenfolge", frage: "Bilde: „Reichen Sie bitte den Salat.“", teile: ["Переда́йте,", "пожа́луйста,", "сала́т."], erklaerung: "Переда́йте, пожа́луйста, сала́т. сала́т bleibt im Akkusativ gleich." },
+        { typ: "mc", satz: "Я ел плов.", frage: "Was bedeutet das?", optionen: ["Ich habe Plov gegessen.", "Ich esse Plov.", "Ich will Plov essen."], richtig: 0, erklaerung: "-л zeigt die Vergangenheit: ел = (ich) aß, habe gegessen." },
+        { typ: "mc", satz: "Ле́на: „Я ___ сала́т.“", frage: "Lena (eine Frau) sagt: „Ich habe Salat gegessen.“ Welche Form passt?", optionen: ["е́ла", "ел", "е́ли"], richtig: 0, erklaerung: "Frauen sagen е́ла (-ла), Männer ел." }
+      ]
     }
   ],
   details: {
@@ -140,7 +200,8 @@
     runde: 12,
     aufgaben: [
       { typ: "mc", frage: "Die Gastgeberin bietet zum dritten Mal Plov an, du bist satt. Was passt am besten?", optionen: ["Спаси́бо, всё о́чень вку́сно, но я уже́ сыт.", "Нет.", "Я не люблю́ плов."], richtig: 0, erklaerung: "Ablehnen mit Dank und Lob wirkt höflich." },
-      { typ: "input", satz: "Спаси́бо, бы́ло о́чень вку́сно!", frage: "Übersetze ins Deutsche.", antworten: ["Danke, es war sehr lecker", "Danke, das war sehr lecker", "Danke, es hat sehr gut geschmeckt", "Danke, es war sehr gut"], erklaerung: "бы́ло = es war." }
+      { typ: "input", satz: "Спаси́бо, бы́ло о́чень вку́сно!", frage: "Übersetze ins Deutsche.", antworten: ["Danke, es war sehr lecker", "Danke, das war sehr lecker", "Danke, es hat sehr gut geschmeckt", "Danke, es war sehr gut"], erklaerung: "бы́ло = es war." },
+      { typ: "input", satz: "Попро́буйте плов!", frage: "Übersetze ins Deutsche.", antworten: ["Probieren Sie Plov", "Probieren Sie den Plov", "Probieren Sie mal den Plov", "Kosten Sie den Plov", "Kosten Sie Plov"], erklaerung: "Попро́буйте = Probieren Sie (вы, mit -те)." }
     ]
   },
   wiederholung: [
