@@ -131,7 +131,7 @@
         { typ: "input", satz: "Я жду.", frage: "Übersetze ins Deutsche.", antworten: ["Ich warte", "Ich warte gerade"], erklaerung: "ждать = warten, я жду." },
         { typ: "input", satz: "Где ты живёшь?", frage: "Übersetze ins Deutsche.", antworten: ["Wo wohnst du", "Wo lebst du"], erklaerung: "где = wo, живёшь = wohnst (du)." },
         { typ: "mc", frage: "Fehler finden: Welche Form ist falsch?", optionen: ["я писа́ю", "я пишу́", "ты пи́шешь", "они́ пи́шут"], richtig: 0, erklaerung: "писа́ть ändert den Stamm: richtig ist я пишу́." },
-        { typ: "reihenfolge", frage: "Bilde: „Wir wohnen hier.“", teile: ["Мы", "живём", "здесь."], erklaerung: "Мы живём здесь." }
+        { typ: "reihenfolge", frage: "Bilde: „Wir wohnen hier.“", teile: ["Мы", "живём", "здесь."], alternativ: [["Мы", "здесь", "живём."]], erklaerung: "Мы живём здесь. Auch Мы здесь живём. ist richtig." }
       ]
     },
     {

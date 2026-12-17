@@ -158,7 +158,7 @@
         {
           typ: "reihenfolge", frage: "Bring die sechs Fälle in die übliche russische Reihenfolge.",
           teile: ["Nominativ", "Genitiv", "Dativ", "Akkusativ", "Instrumental", "Präpositiv"],
-          erklaerung: "Anders als im Deutschen kommt der Genitiv an zweiter Stelle. Merkhilfe: N-G-D-A-I-P."
+          erklaerung: "Die ersten vier wie im Deutschen (Nominativ, Genitiv, Dativ, Akkusativ), dazu Instrumental und Präpositiv. Merkhilfe: N-G-D-A-I-P."
         }
       ]
     },

@@ -57,7 +57,7 @@
         { typ: "input", satz: "Ба́бушка ___ .", frage: "„Oma ruft an.“ Schreib die passende Form von звони́ть.", antworten: ["звони́т"], erklaerung: "звони́ть geht wie говори́ть: она́ звони́т." },
         { typ: "raster", frage: "Ergänze die Formen von звони́ть (anrufen).", kopf: ["Person", "Form"], zeilen: [["я", ["звоню́"]], ["ты", ["звони́шь"]], ["мы", ["звони́м"]], ["они́", ["звоня́т"]]], erklaerung: "и-Konjugation: -ю, -ишь, -им, -ят." },
         { typ: "reihenfolge", frage: "Bilde „ihr sprecht“ aus Stamm und Endung.", teile: ["говор", "и́те"], erklaerung: "вы говори́те." },
-        { typ: "input", satz: "Я говорю́ по-ру́сски.", frage: "Übersetze ins Deutsche.", antworten: ["Ich spreche Russisch", "Ich rede Russisch", "Ich spreche russisch"], erklaerung: "по-ру́сски = auf Russisch." },
+        { typ: "input", satz: "Я говорю́ по-ру́сски.", frage: "Übersetze ins Deutsche.", antworten: ["Ich spreche Russisch", "Ich rede Russisch", "Ich spreche russisch", "Ich spreche auf Russisch"], erklaerung: "по-ру́сски = auf Russisch." },
         { typ: "input", satz: "Ты говори́шь по-неме́цки?", frage: "Übersetze ins Deutsche.", antworten: ["Sprichst du Deutsch", "Sprichst du deutsch", "Redest du Deutsch"], erklaerung: "по-неме́цки = auf Deutsch." },
         { typ: "mc", frage: "Fehler finden: Welche Form von говори́ть ist falsch?", optionen: ["они́ говоря́ют", "они́ говоря́т", "мы говори́м", "ты говори́шь"], richtig: 0, erklaerung: "и-Konjugation: они́ говоря́т." }
       ]

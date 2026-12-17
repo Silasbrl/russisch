@@ -109,7 +109,7 @@
       ],
       aufgaben: [
         { typ: "input", satz: "Я ___ купи́л хлеб.", frage: "„Ich habe schon Brot gekauft.“ Welches Wort fehlt?", antworten: ["уже́"], erklaerung: "уже́ (schon) + Ergebnis: perfektiv." },
-        { typ: "input", satz: "Ра́ньше я ка́ждый день ___ ма́ме.", frage: "„Früher habe ich Mama jeden Tag angerufen.“ Setze звони́ть oder позвони́ть in der Vergangenheit ein.", antworten: ["звони́л"], erklaerung: "ка́ждый день = Wiederholung: imperfektiv звони́л." },
+        { typ: "input", satz: "Ра́ньше я ка́ждый день ___ ма́ме.", frage: "„Früher habe ich Mama jeden Tag angerufen.“ Setze звони́ть oder позвони́ть in der Vergangenheit ein.", antworten: ["звони́л", "звони́ла"], erklaerung: "ка́ждый день = Wiederholung: imperfektiv звони́л." },
         { typ: "input", satz: "Наконе́ц он ___ письмо́.", frage: "„Endlich hat er den Brief geschrieben.“ Setze писа́ть oder написа́ть in der Vergangenheit ein.", antworten: ["написа́л"], erklaerung: "наконе́ц + Ergebnis: perfektiv написа́л." },
         { typ: "input", satz: "Мы ___ жда́ли тебя́.", frage: "„Wir haben lange auf dich gewartet.“ Welches Wort fehlt?", antworten: ["до́лго"], erklaerung: "Dauer: до́лго (lange) + imperfektiv." },
         { typ: "input", satz: "Ма́ма ___ : „Сади́тесь!“", frage: "„Mama sagte: Setzt euch!“ Setze говори́ть oder сказа́ть in der Vergangenheit ein.", antworten: ["сказа́ла"], erklaerung: "Einmal gesagt, mit konkretem Inhalt: perfektiv сказа́ла (ма́ма: -ла)." },

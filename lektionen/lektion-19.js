@@ -168,7 +168,7 @@
         { typ: "input", satz: "Мы бы́ли в Ташке́нте в ___ .", frage: "„im Mai“: Ergänze май in der richtigen Form.", antworten: ["ма́е"], erklaerung: "в + Präpositiv: й → е, в ма́е." },
         { typ: "input", satz: "в ___", frage: "„im September“: Ergänze сентя́брь in der richtigen Form.", antworten: ["сентябре́"], erklaerung: "-ь → -е, Betonung auf der Endung: в сентябре́." },
         { typ: "mc", wort: "а́вгуст", frage: "Welcher Monat ist das?", optionen: ["August", "April", "Oktober", "Juni"], richtig: 0, erklaerung: "а́вгуст = August." },
-        { typ: "input", satz: "Я давно́ не был до́ма.", frage: "Übersetze ins Deutsche.", antworten: ["Ich war lange nicht zu Hause", "Ich war schon lange nicht zu Hause", "Ich bin lange nicht zu Hause gewesen", "Ich war lange nicht daheim"], erklaerung: "давно́ + Verneinung = schon lange nicht." },
+        { typ: "input", satz: "Я давно́ не́ был до́ма.", frage: "Übersetze ins Deutsche.", antworten: ["Ich war lange nicht zu Hause", "Ich war schon lange nicht zu Hause", "Ich bin lange nicht zu Hause gewesen", "Ich war lange nicht daheim"], erklaerung: "давно́ + Verneinung = schon lange nicht." },
         { typ: "input", wort: "в декабре́", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["im Dezember"], erklaerung: "в + Präpositiv = im …" },
         { typ: "reihenfolge", frage: "Bilde: „Im Januar war es kalt.“", teile: ["В", "январе́", "бы́ло", "хо́лодно."], erklaerung: "в январе́ = im Januar, бы́ло хо́лодно = es war kalt." }
       ]

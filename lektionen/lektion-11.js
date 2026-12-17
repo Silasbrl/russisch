@@ -207,7 +207,7 @@
     aufgaben: [
       { typ: "mc", frage: "Welche Reihe ist richtig?", optionen: ["в Ташке́нте, в Росси́и, на рабо́те", "в Ташке́нт, в Росси́е, в рабо́те", "на Ташке́нте, в Росси́я, на рабо́ту"], richtig: 0, erklaerung: "Konsonant + е, -ия → -ии, fest на рабо́те." },
       { typ: "input", satz: "Где ты живёшь? – Я живу́ в Герма́нии.", frage: "Übersetze die Antwort ins Deutsche.", antworten: ["Ich wohne in Deutschland", "Ich lebe in Deutschland"], erklaerung: "в Герма́нии = in Deutschland." },
-      { typ: "mc", satz: "Мой брат у́чится в университе́те.", frage: "Wo ist der Bruder?", optionen: ["an der Universität", "im Museum", "im Geschäft"], richtig: 0, erklaerung: "в университе́те = an der Uni. у́чится = studiert, lernt (kommt später)." }
+      { typ: "mc", satz: "Мой брат у́чится в университе́те.", frage: "Wo ist der Bruder?", optionen: ["an der Universität", "im Museum", "im Geschäft"], richtig: 0, erklaerung: "в университе́те = an der Uni. у́чится = studiert (учи́ться, Lektion 8)." }
     ]
   },
   wiederholung: [

@@ -25,7 +25,7 @@
         },
         {
           typ: "text",
-          html: "<p>Entscheidend ist die Endung der Grundform. Männlich und sächlich (Konsonant, -й, -о, -е): <strong>-а/-я</strong>. Wörter auf -а/-я (auch männliche wie па́па) und weibliche auf -ь: <strong>-ы/-и</strong>. " +
+          html: "<p>Entscheidend ist die Endung der Grundform. Männlich und sächlich (Konsonant, -й, männlich -ь, -о, -е): <strong>-а/-я</strong> (дождь → дождя́). Wörter auf -а/-я (auch männliche wie па́па) und weibliche auf -ь: <strong>-ы/-и</strong>. " +
             "Zwei wichtige Ausnahmen: мать → ма́тери, дочь → до́чери.</p>"
         }
       ],

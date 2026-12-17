@@ -13,7 +13,7 @@
       .replace(/́/g, "")
       .normalize("NFC")
       .toLowerCase()
-      .replace(/ё/g, "е")
+      .replace(/ё/g, "е").replace(/ß/g, "ss")
       .replace(/[.!?,;:"„“”'’«»()…]/g, "")
       .replace(/[-‐–—]/g, " ")
       .replace(/\s+/g, " ")

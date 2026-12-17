@@ -11,12 +11,12 @@
         ["Э́то ба́бушка. Её зову́т Ни́на Петро́вна.", "Das ist Oma. Sie heißt Nina Petrowna."],
         ["Здра́вствуйте, Ни́на Петро́вна!", "Guten Tag, Nina Petrowna!"],
         ["О́чень прия́тно, Макс!", "Sehr erfreut, Max!"],
-        ["А э́то Ди́ма. Он брат.", "Und das ist Dima. Er ist der Bruder."],
+        ["А э́то Ди́ма. Он её внук.", "Und das ist Dima. Er ist ihr Enkel."],
         ["Приве́т, Ди́ма! Как дела́?", "Hallo, Dima! Wie geht's?"],
         ["Хорошо́, спаси́бо. А у тебя́?", "Gut, danke. Und dir?"],
         ["То́же хорошо́!", "Auch gut!"]
       ],
-      woerter: { "её": "sie (Akkusativ): Её зову́т = sie heißt", "то́же": "auch" },
+      woerter: { "её": "sie, ihr (Её зову́т = sie heißt, её внук = ihr Enkel)", "внук": "Enkel", "то́же": "auch" },
       aufgaben: [
         { typ: "mc", frage: "Wie heißt die Oma?", optionen: ["Ни́на Петро́вна", "Ди́ма", "Макс"], richtig: 0, erklaerung: "Её зову́т Ни́на Петро́вна." },
         { typ: "input", frage: "Wie fragt Max Dima nach dem Befinden? (zwei Wörter)", antworten: ["Как дела́"], erklaerung: "Как дела́? = Wie geht's?" },

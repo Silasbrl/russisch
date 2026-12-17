@@ -99,7 +99,7 @@
             ["Я на рабо́т<b>е</b>.", "Я иду́ на рабо́т<b>у</b>."],
             ["Я в Москв<b>е́</b>.", "Я е́ду в Москв<b>у́</b>."],
             ["Я до́м<b>а</b>.", "Я иду́ дом<b>о́й</b>."],
-            ["Я у врач<b>а́</b>.", "Я иду́ к врач<b>у́</b>."]
+            ["Я у врач<b>а́</b>. (у + Genitiv)", "Я иду́ к врач<b>у́</b>. (к + Dativ)"]
           ]
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           typ: "text",
-          html: "<p>Das Prinzip ist immer gleich. Mit Vorsilben entstehen daraus viele neue Verben (при-ходи́ть = ankommen, у-ходи́ть = weggehen). Das kommt auf Stufe B1.</p>"
+          html: "<p>Das Prinzip ist immer gleich. Mit Vorsilben entstehen daraus viele neue Verben (при-ходи́ть = ankommen, у-ходи́ть = weggehen). Das kommt in Lektion 28b · Bewegungsverben II.</p>"
         }
       ],
       merke: ["Ein Paar für jede Art der Bewegung: eine Richtung gegen hin und her."]

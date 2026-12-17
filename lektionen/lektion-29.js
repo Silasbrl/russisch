@@ -112,7 +112,7 @@
       aufgaben: [
         { typ: "mc", wort: "хоро́ший", frage: "Wie lautet der Komparativ?", optionen: ["лу́чше", "хороше́е", "бо́льше", "ху́же"], richtig: 0, erklaerung: "хоро́ший → лу́чше." },
         { typ: "raster", frage: "Ergänze die unregelmäßigen Komparative.", kopf: ["Grundform", "Komparativ"], zeilen: [["хоро́ший", ["лу́чше"]], ["плохо́й", ["ху́же"]], ["дорого́й", ["доро́же"]], ["ма́ленький", ["ме́ньше"]]], erklaerung: "Sonderformen auf -е: лу́чше, ху́же, доро́же, ме́ньше." },
-        { typ: "input", satz: "Мой брат ___ меня́.", frage: "„Mein Bruder ist jünger als ich.“ Schreibe den Komparativ von молодо́й.", antworten: ["моло́же"], erklaerung: "молодо́й → моло́же (Sonderform), dann Genitiv меня́." },
+        { typ: "input", satz: "Мой брат ___ меня́.", frage: "„Mein Bruder ist jünger als ich.“ Schreibe den Komparativ von молодо́й.", antworten: ["моло́же", "мла́дше"], erklaerung: "молодо́й → моло́же (Sonderform; bei Personen auch мла́дше), dann Genitiv меня́." },
         { typ: "input", satz: "Я ста́рше ___ .", frage: "„Ich bin älter als meine Schwester.“ Schreibe сестра́ in der richtigen Form.", antworten: ["сестры́"], erklaerung: "Vergleich ohne чем: Genitiv, сестра́ → сестры́." },
         { typ: "mc", satz: "Она́ ста́рше меня́ на ___ го́да.", frage: "„Sie ist drei Jahre älter als ich.“ Was passt?", optionen: ["три", "трёх", "тре́тий"], richtig: 0, erklaerung: "на + Akkusativ: на три го́да." },
         { typ: "input", satz: "На база́ре деше́вле.", frage: "Übersetze ins Deutsche.", antworten: ["Auf dem Basar ist es billiger", "Auf dem Basar ist es günstiger", "Am Basar ist es billiger", "Auf dem Markt ist es billiger", "Auf dem Markt ist es günstiger"], erklaerung: "дешёвый → деше́вле." },

@@ -99,7 +99,7 @@
         { typ: "luecken", frage: "„Mein Vater arbeitet, und Mama ist immer zu Hause. Danach gehen wir zusammen spazieren.“ Ergänze die Verben.", text: "Мой оте́ц {1}, а ма́ма всегда́ до́ма. Пото́м мы вме́сте {2}.", luecken: [["рабо́тает"], ["гуля́ем"]], erklaerung: "оте́ц = он → рабо́тает. мы → гуля́ем (е-Gruppe)." },
         { typ: "input", wort: "вме́сте", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["zusammen", "gemeinsam", "miteinander"], erklaerung: "вме́сте = zusammen." },
         { typ: "input", satz: "Мой оте́ц рабо́тает.", frage: "Übersetze ins Deutsche.", antworten: ["Mein Vater arbeitet", "Mein Papa arbeitet"], erklaerung: "оте́ц ist männlich: мой оте́ц." },
-        { typ: "reihenfolge", frage: "Bilde: „Ich arbeite manchmal zu Hause.“", teile: ["Я", "иногда́", "рабо́таю", "до́ма."], erklaerung: "иногда́ steht vor dem Verb, до́ма am Ende. Auch Иногда́ я рабо́таю до́ма. ist möglich." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich arbeite manchmal zu Hause.“", teile: ["Я", "иногда́", "рабо́таю", "до́ма."], alternativ: [["Иногда́", "я", "рабо́таю", "до́ма."]], erklaerung: "иногда́ steht vor dem Verb, до́ма am Ende. Auch Иногда́ я рабо́таю до́ма. ist möglich." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Моя́ оте́ц рабо́тает.", "Мой оте́ц рабо́тает.", "Моя́ сестра́ звони́т.", "Мои́ роди́тели до́ма."], richtig: 0, erklaerung: "оте́ц ist männlich: мой оте́ц." }
       ]
     }

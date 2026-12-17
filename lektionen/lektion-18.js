@@ -169,7 +169,7 @@
     ]
   },
   wiederholung: [
-    { lektion: "D4", typ: "mc", satz: "Пятна́дцать ___ .", frage: "„Fünfzehn Rubel.“ Welche Form passt?", optionen: ["рубле́й", "рубля́", "рубль"], richtig: 0, erklaerung: "5–20: Genitiv Mehrzahl: рубле́й." },
+    { lektion: "D4", typ: "mc", satz: "Пятна́дцать ___ .", frage: "„Fünfzehntausend (Sum).“ Welche Form passt?", optionen: ["ты́сяч", "ты́сячи", "ты́сяча"], richtig: 0, erklaerung: "5–20: Genitiv Mehrzahl, -а fällt weg: ты́сяч." },
     { lektion: "16", typ: "mc", satz: "Мне два́дцать ___ .", frage: "„Ich bin zwanzig.“ Was passt?", optionen: ["лет", "год", "го́да"], richtig: 0, erklaerung: "5–20: лет (Genitiv Mehrzahl von год)." },
     { lektion: "12", typ: "mc", satz: "Мы ждём ___ .", frage: "„Wir warten auf Oma.“ Welche Form passt?", optionen: ["ба́бушку", "ба́бушка", "ба́бушке", "ба́бушки"], richtig: 0, erklaerung: "ждать + Akkusativ: ба́бушку. Im Deutschen „auf Oma“." },
     { lektion: "9", typ: "mc", wort: "почему́", frage: "Was bedeutet das?", optionen: ["warum", "wann", "wohin", "wie viel"], richtig: 0, erklaerung: "почему́ = warum." }

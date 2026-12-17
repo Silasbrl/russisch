@@ -154,7 +154,7 @@
       aufgaben: [
         { typ: "mc", wort: "о́тчество", frage: "Was ist das?", optionen: ["der Vatersname", "der Nachname", "der Spitzname", "die Familie"], richtig: 0, erklaerung: "о́тчество wird aus dem Vornamen des Vaters gebildet." },
         { typ: "mc", satz: "Ива́н Петро́вич", frage: "Wie heißt Ivans Vater?", optionen: ["Пётр", "Ива́н", "Пе́тя Ива́нов"], richtig: 0, erklaerung: "Петро́вич = Sohn von Пётр." },
-        { typ: "raster", frage: "Bilde die Vatersnamen.", kopf: ["Vater heißt", "Sohn", "Tochter"], zeilen: [["Ива́н", ["Ива́нович"], ["Ива́новна"]], ["Пётр", ["Петро́вич"], ["Петро́вна"]]], erklaerung: "Sohn -ович, Tochter -овна. Bei Пётр fällt das ё weg: Петро́вич." },
+        { typ: "raster", frage: "Bilde die Vatersnamen.", kopf: ["Vater heißt", "Sohn", "Tochter"], zeilen: [["Ива́н", ["Ива́нович"], ["Ива́новна"]], ["Пётр", ["Петро́вич"], ["Петро́вна"]]], erklaerung: "Sohn -ович, Tochter -овна. Bei Пётр wird ё zu е, und die Betonung wandert: Петро́вич." },
         { typ: "input", satz: "Как дела́?", frage: "Übersetze ins Deutsche.", antworten: ["Wie geht's", "Wie geht es dir", "Wie geht es", "Wie geht es Ihnen", "Wie läuft's", "Wie geht's dir", "Wie geht es euch", "Wie geht's euch"], erklaerung: "Как дела́? ist die übliche Frage nach dem Befinden." },
         { typ: "mc", satz: "Как дела́?", frage: "Welche Antwort passt?", optionen: ["Хорошо́, спаси́бо.", "Меня́ зову́т Ди́ма.", "Здра́вствуйте!"], richtig: 0, erklaerung: "Хорошо́, спаси́бо = Gut, danke." },
         { typ: "mc", satz: "Хорошо́, спаси́бо. А у вас?", frage: "Was bedeutet „А у вас?“", optionen: ["Und Ihnen?", "Und dir?", "Wie heißen Sie?"], richtig: 0, erklaerung: "вас gehört zu вы, also höflich „Und Ihnen?“." },

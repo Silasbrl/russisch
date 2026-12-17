@@ -39,7 +39,7 @@
         { typ: "input", satz: "Я ___ .", frage: "„Ich rufe zurück.“ Ergänze перезвони́ть.", antworten: ["перезвоню́"], erklaerung: "перезвони́ть wie звони́ть: я перезвоню́." },
         { typ: "luecken", frage: "„Man sieht dich nicht. Schalte die Kamera ein!“", text: "Тебя́ не {1}. Включи́ {2}!", luecken: [["ви́дно"], ["ка́меру"]], erklaerung: "ви́дно = man sieht. ка́мера → ка́меру (Akkusativ)." },
         { typ: "input", satz: "Связь плоха́я.", frage: "Übersetze ins Deutsche.", antworten: ["Die Verbindung ist schlecht", "Die Verbindung ist schlecht."], erklaerung: "связь = Verbindung (weiblich)." },
-        { typ: "reihenfolge", frage: "Bilde: „Wie ich mich freue, dich zu sehen!“ (Frau spricht)", teile: ["Как", "я", "ра́да", "тебя́", "ви́деть!"], erklaerung: "Frau: ра́да, Mann: рад." }
+        { typ: "reihenfolge", frage: "Bilde: „Wie ich mich freue, dich zu sehen!“ (Frau spricht)", teile: ["Как", "я", "ра́да", "тебя́", "ви́деть!"], alternativ: [["Как", "я", "ра́да", "ви́деть", "тебя́!"]], erklaerung: "Frau: ра́да, Mann: рад." }
       ]
     },
     {
@@ -119,7 +119,7 @@
       { typ: "luecken", frage: "„Hörst du mich? – Man hört schlecht.“", text: "Ты меня́ {1}? – Пло́хо {2}.", luecken: [["слы́шишь"], ["слы́шно"]], erklaerung: "ты слы́шишь; слы́шно = man hört." },
       { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я скуча́ю по ма́му.", "Я скуча́ю по ма́ме.", "Мы скуча́ем по тебе́.", "Я перезвоню́."], richtig: 0, erklaerung: "скуча́ть по + Dativ: по ма́ме." },
       { typ: "raster", frage: "Ergänze die Vergangenheit von жить.", kopf: ["", "жить"], zeilen: [["он", ["жил"]], ["она́", ["жила́"]], ["мы", ["жи́ли"]]], erklaerung: "жил, жила́ (Betonung am Ende), жи́ли." },
-      { typ: "input", satz: "Не волну́йся!", frage: "Übersetze ins Deutsche.", antworten: ["Keine Sorge", "Mach dir keine Sorgen", "Sorge dich nicht", "Mach dir keine Sorge"], erklaerung: "волнова́ться = sich sorgen." },
+      { typ: "input", satz: "Не волну́йся!", frage: "Übersetze ins Deutsche.", antworten: ["Keine Sorge", "Mach dir keine Sorgen", "Sorge dich nicht", "Mach dir keine Sorge", "Reg dich nicht auf"], erklaerung: "волнова́ться = sich sorgen." },
       { typ: "mc", satz: "Когда́ я была́ ___ , я люби́ла чита́ть.", frage: "„Als ich klein war (Frau), las ich gern.“ Was passt?", optionen: ["ма́ленькой", "ма́ленький", "ма́ленького"], richtig: 0, erklaerung: "была́ + Instrumental: ма́ленькой." },
       { typ: "input", satz: "Я скуча́ю по тебе́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich vermisse dich"], erklaerung: "скуча́ть по + Dativ = vermissen." },
       { typ: "reihenfolge", frage: "Bilde: „Ich rufe morgen zurück.“", teile: ["Я", "перезвоню́", "за́втра."], alternativ: [["За́втра", "я", "перезвоню́."], ["Я", "за́втра", "перезвоню́."]], erklaerung: "перезвони́ть: я перезвоню́ (Zukunft)." }

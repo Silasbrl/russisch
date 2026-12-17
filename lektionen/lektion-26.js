@@ -63,7 +63,7 @@
         "Когда́ я чита́л, позвони́л брат. = Hintergrund + Ereignis."
       ],
       aufgaben: [
-        { typ: "input", satz: "Когда́ я ___ , ма́ма гото́вила.", frage: "„Während ich las, kochte Mama.“ Setze чита́ть oder прочита́ть in der Vergangenheit ein.", antworten: ["чита́л"], erklaerung: "Gleichzeitig, Hintergrund: imperfektiv чита́л." },
+        { typ: "input", satz: "Когда́ я ___ , ма́ма гото́вила.", frage: "„Während ich las, kochte Mama.“ Setze чита́ть oder прочита́ть in der Vergangenheit ein.", antworten: ["чита́л", "чита́ла"], erklaerung: "Gleichzeitig, Hintergrund: imperfektiv чита́л." },
         { typ: "input", satz: "Когда́ я чита́л, ___ брат.", frage: "„Als ich las, rief mein Bruder an.“ Setze звони́ть oder позвони́ть in der Vergangenheit ein.", antworten: ["позвони́л"], erklaerung: "Ein Ereignis unterbricht: perfektiv позвони́л." },
         { typ: "input", satz: "Она́ ___ письмо́ и пошла́ на по́чту.", frage: "„Sie schrieb den Brief und ging zur Post.“ Setze писа́ть oder написа́ть in der Vergangenheit ein.", antworten: ["написа́ла"], erklaerung: "Nacheinander: perfektiv, она́: написа́ла." },
         { typ: "mc", frage: "Welcher Satz erzählt zwei Ereignisse nacheinander?", optionen: ["Он сде́лал рабо́ту и позвони́л ма́ме.", "Он де́лал рабо́ту и звони́л ма́ме.", "Когда́ он де́лал рабо́ту, ма́ма гото́вила."], richtig: 0, erklaerung: "Zwei perfektive Verben = erst das eine, dann das andere." },
@@ -134,7 +134,7 @@
       ],
       aufgaben: [
         { typ: "mc", satz: "Ты ___ э́тот фильм?", frage: "„Hast du diesen Film (je) gesehen?“ Was passt?", optionen: ["смотре́л", "посмотре́л"], richtig: 0, erklaerung: "Ob überhaupt: imperfektiv. Ты посмотре́л? würde fragen, ob du ihn schon fertig gesehen hast." },
-        { typ: "input", satz: "Ты уже́ ___ рабо́ту?", frage: "„Hast du die Arbeit schon erledigt?“ Setze де́лать oder сде́лать in der Vergangenheit ein.", antworten: ["сде́лал"], erklaerung: "Ergebnis (уже́): perfektiv сде́лал." },
+        { typ: "input", satz: "Ты уже́ ___ рабо́ту?", frage: "„Hast du die Arbeit schon erledigt?“ Setze де́лать oder сде́лать in der Vergangenheit ein.", antworten: ["сде́лал", "сде́лала"], erklaerung: "Ergebnis (уже́): perfektiv сде́лал." },
         { typ: "mc", satz: "Ты когда́-нибудь был в Ташке́нте?", frage: "Was wird gefragt?", optionen: ["Warst du schon mal in Taschkent?", "Wann warst du in Taschkent?", "Fährst du bald nach Taschkent?"], richtig: 0, erklaerung: "когда́-нибудь = jemals." },
         { typ: "input", satz: "Кто тебе́ сказа́л?", frage: "Übersetze ins Deutsche.", antworten: ["Wer hat es dir gesagt", "Wer hat dir das gesagt", "Wer sagte es dir", "Wer hat dir gesagt"], erklaerung: "сказа́ть: einmal, perfektiv." },
         { typ: "reihenfolge", frage: "Bilde: „Hast du schon Brot gekauft?“", teile: ["Ты", "уже́", "купи́л", "хлеб?"], erklaerung: "Ergebnis: perfektiv." }

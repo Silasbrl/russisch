@@ -87,7 +87,7 @@
       ],
       aufgaben: [
         { typ: "mc", satz: "Мой ___ го́род – Ташке́нт.", frage: "„Meine Lieblingsstadt ist Taschkent.“ Was passt?", optionen: ["люби́мый", "люби́мая", "люби́мое"], richtig: 0, erklaerung: "го́род ist männlich: люби́мый." },
-        { typ: "input", satz: "Моя́ ба́бушка ___ де́душки на два го́да.", frage: "„Meine Oma ist zwei Jahre jünger als Opa.“ Setze den Komparativ von молодо́й ein.", antworten: ["моло́же"], erklaerung: "Sonderform: молодо́й → моло́же, dann Genitiv (де́душки)." },
+        { typ: "input", satz: "Моя́ ба́бушка ___ де́душки на два го́да.", frage: "„Meine Oma ist zwei Jahre jünger als Opa.“ Setze den Komparativ von молодо́й ein.", antworten: ["моло́же", "мла́дше"], erklaerung: "Sonderform: молодо́й → моло́же (bei Personen auch мла́дше), dann Genitiv (де́душки)." },
         { typ: "input", satz: "Мы пра́зднуем день рожде́ния ___ ию́ня.", frage: "„… am zehnten Juni.“ Setze die Ordnungszahl ein.", antworten: ["деся́того"], erklaerung: "am …: Ordnungszahl im Genitiv, деся́того." },
         { typ: "input", satz: "Он ___ , потому́ что опа́здывает.", frage: "„Er beeilt sich, weil er spät dran ist.“ Setze торопи́ться ein. (опа́здывать = sich verspäten)", antworten: ["торо́пится"], erklaerung: "он торо́пит + ся (nach Konsonant)." },
         { typ: "input", satz: "Мы живём в ___ кварти́ре.", frage: "„Wir wohnen in einer großen Wohnung.“ Setze большо́й in der richtigen Form ein.", antworten: ["большо́й"], erklaerung: "Präpositiv weiblich: -ой (большо́й)." },

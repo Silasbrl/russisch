@@ -171,7 +171,7 @@
         { typ: "input", satz: "Где де́ти? Я ___ жду.", frage: "„Ich warte auf sie.“ Schreib das Pronomen.", antworten: ["их"], erklaerung: "они́ → Akkusativ их." },
         { typ: "input", satz: "Я вас не понима́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich verstehe Sie nicht", "Ich verstehe euch nicht"], erklaerung: "вы → вас: Sie (höflich) oder euch." },
         { typ: "input", satz: "Он меня́ лю́бит.", frage: "Übersetze ins Deutsche.", antworten: ["Er liebt mich", "Er hat mich lieb", "Er mag mich"], erklaerung: "я → меня́." },
-        { typ: "reihenfolge", frage: "Bilde: „Ich kenne sie.“ (eine Frau)", teile: ["Я", "её", "зна́ю."], erklaerung: "Pronomen vor dem Verb: Я её зна́ю." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich kenne sie.“ (eine Frau)", teile: ["Я", "её", "зна́ю."], alternativ: [["Я", "зна́ю", "её."]], erklaerung: "Pronomen meist vor dem Verb: Я её зна́ю. Auch Я зна́ю её. ist richtig." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit einem Pronomen ist falsch?", optionen: ["Он лю́бит я.", "Он меня́ лю́бит.", "Я тебя́ жду.", "Мы вас ви́дим."], richtig: 0, erklaerung: "Wen liebt er? Akkusativ: меня́." }
       ]
     }

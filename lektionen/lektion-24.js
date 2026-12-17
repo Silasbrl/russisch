@@ -36,7 +36,7 @@
         { typ: "input", satz: "За́втра я ___ рабо́тать.", frage: "„Morgen werde ich arbeiten.“ Setze die Form von бу́ду ein.", antworten: ["бу́ду"], erklaerung: "я бу́ду + Infinitiv." },
         { typ: "input", satz: "Что вы ___ де́лать?", frage: "„Was werdet ihr machen?“ Setze die Form von бу́ду ein.", antworten: ["бу́дете"], erklaerung: "вы бу́дете, Endung -ете wie bei е-Verben." },
         { typ: "raster", frage: "Ergänze die Formen von бу́ду.", kopf: ["Person", "Form"], zeilen: [["я", "бу́ду"], ["ты", ["бу́дешь"]], ["она́", ["бу́дет"]], ["мы", ["бу́дем"]], ["они́", ["бу́дут"]]], erklaerung: "бу́ду geht wie ein е-Verb: -у, -ешь, -ет, -ем, -ете, -ут." },
-        { typ: "input", satz: "Ма́ма бу́дет ___ .", frage: "„Mama wird kochen.“ Schreibe das Verb in der richtigen Form.", antworten: ["гото́вить"], erklaerung: "Nach бу́ду steht der Infinitiv: гото́вить." },
+        { typ: "input", satz: "Ма́ма бу́дет ___ .", frage: "„Mama wird kochen.“ Schreibe гото́вить in der richtigen Form.", antworten: ["гото́вить"], erklaerung: "Nach бу́ду steht der Infinitiv: гото́вить." },
         { typ: "mc", satz: "Ты бу́дешь чай?", frage: "Was fragt die Gastgeberin?", optionen: ["Möchtest du Tee?", "Hast du Tee getrunken?", "Kochst du Tee?"], richtig: 0, erklaerung: "Feste Wendung am Tisch." },
         { typ: "input", satz: "Мы бу́дем отдыха́ть.", frage: "Übersetze ins Deutsche.", antworten: ["Wir werden uns erholen", "Wir werden uns ausruhen", "Wir werden Urlaub machen"], erklaerung: "бу́дем + Infinitiv." },
         { typ: "reihenfolge", frage: "Bilde: „Ich werde auf dich warten.“", teile: ["Я", "бу́ду", "тебя́", "ждать."], erklaerung: "ждать + Akkusativ: тебя́. Auch „Я бу́ду ждать тебя́.“ ist möglich." },
