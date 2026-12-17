@@ -428,7 +428,7 @@
     { id: "fortschritt", text: "Fortschritt" },
     { id: "mehr", text: "Mehr" }
   ];
-  const REITER_VON = { lernen: "lernen", geplant: "lernen", lektion: "lernen", detail: "lernen", uebung: "lernen", ergebnis: "lernen", wiederholen: "wiederholen", fortschritt: "fortschritt", mehr: "mehr" };
+  const REITER_VON = { lernen: "lernen", geplant: "lernen", lektion: "lernen", detail: "lernen", uebung: "lernen", ergebnis: "lernen", wiederholen: "wiederholen", fortschritt: "fortschritt", mehr: "mehr", schreiben: "mehr" };
 
   function zeichneNav() {
     const nav = document.getElementById("nav");
@@ -1065,15 +1065,22 @@
           btn("Sicherung einspielen", function () { dateiFeld.click(); })),
         dateiFeld, meldungBox, platz),
       el("div", { class: "karte" },
-        zeile("Schreiben mit Apple Pencil", el("span", { class: "leise" }, "später")),
+        zeile("Schreiben mit Apple Pencil", btn("Öffnen", function () { gehe("schreiben"); }, "klein", !root.RusSchreiben)),
         zeile("Darstellung", el("span", { class: "leise" }, "automatisch hell/dunkel")))
     ];
+  }
+
+  // ---------- Schreiben (Add-on in schreiben.js) ----------
+  function ansichtSchreiben() {
+    if (!root.RusSchreiben) return [zurueckKnopf("Mehr", "mehr"), el("p", {}, "Die Schreibseite ließ sich nicht laden.")];
+    return root.RusSchreiben.ansicht({ el: el, btn: btn, icon: icon, zurueckKnopf: zurueckKnopf,
+      ladeStand: ladeStand, speichereStand: speichereStand, neuZeichnen: function () { zeichne(false); } });
   }
 
   const ansichten = {
     lernen: ansichtLernen, geplant: ansichtGeplant, lektion: ansichtLektion, detail: ansichtDetail,
     uebung: ansichtUebung, ergebnis: ansichtErgebnis, wiederholen: ansichtWiederholen,
-    fortschritt: ansichtFortschritt, mehr: ansichtMehr
+    fortschritt: ansichtFortschritt, mehr: ansichtMehr, schreiben: ansichtSchreiben
   };
 
 

@@ -222,3 +222,30 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, monospace; color: var(--tex
 .balken i { display: block; height: 100%; border-radius: 99px; background: var(--akzent); }
 .zeile-oben { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .btn.erledigt-knopf { background: var(--gut-bg); color: var(--gut); }
+
+/* Add-on Schreiben: Zeichenfläche, nur dort Zoomen/Scrollen sperren */
+@font-face { font-family: "Bad Script"; src: url("fonts/BadScript-Regular.ttf") format("truetype"); font-display: swap; }
+.kursiv { font-family: "Bad Script", cursive; font-weight: 400; }
+.schreib-flaeche { display: block; width: 100%; height: 300px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  background: var(--bg); border: 1px solid var(--rand); border-radius: var(--radius-klein); cursor: crosshair; }
+.schreib-titel { margin: 0; font-size: 32px; }
+.schreib-stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; }
+.schreib-stufen button { min-height: 54px; border: 1px solid var(--rand); border-radius: var(--radius-klein); background: var(--karte); color: var(--text); font: inherit; cursor: pointer; display: grid; place-items: center; padding: 6px; }
+.schreib-stufen button small { color: var(--leise); font-size: 13px; }
+.schreib-stufen button[aria-selected="true"] { background: var(--akzent); color: var(--akzent-text); border-color: var(--akzent); }
+.schreib-stufen button[aria-selected="true"] small { color: var(--akzent-text); opacity: .8; }
+.schreib-knoepfe { grid-template-columns: repeat(4, 1fr); }
+.btn.haupt-klein { background: var(--akzent); color: var(--akzent-text); }
+.schreib-ergebnis { min-height: 1.5em; margin: 12px 0 4px; font-weight: 600; }
+.schreib-ergebnis.gut { color: var(--gut); }
+.schreib-ergebnis.fast { color: var(--streak); }
+.schreib-ergebnis.nochmal { color: var(--schlecht); }
+.schreib-schalter { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--leise); font-size: 15px; }
+.schreib-schalter input { width: 20px; height: 20px; }
+.schreib-wahl { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin-top: 10px; }
+.schreib-wahl button { min-height: 48px; border: 1px solid var(--rand); border-radius: 8px; background: var(--karte); color: var(--text); font: inherit; font-size: 20px; cursor: pointer; }
+.schreib-wahl.kursiv button { font-family: "Bad Script", cursive; font-size: 22px; }
+.schreib-wahl button.gut { background: var(--gut-bg); border-color: var(--gut); color: var(--gut); }
+.schreib-wahl button.fast { border-color: var(--streak); }
+.schreib-wahl button[aria-pressed="true"] { outline: 3px solid var(--akzent); outline-offset: 1px; }
+@media (max-width: 520px) { .schreib-knoepfe { grid-template-columns: 1fr 1fr; } }
