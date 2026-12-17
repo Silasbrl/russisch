@@ -262,11 +262,65 @@
     const s = migriere(stand, null);
     const l = Object.assign({}, s.lektionen[lektionId]);
     l.erledigt = erledigt ? (jetzt || new Date()).toISOString() : null;
+    l.wdh = 0;   // Auffrischungen beginnen nach erneutem Abhaken von vorn
     s.lektionen[lektionId] = l;
     return s;
   }
 
   function istErledigt(stand, id) { return !!(stand && stand.lektionen && stand.lektionen[id] && stand.lektionen[id].erledigt); }
+
+  // ---------- Wiederholung nach Wochen ----------
+  // Erledigte Lektionen sind 3, 10 und 30 Tage nach dem Abhaken zur Auffrischung fällig.
+  // lektionen[id].wdh = Zahl der erledigten Auffrischungen (fehlt in alten Sicherungen = 0).
+  const WDH_TAGE = [3, 10, 30];
+  function tageSeit(iso, jetzt) {
+    const von = tagVon(new Date(iso)).split("-").map(Number), bis = tagVon(jetzt).split("-").map(Number);
+    return Math.round((new Date(bis[0], bis[1] - 1, bis[2]) - new Date(von[0], von[1] - 1, von[2])) / 86400000);
+  }
+  // Nächster Termin einer Lektion oder null (nicht erledigt oder alle Stufen geschafft)
+  function wdhTermin(stand, id) {
+    const l = stand && stand.lektionen && stand.lektionen[id];
+    if (!l || !l.erledigt || isNaN(new Date(l.erledigt))) return null;
+    const stufe = Math.max(0, l.wdh || 0);
+    if (stufe >= WDH_TAGE.length) return null;
+    return { id: id, stufe: stufe, tag: tagPlus(tagVon(new Date(l.erledigt)), WDH_TAGE[stufe]) };
+  }
+  // Alle Termine, nach Datum sortiert; faellig: true, wenn der Tag erreicht ist
+  function wdhTermine(stand, jetzt) {
+    const heuteTag = tagVon(jetzt || new Date());
+    return Object.keys((stand && stand.lektionen) || {}).map(function (id) { return wdhTermin(stand, id); })
+      .filter(Boolean)
+      .map(function (t) { return Object.assign(t, { faellig: t.tag <= heuteTag }); })
+      .sort(function (a, b) { return a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0; });
+  }
+  // Nach einer Auffrischung: alle bis heute verpassten Stufen gelten als erledigt (kein Stapel).
+  function wdhEintragen(stand, id, jetzt) {
+    const s = migriere(stand, null);
+    const l = Object.assign({}, s.lektionen[id]);
+    if (!l.erledigt) return s;
+    const tage = tageSeit(l.erledigt, jetzt);
+    const erreicht = WDH_TAGE.filter(function (n) { return n <= tage; }).length;
+    l.wdh = Math.min(WDH_TAGE.length, Math.max((l.wdh || 0) + 1, erreicht));
+    l.wdhZuletzt = jetzt.toISOString();
+    s.lektionen[id] = l;
+    return s;
+  }
+  // Aufgaben der Auffrischung: offene Fehler aus der Lektion zuerst, dann zufällige Aufgaben
+  function bereiteWdhRunde(lektion, fehlerListe, anzahl, zufall) {
+    const n = anzahl || 6;
+    const id = String(lektion.id);
+    const fehler = mische(offeneFehler(fehlerListe).filter(function (f) { return String(f.lektion) === id; }), zufall)
+      .slice(0, n).map(function (f) {
+        return Object.assign({}, aufgabeZuFehler([lektion], f), { fehlerSchluessel: fehlerSchluessel(f) });
+      });
+    const schon = fehler.map(function (a) { return a.frage + "|" + (a.wort || a.satz || ""); });
+    const rest = mische(aufgabenPool(lektion, "festigung"), zufall).filter(function (a) {
+      return schon.indexOf(a.frage + "|" + (a.wort || a.satz || "")) < 0;
+    });
+    return fehler.concat(rest).slice(0, n).map(function (a) {
+      return Object.assign(bereiteAufgabe(a, zufall), { herkunft: id, fehlerSchluessel: a.fehlerSchluessel });
+    });
+  }
 
   // Geschätztes Niveau: Eine Stufe ist erreicht, wenn mindestens 80 % ihrer Lektionen
   // erledigt sind und die vorige Stufe erreicht ist. status: erreicht, jetzt, offen, leer (keine Lektionen).
@@ -334,7 +388,8 @@
     leererStand: leererStand, migriere: migriere, tagVon: tagVon, tagPlus: tagPlus, streak: streak,
     rundeEintragen: rundeEintragen, setzeErledigt: setzeErledigt, istErledigt: istErledigt,
     niveau: niveau, sicherung: sicherung, liesSicherung: liesSicherung,
-    ankiBlock: ankiBlock, gelernteBloecke: gelernteBloecke, vorTagen: vorTagen
+    ankiBlock: ankiBlock, gelernteBloecke: gelernteBloecke, vorTagen: vorTagen,
+    WDH_TAGE: WDH_TAGE, wdhTermin: wdhTermin, wdhTermine: wdhTermine, wdhEintragen: wdhEintragen, bereiteWdhRunde: bereiteWdhRunde
   };
   root.RusLogik = logik;
   if (typeof module !== "undefined" && module.exports) module.exports = logik;
@@ -435,7 +490,7 @@
   function zeichneNav() {
     const nav = document.getElementById("nav");
     if (!nav) return;
-    const inFehlerRunde = zustand.runde && zustand.runde.art === "fehler" && /^(uebung|ergebnis)$/.test(zustand.ansicht);
+    const inFehlerRunde = zustand.runde && /^(fehler|wochen)$/.test(zustand.runde.art) && /^(uebung|ergebnis)$/.test(zustand.ansicht);
     const aktiv = inFehlerRunde ? "wiederholen" : REITER_VON[zustand.ansicht];
     nav.replaceChildren.apply(nav, [el("div", { class: "marke" }, "Russisch")].concat(
       REITER.map(function (r) {
@@ -692,14 +747,18 @@
     ];
   }
 
-  const RUNDEN_NAME = { abschnitt: "Abschnitt", festigung: "Festigungsrunde", wiederholung: "Wiederholung", fehler: "Fehler-Runde" };
+  const RUNDEN_NAME = { abschnitt: "Abschnitt", festigung: "Festigungsrunde", wiederholung: "Wiederholung", fehler: "Fehler-Runde", wochen: "Auffrischung" };
+  // Fehler-Runde und Auffrischung gehören zum Reiter „Wiederholen“
+  function rundenZiel(art) { return art === "fehler" || art === "wochen" ? "wiederholen" : "lektion"; }
 
-  // art: "abschnitt" (mit index), "festigung", "wiederholung" oder "fehler"
+  // art: "abschnitt" (mit index), "festigung", "wiederholung", "fehler" oder "wochen" (Auffrischung, zustand.eintrag gesetzt)
   function starteRunde(art, index) {
     const fragen = art === "fehler"
       ? bereiteFehlerRunde(root.LEKTIONEN, laden(SCHLUESSEL_FEHLER, []), 12)
-      : bereiteRunde(zustand.eintrag.inhalt, art, index);
-    if (!fragen.length) { gehe(art === "fehler" ? "wiederholen" : "lektion"); return; }
+      : art === "wochen"
+        ? bereiteWdhRunde(zustand.eintrag.inhalt, laden(SCHLUESSEL_FEHLER, []), 6)
+        : bereiteRunde(zustand.eintrag.inhalt, art, index);
+    if (!fragen.length) { gehe(rundenZiel(art)); return; }
     zustand.runde = { art: art, abschnitt: index, fragen: fragen, index: 0, richtige: 0, falsche: [] };
     gehe("uebung");
   }
@@ -819,7 +878,7 @@
     const abbrechen = el("button", { class: "zurueck", onclick: function () {
       const schonGeuebt = r.index > 0 || beantwortet;
       if (schonGeuebt && !window.confirm("Runde abbrechen? Bisher gemerkte Fehler bleiben gespeichert.")) return;
-      gehe(r.art === "fehler" ? "wiederholen" : "lektion");
+      gehe(rundenZiel(r.art));
     } }, icon("zurueck", 18), "Abbrechen");
     return [
       abbrechen,
@@ -838,7 +897,10 @@
   function beendeRunde() {
     const r = zustand.runde;
     const id = r.art === "fehler" ? null : zustand.eintrag.id;
-    speichereStand(rundeEintragen(ladeStand(), id, r.art, r.richtige, r.fragen.length, new Date()));
+    const jetzt = new Date();
+    let s = rundeEintragen(ladeStand(), id, r.art, r.richtige, r.fragen.length, jetzt);
+    if (r.art === "wochen") s = wdhEintragen(s, id, jetzt);
+    speichereStand(s);
     gehe("ergebnis");
   }
 
@@ -863,7 +925,11 @@
             el("td", {}, (f.wort ? f.wort + ": " : "") + f.frage),
             el("td", {}, f.richtig));
         })))) : null,
-      el("div", { class: "knoepfe" },
+      r.art === "wochen" ? el("div", { class: "knoepfe" },
+        btn("Zurück zu Wiederholen", function () { gehe("wiederholen"); }, "haupt"),
+        offen ? btn("Fehler jetzt wiederholen (" + offen + ")", function () { starteRunde("fehler"); }) : null,
+        btn("Zur Lektion", function () { gehe("lektion"); }))
+      : el("div", { class: "knoepfe" },
         r.art === "fehler"
           ? (offen ? btn("Weitere Fehler üben (" + offen + " offen)", function () { starteRunde("fehler"); }, "haupt") : null)
           : btn("Nochmal üben", function () { starteRunde(r.art, r.abschnitt); }, "haupt"),
@@ -879,6 +945,31 @@
   function exportJson() {
     const fehler = eindeutigeFehler(laden(SCHLUESSEL_FEHLER, []));
     return JSON.stringify({ version: 1, exportiert: new Date().toISOString(), fehler: fehler }, null, 2);
+  }
+
+  // Karte „Fällig heute“: Auffrischung erledigter Lektionen nach 3, 10 und 30 Tagen
+  function datumKurz(tag) { const t = tag.split("-"); return Number(t[2]) + "." + Number(t[1]) + "."; }
+  function karteFaellig() {
+    const termine = wdhTermine(ladeStand(), new Date()).filter(function (t) {
+      return eintraege.some(function (e) { return e.id === t.id && e.status === "fertig"; });
+    });
+    const faellig = termine.filter(function (t) { return t.faellig; });
+    const naechster = termine.find(function (t) { return !t.faellig; });
+    const eintragVon = function (id) { return eintraege.find(function (e) { return e.id === id; }); };
+    return el("div", { class: "karte" },
+      el("h3", {}, "Fällig heute"),
+      faellig.length
+        ? el("div", { class: "liste", style: "margin-top:10px" }, faellig.map(function (t) {
+          const e = eintragVon(t.id);
+          return el("button", { class: "lek", onclick: function () { zustand.eintrag = e; starteRunde("wochen"); } },
+            el("span", { class: "nr" }, e.id),
+            el("span", { class: "t" }, el("b", {}, e.titel),
+              el("small", {}, (t.stufe + 1) + ". Auffrischung · " + WDH_TAGE[t.stufe] + " Tage nach dem Abhaken · 6 Aufgaben")),
+            el("span", { class: "pfeil" }, icon("pfeil", 20)));
+        }))
+        : el("p", { class: "leise" }, termine.length ? "Heute ist nichts fällig." : "Erledigte Lektionen kommen nach 3, 10 und 30 Tagen zur kurzen Auffrischung wieder."),
+      naechster ? el("p", { class: "leise klein-text" }, "Als Nächstes: " + anzeigeName(eintragVon(naechster.id)) + " am " + datumKurz(naechster.tag)) : null,
+      faellig.length ? el("p", { class: "leise klein-text" }, "Freiwillig: Was du heute nicht schaffst, bleibt einfach stehen.") : null);
   }
 
   function ansichtWiederholen() {
@@ -932,6 +1023,7 @@
 
     return [
       el("h1", { style: "margin-bottom:16px" }, "Wiederholen"),
+      karteFaellig(),
       el("div", { class: "karte" },
         el("h3", {}, "Deine Fehler"),
         el("p", { class: "leise" }, offen.length === 0
