@@ -216,7 +216,7 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, monospace; color: var(--tex
 .stufen span.leer { opacity: .45; }
 .woche { display: flex; gap: 6px; margin-top: 10px; }
 .woche span { flex: 1; text-align: center; font-size: 13px; padding: 9px 0; border-radius: 8px; background: var(--bg); color: var(--leise); }
-.woche span.an { background: var(--streak); color: #fff; font-weight: 700; }
+.woche span.an { background: var(--streak); color: #2a1300; font-weight: 700; }
 .woche span.heute { outline: 2px solid var(--leise); outline-offset: -2px; }
 .balken { height: 12px; margin-top: 8px; border-radius: 99px; background: var(--rand); overflow: hidden; }
 .balken i { display: block; height: 100%; border-radius: 99px; background: var(--akzent); }
@@ -248,7 +248,7 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, monospace; color: var(--tex
   background: repeating-linear-gradient(to bottom, transparent 0 63px, var(--rand) 63px 65px); }
 .schreib-kachel-neben { min-height: 48px; border: 0; border-top: 1px solid var(--rand); background: none; color: var(--akzent); font: inherit; font-weight: 600; cursor: pointer; }
 .schreib-umschalter { display: inline-grid; grid-auto-flow: column; gap: 2px; padding: 3px; border-radius: var(--radius-klein); background: var(--akzent-hell); }
-.schreib-umschalter button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: 8px; background: none; color: var(--leise); font: inherit; font-size: 15px; cursor: pointer; }
+.schreib-umschalter button { min-height: 44px; padding: 6px 14px; border: 0; border-radius: 8px; background: none; color: var(--leise); font: inherit; font-size: 15px; cursor: pointer; }
 .schreib-umschalter button[aria-pressed="true"] { background: var(--karte); color: var(--text); font-weight: 600; box-shadow: var(--schatten); }
 .schreib-leiste { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .schreib-symbol { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--rand); border-radius: 50%; background: var(--karte); color: var(--akzent); cursor: pointer; }
@@ -284,7 +284,7 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, monospace; color: var(--tex
 .melden { margin-top: 8px; }
 .melden-link { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--leise); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .melden-gruende { display: flex; flex-wrap: wrap; gap: 6px; }
-.melden-grund { min-height: 40px; padding: 6px 12px; border: 1px solid var(--rand); border-radius: 99px; background: var(--karte); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.melden-grund { min-height: 44px; padding: 6px 12px; border: 1px solid var(--rand); border-radius: 99px; background: var(--karte); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
 .melden-grund[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: var(--akzent-text); }
 textarea.melden-text { margin-top: 8px; font: 15px/1.4 var(--font); }
 .melden-knoepfe { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
@@ -293,3 +293,13 @@ textarea.melden-text { margin-top: 8px; font: 15px/1.4 var(--font); }
 .einspielen-wahl { margin-top: 12px; padding: 12px; border: 1px solid var(--rand); border-radius: var(--radius-klein); }
 .einspielen-wahl p { margin: 0 0 8px; }
 mark.abweichung { background: var(--schlecht-bg); color: var(--schlecht); font-weight: 700; padding: 0 2px; border-radius: 3px; outline: 1px solid var(--schlecht); }
+
+/* ---------- Inhalt der Lektion, Heute ---------- */
+.inhalt ol { list-style: none; margin: 8px 0 0; padding: 0; }
+.inhalt-link { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 4px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
+.inhalt-link:hover { background: var(--bg); }
+.inhalt-haken { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--rand); color: var(--gut); }
+.inhalt-link.fertig .inhalt-haken { border-color: var(--gut); background: var(--gut-bg); }
+.geuebt-marke { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; padding: 2px 8px; border-radius: 99px; background: var(--gut-bg); color: var(--gut); font-size: 13px; font-weight: 600; vertical-align: middle; }
+.heute-zeile { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 6px 10px; margin-top: 4px; border: 1px solid var(--rand); border-radius: var(--radius-klein); background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+h1:focus { outline: none; }

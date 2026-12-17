@@ -327,6 +327,17 @@
 
   function istErledigt(stand, id) { return !!(stand && stand.lektionen && stand.lektionen[id] && stand.lektionen[id].erledigt); }
 
+  // Abschnitt einer Lektion als geübt merken (lektionen[id].geuebt = [Index, …])
+  function abschnittGeuebt(stand, id, index) {
+    const s = migriere(stand, null);
+    const l = Object.assign({}, s.lektionen[id]);
+    const g = (l.geuebt || []).slice();
+    if (g.indexOf(index) < 0) g.push(index);
+    l.geuebt = g.sort(function (a, b) { return a - b; });
+    s.lektionen[id] = l;
+    return s;
+  }
+
   // ---------- Wiederholung nach Wochen ----------
   // Erledigte Lektionen sind 3, 10 und 30 Tage nach dem Abhaken zur Auffrischung fällig.
   // lektionen[id].wdh = Zahl der erledigten Auffrischungen (fehlt in alten Sicherungen = 0).
@@ -435,6 +446,7 @@
     if (qa >= 0 || qb >= 0) { const x = qa >= qb ? a : b; l.beste = x.beste; l.von = x.von; }
     l.zuletzt = spaeter(a.zuletzt, b.zuletzt);
     l.wdhZuletzt = spaeter(a.wdhZuletzt, b.wdhZuletzt);
+    if (a.geuebt || b.geuebt) l.geuebt = Array.from(new Set((a.geuebt || []).concat(b.geuebt || []))).sort(function (x, y) { return x - y; });
     Object.keys(l).forEach(function (k) { if (l[k] === undefined) delete l[k]; });
     return l;
   }
@@ -522,7 +534,7 @@
     falscheTastatur: falscheTastatur, weitereLoesungen: weitereLoesungen, abweichung: abweichung, naechsteLoesung: naechsteLoesung,
     fuehreStandZusammen: fuehreStandZusammen, fuehreFehlerZusammen: fuehreFehlerZusammen, fuehreMeldungenZusammen: fuehreMeldungenZusammen,
     MELDE_GRUENDE: MELDE_GRUENDE, meldungEintrag: meldungEintrag, meldungenExport: meldungenExport,
-    WDH_TAGE: WDH_TAGE, wdhTermin: wdhTermin, wdhTermine: wdhTermine, wdhEintragen: wdhEintragen, bereiteWdhRunde: bereiteWdhRunde
+    abschnittGeuebt: abschnittGeuebt, WDH_TAGE: WDH_TAGE, wdhTermin: wdhTermin, wdhTermine: wdhTermine, wdhEintragen: wdhEintragen, bereiteWdhRunde: bereiteWdhRunde
   };
   root.RusLogik = logik;
   if (typeof module !== "undefined" && module.exports) module.exports = logik;
@@ -644,7 +656,12 @@
     const knoten = ansichten[zustand.ansicht]().flat(Infinity).filter(Boolean);
     app.replaceChildren.apply(app, knoten);
     zeichneNav();
-    if (nachOben) window.scrollTo(0, 0);
+    if (nachOben) {
+      window.scrollTo(0, 0);
+      // Bildschirmleser: nach einem Seitenwechsel auf die Überschrift springen
+      const h1 = app.querySelector("h1");
+      if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+    }
   }
 
   function oeffne(eintrag) {
@@ -717,6 +734,22 @@
   }
 
   // ---------- Lernen ----------
+  // „Heute“: was neben der nächsten Lektion ansteht (Auffrischung, Fehler, Anki)
+  function heuteZeilen(stand) {
+    const faellig = wdhTermine(stand, new Date()).filter(function (t) {
+      return t.faellig && eintraege.some(function (e) { return e.id === t.id && e.status === "fertig"; });
+    }).length;
+    const fehler = offeneFehler(laden(SCHLUESSEL_FEHLER, [])).length;
+    const zeile = function (text, ziel) {
+      return el("button", { class: "heute-zeile", onclick: function () { gehe(ziel); } }, el("span", {}, text), icon("pfeil", 18));
+    };
+    return el("div", { class: "heute" },
+      el("p", { class: "leise klein-text", style: "margin:12px 0 4px" }, "Heute außerdem"),
+      faellig ? zeile(faellig + (faellig === 1 ? " Lektion" : " Lektionen") + " zur Auffrischung fällig", "wiederholen") : null,
+      fehler ? zeile(fehler + (fehler === 1 ? " offener Fehler" : " offene Fehler") + " zum Wiederholen", "wiederholen") : null,
+      el("p", { class: "leise klein-text", style: "margin:4px 0 0" }, "Anki: 10 bis 15 neue Karten und die fälligen Wiederholungen."));
+  }
+
   function ansichtLernen() {
     const stand = ladeStand();
     const fertige = eintraege.filter(function (e) { return e.status === "fertig"; });
@@ -732,7 +765,8 @@
       naechste ? el("div", { class: "karte" },
         el("h3", {}, "Weiter mit " + anzeigeName(naechste)),
         el("p", { class: "leise" }, naechste.titel),
-        btn("Weitermachen", function () { oeffne(naechste); }, "haupt"))
+        btn("Weitermachen", function () { oeffne(naechste); }, "haupt"),
+        heuteZeilen(stand))
         : el("div", { class: "karte" },
           el("h3", {}, "Alle fertigen Lektionen sind erledigt"),
           el("p", { class: "leise" }, "Neue Lektionen kommen nach und nach. Bis dahin: Fehler wiederholen oder Wörter in Anki lernen.")),
@@ -867,6 +901,22 @@
     return platz;
   }
 
+  // Inhalt der Lektion mit Häkchen für geübte Abschnitte; Tipp springt zum Abschnitt
+  function inhaltsUebersicht(e, l) {
+    const abschnitte = l.abschnitte || [];
+    if (abschnitte.length < 2) return null;
+    const geuebt = (ladeStand().lektionen[e.id] || {}).geuebt || [];
+    return el("nav", { class: "karte inhalt", "aria-label": "Inhalt der Lektion" },
+      el("h3", {}, "Inhalt", el("span", { class: "leise klein-text" }, " · " + geuebt.length + " von " + abschnitte.length + " Abschnitten geübt")),
+      el("ol", {}, abschnitte.map(function (ab, i) {
+        const fertig = geuebt.indexOf(i) >= 0;
+        return el("li", {}, el("button", { class: "inhalt-link" + (fertig ? " fertig" : ""), onclick: function () {
+          const ziel = document.getElementById("abschnitt-" + i);
+          if (ziel) ziel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } }, el("span", { class: "inhalt-haken", "aria-label": fertig ? "geübt" : "noch nicht geübt" }, fertig ? icon("haken", 16) : null), el("span", {}, ab.titel)));
+      })));
+  }
+
   function ansichtLektion() {
     const e = zustand.eintrag;
     const l = e.inhalt;
@@ -879,10 +929,12 @@
       e.ziel ? el("p", { class: "leise" }, "Ziel: " + e.ziel) : null,
       wortHinweis(e, ladeStand()),
       l.einleitung ? el("div", { class: "text", style: "margin-top:16px", html: l.einleitung }) : null,
+      inhaltsUebersicht(e, l),
       (l.abschnitte || []).map(function (ab, i) {
         const n = (ab.aufgaben || []).length;
-        return el("section", { class: "abschnitt" },
-          el("h2", {}, (i + 1) + ". " + ab.titel),
+        const geuebt = ((ladeStand().lektionen[e.id] || {}).geuebt || []).indexOf(i) >= 0;
+        return el("section", { class: "abschnitt", id: "abschnitt-" + i },
+          el("h2", {}, (i + 1) + ". " + ab.titel, geuebt ? el("span", { class: "geuebt-marke" }, icon("haken", 16), "geübt") : null),
           zeigeBloecke(ab.erklaerung),
           zeigeMerke(ab.merke),
           zeigeLinks(ab.links, l),
@@ -1084,6 +1136,7 @@
     const jetzt = new Date();
     let s = rundeEintragen(ladeStand(), id, r.art, r.richtige, r.fragen.length, jetzt);
     if (r.art === "wochen") s = wdhEintragen(s, id, jetzt);
+    if (r.art === "abschnitt") s = abschnittGeuebt(s, id, r.abschnitt);
     speichereStand(s);
     gehe("ergebnis");
   }
