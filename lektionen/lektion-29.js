@@ -1,0 +1,197 @@
+// Lektion 29: Adjektive II, Komparativ. Titel, Ziel, Niveau und Block stehen in index.js.
+// Wörter: Block 36 (бо́льше, лу́чше, немно́го, моро́з, да́ча, кафе́, хо́лод, чуть, о́чередь, райо́н …) und früher.
+// Neu eingeführt: Adjektivendungen in den Fällen (Einzahl), Komparativ auf -ее, чем, unregelmäßige Formen, са́мый, гора́здо.
+(window.LEKTIONEN = window.LEKTIONEN || []).push({
+  id: "29",
+  einleitung:
+    "<p>Bisher standen Adjektive fast nur in der Grundform: но́вый дом. Jetzt bekommen sie auch in den anderen Fällen ihre Endung: в <em>но́вом</em> до́ме. " +
+    "Danach lernst du <strong>vergleichen</strong>: größer, besser, am schönsten. Das brauchst du ständig: „Taschkent ist wärmer als Berlin.“</p>",
+  abschnitte: [
+    {
+      titel: "Adjektive in den Fällen",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Fall", "männlich/sächlich", "weiblich"],
+          zeilen: [
+            ["Nominativ", "но́вый дом, но́вое окно́", "но́вая маши́на"],
+            ["Genitiv", "но́вого до́ма", "но́вой маши́ны"],
+            ["Dativ", "но́вому до́му", "но́вой маши́не"],
+            ["Akkusativ", "но́вый дом / но́вого бра́та", "но́вую маши́ну"],
+            ["Instrumental", "но́вым до́мом", "но́вой маши́ной"],
+            ["Präpositiv", "о но́вом до́ме", "о но́вой маши́не"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Merke dir die Endungen als Echo des Nomens: до́ма → -ого, до́му → -ому, до́мом → -ым, до́ме → -ом. " +
+            "Weiblich ist es noch einfacher: fast überall <strong>-ой</strong>, nur im Akkusativ <strong>-ую</strong>. " +
+            "Achtung Aussprache: -ого spricht man <strong>-awa</strong> (но́вого = „nowawa“), wie bei его́.</p>"
+        }
+      ],
+      merke: [
+        "männlich: -ого, -ому, -ым, -ом.",
+        "weiblich: -ой überall, Akkusativ -ую.",
+        "-ого spricht man „-awa“."
+      ],
+      links: [{ typ: "detail", ziel: "adjpl", text: "Ausführlich erklärt: Adjektive in der Mehrzahl" }],
+      aufgaben: [
+        { typ: "mc", satz: "Мы живём в ___ до́ме.", frage: "„Wir wohnen in einem neuen Haus.“ Welche Form passt?", optionen: ["но́вом", "но́вый", "но́вого", "но́вым"], richtig: 0, erklaerung: "Präpositiv männlich: -ом." },
+        { typ: "mc", satz: "Я ви́жу ___ маши́ну.", frage: "„Ich sehe ein neues Auto.“ Welche Form passt?", optionen: ["но́вую", "но́вая", "но́вой", "но́вое"], richtig: 0, erklaerung: "Akkusativ weiblich: -ую." },
+        { typ: "mc", satz: "У меня́ нет ___ вре́мени.", frage: "„Ich habe keine freie Zeit.“ Welche Form passt?", optionen: ["свобо́дного", "свобо́дное", "свобо́дной", "свобо́дным"], richtig: 0, erklaerung: "Genitiv sächlich: -ого." },
+        { typ: "mc", satz: "Я живу́ с ___ бра́том.", frage: "„Ich wohne mit dem älteren Bruder.“ (ста́рший) Welche Form passt?", optionen: ["ста́ршим", "ста́ршего", "ста́ршем", "ста́рший"], richtig: 0, erklaerung: "Instrumental: -им (nach ш steht и statt ы)." },
+        { typ: "mc", satz: "Мы говори́м о ___ де́вушке.", frage: "„Wir sprechen über ein nettes Mädchen.“ (ми́лый) Welche Form passt?", optionen: ["ми́лой", "ми́лую", "ми́лая", "ми́лом"], richtig: 0, erklaerung: "Präpositiv weiblich: -ой." },
+        { typ: "input", satz: "Мы бы́ли в краси́вом кафе́.", frage: "Übersetze ins Deutsche.", antworten: ["Wir waren in einem schönen Café", "Wir waren in einem hübschen Café", "Wir waren im schönen Café"], erklaerung: "в + Präpositiv: краси́вом." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich helfe dem kleinen Bruder.“", teile: ["Я", "помога́ю", "мла́дшему", "бра́ту."], erklaerung: "Dativ: -ему/-ому, hier мла́дшему (nach ш: е)." },
+        { typ: "mc", frage: "Fehler finden: Welche Adjektivform passt nicht zum Nomen?", optionen: ["в но́вой до́ме", "в но́вом до́ме", "в но́вой маши́не", "но́вую маши́ну"], richtig: 0, erklaerung: "дом ist männlich: в но́вом до́ме." }
+      ]
+    },
+    {
+      titel: "Vergleichen: тепле́е, чем …",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Grundform", "Komparativ", "Beispiel"],
+          zeilen: [
+            ["тёплый", "тепле́е", "В Ташке́нте тепле́е, чем в Берли́не."],
+            ["холо́дный", "холодне́е", "Зимо́й холодне́е."],
+            ["интере́сный", "интере́снее", "Э́та кни́га интере́снее."],
+            ["краси́вый", "краси́вее", "Она́ краси́вее."],
+            ["бы́стрый", "быстре́е", "На метро́ быстре́е."]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Die Grundregel: Endung weg, <strong>-ее</strong> dazu. Die Form ist für alle Geschlechter gleich und dient auch als Adverb (бы́стро → быстре́е). " +
+            "„Als“ heißt <strong>чем</strong>, mit Komma davor. Um wie viel: <strong>гора́здо</strong> (viel) und <strong>немно́го / чуть</strong> (etwas): гора́здо тепле́е.</p>"
+        }
+      ],
+      merke: [
+        "Komparativ: -ее (тепле́е, интере́снее).",
+        "als = , чем: тепле́е, чем в Берли́не.",
+        "гора́здо = viel …, немно́го = etwas …"
+      ],
+      aufgaben: [
+        { typ: "mc", wort: "холо́дный", frage: "Wie lautet der Komparativ (kälter)?", optionen: ["холодне́е", "холо́днее", "холо́дный", "холодо́е"], richtig: 0, erklaerung: "холо́дный → холодне́е." },
+        { typ: "mc", satz: "Ле́том в Ташке́нте жа́рко, а в Москве́ ___ .", frage: "„… und in Moskau ist es kälter.“ Was passt?", optionen: ["холодне́е", "холо́дный", "хо́лодно"], richtig: 0, erklaerung: "Komparativ: холодне́е." },
+        { typ: "mc", satz: "Э́тот фильм интере́снее, ___ тот.", frage: "„Dieser Film ist interessanter als jener.“ Was passt?", optionen: ["чем", "как", "что"], richtig: 0, erklaerung: "als = чем." },
+        { typ: "mc", satz: "На такси́ ___ , чем на авто́бусе.", frage: "„Mit dem Taxi geht es schneller als mit dem Bus.“ Was passt?", optionen: ["быстре́е", "бы́стро", "бы́стрый"], richtig: 0, erklaerung: "бы́стро → быстре́е." },
+        { typ: "mc", satz: "Сего́дня ___ тепле́е.", frage: "„Heute ist es viel wärmer.“ Was passt?", optionen: ["гора́здо", "о́чень", "мно́го"], richtig: 0, erklaerung: "Vor dem Komparativ: гора́здо, nicht о́чень." },
+        { typ: "input", satz: "В Ташке́нте тепле́е, чем в Берли́не.", frage: "Übersetze ins Deutsche.", antworten: ["In Taschkent ist es wärmer als in Berlin", "In Tashkent ist es wärmer als in Berlin"], erklaerung: "тепле́е, чем = wärmer als." },
+        { typ: "reihenfolge", frage: "Bilde: „Sie ist schöner als ich.“", teile: ["Она́", "краси́вее,", "чем", "я."], erklaerung: "краси́вее, чем + Nominativ." },
+        { typ: "mc", frage: "Fehler finden: Welcher Vergleich ist falsch gebildet?", optionen: ["о́чень тепле́е", "гора́здо тепле́е", "немно́го тепле́е", "чуть тепле́е"], richtig: 0, erklaerung: "о́чень steht nicht vor dem Komparativ: гора́здо тепле́е." }
+      ]
+    },
+    {
+      titel: "Unregelmäßige Formen und Vergleich mit Genitiv",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Grundform", "Komparativ", "Grundform", "Komparativ"],
+          zeilen: [
+            ["хоро́ший", "лу́чше", "плохо́й", "ху́же"],
+            ["большо́й", "бо́льше", "ма́ленький", "ме́ньше"],
+            ["дорого́й", "доро́же", "дешёвый", "деше́вле"],
+            ["молодо́й", "моло́же", "ста́рый", "ста́рше"],
+            ["лёгкий", "ле́гче", "бли́зкий", "бли́же"],
+            ["далёкий", "да́льше", "ра́нний", "ра́ньше"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Die häufigsten Adjektive haben Sonderformen, die meist auf <strong>-е</strong> enden. Lerne sie als Wörter.</p>" +
+            "<p>Statt чем + Nominativ kann man auch den <strong>Genitiv</strong> nehmen: <strong>Я ста́рше бра́та.</strong> = Я ста́рше, чем брат. " +
+            "Der Unterschied mit <strong>на</strong> + Akkusativ: Я ста́рше бра́та на два го́да (zwei Jahre älter).</p>"
+        }
+      ],
+      merke: [
+        "лу́чше, ху́же, бо́льше, ме́ньше, доро́же, деше́вле, ста́рше, моло́же.",
+        "Я ста́рше бра́та. = Ich bin älter als mein Bruder. (Genitiv)",
+        "на два го́да ста́рше = zwei Jahre älter."
+      ],
+      aufgaben: [
+        { typ: "mc", wort: "хоро́ший", frage: "Wie lautet der Komparativ?", optionen: ["лу́чше", "хороше́е", "бо́льше", "ху́же"], richtig: 0, erklaerung: "хоро́ший → лу́чше." },
+        { typ: "mc", wort: "дорого́й", frage: "Wie lautet der Komparativ?", optionen: ["доро́же", "дороже́е", "до́рого", "деше́вле"], richtig: 0, erklaerung: "дорого́й → доро́же." },
+        { typ: "mc", satz: "Мой брат ___ меня́.", frage: "„Mein Bruder ist jünger als ich.“ Was passt?", optionen: ["моло́же", "молоде́е", "ста́рше", "молодо́й"], richtig: 0, erklaerung: "молодо́й → моло́же, dann Genitiv меня́." },
+        { typ: "mc", satz: "Я ста́рше ___ .", frage: "„Ich bin älter als meine Schwester.“ Welche Form passt?", optionen: ["сестры́", "сестра́", "сестре́", "сестру́"], richtig: 0, erklaerung: "Vergleich ohne чем: Genitiv." },
+        { typ: "mc", satz: "Она́ ста́рше меня́ на ___ го́да.", frage: "„Sie ist drei Jahre älter als ich.“ Was passt?", optionen: ["три", "трёх", "тре́тий"], richtig: 0, erklaerung: "на + Akkusativ: на три го́да." },
+        { typ: "input", satz: "На база́ре деше́вле.", frage: "Übersetze ins Deutsche.", antworten: ["Auf dem Basar ist es billiger", "Auf dem Basar ist es günstiger", "Am Basar ist es billiger"], erklaerung: "дешёвый → деше́вле." },
+        { typ: "input", satz: "Ему́ сего́дня лу́чше.", frage: "Übersetze ins Deutsche.", antworten: ["Ihm geht es heute besser", "Heute geht es ihm besser"], erklaerung: "Dativ + лу́чше = es geht … besser." },
+        { typ: "reihenfolge", frage: "Bilde: „Moskau ist größer als Taschkent.“", teile: ["Москва́", "бо́льше", "Ташке́нта."], erklaerung: "Vergleich mit Genitiv." },
+        { typ: "mc", frage: "Fehler finden: Welche Komparativform gibt es nicht?", optionen: ["хороше́е", "лу́чше", "ху́же", "бо́льше"], richtig: 0, erklaerung: "хоро́ший hat die Sonderform лу́чше." }
+      ]
+    },
+    {
+      titel: "Der, die, das Beste: са́мый",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["са́мый краси́вый го́род", "die schönste Stadt"],
+            ["са́мая больша́я ко́мната", "das größte Zimmer"],
+            ["са́мое интере́сное ме́сто", "der interessanteste Ort"],
+            ["Ма́ма гото́вит лу́чше всех.", "Mama kocht am besten (besser als alle)."],
+            ["лу́чший друг", "der beste Freund"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Der Superlativ ist einfach: <strong>са́мый</strong> + Adjektiv, beide mit derselben Endung. са́мый dekliniert mit: в са́мом большо́м до́ме. " +
+            "Bei Verben und Adverbien sagt man <strong>лу́чше всех</strong> (besser als alle) oder <strong>бо́льше всего́</strong> (am meisten). " +
+            "лу́чший (der beste) kennst du schon.</p>"
+        }
+      ],
+      merke: [
+        "са́мый + Adjektiv: са́мый краси́вый.",
+        "лу́чше всех = am besten (von Personen).",
+        "бо́льше всего́ = am meisten."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Ташке́нт – ___ большо́й го́род в Узбекиста́не.", frage: "„Taschkent ist die größte Stadt in Usbekistan.“ Was passt?", optionen: ["са́мый", "са́мая", "са́мое", "о́чень"], richtig: 0, erklaerung: "го́род ist männlich: са́мый." },
+        { typ: "mc", satz: "Э́то ___ вку́сное блю́до.", frage: "„Das ist das leckerste Gericht.“ Was passt?", optionen: ["са́мое", "са́мый", "са́мая"], richtig: 0, erklaerung: "блю́до ist sächlich: са́мое." },
+        { typ: "mc", satz: "Ба́бушка гото́вит лу́чше ___ .", frage: "„Oma kocht am besten.“ Was passt?", optionen: ["всех", "всё", "все"], richtig: 0, erklaerung: "лу́чше всех = besser als alle." },
+        { typ: "mc", satz: "Мне ___ всего́ нра́вится плов.", frage: "„Am meisten mag ich Plov.“ Was passt?", optionen: ["бо́льше", "лу́чше", "са́мый"], richtig: 0, erklaerung: "бо́льше всего́ = am meisten." },
+        { typ: "input", satz: "Он мой лу́чший друг.", frage: "Übersetze ins Deutsche.", antworten: ["Er ist mein bester Freund"], erklaerung: "лу́чший = der beste." },
+        { typ: "reihenfolge", frage: "Bilde: „Das ist das schönste Zimmer.“", teile: ["Э́то", "са́мая", "краси́вая", "ко́мната."], erklaerung: "ко́мната ist weiblich: са́мая краси́вая." }
+      ]
+    }
+  ],
+  details: {
+    adjpl: {
+      titel: "Adjektive in der Mehrzahl",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Fall", "Mehrzahl (alle Geschlechter)"],
+          zeilen: [
+            ["Nominativ", "но́вые дома́"],
+            ["Genitiv", "но́вых домо́в"],
+            ["Dativ", "но́вым дома́м"],
+            ["Akkusativ", "но́вые дома́ / но́вых друзе́й"],
+            ["Instrumental", "но́выми дома́ми"],
+            ["Präpositiv", "о но́вых дома́х"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>In der Mehrzahl sind alle Geschlechter gleich. Typisch sind <strong>-ых</strong> und <strong>-ым</strong>, nach к, г, х, ж, ш, ч, щ: -их, -им (ста́рших, ма́леньких).</p>"
+        }
+      ],
+      merke: ["Mehrzahl: -ые, -ых, -ым, -ыми."]
+    }
+  },
+  festigung: {
+    runde: 12,
+    aufgaben: [
+      { typ: "mc", frage: "Welcher Satz ist richtig?", optionen: ["На да́че гора́здо тепле́е, чем в го́роде.", "На да́че о́чень тепле́е, чем в го́роде.", "На да́че гора́здо тёплый, чем в го́роде."], richtig: 0, erklaerung: "гора́здо + Komparativ, чем." },
+      { typ: "input", satz: "Моя́ сестра́ моло́же меня́ на два го́да.", frage: "Übersetze ins Deutsche.", antworten: ["Meine Schwester ist zwei Jahre jünger als ich"], erklaerung: "моло́же меня́ = jünger als ich, на два го́да = um zwei Jahre." }
+    ]
+  },
+  wiederholung: [
+    { lektion: "28", typ: "mc", satz: "Я иду́ в ___ .", frage: "„Ich gehe in die Schule.“ Welche Form passt?", optionen: ["шко́лу", "шко́ле", "шко́ла", "шко́лы"], richtig: 0, erklaerung: "Wohin? в + Akkusativ." },
+    { lektion: "28", typ: "mc", satz: "Вчера́ я ___ в парк.", frage: "„Gestern war ich im Park.“ Was passt?", optionen: ["ходи́л", "шёл", "иду́"], richtig: 0, erklaerung: "Hin und zurück: ходи́л." },
+    { lektion: "D7", typ: "mc", wort: "нале́во", frage: "Was bedeutet das?", optionen: ["nach links", "nach rechts", "geradeaus", "zurück"], richtig: 0, erklaerung: "нале́во = nach links." },
+    { lektion: "25", typ: "mc", wort: "купи́ть", frage: "Welches ist der imperfektive Partner?", optionen: ["покупа́ть", "купа́ть", "скупи́ть"], richtig: 0, erklaerung: "покупа́ть / купи́ть." }
+  ]
+});
