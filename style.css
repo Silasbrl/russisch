@@ -295,6 +295,12 @@ textarea.melden-text { margin-top: 8px; font: 15px/1.4 var(--font); }
 mark.abweichung { background: var(--schlecht-bg); color: var(--schlecht); font-weight: 700; padding: 0 2px; border-radius: 3px; outline: 1px solid var(--schlecht); }
 
 /* ---------- Inhalt der Lektion, Heute ---------- */
+.inhalt { padding-top: 10px; padding-bottom: 10px; }
+.inhalt summary { min-height: 44px; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.inhalt summary { list-style: none; }
+.inhalt summary::-webkit-details-marker { display: none; }
+.inhalt summary::after { content: "›"; margin-left: auto; font-size: 22px; color: var(--leise); transition: transform .15s; }
+.inhalt[open] summary::after { transform: rotate(90deg); }
 .inhalt ol { list-style: none; margin: 8px 0 0; padding: 0; }
 .inhalt-link { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 4px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
 .inhalt-link:hover { background: var(--bg); }

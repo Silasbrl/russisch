@@ -984,11 +984,13 @@
     const abschnitte = l.abschnitte || [];
     if (abschnitte.length < 2) return null;
     const geuebt = (ladeStand().lektionen[e.id] || {}).geuebt || [];
-    return el("nav", { class: "karte inhalt", "aria-label": "Inhalt der Lektion" },
-      el("h3", {}, "Inhalt", el("span", { class: "leise klein-text" }, " · " + geuebt.length + " von " + abschnitte.length + " Abschnitten geübt")),
+    // Eingeklappt, damit die Übersicht am Handy nicht die Erklärung verdrängt
+    return el("details", { class: "karte inhalt" },
+      el("summary", {}, el("b", {}, "Inhalt"), el("span", { class: "leise klein-text" }, " · " + geuebt.length + " von " + abschnitte.length + " Abschnitten geübt")),
       el("ol", {}, abschnitte.map(function (ab, i) {
         const fertig = geuebt.indexOf(i) >= 0;
         return el("li", {}, el("button", { class: "inhalt-link" + (fertig ? " fertig" : ""), onclick: function () {
+          this.closest("details").open = false;
           const ziel = document.getElementById("abschnitt-" + i);
           if (ziel) ziel.scrollIntoView({ behavior: "smooth", block: "start" });
         } }, el("span", { class: "inhalt-haken", "aria-label": fertig ? "geübt" : "noch nicht geübt" }, fertig ? icon("haken", 16) : null), el("span", {}, ab.titel)));
