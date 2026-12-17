@@ -18,11 +18,11 @@
           typ: "tabelle",
           kopf: ["они́-Form", "Regel", "ты", "вы"],
           zeilen: [
-            ["чита́-ют", "auf Vokal → -й", "чита́й", "чита́йте"],
-            ["говор-я́т", "Konsonant, я-Form говорю́ endbetont → -и", "говори́", "говори́те"],
-            ["пи́ш-ут", "Konsonant, я-Form пишу́ endbetont → -и", "пиши́", "пиши́те"],
-            ["смо́тр-ят", "Konsonant, я-Form смотрю́ endbetont → -и", "смотри́", "смотри́те"],
-            ["гото́в-ят", "Konsonant, я-Form гото́влю stammbetont → -ь", "гото́вь", "гото́вьте"]
+            ["чита́-ют", "auf Vokal → -й", "чита́<b>й</b>", "чита́<b>йте</b>"],
+            ["говор-я́т", "Konsonant, я-Form говорю́ endbetont → -и", "говор<b>и́</b>", "говор<b>и́те</b>"],
+            ["пи́ш-ут", "Konsonant, я-Form пишу́ endbetont → -и", "пиш<b>и́</b>", "пиш<b>и́те</b>"],
+            ["смо́тр-ят", "Konsonant, я-Form смотрю́ endbetont → -и", "смотр<b>и́</b>", "смотр<b>и́те</b>"],
+            ["гото́в-ят", "Konsonant, я-Form гото́влю stammbetont → -ь", "гото́в<b>ь</b>", "гото́в<b>ьте</b>"]
           ]
         },
         {
@@ -34,10 +34,10 @@
           titel: "Unregelmäßig",
           kopf: ["Verb", "ты", "вы"],
           zeilen: [
-            ["дава́ть", "дава́й", "дава́йте"],
-            ["есть", "ешь", "е́шьте"],
-            ["пить", "пей", "пе́йте"],
-            ["дать (perf.)", "дай", "да́йте"]
+            ["дава́ть", "дава́й", "дава́й<b>те</b>"],
+            ["есть", "ешь", "е́шь<b>те</b>"],
+            ["пить", "пей", "пе́й<b>те</b>"],
+            ["дать (perf.)", "дай", "да́й<b>те</b>"]
           ]
         }
       ],
@@ -48,12 +48,12 @@
       ],
       links: [{ typ: "detail", ziel: "impformen", text: "Ausführlich erklärt: häufige Imperative als Liste" }],
       aufgaben: [
-        { typ: "mc", wort: "чита́ть", frage: "Wie lautet der Imperativ für ты?", optionen: ["чита́й", "чита́и", "чить", "чита́йте"], richtig: 0, erklaerung: "Stamm auf Vokal: + й." },
-        { typ: "mc", wort: "говори́ть", frage: "Wie lautet der Imperativ für ты?", optionen: ["говори́", "говоря́й", "говорь", "говори́й"], richtig: 0, erklaerung: "Stamm auf Konsonant, я-Form говорю́ endbetont: + и." },
-        { typ: "mc", wort: "писа́ть", frage: "Wie lautet der Imperativ für ты?", optionen: ["пиши́", "писа́й", "пиш", "писа́"], richtig: 0, erklaerung: "они́ пи́шут → пиш- + и." },
-        { typ: "mc", wort: "слу́шать", frage: "Wie lautet der Imperativ für вы?", optionen: ["слу́шайте", "слу́шите", "слу́шаете", "слу́шай"], richtig: 0, erklaerung: "слу́шай + те." },
-        { typ: "mc", wort: "пить", frage: "Wie lautet der Imperativ für ты?", optionen: ["пей", "пи", "пьй", "пи́те"], richtig: 0, erklaerung: "Unregelmäßig: пей." },
-        { typ: "mc", wort: "гото́вить", frage: "Wie lautet der Imperativ für ты?", optionen: ["гото́вь", "гото́ви", "гото́вай", "гото́вьте"], richtig: 0, erklaerung: "я-Form гото́влю ist stammbetont: -ь." },
+        { typ: "input", wort: "чита́ть", frage: "Schreibe den Imperativ für ты.", antworten: ["чита́й"], erklaerung: "они́ чита́ют: Stamm auf Vokal, + й." },
+        { typ: "input", wort: "говори́ть", frage: "Schreibe den Imperativ für ты.", antworten: ["говори́"], erklaerung: "Stamm auf Konsonant, я-Form говорю́ endbetont: + и." },
+        { typ: "input", wort: "писа́ть", frage: "Schreibe den Imperativ für ты.", antworten: ["пиши́"], erklaerung: "они́ пи́шут → пиш- + и (я-Form пишу́ endbetont)." },
+        { typ: "raster", frage: "Ergänze die Imperative.", kopf: ["Verb", "ты", "вы"], zeilen: [["слу́шать", ["слу́шай"], ["слу́шайте"]], ["де́лать", ["де́лай"], ["де́лайте"]], ["смотре́ть", "смотри́", ["смотри́те"]]], erklaerung: "Stamm auf Vokal: -й (слу́шай, де́лай). Für вы immer + -те." },
+        { typ: "input", wort: "пить", frage: "Schreibe den Imperativ für ты.", antworten: ["пей"], erklaerung: "Unregelmäßig: пить → пей." },
+        { typ: "input", wort: "гото́вить", frage: "Schreibe den Imperativ für ты.", antworten: ["гото́вь"], erklaerung: "я-Form гото́влю ist stammbetont: -ь." },
         { typ: "input", satz: "Смотри́!", frage: "Übersetze ins Deutsche.", antworten: ["Schau", "Sieh", "Guck", "Schau mal", "Sieh mal", "Guck mal"], erklaerung: "смотре́ть → смотри́." },
         { typ: "reihenfolge", frage: "Bilde: „Schreibt (ihr) bitte!“", teile: ["Пиши́те,", "пожа́луйста!"], erklaerung: "пиши́ + те." },
         { typ: "mc", frage: "Fehler finden: Welcher Imperativ ist falsch gebildet?", optionen: ["де́лаи", "де́лай", "говори́", "смотри́"], richtig: 0, erklaerung: "де́лают: Stamm auf Vokal, also де́лай." }
@@ -119,8 +119,8 @@
         "не + imperfektiv (Не бо́йся!)."
       ],
       aufgaben: [
-        { typ: "mc", satz: "___ хлеб, пожа́луйста!", frage: "„Kauf bitte Brot!“ (einmal) Was passt?", optionen: ["Купи́", "Покупа́й"], richtig: 0, erklaerung: "Einmalige Bitte: perfektiv." },
-        { typ: "mc", satz: "Не ___ ! Э́то до́рого.", frage: "„Kauf das nicht! Das ist teuer.“ Was passt?", optionen: ["покупа́й", "купи́"], richtig: 0, erklaerung: "Mit не: imperfektiv." },
+        { typ: "input", satz: "___ хлеб, пожа́луйста!", frage: "„Kauf bitte Brot!“ (einmal) Setze купи́ть oder покупа́ть als Imperativ (ты) ein.", antworten: ["Купи́"], erklaerung: "Einmalige Bitte: perfektiv, купи́." },
+        { typ: "input", satz: "Не ___ ! Э́то до́рого.", frage: "„Kauf das nicht! Das ist teuer.“ Setze купи́ть oder покупа́ть als Imperativ (ты) ein.", antworten: ["покупа́й"], erklaerung: "Mit не: imperfektiv, покупа́й." },
         { typ: "mc", satz: "Не ___ , соба́ка не зла́я.", frage: "„Hab keine Angst, der Hund ist nicht böse.“ Was passt?", optionen: ["бо́йся", "бои́сь", "боя́ться"], richtig: 0, erklaerung: "боя́ться → бо́йся (они́ боя́тся, Stamm auf Vokal)." },
         { typ: "mc", frage: "Du bist Gastgeber und willst die Gäste zum Essen einladen. Was sagst du?", optionen: ["Бери́те, ку́шайте!", "Не бери́те!", "Не ешь!"], richtig: 0, erklaerung: "Einladung: imperfektiv." },
         { typ: "input", satz: "Позвони́ мне ве́чером!", frage: "Übersetze ins Deutsche.", antworten: ["Ruf mich am Abend an", "Ruf mich abends an", "Ruf mich heute Abend an"], erklaerung: "Einmalige Bitte: perfektiv." },
@@ -167,14 +167,14 @@
           typ: "tabelle",
           kopf: ["ты", "вы", "Deutsch"],
           zeilen: [
-            ["скажи́", "скажи́те", "sag / sagen Sie"],
-            ["подожди́", "подожди́те", "warte / warten Sie"],
-            ["извини́", "извини́те", "entschuldige / entschuldigen Sie"],
-            ["помоги́", "помоги́те", "hilf / helfen Sie"],
-            ["позвони́", "позвони́те", "ruf an / rufen Sie an"],
-            ["сади́сь", "сади́тесь", "setz dich / setzen Sie sich"],
-            ["возьми́", "возьми́те", "nimm / nehmen Sie"],
-            ["иди́", "иди́те", "geh / gehen Sie"]
+            ["скажи́", "скажи́<b>те</b>", "sag / sagen Sie"],
+            ["подожди́", "подожди́<b>те</b>", "warte / warten Sie"],
+            ["извини́", "извини́<b>те</b>", "entschuldige / entschuldigen Sie"],
+            ["помоги́", "помоги́<b>те</b>", "hilf / helfen Sie"],
+            ["позвони́", "позвони́<b>те</b>", "ruf an / rufen Sie an"],
+            ["сади́сь", "сади́<b>те</b>сь", "setz dich / setzen Sie sich"],
+            ["возьми́", "возьми́<b>те</b>", "nimm / nehmen Sie"],
+            ["иди́", "иди́<b>те</b>", "geh / gehen Sie"]
           ]
         }
       ],

@@ -18,11 +18,11 @@
           zeilen: [
             ["у меня́ есть", "ich habe"],
             ["у тебя́ есть", "du hast"],
-            ["у него́ есть", "er hat"],
-            ["у неё есть", "sie hat"],
+            ["у <b>н</b>его́ есть", "er hat"],
+            ["у <b>н</b>её есть", "sie hat"],
             ["у нас есть", "wir haben"],
             ["у вас есть", "ihr habt / Sie haben"],
-            ["у них есть", "sie haben"]
+            ["у <b>н</b>их есть", "sie haben"]
           ]
         },
         {
@@ -38,10 +38,10 @@
       ],
       aufgaben: [
         { typ: "mc", satz: "___ есть брат.", frage: "„Ich habe einen Bruder.“ Was passt?", optionen: ["У меня́", "Я", "У я", "Меня́"], richtig: 0, erklaerung: "„ich habe“ = у меня́ есть." },
-        { typ: "mc", satz: "___ есть соба́ка.", frage: "„Er hat einen Hund.“ Was passt?", optionen: ["У него́", "У его́", "Он", "У он"], richtig: 0, erklaerung: "Nach у kommt н dazu: у него́." },
+        { typ: "raster", frage: "Wie heißt „bei …“ (für „… hat“)? Ergänze.", kopf: ["Person", "у + Form"], zeilen: [["я", "у меня́"], ["он", ["у него́", "него́"]], ["мы", ["у нас", "нас"]], ["они́", ["у них", "них"]]], erklaerung: "Nach у: у меня́, у нас, und mit н: у него́, у них." },
         { typ: "mc", satz: "___ есть маши́на.", frage: "„Wir haben ein Auto.“ Was passt?", optionen: ["У нас", "У мы", "Мы", "У наш"], richtig: 0, erklaerung: "мы → у нас." },
         { typ: "mc", satz: "У неё есть ___ .", frage: "„Sie hat eine Katze.“ Welche Form passt?", optionen: ["ко́шка", "ко́шку", "ко́шки", "ко́шке"], richtig: 0, erklaerung: "Was man hat, steht in der Grundform: ко́шка." },
-        { typ: "mc", satz: "___ есть де́ти.", frage: "„Sie (Mehrzahl) haben Kinder.“ Was passt?", optionen: ["У них", "У их", "Они́", "У они́"], richtig: 0, erklaerung: "они́ → у них, mit н." },
+        { typ: "input", satz: "___ есть де́ти.", frage: "„Sie (Mehrzahl) haben Kinder.“ Ergänze die zwei Wörter.", antworten: ["У них"], erklaerung: "они́ → у них, mit н." },
         { typ: "reihenfolge", frage: "Bilde: „Ich habe eine Schwester.“", teile: ["У", "меня́", "есть", "сестра́."], erklaerung: "Wörtlich „Bei mir ist eine Schwester.“" },
         { typ: "input", satz: "У меня́ есть соба́ка.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe einen Hund"], erklaerung: "у меня́ есть = ich habe." },
         { typ: "input", satz: "У нас есть пода́рок.", frage: "Übersetze ins Deutsche.", antworten: ["Wir haben ein Geschenk", "Wir haben ein Geschenk dabei"], erklaerung: "у нас есть = wir haben. пода́рок = Geschenk." },
@@ -77,7 +77,7 @@
         { typ: "input", satz: "У тебя́ есть подру́га?", frage: "Übersetze ins Deutsche.", antworten: ["Hast du eine Freundin"], erklaerung: "подру́га = Freundin." },
         { typ: "reihenfolge", frage: "Bilde: „Hast du einen Hund?“", teile: ["У", "тебя́", "есть", "соба́ка?"], erklaerung: "Gleiche Wortstellung wie die Aussage, nur mit Fragezeichen." },
         { typ: "mc", satz: "У меня́ но́вая маши́на.", frage: "Warum fehlt hier есть?", optionen: ["Es geht darum, wie das Auto ist.", "Es ist ein Fehler.", "Weil маши́на weiblich ist."], richtig: 0, erklaerung: "Wichtig ist „neu“, nicht ob man ein Auto hat. Dann fällt есть weg." },
-        { typ: "mc", satz: "У вас есть де́ти? – Да, у меня́ есть сын и ___ .", frage: "„… einen Sohn und eine Tochter.“ Was passt?", optionen: ["дочь", "до́чери", "до́чку"], richtig: 0, erklaerung: "дочь = Tochter, Grundform." }
+        { typ: "input", satz: "У вас есть де́ти? – Да, у меня́ есть сын и ___ .", frage: "„… einen Sohn und eine Tochter.“ Ergänze.", antworten: ["дочь"], erklaerung: "дочь = Tochter, nach есть in der Grundform." },
       ]
     },
     {
@@ -92,12 +92,12 @@
           typ: "tabelle",
           kopf: ["Grundform", "nach нет", "Regel"],
           zeilen: [
-            ["брат", "У меня́ нет бра́та.", "Konsonant + а"],
-            ["вре́мя", "У меня́ нет вре́мени.", "Sonderform"],
-            ["сестра́", "У меня́ нет сестры́.", "а → ы"],
-            ["соба́ка", "У меня́ нет соба́ки.", "а → и (nach к)"],
-            ["маши́на", "У нас нет маши́ны.", "а → ы"],
-            ["де́ньги", "У меня́ нет де́нег.", "Sonderform"]
+            ["брат", "У меня́ нет бра́т<b>а</b>.", "Konsonant + а"],
+            ["вре́мя", "У меня́ нет вре́м<b>ени</b>.", "Sonderform"],
+            ["сестра́", "У меня́ нет сестр<b>ы́</b>.", "а → ы"],
+            ["соба́ка", "У меня́ нет соба́к<b>и</b>.", "а → и (nach к)"],
+            ["маши́на", "У нас нет маши́н<b>ы</b>.", "а → ы"],
+            ["де́ньги", "У меня́ нет де́н<b>ег</b>.", "Sonderform"]
           ]
         },
         {
@@ -112,9 +112,9 @@
       ],
       links: [{ typ: "lektion", ziel: "15", text: "Vorschau: Lektion 15 · Genitiv I" }],
       aufgaben: [
-        { typ: "mc", satz: "У меня́ нет ___ .", frage: "„Ich habe keinen Bruder.“ Welche Form passt?", optionen: ["бра́та", "брат", "бра́ту", "бра́те"], richtig: 0, erklaerung: "нет + Genitiv: бра́та." },
-        { typ: "mc", satz: "У меня́ нет ___ .", frage: "„Ich habe keine Schwester.“ Welche Form passt?", optionen: ["сестры́", "сестра́", "сестру́", "сестре́"], richtig: 0, erklaerung: "а → ы: сестры́." },
-        { typ: "mc", satz: "У нас нет ___ .", frage: "„Wir haben keinen Hund.“ Welche Form passt?", optionen: ["соба́ки", "соба́кы", "соба́ка", "соба́ку"], richtig: 0, erklaerung: "Nach к steht и: соба́ки." },
+        { typ: "input", satz: "У меня́ нет ___ .", frage: "„Ich habe keinen Bruder.“ Schreibe die Form von брат.", antworten: ["бра́та"], erklaerung: "нет + Genitiv: männlich + а → бра́та." },
+        { typ: "input", satz: "У меня́ нет ___ .", frage: "„Ich habe keine Schwester.“ Schreibe die Form von сестра́.", antworten: ["сестры́"], erklaerung: "нет + Genitiv: а → ы, сестры́." },
+        { typ: "luecken", frage: "„Wir haben kein Auto und keinen Hund.“ Ergänze die Formen.", text: "У нас нет {1} (маши́на) и {2} (соба́ка).", luecken: [["маши́ны"], ["соба́ки"]], erklaerung: "нет + Genitiv: а → ы, nach к а → и." },
         { typ: "mc", satz: "У меня́ ___ маши́ны.", frage: "„Ich habe kein Auto.“ Was fehlt?", optionen: ["нет", "не", "не есть", "есть"], richtig: 0, erklaerung: "„kein haben“ = нет, ohne есть." },
         { typ: "input", satz: "У меня́ нет вре́мени.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe keine Zeit"], erklaerung: "Feste Wendung: нет вре́мени = keine Zeit." },
         { typ: "input", satz: "У меня́ нет де́нег.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe kein Geld"], erklaerung: "де́ньги → нет де́нег." },
@@ -152,7 +152,7 @@
         { typ: "mc", wort: "внук", frage: "Was bedeutet das?", optionen: ["Enkel", "Neffe", "Onkel", "Sohn"], richtig: 0, erklaerung: "внук = Enkel, вну́чка = Enkelin." },
         { typ: "mc", satz: "___ дя́дя", frage: "„mein Onkel“: Was passt?", optionen: ["мой", "моя́", "моё"], richtig: 0, erklaerung: "дя́дя ist männlich, obwohl es auf -я endet." },
         { typ: "mc", satz: "Моя́ сестра́ ___ .", frage: "„Meine Schwester ist verheiratet.“ Was passt?", optionen: ["за́мужем", "жена́т", "жена́"], richtig: 0, erklaerung: "Für Frauen: за́мужем." },
-        { typ: "mc", satz: "Мой брат ___ .", frage: "„Mein Bruder ist verheiratet.“ Was passt?", optionen: ["жена́т", "за́мужем", "муж"], richtig: 0, erklaerung: "Für Männer: жена́т." },
+        { typ: "input", satz: "Мой брат ___ .", frage: "„Mein Bruder ist verheiratet.“ Ergänze.", antworten: ["жена́т"], erklaerung: "Für Männer: жена́т, für Frauen: за́мужем." },
         { typ: "input", satz: "У меня́ есть тётя и дя́дя.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe eine Tante und einen Onkel"], erklaerung: "тётя = Tante, дя́дя = Onkel." },
         { typ: "input", satz: "У ба́бушки есть внук.", frage: "Übersetze ins Deutsche.", antworten: ["Oma hat einen Enkel", "Die Oma hat einen Enkel", "Großmutter hat einen Enkel", "Die Großmutter hat einen Enkel"], erklaerung: "у + Genitiv eines Nomens: у ба́бушки = Oma hat. Genauer in Lektion 15." }
       ]

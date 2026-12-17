@@ -14,12 +14,12 @@
           typ: "tabelle",
           kopf: ["Person", "Form", "Beispiel"],
           zeilen: [
-            ["я", "бу́ду", "Я бу́ду рабо́тать."],
-            ["ты", "бу́дешь", "Ты бу́дешь чай?"],
-            ["он, она́", "бу́дет", "Она́ бу́дет гото́вить."],
-            ["мы", "бу́дем", "Мы бу́дем отдыха́ть."],
-            ["вы", "бу́дете", "Что вы бу́дете де́лать?"],
-            ["они́", "бу́дут", "Они́ бу́дут жить в Москве́."]
+            ["я", "бу́д<b>у</b>", "Я бу́ду рабо́тать."],
+            ["ты", "бу́д<b>ешь</b>", "Ты бу́дешь чай?"],
+            ["он, она́", "бу́д<b>ет</b>", "Она́ бу́дет гото́вить."],
+            ["мы", "бу́д<b>ем</b>", "Мы бу́дем отдыха́ть."],
+            ["вы", "бу́д<b>ете</b>", "Что вы бу́дете де́лать?"],
+            ["они́", "бу́д<b>ут</b>", "Они́ бу́дут жить в Москве́."]
           ]
         },
         {
@@ -33,10 +33,10 @@
         "Ты бу́дешь чай? = Möchtest du Tee?"
       ],
       aufgaben: [
-        { typ: "mc", satz: "За́втра я ___ рабо́тать.", frage: "„Morgen werde ich arbeiten.“ Was passt?", optionen: ["бу́ду", "бу́дет", "бу́дешь", "бы́ло"], richtig: 0, erklaerung: "я бу́ду." },
-        { typ: "mc", satz: "Что вы ___ де́лать?", frage: "„Was werdet ihr machen?“ Was passt?", optionen: ["бу́дете", "бу́дем", "бу́дут", "бу́дешь"], richtig: 0, erklaerung: "вы бу́дете." },
-        { typ: "mc", satz: "Они́ ___ жить в Москве́.", frage: "„Sie werden in Moskau wohnen.“ Was passt?", optionen: ["бу́дут", "бу́дет", "бу́дете", "бу́дем"], richtig: 0, erklaerung: "они́ бу́дут." },
-        { typ: "mc", satz: "Ма́ма бу́дет ___ .", frage: "„Mama wird kochen.“ Welche Form passt?", optionen: ["гото́вить", "гото́вит", "гото́вила", "гото́влю"], richtig: 0, erklaerung: "Nach бу́ду: Infinitiv." },
+        { typ: "input", satz: "За́втра я ___ рабо́тать.", frage: "„Morgen werde ich arbeiten.“ Setze die Form von бу́ду ein.", antworten: ["бу́ду"], erklaerung: "я бу́ду + Infinitiv." },
+        { typ: "input", satz: "Что вы ___ де́лать?", frage: "„Was werdet ihr machen?“ Setze die Form von бу́ду ein.", antworten: ["бу́дете"], erklaerung: "вы бу́дете, Endung -ете wie bei е-Verben." },
+        { typ: "raster", frage: "Ergänze die Formen von бу́ду.", kopf: ["Person", "Form"], zeilen: [["я", "бу́ду"], ["ты", ["бу́дешь"]], ["она́", ["бу́дет"]], ["мы", ["бу́дем"]], ["они́", ["бу́дут"]]], erklaerung: "бу́ду geht wie ein е-Verb: -у, -ешь, -ет, -ем, -ете, -ут." },
+        { typ: "input", satz: "Ма́ма бу́дет ___ .", frage: "„Mama wird kochen.“ Schreibe das Verb in der richtigen Form.", antworten: ["гото́вить"], erklaerung: "Nach бу́ду steht der Infinitiv: гото́вить." },
         { typ: "mc", satz: "Ты бу́дешь чай?", frage: "Was fragt die Gastgeberin?", optionen: ["Möchtest du Tee?", "Hast du Tee getrunken?", "Kochst du Tee?"], richtig: 0, erklaerung: "Feste Wendung am Tisch." },
         { typ: "input", satz: "Мы бу́дем отдыха́ть.", frage: "Übersetze ins Deutsche.", antworten: ["Wir werden uns erholen", "Wir werden uns ausruhen", "Wir werden Urlaub machen"], erklaerung: "бу́дем + Infinitiv." },
         { typ: "reihenfolge", frage: "Bilde: „Ich werde auf dich warten.“", teile: ["Я", "бу́ду", "тебя́", "ждать."], erklaerung: "ждать + Akkusativ: тебя́. Auch „Я бу́ду ждать тебя́.“ ist möglich." },
@@ -50,10 +50,10 @@
           typ: "tabelle",
           kopf: ["Gegenwart", "Vergangenheit", "Zukunft"],
           zeilen: [
-            ["Я до́ма.", "Я был до́ма.", "Я бу́ду до́ма."],
-            ["Сего́дня хо́лодно.", "Вчера́ бы́ло хо́лодно.", "За́втра бу́дет хо́лодно."],
-            ["У меня́ есть вре́мя.", "У меня́ бы́ло вре́мя.", "У меня́ бу́дет вре́мя."],
-            ["Мне на́до рабо́тать.", "Мне на́до бы́ло рабо́тать.", "Мне на́до бу́дет рабо́тать."]
+            ["Я до́ма.", "Я <b>был</b> до́ма.", "Я <b>бу́ду</b> до́ма."],
+            ["Сего́дня хо́лодно.", "Вчера́ <b>бы́ло</b> хо́лодно.", "За́втра <b>бу́дет</b> хо́лодно."],
+            ["У меня́ <b>есть</b> вре́мя.", "У меня́ <b>бы́ло</b> вре́мя.", "У меня́ <b>бу́дет</b> вре́мя."],
+            ["Мне на́до рабо́тать.", "Мне на́до <b>бы́ло</b> рабо́тать.", "Мне на́до <b>бу́дет</b> рабо́тать."]
           ]
         },
         {
@@ -67,9 +67,9 @@
         "У меня́ бу́дет вре́мя. = Ich werde Zeit haben."
       ],
       aufgaben: [
-        { typ: "mc", satz: "За́втра ___ дождь.", frage: "„Morgen wird es regnen.“ (Morgen wird Regen sein) Was passt?", optionen: ["бу́дет", "бу́ду", "бы́ло", "бу́дут"], richtig: 0, erklaerung: "Eine Sache: бу́дет." },
+        { typ: "input", satz: "За́втра ___ дождь.", frage: "„Morgen wird es regnen.“ (Morgen wird Regen sein) Setze die Form von бу́ду ein.", antworten: ["бу́дет"], erklaerung: "Eine Sache (дождь): бу́дет." },
         { typ: "mc", satz: "Ве́чером я ___ до́ма.", frage: "„Am Abend werde ich zu Hause sein.“ Was passt?", optionen: ["бу́ду", "был", "есть", "бу́дет"], richtig: 0, erklaerung: "я бу́ду." },
-        { typ: "mc", satz: "У нас ___ го́сти.", frage: "„Wir werden Gäste haben.“ Was passt?", optionen: ["бу́дут", "бу́дет", "бу́дем", "бы́ли"], richtig: 0, erklaerung: "Mehrere Gäste: бу́дут." },
+        { typ: "input", satz: "У нас ___ го́сти.", frage: "„Wir werden Gäste haben.“ Setze die Form von бу́ду ein.", antworten: ["бу́дут"], erklaerung: "Mehrere Gäste (го́сти): бу́дут." },
         { typ: "mc", satz: "За́втра ___ тепло́.", frage: "„Morgen wird es warm.“ Was passt?", optionen: ["бу́дет", "бы́ло", "бу́ду", "есть"], richtig: 0, erklaerung: "„es wird“: бу́дет." },
         { typ: "input", satz: "У меня́ бу́дет вре́мя.", frage: "Übersetze ins Deutsche.", antworten: ["Ich werde Zeit haben"], erklaerung: "у меня́ бу́дет = ich werde haben." },
         { typ: "input", satz: "Ско́ро бу́дет ле́то.", frage: "Übersetze ins Deutsche.", antworten: ["Bald ist Sommer", "Bald wird es Sommer", "Bald wird Sommer sein", "Bald ist es Sommer", "Bald kommt der Sommer"], erklaerung: "ско́ро = bald." },
@@ -106,8 +106,8 @@
       ],
       aufgaben: [
         { typ: "mc", wort: "послеза́втра", frage: "Was bedeutet das?", optionen: ["übermorgen", "vorgestern", "morgen früh", "später"], richtig: 0, erklaerung: "по́сле (nach) + за́втра (morgen)." },
-        { typ: "mc", satz: "Я позвоню́ че́рез ___ .", frage: "„Ich rufe in einer Woche an.“ Welche Form passt?", optionen: ["неде́лю", "неде́ля", "неде́ли", "неде́ле"], richtig: 0, erklaerung: "че́рез + Akkusativ: неде́лю." },
-        { typ: "mc", satz: "Он бу́дет до́ма ___ час.", frage: "„Er ist in einer Stunde zu Hause.“ Was passt?", optionen: ["че́рез", "в", "на"], richtig: 0, erklaerung: "in (Zeitspanne) = че́рез." },
+        { typ: "input", satz: "Я позвоню́ че́рез ___ .", frage: "„Ich rufe in einer Woche an.“ Schreibe неде́ля in der richtigen Form.", antworten: ["неде́лю"], erklaerung: "че́рез + Akkusativ: неде́ля → неде́лю." },
+        { typ: "input", satz: "Он бу́дет до́ма ___ час.", frage: "„Er ist in einer Stunde zu Hause.“ Welches Wort fehlt?", antworten: ["че́рез"], erklaerung: "in (Zeitspanne) = че́рез + Akkusativ." },
         { typ: "input", satz: "Мы бу́дем там че́рез час.", frage: "Übersetze ins Deutsche.", antworten: ["Wir werden in einer Stunde dort sein", "Wir sind in einer Stunde dort", "Wir sind in einer Stunde da", "Wir werden in einer Stunde da sein"], erklaerung: "че́рез час = in einer Stunde." },
         { typ: "input", satz: "На сле́дующей неде́ле я бу́ду в Ташке́нте.", frage: "Übersetze ins Deutsche.", antworten: ["Nächste Woche werde ich in Taschkent sein", "Nächste Woche bin ich in Taschkent", "In der nächsten Woche werde ich in Taschkent sein", "Nächste Woche werde ich in Tashkent sein", "Nächste Woche bin ich in Tashkent"], erklaerung: "на сле́дующей неде́ле = nächste Woche." },
         { typ: "reihenfolge", frage: "Bilde: „Übermorgen werden wir arbeiten.“", teile: ["Послеза́втра", "мы", "бу́дем", "рабо́тать."], erklaerung: "Zeitwort vorn, dann бу́дем + Infinitiv." }
@@ -125,10 +125,10 @@
           typ: "tabelle",
           kopf: ["Russisch", "Deutsch"],
           zeilen: [
-            ["Я позвоню́.", "Ich rufe an (gleich, einmal)."],
-            ["Я заплачу́.", "Ich bezahle (gleich)."],
-            ["Я подожду́.", "Ich warte (kurz)."],
-            ["Я куплю́ хлеб.", "Ich kaufe Brot (gleich, einmal)."]
+            ["Я позвон<b>ю́</b>.", "Ich rufe an (gleich, einmal)."],
+            ["Я заплач<b>у́</b>.", "Ich bezahle (gleich)."],
+            ["Я подожд<b>у́</b>.", "Ich warte (kurz)."],
+            ["Я купл<b>ю́</b> хлеб.", "Ich kaufe Brot (gleich, einmal)."]
           ]
         }
       ],

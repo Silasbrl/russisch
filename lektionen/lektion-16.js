@@ -19,13 +19,13 @@
           typ: "tabelle",
           kopf: ["Russisch", "Deutsch"],
           zeilen: [
-            ["мно́го молока́", "viel Milch"],
-            ["ма́ло са́хара", "wenig Zucker"],
-            ["килогра́мм мя́са", "ein Kilo Fleisch"],
-            ["буты́лка молока́", "eine Flasche Milch"],
-            ["кусо́к сы́ра", "ein Stück Käse"],
-            ["ло́жка мёда", "ein Löffel Honig"],
-            ["килогра́мм карто́шки", "ein Kilo Kartoffeln"]
+            ["мно́го молок<b>а́</b>", "viel Milch"],
+            ["ма́ло са́хар<b>а</b>", "wenig Zucker"],
+            ["килогра́мм мя́с<b>а</b>", "ein Kilo Fleisch"],
+            ["буты́лка молок<b>а́</b>", "eine Flasche Milch"],
+            ["кусо́к сы́р<b>а</b>", "ein Stück Käse"],
+            ["ло́жка мёд<b>а</b>", "ein Löffel Honig"],
+            ["килогра́мм карто́шк<b>и</b>", "ein Kilo Kartoffeln"]
           ]
         },
         {
@@ -38,8 +38,8 @@
         "мно́го = viel, ма́ло = wenig."
       ],
       aufgaben: [
-        { typ: "mc", satz: "буты́лка ___", frage: "„eine Flasche Milch“: Welche Form passt?", optionen: ["молока́", "молоко́", "молоку́", "молоке́"], richtig: 0, erklaerung: "Sächlich -о → -а: молока́." },
-        { typ: "mc", satz: "кусо́к ___", frage: "„ein Stück Käse“: Welche Form passt?", optionen: ["сы́ра", "сыр", "сы́ру", "сы́ре"], richtig: 0, erklaerung: "Männlich + а: сы́ра." },
+        { typ: "input", satz: "буты́лка ___", frage: "„eine Flasche Milch“: Schreibe die Form von молоко́.", antworten: ["молока́"], erklaerung: "Mengenwort + Genitiv, sächlich -о → -а: молока́." },
+        { typ: "input", satz: "кусо́к ___", frage: "„ein Stück Käse“: Schreibe die Form von сыр.", antworten: ["сы́ра"], erklaerung: "Mengenwort + Genitiv, männlich + а: сы́ра." },
         { typ: "mc", satz: "килогра́мм ___", frage: "„ein Kilo Fleisch“: Welche Form passt?", optionen: ["мя́са", "мя́со", "мя́су", "мя́се"], richtig: 0, erklaerung: "мя́со → мя́са." },
         { typ: "mc", satz: "ма́ло ___", frage: "„wenig Zeit“: Welche Form passt?", optionen: ["вре́мени", "вре́мя", "вре́мю", "вре́ма"], richtig: 0, erklaerung: "вре́мя → вре́мени (Sonderform, kennst du aus Lektion 14)." },
         { typ: "input", satz: "мно́го молока́", frage: "Übersetze ins Deutsche.", antworten: ["viel Milch"], erklaerung: "мно́го + Genitiv." },
@@ -58,12 +58,12 @@
           typ: "tabelle",
           kopf: ["Grundform", "Genitiv Mehrzahl", "Regel"],
           zeilen: [
-            ["стол, фрукт", "столо́в, фру́ктов", "männlich: + ов"],
-            ["нож, о́вощ", "ноже́й, овоще́й", "nach ж ш ч щ: + ей"],
-            ["дверь, вещь", "двере́й, веще́й", "auf -ь: + ей"],
+            ["стол, фрукт", "стол<b>о́в</b>, фру́кт<b>ов</b>", "männlich: + ов"],
+            ["нож, о́вощ", "нож<b>е́й</b>, овощ<b>е́й</b>", "nach ж ш ч щ: + ей"],
+            ["дверь, вещь", "двер<b>е́й</b>, вещ<b>е́й</b>", "auf -ь: + ей"],
             ["кни́га, ма́ма", "книг, мам", "-а fällt weg"],
             ["я́блоко", "я́блок", "-о fällt weg"],
-            ["буты́лка, ча́шка", "буты́лок, ча́шек", "-а fällt weg, о/е wird eingeschoben"]
+            ["буты́лка, ча́шка", "буты́л<b>о</b>к, ча́ш<b>е</b>к", "-а fällt weg, о/е wird eingeschoben"]
           ]
         },
         {
@@ -87,11 +87,11 @@
       ],
       links: [{ typ: "detail", ziel: "genpl", text: "Ausführlich erklärt: der Genitiv Mehrzahl genauer" }],
       aufgaben: [
-        { typ: "mc", satz: "мно́го ___", frage: "„viele Tische“: Welche Form passt?", optionen: ["столо́в", "столы́", "стола́", "столе́й"], richtig: 0, erklaerung: "Männlich: + ов." },
+        { typ: "input", satz: "мно́го ___", frage: "„viele Tische“: Schreibe die Form von стол.", antworten: ["столо́в"], erklaerung: "Genitiv Mehrzahl, männlich: + ов." },
         { typ: "mc", satz: "мно́го ___", frage: "„viele Bücher“: Welche Form passt?", optionen: ["книг", "кни́ги", "кни́гов", "кни́га"], richtig: 0, erklaerung: "-а fällt weg: книг." },
-        { typ: "mc", satz: "не́сколько ___", frage: "„einige Äpfel“: Welche Form passt?", optionen: ["я́блок", "я́блоки", "я́блоков", "я́блока"], richtig: 0, erklaerung: "-о fällt weg: я́блок." },
+        { typ: "input", satz: "не́сколько ___", frage: "„einige Äpfel“: Schreibe die Form von я́блоко.", antworten: ["я́блок"], erklaerung: "Genitiv Mehrzahl, sächlich: -о fällt weg, я́блок." },
         { typ: "mc", satz: "мно́го ___", frage: "„viele Leute“: Welche Form passt?", optionen: ["люде́й", "челове́ков", "лю́ди", "челове́ка"], richtig: 0, erklaerung: "Ausnahme: мно́го люде́й." },
-        { typ: "mc", satz: "У нас мно́го ___ .", frage: "„Wir haben viele Kinder.“ Welche Form passt?", optionen: ["дете́й", "де́ти", "ребёнков", "дете́в"], richtig: 0, erklaerung: "Ausnahme: дете́й." },
+        { typ: "input", satz: "У нас мно́го ___ .", frage: "„Wir haben viele Kinder.“ Schreibe die Form.", antworten: ["дете́й"], erklaerung: "Ausnahme: ребёнок → мно́го дете́й." },
         { typ: "mc", satz: "мно́го ___", frage: "„viel Gemüse“: Welche Form passt?", optionen: ["овоще́й", "о́вощов", "о́вощи", "о́воща"], richtig: 0, erklaerung: "Nach щ: + ей." },
         { typ: "input", satz: "У меня́ мно́го друзе́й.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe viele Freunde"], erklaerung: "друг → друзе́й (Ausnahme)." },
         { typ: "reihenfolge", frage: "Bilde: „viele Flaschen“", teile: ["мно́го", "буты́лок"], erklaerung: "буты́лка → буты́лок: а fällt weg, о wird eingeschoben." },
@@ -110,8 +110,8 @@
           kopf: ["Zahl", "Form", "Beispiel"],
           zeilen: [
             ["1", "Grundform", "оди́н брат, одна́ сестра́, одно́ я́блоко"],
-            ["2, 3, 4", "Genitiv Einzahl", "два бра́та, две сестры́, три я́блока"],
-            ["5 bis 20", "Genitiv Mehrzahl", "пять бра́тьев, пять сестёр, пять я́блок"]
+            ["2, 3, 4", "Genitiv Einzahl", "два бра́т<b>а</b>, две сестр<b>ы́</b>, три я́блок<b>а</b>"],
+            ["5 bis 20", "Genitiv Mehrzahl", "пять бра́ть<b>ев</b>, пять сестёр, пять я́блок"]
           ]
         },
         {
@@ -128,11 +128,11 @@
         "Ско́лько тебе́ лет? – Мне два́дцать лет."
       ],
       aufgaben: [
-        { typ: "mc", satz: "У меня́ два ___ .", frage: "„Ich habe zwei Brüder.“ Welche Form passt?", optionen: ["бра́та", "бра́тьев", "брат", "бра́тья"], richtig: 0, erklaerung: "2–4: Genitiv Einzahl: два бра́та." },
+        { typ: "raster", frage: "Ergänze die Formen nach der Zahl.", kopf: ["Zahl", "брат", "сестра́"], zeilen: [["1", "оди́н брат", "одна́ сестра́"], ["2", ["бра́та", "два бра́та"], ["сестры́", "две сестры́"]], ["5", ["бра́тьев", "пять бра́тьев"], ["сестёр", "пять сестёр"]]], erklaerung: "1: Grundform, 2–4: Genitiv Einzahl, 5–20: Genitiv Mehrzahl." },
         { typ: "mc", satz: "У меня́ пять ___ .", frage: "„Ich habe fünf Brüder.“ Welche Form passt?", optionen: ["бра́тьев", "бра́та", "брат", "бра́тья"], richtig: 0, erklaerung: "5–20: Genitiv Mehrzahl: пять бра́тьев." },
         { typ: "mc", satz: "___ сестры́", frage: "„zwei Schwestern“: Was passt?", optionen: ["две", "два", "одна́"], richtig: 0, erklaerung: "Weiblich: две." },
-        { typ: "mc", satz: "три ___", frage: "„drei Äpfel“: Welche Form passt?", optionen: ["я́блока", "я́блок", "я́блоко", "я́блоки"], richtig: 0, erklaerung: "2–4: Genitiv Einzahl: я́блока." },
-        { typ: "mc", satz: "де́сять ___", frage: "„zehn Äpfel“: Welche Form passt?", optionen: ["я́блок", "я́блока", "я́блоко", "я́блоки"], richtig: 0, erklaerung: "5–20: Genitiv Mehrzahl: я́блок." },
+        { typ: "input", satz: "три ___", frage: "„drei Äpfel“: Schreibe die Form von я́блоко.", antworten: ["я́блока"], erklaerung: "2–4: Genitiv Einzahl: я́блока." },
+        { typ: "input", satz: "де́сять ___", frage: "„zehn Äpfel“: Schreibe die Form von я́блоко.", antworten: ["я́блок"], erklaerung: "5–20: Genitiv Mehrzahl: я́блок." },
         { typ: "mc", satz: "Мне два́дцать ___ .", frage: "„Ich bin zwanzig.“ Was passt?", optionen: ["лет", "год", "го́да"], richtig: 0, erklaerung: "5–20: лет (Genitiv Mehrzahl von год)." },
         { typ: "input", satz: "Ско́лько тебе́ лет?", frage: "Übersetze ins Deutsche.", antworten: ["Wie alt bist du"], erklaerung: "Feste Wendung: Wie alt bist du?" },
         { typ: "input", satz: "У меня́ две сестры́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe zwei Schwestern"], erklaerung: "две + Genitiv Einzahl." },
@@ -186,10 +186,10 @@
           typ: "tabelle",
           kopf: ["Grundform", "Genitiv Mehrzahl"],
           zeilen: [
-            ["буты́лка", "буты́лок"],
-            ["ло́жка", "ло́жек"],
-            ["ча́шка", "ча́шек"],
-            ["таре́лка", "таре́лок"],
+            ["буты́лка", "буты́л<b>о</b>к"],
+            ["ло́жка", "ло́ж<b>е</b>к"],
+            ["ча́шка", "ча́ш<b>е</b>к"],
+            ["таре́лка", "таре́л<b>о</b>к"],
             ["яйцо́", "яи́ц (Sonderfall: и wird eingeschoben)"]
           ]
         }

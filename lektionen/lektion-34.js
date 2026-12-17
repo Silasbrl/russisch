@@ -15,12 +15,12 @@
           typ: "tabelle",
           kopf: ["Vorsilbe", "Bedeutung", "Beispiel", "Deutsch"],
           zeilen: [
-            ["при-", "an-, her-", "приходи́ть", "ankommen"],
-            ["у-", "weg-", "уходи́ть", "weggehen"],
-            ["в-", "hinein-", "входи́ть", "hineingehen"],
-            ["вы-", "hinaus-", "выходи́ть", "hinausgehen"],
-            ["пере-", "hinüber-, um-", "переходи́ть", "überqueren"],
-            ["про-", "vorbei-, durch-", "проходи́ть", "vorbeigehen, durchgehen"]
+            ["при-", "an-, her-", "<b>при</b>ходи́ть", "ankommen"],
+            ["у-", "weg-", "<b>у</b>ходи́ть", "weggehen"],
+            ["в-", "hinein-", "<b>в</b>ходи́ть", "hineingehen"],
+            ["вы-", "hinaus-", "<b>вы</b>ходи́ть", "hinausgehen"],
+            ["пере-", "hinüber-, um-", "<b>пере</b>ходи́ть", "überqueren"],
+            ["про-", "vorbei-, durch-", "<b>про</b>ходи́ть", "vorbeigehen, durchgehen"]
           ]
         },
         {
@@ -37,10 +37,10 @@
       ],
       links: [{ typ: "lektion", ziel: "28", text: "Siehe auch: Lektion 28 · Bewegungsverben" }],
       aufgaben: [
-        { typ: "mc", wort: "уходи́ть", frage: "Was bedeutet das wahrscheinlich?", optionen: ["weggehen", "ankommen", "hineingehen", "überqueren"], richtig: 0, erklaerung: "у- = weg." },
+        { typ: "raster", frage: "Bilde das Verb: ходи́ть mit Vorsilbe.", kopf: ["Deutsch", "Russisch"], zeilen: [["ankommen", ["приходи́ть"]], ["weggehen", ["уходи́ть"]], ["hineingehen", ["входи́ть"]], ["hinausgehen", ["выходи́ть"]]], erklaerung: "при- = an, у- = weg, в- = hinein, вы- = hinaus." },
         { typ: "mc", wort: "выходи́ть", frage: "Was bedeutet das wahrscheinlich?", optionen: ["hinausgehen", "hineingehen", "vorbeigehen", "zurückkommen"], richtig: 0, erklaerung: "вы- = hinaus." },
-        { typ: "mc", satz: "Когда́ ты ___ домо́й?", frage: "„Wann kommst du (für gewöhnlich) nach Hause?“ Was passt?", optionen: ["прихо́дишь", "ухо́дишь", "выхо́дишь"], richtig: 0, erklaerung: "при- = an-, her-kommen." },
-        { typ: "mc", satz: "Осторо́жно, когда́ ___ у́лицу!", frage: "„Vorsicht, wenn du die Straße überquerst!“ Was passt?", optionen: ["перехо́дишь", "прихо́дишь", "выхо́дишь"], richtig: 0, erklaerung: "пере- = hinüber." },
+        { typ: "input", satz: "Когда́ ты ___ домо́й?", frage: "„Wann kommst du (für gewöhnlich) nach Hause?“ Setze приходи́ть ein.", antworten: ["прихо́дишь"], erklaerung: "при- = an-, her-kommen; ты прихо́дишь wie ты хо́дишь." },
+        { typ: "input", satz: "Осторо́жно, когда́ ___ у́лицу!", frage: "„Vorsicht, wenn du die Straße überquerst!“ Setze ходи́ть mit der passenden Vorsilbe ein (ты-Form).", antworten: ["перехо́дишь"], erklaerung: "пере- = hinüber: ты перехо́дишь." },
         { typ: "mc", wort: "приезжа́ть", frage: "Was bedeutet das?", optionen: ["ankommen (mit Fahrzeug)", "wegfahren", "umziehen", "vorbeifahren"], richtig: 0, erklaerung: "при- + е́здить." },
         { typ: "mc", wort: "уйти́", frage: "Welcher Aspekt ist das?", optionen: ["perfektiv (Partner von уходи́ть)", "imperfektiv"], richtig: 0, erklaerung: "у- + идти́ → уйти́, perfektiv." },
         { typ: "input", satz: "Он уже́ ушёл.", frage: "Übersetze ins Deutsche.", antworten: ["Er ist schon weg", "Er ist schon gegangen", "Er ist schon weggegangen"], erklaerung: "уйти́ → ушёл = ist weggegangen." },
@@ -55,11 +55,11 @@
           typ: "tabelle",
           kopf: ["Endung", "Bedeutung", "Beispiele"],
           zeilen: [
-            ["-тель", "Person, die etwas tut (-er)", "учи́тель, води́тель, покупа́тель"],
-            ["-ница, -ка", "weibliche Form", "учи́тельница, студе́нтка"],
-            ["-ость", "Eigenschaft (-heit, -keit)", "ра́дость, но́вость, мо́лодость"],
-            ["-ние", "Handlung (-ung)", "приглаше́ние, мне́ние, лече́ние"],
-            ["-ство", "Zustand, Bereich (-schaft, -tum)", "чу́вство, де́тство, знако́мство"]
+            ["-тель", "Person, die etwas tut (-er)", "учи́<b>тель</b>, води́<b>тель</b>, покупа́<b>тель</b>"],
+            ["-ница, -ка", "weibliche Form", "учи́тель<b>ница</b>, студе́нт<b>ка</b>"],
+            ["-ость", "Eigenschaft (-heit, -keit)", "ра́д<b>ость</b>, но́в<b>ость</b>, мо́лод<b>ость</b>"],
+            ["-ние", "Handlung (-ung)", "приглаше́<b>ние</b>, мне́<b>ние</b>, лече́<b>ние</b>"],
+            ["-ство", "Zustand, Bereich (-schaft, -tum)", "чу́в<b>ство</b>, де́т<b>ство</b>, знако́м<b>ство</b>"]
           ]
         },
         {
@@ -74,8 +74,8 @@
       ],
       aufgaben: [
         { typ: "mc", wort: "покупа́тель", frage: "Was bedeutet das wahrscheinlich? (покупа́ть = kaufen)", optionen: ["Käufer", "Verkäufer", "Einkauf", "Geschäft"], richtig: 0, erklaerung: "-тель = Person, die etwas tut." },
-        { typ: "mc", wort: "студе́нтка", frage: "Was bedeutet das?", optionen: ["Studentin", "Studium", "Student", "Universität"], richtig: 0, erklaerung: "-ка = weibliche Form." },
-        { typ: "mc", wort: "мо́лодость", frage: "Was bedeutet das wahrscheinlich? (молодо́й = jung)", optionen: ["Jugend", "junger Mann", "jünger", "verjüngen"], richtig: 0, erklaerung: "-ость = Eigenschaft." },
+        { typ: "raster", frage: "Bilde die neuen Wörter.", kopf: ["Grundwort", "neues Wort"], zeilen: [["учи́ть → Person (-тель)", ["учи́тель"]], ["покупа́ть → Person (-тель)", ["покупа́тель"]], ["учи́тель → weiblich (-ница)", ["учи́тельница"]], ["студе́нт → weiblich (-ка)", ["студе́нтка"]]], erklaerung: "Verb ohne -ть + -тель = Person; -ница / -ка = weibliche Form." },
+        { typ: "input", wort: "молодо́й", frage: "Bilde das Nomen mit -ость („Jugend“).", antworten: ["мо́лодость"], erklaerung: "-ость = Eigenschaft: молодо́й → мо́лодость (weiblich)." },
         { typ: "mc", wort: "де́тство", frage: "Was bedeutet das wahrscheinlich? (де́ти = Kinder)", optionen: ["Kindheit", "Kinderzimmer", "Kindergarten", "kindlich"], richtig: 0, erklaerung: "-ство = Zustand: Kindheit." },
         { typ: "mc", wort: "но́вость", frage: "Welches Geschlecht hat das Wort?", optionen: ["weiblich", "männlich", "sächlich"], richtig: 0, erklaerung: "-ость ist fast immer weiblich: э́та но́вость (Ausnahme: гость, der Gast)." },
         { typ: "input", wort: "приглаше́ние", frage: "Was bedeutet das? (приглаша́ть = einladen)", antworten: ["Einladung", "die Einladung"], erklaerung: "-ние = Handlung (-ung)." },
@@ -90,11 +90,11 @@
           typ: "tabelle",
           kopf: ["Baustein", "Beispiel", "Deutsch"],
           zeilen: [
-            ["-ский", "де́ти → де́тский, Росси́я → росси́йский", "Kinder-, russländisch"],
-            ["-ний", "ле́то → ле́тний, зима́ → зи́мний", "Sommer-, Winter-"],
-            ["-ный", "интере́с → интере́сный", "interessant"],
-            ["не-", "прия́тный → неприя́тный", "un-"],
-            ["без- / бес-", "пла́та → беспла́тный", "-los (kostenlos)"]
+            ["-ский", "де́ти → де́т<b>ский</b>, Росси́я → росси́й<b>ский</b>", "Kinder-, russländisch"],
+            ["-ний", "ле́то → ле́т<b>ний</b>, зима́ → зи́м<b>ний</b>", "Sommer-, Winter-"],
+            ["-ный", "интере́с → интере́с<b>ный</b>", "interessant"],
+            ["не-", "прия́тный → <b>не</b>прия́тный", "un-"],
+            ["без- / бес-", "пла́та → <b>бес</b>пла́т<b>ный</b>", "-los (kostenlos)"]
           ]
         },
         {
@@ -109,8 +109,8 @@
         "-о = Adverb (бы́стро)."
       ],
       aufgaben: [
-        { typ: "mc", wort: "зи́мний", frage: "Was bedeutet das wahrscheinlich?", optionen: ["Winter-, winterlich", "im Winter", "Wintersport", "überwintern"], richtig: 0, erklaerung: "зима́ + -ний." },
-        { typ: "mc", wort: "неприя́тный", frage: "Was bedeutet das?", optionen: ["unangenehm", "angenehm", "Freude", "zufällig"], richtig: 0, erklaerung: "не- = un-, прия́тный = angenehm." },
+        { typ: "input", wort: "зима́", frage: "Bilde das Adjektiv mit -ний („Winter-“).", antworten: ["зи́мний"], erklaerung: "зима́ + -ний = зи́мний (wie ле́то → ле́тний)." },
+        { typ: "input", wort: "прия́тный", frage: "Bilde das Gegenteil mit не- („unangenehm“).", antworten: ["неприя́тный"], erklaerung: "не- = un-: неприя́тный, zusammengeschrieben." },
         { typ: "mc", wort: "беспла́тный", frage: "Was bedeutet das?", optionen: ["kostenlos", "teuer", "bezahlt", "billig"], richtig: 0, erklaerung: "без- = ohne, пла́та = Bezahlung." },
         { typ: "mc", satz: "де́тская ___", frage: "Welches Nomen passt am besten zu „Kinder-“?", optionen: ["ко́мната", "рабо́та", "пого́да"], richtig: 0, erklaerung: "де́тская ко́мната = Kinderzimmer." },
         { typ: "input", wort: "некраси́вый", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["unschön", "hässlich", "nicht schön"], erklaerung: "не- + краси́вый." },
@@ -124,11 +124,11 @@
           typ: "tabelle",
           kopf: ["Grundwort", "Verkleinerung", "Gefühl"],
           zeilen: [
-            ["дом", "до́мик", "Häuschen"],
-            ["дочь", "до́чка", "Töchterchen (liebevoll)"],
-            ["сын", "сыно́к", "Söhnchen"],
-            ["ма́ма", "ма́мочка", "Mami"],
-            ["вода́", "води́чка", "ein bisschen Wasser (freundlich)"]
+            ["дом", "до́м<b>ик</b>", "Häuschen"],
+            ["дочь", "до́ч<b>ка</b>", "Töchterchen (liebevoll)"],
+            ["сын", "сын<b>о́к</b>", "Söhnchen"],
+            ["ма́ма", "ма́м<b>очка</b>", "Mami"],
+            ["вода́", "вод<b>и́чка</b>", "ein bisschen Wasser (freundlich)"]
           ]
         },
         {
@@ -136,10 +136,10 @@
           titel: "Vornamen",
           kopf: ["voller Name", "Kurzname", "liebevoll"],
           zeilen: [
-            ["Дми́трий", "Ди́ма", "Ди́мочка"],
-            ["Еле́на", "Ле́на", "Ле́ночка"],
-            ["Алекса́ндр(а)", "Са́ша", "Са́шенька"],
-            ["Мари́я", "Ма́ша", "Ма́шенька"]
+            ["Дми́трий", "Ди́ма", "Ди́м<b>очка</b>"],
+            ["Еле́на", "Ле́на", "Ле́н<b>очка</b>"],
+            ["Алекса́ндр(а)", "Са́ша", "Са́ш<b>енька</b>"],
+            ["Мари́я", "Ма́ша", "Ма́ш<b>енька</b>"]
           ]
         },
         {
@@ -153,8 +153,8 @@
         "Дми́трий → Ди́ма, Еле́на → Ле́на, Алекса́ндр → Са́ша."
       ],
       aufgaben: [
-        { typ: "mc", wort: "до́мик", frage: "Was bedeutet das?", optionen: ["Häuschen", "zu Hause", "Haushalt", "Hausherr"], richtig: 0, erklaerung: "дом + -ик." },
-        { typ: "mc", wort: "Са́ша", frage: "Zu welchem vollen Namen gehört dieser Kurzname?", optionen: ["Алекса́ндр", "Серге́й", "Дми́трий", "Еле́на"], richtig: 0, erklaerung: "Са́ша = Алекса́ндр oder Алекса́ндра." },
+        { typ: "input", wort: "дом", frage: "Bilde die Verkleinerung mit -ик („Häuschen“).", antworten: ["до́мик"], erklaerung: "дом + -ик = до́мик." },
+        { typ: "input", wort: "Алекса́ндр", frage: "Wie lautet der übliche Kurzname?", antworten: ["Са́ша"], erklaerung: "Алекса́ндр und Алекса́ндра → Са́ша." },
         { typ: "mc", wort: "Ле́ночка", frage: "Was drückt die Form aus?", optionen: ["Zuneigung, liebevoll", "Ärger", "Höflichkeit gegenüber Fremden"], richtig: 0, erklaerung: "-очка: liebevoll." },
         { typ: "mc", frage: "Du sprichst mit dem älteren Chef deiner Tante, Дми́трий Петро́вич. Wie redest du ihn an?", optionen: ["Дми́трий Петро́вич", "Ди́ма", "Ди́мочка"], richtig: 0, erklaerung: "Ältere und Fremde: Vorname + Vatersname." },
         { typ: "input", wort: "сыно́к", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["Söhnchen", "Sohn", "mein Sohn", "kleiner Sohn", "Junge"], erklaerung: "сын + -ок, liebevoll." }

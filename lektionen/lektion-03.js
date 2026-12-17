@@ -38,11 +38,11 @@
       links: [{ typ: "lektion", ziel: "5", text: "Vorschau: Lektion 5 · Genus und Plural der Nomen" }],
       aufgaben: [
         { typ: "mc", wort: "кни́га", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 1, erklaerung: "кни́га endet auf -а, also weiblich." },
-        { typ: "mc", wort: "го́род", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 0, erklaerung: "го́род endet auf einen Konsonanten (д), also männlich." },
-        { typ: "mc", wort: "окно́", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 2, erklaerung: "окно́ endet auf -о, also sächlich." },
-        { typ: "mc", wort: "рабо́та", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 1, erklaerung: "рабо́та endet auf -а, also weiblich." },
+        { typ: "raster", frage: "Trage das Geschlecht ein: m (männlich), w (weiblich) oder s (sächlich).", kopf: ["Wort", "Geschlecht"], zeilen: [["го́род", ["m", "männlich", "maskulin"]], ["окно́", ["s", "sächlich", "neutrum"]], ["рабо́та", ["w", "weiblich", "feminin"]]], erklaerung: "Konsonant (д) männlich, -о sächlich, -а weiblich." },
+        { typ: "input", frage: "Nenne ein sächliches Wort aus der Tabelle (kyrillisch).", antworten: ["окно́", "сло́во", "ме́сто", "де́ло"], erklaerung: "Sächlich sind die Wörter auf -о: окно́, сло́во, ме́сто, де́ло." },
+        { typ: "input", wort: "ма́ма", frage: "Welches Geschlecht hat dieses Wort? (männlich, weiblich oder sächlich)", antworten: ["weiblich", "w", "feminin"], erklaerung: "ма́ма endet auf -а, also weiblich." },
         { typ: "mc", wort: "челове́к", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 0, erklaerung: "челове́к endet auf к, ein Konsonant, also männlich." },
-        { typ: "mc", wort: "ме́сто", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 2, erklaerung: "ме́сто endet auf -о, also sächlich." },
+        { typ: "input", wort: "ме́сто", frage: "Welches Geschlecht hat dieses Wort? (männlich, weiblich oder sächlich)", antworten: ["sächlich", "s", "neutrum"], erklaerung: "ме́сто endet auf -о, also sächlich." },
         { typ: "mc", wort: "па́па", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 0, erklaerung: "Endet auf -а, ist aber ein Mann. Deshalb männlich." },
         {
           typ: "mc", frage: "Fehler finden: Welches Wort ist männlich, obwohl es auf -а endet?",
@@ -80,8 +80,8 @@
         "Wörter auf -мя (вре́мя) sind sächlich."
       ],
       aufgaben: [
-        { typ: "mc", wort: "день", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 0, erklaerung: "день ist männlich. Bei -ь musst du das einfach wissen." },
-        { typ: "mc", wort: "жизнь", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 1, erklaerung: "жизнь ist weiblich, obwohl es im Deutschen „das Leben“ heißt." },
+        { typ: "input", wort: "день", frage: "Welches Geschlecht hat dieses Wort? (männlich, weiblich oder sächlich)", antworten: ["männlich", "m", "maskulin"], erklaerung: "день ist männlich. Bei -ь musst du das einfach wissen." },
+        { typ: "input", wort: "жизнь", frage: "Welches Geschlecht hat dieses Wort? (männlich, weiblich oder sächlich)", antworten: ["weiblich", "w", "feminin"], erklaerung: "жизнь ist weiblich, obwohl es im Deutschen „das Leben“ heißt." },
         { typ: "mc", wort: "вре́мя", frage: "Welches Geschlecht hat dieses Wort?", optionen: ["männlich", "weiblich", "sächlich"], richtig: 2, erklaerung: "вре́мя endet auf -мя und ist deshalb sächlich, nicht weiblich." },
         {
           typ: "mc", frage: "Woran erkennst du das Geschlecht bei Wörtern auf -ь?",
@@ -105,12 +105,12 @@
           titel: "Ein Wort, sechs Formen: кни́га (Buch)",
           kopf: ["Fall", "Form", "ungefähr auf Deutsch"],
           zeilen: [
-            ["Nominativ", "кни́га", "das Buch (wer/was?)"],
-            ["Genitiv", "кни́ги", "des Buches, kein Buch"],
-            ["Dativ", "кни́ге", "dem Buch (wem?)"],
-            ["Akkusativ", "кни́гу", "das Buch (wen/was?)"],
-            ["Instrumental", "кни́гой", "mit dem Buch"],
-            ["Präpositiv", "о кни́ге", "über das Buch"]
+            ["Nominativ", "кни́г<b>а</b>", "das Buch (wer/was?)"],
+            ["Genitiv", "кни́г<b>и</b>", "des Buches, kein Buch"],
+            ["Dativ", "кни́г<b>е</b>", "dem Buch (wem?)"],
+            ["Akkusativ", "кни́г<b>у</b>", "das Buch (wen/was?)"],
+            ["Instrumental", "кни́г<b>ой</b>", "mit dem Buch"],
+            ["Präpositiv", "о кни́г<b>е</b>", "über das Buch"]
           ]
         },
         {
@@ -129,20 +129,20 @@
         { typ: "lektion", ziel: "11", text: "Vorschau: Lektion 11 · Präpositiv, der erste Fall" }
       ],
       aufgaben: [
-        { typ: "mc", frage: "Wie viele Fälle hat das Russische?", optionen: ["6", "4", "2", "8"], richtig: 0, erklaerung: "Sechs, zwei mehr als das Deutsche: dazu kommen Instrumental und Präpositiv." },
+        { typ: "input", frage: "Wie viele Fälle hat das Russische? (Zahl)", antworten: ["6", "sechs"], erklaerung: "Sechs, zwei mehr als das Deutsche: dazu kommen Instrumental und Präpositiv." },
         {
           typ: "mc", frage: "Woran erkennt man im Russischen den Fall?",
           optionen: ["an der Endung des Wortes", "am Artikel", "nur an der Wortstellung"], richtig: 0,
           erklaerung: "Artikel gibt es nicht. Die Endung ändert sich: кни́га, кни́гу, кни́гой …"
         },
         {
-          typ: "mc", wort: "кни́гу", frage: "Welcher Teil des Wortes zeigt den Fall?",
-          optionen: ["die Endung -у", "der Anfang кн-", "die Betonung"], richtig: 0,
+          typ: "input", wort: "кни́гу", frage: "Welcher Buchstabe zeigt hier den Fall? (kyrillisch)",
+          antworten: ["у", "-у"],
           erklaerung: "кни́г- bleibt gleich, die Endung wechselt: -а, -и, -е, -у, -ой."
         },
         {
-          typ: "mc", frage: "In welchem Fall steht ein Wort im Wörterbuch und in Anki?",
-          optionen: ["Nominativ", "Genitiv", "Präpositiv"], richtig: 0,
+          typ: "input", frage: "In welchem Fall steht ein Wort im Wörterbuch und in Anki?",
+          antworten: ["Nominativ", "Nom", "erster Fall", "1. Fall"],
           erklaerung: "Die Grundform ist der Nominativ, zum Beispiel кни́га."
         },
         {
@@ -189,12 +189,12 @@
       links: [{ typ: "lektion", ziel: "25", text: "Vorschau: Lektion 25 · Aspekte I" }],
       aufgaben: [
         {
-          typ: "mc", frage: "Woran erkennst du meist die Grundform eines Verbs?",
-          optionen: ["an der Endung -ть", "an der Endung -а", "an der Endung -о"], richtig: 0,
+          typ: "input", frage: "Auf welche zwei Buchstaben endet die Grundform eines Verbs meist? (kyrillisch)",
+          antworten: ["ть", "-ть"],
           erklaerung: "быть, де́лать: Die Grundform endet meist auf -ть."
         },
-        { typ: "mc", wort: "быть", frage: "Was bedeutet dieses Verb?", optionen: ["sein", "werden", "machen", "haben"], richtig: 0, erklaerung: "быть = sein. In der Gegenwart lässt man es weg." },
-        { typ: "mc", wort: "станови́ться", frage: "Was bedeutet dieses Verb?", optionen: ["werden", "sein", "bleiben", "stehen"], richtig: 0, erklaerung: "станови́ться = werden. Das -ся am Ende ist typisch für viele Verben." },
+        { typ: "input", wort: "быть", frage: "Was bedeutet dieses Verb? (auf Deutsch)", antworten: ["sein"], erklaerung: "быть = sein. In der Gegenwart lässt man es weg." },
+        { typ: "input", wort: "станови́ться", frage: "Was bedeutet dieses Verb? (auf Deutsch)", antworten: ["werden"], erklaerung: "станови́ться = werden. Das -ся am Ende ist typisch für viele Verben." },
         {
           typ: "mc", satz: "„Ich mache gerade Hausaufgaben.“", frage: "Welcher Aspekt passt zu diesem Satz?",
           optionen: ["unvollendet", "vollendet"], richtig: 0,
@@ -247,8 +247,8 @@
     runde: 12,
     aufgaben: [
       {
-        typ: "mc", wort: "го́род", frage: "Was stimmt?",
-        optionen: ["männlich, „Stadt“", "weiblich, „Stadt“", "sächlich, „Jahr“"], richtig: 0,
+        typ: "luecken", frage: "Ergänze: Bedeutung und Geschlecht.",
+        text: "го́род = {1}, Geschlecht: {2}", luecken: [["Stadt"], ["männlich", "m", "maskulin"]],
         erklaerung: "го́род = Stadt, endet auf Konsonant, also männlich."
       },
       {

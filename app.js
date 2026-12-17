@@ -36,6 +36,10 @@
   // reihenfolge: Liste der Teile in der gewählten Reihenfolge.
   function pruefe(aufgabe, eingabe) {
     if (aufgabe.typ === "mc") return Number(eingabe) === aufgabe.richtig;
+    if (aufgabe.typ === "luecken" || aufgabe.typ === "raster") {
+      const felder = felderVon(aufgabe);
+      return felder.length > 0 && pruefeFelder(aufgabe, eingabe).every(Boolean);
+    }
     if (aufgabe.typ === "reihenfolge") {
       const trenner = aufgabe.trenner == null ? " " : aufgabe.trenner;
       const gegeben = normalisiere((eingabe || []).join(trenner));
@@ -55,10 +59,45 @@
   function kyrillischeDoppelgaenger(s) {
     return String(s).replace(/[aeopcxykmthb]/g, function (z) { return DOPPELGAENGER[z]; });
   }
+  // Lücken- und Raster-Aufgaben: Liste der Felder, jedes Feld = Liste richtiger Antworten
+  // luecken: { text: "Я ви́жу {1} и {2}.", luecken: [["ма́му"], ["па́пу"]] }
+  // raster:  { kopf: ["", "Form"], zeilen: [["я", ["чита́ю"]], ["ты", ["чита́ешь"]]] } (Liste = Eingabefeld)
+  function felderVon(a) {
+    if (a.typ === "luecken") return a.luecken || [];
+    if (a.typ === "raster") {
+      const f = [];
+      (a.zeilen || []).forEach(function (z) { z.forEach(function (zelle) { if (Array.isArray(zelle)) f.push(zelle); }); });
+      return f;
+    }
+    return [];
+  }
+  function pruefeFelder(a, eingaben) {
+    return felderVon(a).map(function (antworten, i) {
+      return pruefe({ typ: "input", antworten: antworten }, (eingaben || [])[i] || "");
+    });
+  }
+  // Lösung als Text: Lücken ausgefüllt bzw. Raster zeilenweise
+  function felderText(a, werte) {
+    if (a.typ === "luecken") {
+      return String(a.text).replace(/\{(\d+)\}/g, function (_, n) { return werte[Number(n) - 1] || "…"; });
+    }
+    let i = 0;
+    return (a.zeilen || []).map(function (z) {
+      return z.map(function (zelle) { return Array.isArray(zelle) ? (werte[i++] || "…") : zelle; }).filter(Boolean).join(" ");
+    }).join("; ");
+  }
+
   // true, wenn die Lösung russisch ist, die Eingabe aber gar keine kyrillischen Buchstaben enthält
+  function nurLatein(antworten, eingabe) {
+    if (!/[a-z]/i.test(eingabe) || KYR_BUCHSTABE.test(eingabe)) return false;
+    return (antworten || []).some(function (a) { return KYR_BUCHSTABE.test(a); });
+  }
   function falscheTastatur(aufgabe, eingabe) {
-    if (aufgabe.typ !== "input" || !/[a-z]/i.test(eingabe) || KYR_BUCHSTABE.test(eingabe)) return false;
-    return (aufgabe.antworten || []).some(function (a) { return KYR_BUCHSTABE.test(a); });
+    if (aufgabe.typ === "input") return nurLatein(aufgabe.antworten, eingabe);
+    if (aufgabe.typ === "luecken" || aufgabe.typ === "raster") {
+      return felderVon(aufgabe).some(function (antworten, i) { return nurLatein(antworten, (eingabe || [])[i] || ""); });
+    }
+    return false;
   }
 
   // Weitere richtige Lösungen (ohne die erste und ohne Doppelte nach Vergleichsform), höchstens max
@@ -165,6 +204,7 @@
   function richtigeAntwort(a) {
     if (a.typ === "mc") return a.optionen[a.richtig];
     if (a.typ === "reihenfolge") return reihenfolgeLoesungen(a)[0];
+    if (a.typ === "luecken" || a.typ === "raster") return felderText(a, felderVon(a).map(function (f) { return f[0]; }));
     return a.antworten[0];
   }
 
@@ -186,15 +226,23 @@
     return eintrag.id.charAt(0) === "D" ? "Dialog " + eintrag.id.slice(1) : "Lektion " + eintrag.id;
   }
 
+  // Text, der eine Aufgabe neben der Frage kennzeichnet (für Fehlerliste und Zuordnung)
+  function kennText(a) {
+    if (a.wort || a.satz) return a.wort || a.satz;
+    if (a.text) return a.text.replace(/\{\d+\}/g, "___");
+    if (a.zeilen) return a.zeilen.map(function (z) { return typeof z[0] === "string" ? z[0] : "___"; }).join(", ");
+    return "";
+  }
+
   function fehlerEintrag(lektionId, aufgabe, gegeben, jetzt) {
     const richtig = richtigeAntwort(aufgabe);
-    const vorne = (aufgabe.wort ? aufgabe.wort + "\n" : "") + (aufgabe.satz ? aufgabe.satz + "\n" : "") + aufgabe.frage;
+    const vorne = (aufgabe.wort ? aufgabe.wort + "\n" : "") + (aufgabe.satz ? aufgabe.satz + "\n" : "") + (aufgabe.text ? aufgabe.text.replace(/\{\d+\}/g, "___") + "\n" : "") + aufgabe.frage;
     const hinten = richtig + (aufgabe.erklaerung ? "\n\n" + aufgabe.erklaerung : "");
     return {
       lektion: String(lektionId),
       typ: aufgabe.typ,
       frage: aufgabe.frage,
-      wort: aufgabe.wort || aufgabe.satz || "",
+      wort: kennText(aufgabe),
       gegeben: String(gegeben),
       richtig: richtig,
       erklaerung: aufgabe.erklaerung || "",
@@ -235,7 +283,7 @@
   function aufgabeZuFehler(inhalte, f) {
     const lektion = (inhalte || []).find(function (l) { return String(l.id) === String(f.lektion); });
     const treffer = lektion && alleAufgaben(lektion).find(function (a) {
-      return a.typ === f.typ && a.frage === f.frage && (a.wort || a.satz || "") === (f.wort || "");
+      return a.typ === f.typ && a.frage === f.frage && kennText(a) === (f.wort || "");
     });
     if (treffer) return treffer;
     return { typ: "input", frage: f.frage, wort: f.wort || undefined, antworten: [f.richtig], erklaerung: f.erklaerung || "" };
@@ -382,9 +430,9 @@
       .slice(0, n).map(function (f) {
         return Object.assign({}, aufgabeZuFehler([lektion], f), { fehlerSchluessel: fehlerSchluessel(f) });
       });
-    const schon = fehler.map(function (a) { return a.frage + "|" + (a.wort || a.satz || ""); });
+    const schon = fehler.map(function (a) { return a.frage + "|" + kennText(a); });
     const rest = mische(aufgabenPool(lektion, "festigung"), zufall).filter(function (a) {
-      return schon.indexOf(a.frage + "|" + (a.wort || a.satz || "")) < 0;
+      return schon.indexOf(a.frage + "|" + kennText(a)) < 0;
     });
     return fehler.concat(rest).slice(0, n).map(function (a) {
       return Object.assign(bereiteAufgabe(a, zufall), { herkunft: id, fehlerSchluessel: a.fehlerSchluessel });
@@ -531,7 +579,7 @@
     rundeEintragen: rundeEintragen, setzeErledigt: setzeErledigt, istErledigt: istErledigt,
     niveau: niveau, sicherung: sicherung, liesSicherung: liesSicherung,
     ankiBlock: ankiBlock, gelernteBloecke: gelernteBloecke, vorTagen: vorTagen,
-    falscheTastatur: falscheTastatur, weitereLoesungen: weitereLoesungen, abweichung: abweichung, naechsteLoesung: naechsteLoesung,
+    falscheTastatur: falscheTastatur, felderVon: felderVon, pruefeFelder: pruefeFelder, felderText: felderText, weitereLoesungen: weitereLoesungen, abweichung: abweichung, naechsteLoesung: naechsteLoesung,
     fuehreStandZusammen: fuehreStandZusammen, fuehreFehlerZusammen: fuehreFehlerZusammen, fuehreMeldungenZusammen: fuehreMeldungenZusammen,
     MELDE_GRUENDE: MELDE_GRUENDE, meldungEintrag: meldungEintrag, meldungenExport: meldungenExport,
     abschnittGeuebt: abschnittGeuebt, WDH_TAGE: WDH_TAGE, wdhTermin: wdhTermin, wdhTermine: wdhTermine, wdhEintragen: wdhEintragen, bereiteWdhRunde: bereiteWdhRunde
@@ -721,7 +769,7 @@
 
   // Weicher Hinweis zum Wortstand, nie eine Sperre
   function wortHinweis(e, stand) {
-    if (e.block <= gelernteBloecke(stand, zustand.anki)) return null;
+    if (!e.block || e.block <= gelernteBloecke(stand, zustand.anki)) return null;
     const b = ankiBlock(zustand.anki, e.block);
     const info = blockInfo(e.block);
     const k = stand.blockGelernt || 0;
@@ -805,7 +853,7 @@
               const erledigt = istErledigt(stand, e.id);
               const l = stand.lektionen[e.id] || {};
               const b = ankiBlock(zustand.anki, e.block);
-              let zeile = geplant ? "Geplant" : b ? "Wörter: " + b.gelernt + " von " + b.gesamt + " gelernt" : "Wortblock " + e.block + (e.block <= k ? " gelernt" : "");
+              let zeile = geplant ? "Geplant" : !e.block ? "Ergänzung, Wörter früherer Blöcke" : b ? "Wörter: " + b.gelernt + " von " + b.gesamt + " gelernt" : "Wortblock " + e.block + (e.block <= k ? " gelernt" : "");
               if (erledigt) zeile = "Erledigt" + (l.beste != null ? " · Festigung " + l.beste + " von " + l.von : "");
               return el("button", { class: "lek" + (geplant ? " geplant" : "") + (erledigt ? " erledigt" : ""), onclick: function () { oeffne(e); } },
                 el("span", { class: "nr" }, erledigt ? icon("haken", 22) : e.id),
@@ -834,15 +882,20 @@
   }
 
   // ---------- Erklärblöcke ----------
+  // Tabellenzellen und Merke-Zeilen sind Text; nur <b>…</b> wird als Fettdruck (z. B. Endungen) umgesetzt
+  function fett(s) {
+    return String(s).split(/<b>(.*?)<\/b>/).map(function (teil, i) { return i % 2 ? el("b", {}, teil) : teil; });
+  }
+
   function zeigeBloecke(bloecke) {
     return (bloecke || []).map(function (b) {
       if (b.typ === "tabelle") {
         return el("div", { class: "tabelle" },
           b.titel ? el("h3", {}, b.titel) : null,
           el("table", {},
-            b.kopf ? el("thead", {}, el("tr", {}, b.kopf.map(function (k) { return el("th", {}, k); }))) : null,
+            b.kopf ? el("thead", {}, el("tr", {}, b.kopf.map(function (k) { return el("th", {}, fett(k)); }))) : null,
             el("tbody", {}, b.zeilen.map(function (z) {
-              return el("tr", {}, z.map(function (c) { return el("td", {}, c); }));
+              return el("tr", {}, z.map(function (c) { return el("td", {}, fett(c)); }));
             }))));
       }
       if (b.typ === "merke") return zeigeMerke(b.zeilen);
@@ -853,7 +906,7 @@
   function zeigeMerke(zeilen) {
     if (!zeilen || !zeilen.length) return null;
     return el("div", { class: "merke" }, el("strong", {}, "Merke"),
-      el("ul", {}, zeilen.map(function (z) { return el("li", {}, z); })));
+      el("ul", {}, zeilen.map(function (z) { return el("li", {}, fett(z)); })));
   }
 
   function zeigeLinks(links, lektion) {
@@ -988,10 +1041,40 @@
   // ---------- Übung ----------
   // „Richtig wäre: …“, bei Eingaben mit hervorgehobener Abweichung zur eigenen Antwort
   function zeigeLoesung(a, gegeben) {
+    if (a.typ === "luecken" || a.typ === "raster") {
+      const werte = Array.isArray(gegeben) ? gegeben : [];
+      const ok = pruefeFelder(a, werte);
+      const beschriftung = feldBeschriftungen(a);
+      return el("div", {}, felderVon(a).map(function (antworten, i) {
+        if (ok[i]) return null;
+        const loesung = naechsteLoesung({ antworten: antworten }, werte[i] || "");
+        const d = abweichung(werte[i] || "", loesung);
+        return el("p", {}, beschriftung[i] + ": richtig wäre ", d ? [d.vor, el("mark", { class: "abweichung" }, d.mitte), d.nach] : loesung);
+      }));
+    }
     if (a.typ !== "input") return el("p", {}, "Richtig wäre: " + richtigeAntwort(a));
     const loesung = naechsteLoesung(a, gegeben);
     const d = abweichung(gegeben, loesung);
     return el("p", {}, "Richtig wäre: ", d ? [d.vor, el("mark", { class: "abweichung" }, d.mitte), d.nach] : loesung);
+  }
+
+  // Beschriftung je Feld für die Rückmeldung: „Lücke 2“ bzw. erste Zelle der Rasterzeile
+  function feldBeschriftungen(a) {
+    if (a.typ === "luecken") return felderVon(a).map(function (_, i) { return "Lücke " + (i + 1); });
+    const b = [];
+    (a.zeilen || []).forEach(function (z) {
+      z.forEach(function (zelle, s) {
+        if (Array.isArray(zelle)) b.push((typeof z[0] === "string" && z[0] ? z[0] : "Zeile " + (b.length + 1)) + (a.kopf && a.kopf[s] ? " (" + a.kopf[s] + ")" : ""));
+      });
+    });
+    return b;
+  }
+
+  // Eingabefeld für Lücken und Raster
+  function feldEingabe(antworten) {
+    const laenge = Math.max.apply(null, antworten.map(function (x) { return x.replace(/\u0301/g, "").length; }));
+    return el("input", { type: "text", class: "luecke", size: String(Math.max(3, laenge + 1)), autocomplete: "off",
+      autocapitalize: "none", autocorrect: "off", spellcheck: "false", enterkeyhint: "next", "aria-label": "Lücke" });
   }
 
   function ansichtUebung() {
@@ -1023,11 +1106,11 @@
       rueck.append(
         el("div", { class: "rueck " + (ok ? "gut" : "schlecht"), role: "status" },
           el("strong", {}, ok ? "Richtig." : "Nicht ganz."),
-          ok ? null : zeigeLoesung(a, angezeigt),
+          ok ? null : zeigeLoesung(a, Array.isArray(eingabe) ? eingabe : angezeigt),
           weitereLoesungen(a, 3).length ? el("p", { class: "klein-text" }, (ok ? "Auch richtig: " : "Ebenfalls richtig: ") + weitereLoesungen(a, 3).join(" · ")) : null,
           a.erklaerung ? el("p", {}, a.erklaerung) : null),
         meldeKnopf("Aufgabe melden", { art: "aufgabe", lektion: String(a.herkunft || a.lektion || (e && e.id) || ""), runde: r.art,
-          typ: a.typ, frage: a.frage, wort: a.wort || "", satz: a.satz || "", optionen: a.optionen || null,
+          typ: a.typ, frage: a.frage, wort: a.wort || "", satz: a.satz || (a.text ? kennText(a) : ""), optionen: a.optionen || null,
           erwartet: richtigeAntwort(a), gegeben: String(angezeigt), richtig: ok }),
         el("div", { class: "knoepfe" }, weiter));
       setTimeout(function () { weiter.focus(); }, 60);
@@ -1047,6 +1130,47 @@
         } }, text);
         return knopf;
       })));
+    } else if (a.typ === "luecken" || a.typ === "raster") {
+      const felder = felderVon(a).map(feldEingabe);
+      let flaeche;
+      if (a.typ === "luecken") {
+        flaeche = el("p", { class: "satz luecken-text" }, String(a.text).split(/(\{\d+\})/).map(function (teil) {
+          const m = /^\{(\d+)\}$/.exec(teil);
+          return m ? felder[Number(m[1]) - 1] : teil;
+        }));
+      } else {
+        let i = 0;
+        flaeche = el("div", { class: "tabelle raster" }, el("table", {},
+          a.kopf ? el("thead", {}, el("tr", {}, a.kopf.map(function (k) { return el("th", {}, fett(k)); }))) : null,
+          el("tbody", {}, a.zeilen.map(function (z) {
+            return el("tr", {}, z.map(function (zelle) { return el("td", {}, Array.isArray(zelle) ? felder[i++] : fett(zelle)); }));
+          }))));
+      }
+      const hinweis = el("p", { class: "leise klein-text", role: "status" });
+      const pruefen = btn("Prüfen", abschicken, "haupt");
+      function abschicken() {
+        if (beantwortet) return;
+        const werte = felder.map(function (f) { return f.value.trim(); });
+        if (werte.some(function (w) { return !w; })) { hinweis.textContent = "Bitte alle Felder ausfüllen."; return; }
+        if (falscheTastatur(a, werte)) {
+          hinweis.textContent = "Die Antwort ist russisch. Bitte mit russischer Tastatur schreiben (am iPad: Globus-Taste). Es zählt nicht als Fehler.";
+          return;
+        }
+        hinweis.textContent = "";
+        const einzeln = pruefeFelder(a, werte);
+        felder.forEach(function (f, i) { f.disabled = true; f.classList.add(einzeln[i] ? "richtig" : "falsch"); });
+        pruefen.disabled = true;
+        beantworte(werte, felderText(a, werte));
+      }
+      felder.forEach(function (f, i) {
+        f.addEventListener("keydown", function (ev) {
+          if (ev.key !== "Enter") return;
+          ev.preventDefault();
+          if (i < felder.length - 1) felder[i + 1].focus(); else abschicken();
+        });
+      });
+      bedienung.push(flaeche, hinweis, el("div", { class: "knoepfe" }, pruefen));
+      setTimeout(function () { if (felder[0]) felder[0].focus(); }, 0);
     } else if (a.typ === "reihenfolge") {
       const trenner = a.trenner == null ? " " : a.trenner;
       const gewaehlt = [];

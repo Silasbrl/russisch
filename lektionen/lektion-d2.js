@@ -42,7 +42,7 @@
       aufgaben: [
         { typ: "mc", satz: "Мы до́ма. Я гото́влю.", frage: "Was macht die Mutter?", optionen: ["Sie kocht.", "Sie schläft.", "Sie liest."], richtig: 0, erklaerung: "гото́вить = kochen, zubereiten. я гото́влю." },
         { typ: "mc", frage: "Was macht der Vater?", optionen: ["Er sitzt und liest.", "Er schläft.", "Er arbeitet."], richtig: 0, erklaerung: "Па́па сиди́т и чита́ет." },
-        { typ: "mc", satz: "Ба́бушка ___ .", frage: "„Oma schläft.“ Welche Form passt?", optionen: ["спит", "сплю", "спят"], richtig: 0, erklaerung: "она́ спит. Das л gibt es nur bei я сплю." },
+        { typ: "input", satz: "Ба́бушка ___ .", frage: "„Oma schläft.“ Schreib die passende Form von спать.", antworten: ["спит"], erklaerung: "она́ спит. Das л gibt es nur bei я сплю." },
         { typ: "mc", wort: "до́ма", frage: "Was bedeutet das?", optionen: ["zu Hause", "Häuser", "nach Hause"], richtig: 0, erklaerung: "до́ма (Betonung vorn) = zu Hause. дома́ = Häuser." },
         { typ: "input", satz: "Я сейча́с отдыха́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich ruhe mich gerade aus", "Ich ruhe mich jetzt aus", "Ich entspanne gerade", "Ich entspanne mich gerade", "Ich erhole mich gerade", "Ich ruhe mich aus"], erklaerung: "сейча́с = jetzt, gerade." },
         { typ: "input", satz: "Что вы де́лаете?", frage: "Übersetze ins Deutsche.", antworten: ["Was macht ihr", "Was machen Sie", "Was tut ihr", "Was macht ihr gerade"], erklaerung: "вы kann „ihr“ oder „Sie“ sein. Lena meint hier ihre Eltern: „ihr“." },
@@ -94,9 +94,9 @@
       aufgaben: [
         { typ: "mc", satz: "Ма́ма всегда́ до́ма.", frage: "Was bedeutet das?", optionen: ["Mama ist immer zu Hause.", "Mama ist oft zu Hause.", "Mama ist manchmal zu Hause."], richtig: 0, erklaerung: "всегда́ = immer." },
         { typ: "mc", satz: "Она́ ча́сто звони́т.", frage: "Was bedeutet das?", optionen: ["Sie ruft oft an.", "Sie ruft nie an.", "Sie ruft jetzt an."], richtig: 0, erklaerung: "ча́сто = oft." },
-        { typ: "mc", wort: "иногда́", frage: "Was bedeutet das?", optionen: ["manchmal", "immer", "zusammen", "jetzt"], richtig: 0, erklaerung: "иногда́ = manchmal." },
-        { typ: "mc", satz: "Твоя́ семья́ ___ здесь?", frage: "„Wohnt deine Familie hier?“ Welche Form passt?", optionen: ["живёт", "живу́т", "живёшь"], richtig: 0, erklaerung: "семья́ ist eine Einzahl (она́): живёт." },
-        { typ: "mc", satz: "Пото́м мы вме́сте ___ .", frage: "„Danach gehen wir zusammen spazieren.“ Welche Form passt?", optionen: ["гуля́ем", "гуля́ют", "гуля́ешь"], richtig: 0, erklaerung: "мы гуля́ем." },
+        { typ: "input", wort: "иногда́", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["manchmal", "ab und zu", "gelegentlich"], erklaerung: "иногда́ = manchmal." },
+        { typ: "input", satz: "Твоя́ семья́ ___ здесь?", frage: "„Wohnt deine Familie hier?“ Schreib die passende Form von жить.", antworten: ["живёт"], erklaerung: "семья́ ist eine Einzahl (она́): живёт." },
+        { typ: "luecken", frage: "„Mein Vater arbeitet, und Mama ist immer zu Hause. Danach gehen wir zusammen spazieren.“ Ergänze die Verben.", text: "Мой оте́ц {1}, а ма́ма всегда́ до́ма. Пото́м мы вме́сте {2}.", luecken: [["рабо́тает"], ["гуля́ем"]], erklaerung: "оте́ц = он → рабо́тает. мы → гуля́ем (е-Gruppe)." },
         { typ: "input", wort: "вме́сте", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["zusammen", "gemeinsam", "miteinander"], erklaerung: "вме́сте = zusammen." },
         { typ: "input", satz: "Мой оте́ц рабо́тает.", frage: "Übersetze ins Deutsche.", antworten: ["Mein Vater arbeitet", "Mein Papa arbeitet"], erklaerung: "оте́ц ist männlich: мой оте́ц." },
         { typ: "reihenfolge", frage: "Bilde: „Ich arbeite manchmal zu Hause.“", teile: ["Я", "иногда́", "рабо́таю", "до́ма."], erklaerung: "иногда́ steht vor dem Verb, до́ма am Ende. Auch Иногда́ я рабо́таю до́ма. ist möglich." },

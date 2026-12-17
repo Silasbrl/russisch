@@ -15,11 +15,11 @@
           kopf: ["Fall", "Frage", "ма́ма", "брат"],
           zeilen: [
             ["Nominativ", "кто? что?", "ма́ма", "брат"],
-            ["Genitiv", "кого́? чего́?", "ма́мы", "бра́та"],
-            ["Dativ", "кому́? чему́?", "ма́ме", "бра́ту"],
-            ["Akkusativ", "кого́? что?", "ма́му", "бра́та"],
-            ["Instrumental", "кем? чем?", "ма́мой", "бра́том"],
-            ["Präpositiv", "о ком? о чём?", "о ма́ме", "о бра́те"]
+            ["Genitiv", "кого́? чего́?", "ма́м<b>ы</b>", "бра́т<b>а</b>"],
+            ["Dativ", "кому́? чему́?", "ма́м<b>е</b>", "бра́т<b>у</b>"],
+            ["Akkusativ", "кого́? что?", "ма́м<b>у</b>", "бра́т<b>а</b>"],
+            ["Instrumental", "кем? чем?", "ма́м<b>ой</b>", "бра́т<b>ом</b>"],
+            ["Präpositiv", "о ком? о чём?", "о ма́м<b>е</b>", "о бра́т<b>е</b>"]
           ]
         },
         {
@@ -41,12 +41,10 @@
       ],
       links: [{ typ: "lektion", ziel: "17", text: "Siehe auch: Lektion 17 · Wiederholung der Fälle" }],
       aufgaben: [
-        { typ: "mc", satz: "У меня́ нет ___ .", frage: "„Ich habe keinen Bruder.“ Welche Form passt?", optionen: ["бра́та", "бра́ту", "бра́том", "бра́те"], richtig: 0, erklaerung: "нет + Genitiv." },
-        { typ: "mc", satz: "Я помога́ю ___ .", frage: "„Ich helfe dem Bruder.“ Welche Form passt?", optionen: ["бра́ту", "бра́та", "бра́том", "бра́те"], richtig: 0, erklaerung: "помога́ть + Dativ." },
-        { typ: "mc", satz: "Я гуля́ю с ___ .", frage: "„Ich gehe mit dem Bruder spazieren.“ Welche Form passt?", optionen: ["бра́том", "бра́та", "бра́ту", "бра́те"], richtig: 0, erklaerung: "с + Instrumental." },
-        { typ: "mc", satz: "Мы говори́м о ___ .", frage: "„Wir sprechen über Mama.“ Welche Form passt?", optionen: ["ма́ме", "ма́му", "ма́мой", "ма́мы"], richtig: 0, erklaerung: "о + Präpositiv." },
-        { typ: "mc", satz: "Я люблю́ ___ .", frage: "„Ich liebe Mama.“ Welche Form passt?", optionen: ["ма́му", "ма́ме", "ма́мой", "ма́мы"], richtig: 0, erklaerung: "люби́ть + Akkusativ." },
-        { typ: "mc", satz: "Э́то кни́га ___ .", frage: "„Das ist Mamas Buch.“ Welche Form passt?", optionen: ["ма́мы", "ма́ме", "ма́му", "ма́мой"], richtig: 0, erklaerung: "Besitz: Genitiv." },
+        { typ: "raster", frage: "Setze брат in den passenden Fall.", kopf: ["Deutsch", "Satz", "брат"], zeilen: [["Ich habe keinen Bruder.", "У меня́ нет", ["бра́та"]], ["Ich helfe dem Bruder.", "Я помога́ю", ["бра́ту"]], ["Ich gehe mit dem Bruder spazieren.", "Я гуля́ю с", ["бра́том"]]], erklaerung: "нет + Genitiv (бра́та), помога́ть + Dativ (бра́ту), с + Instrumental (бра́том)." },
+        { typ: "input", satz: "Мы говори́м о ___ .", frage: "„Wir sprechen über Mama.“ Ergänze ма́ма in der richtigen Form.", antworten: ["ма́ме"], erklaerung: "о + Präpositiv: ма́ме." },
+        { typ: "input", satz: "Я люблю́ ___ .", frage: "„Ich liebe Mama.“ Ergänze ма́ма in der richtigen Form.", antworten: ["ма́му"], erklaerung: "люби́ть + Akkusativ: ма́му." },
+        { typ: "input", satz: "Э́то кни́га ___ .", frage: "„Das ist Mamas Buch.“ Ergänze ма́ма in der richtigen Form.", antworten: ["ма́мы"], erklaerung: "Besitz: Genitiv, ма́мы." },
         { typ: "mc", satz: "Мы отдыха́ли на ___ .", frage: "„Wir haben uns am See erholt.“ Welche Form passt?", optionen: ["о́зере", "о́зеро", "о́зера", "о́зером"], richtig: 0, erklaerung: "на + wo? = Präpositiv." },
         { typ: "input", satz: "Я пишу́ сестре́ о бра́те.", frage: "Übersetze ins Deutsche.", antworten: ["Ich schreibe der Schwester über den Bruder", "Ich schreibe meiner Schwester über meinen Bruder", "Ich schreibe der Schwester vom Bruder", "Ich schreibe meiner Schwester von meinem Bruder"], erklaerung: "сестре́ = Dativ (wem), о бра́те = Präpositiv (worüber)." },
         { typ: "mc", frage: "Fehler finden: In welchem Satz passt der Fall nicht zum Auslöser?", optionen: ["Я звоню́ бра́та.", "Я жду бра́та.", "У бра́та есть маши́на.", "Я живу́ с бра́том."], richtig: 0, erklaerung: "звони́ть + Dativ: бра́ту. жду бра́та (Akkusativ) ist richtig." }
@@ -78,10 +76,9 @@
         "Nach Präposition mit н: у него́, с ней, о них."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я ___ люблю́.", frage: "„Ich liebe dich.“ Was passt?", optionen: ["тебя́", "тебе́", "тобо́й", "ты"], richtig: 0, erklaerung: "Akkusativ: тебя́." },
-        { typ: "mc", satz: "Я ___ звоню́.", frage: "„Ich rufe dich an.“ Was passt?", optionen: ["тебе́", "тебя́", "тобо́й", "ты"], richtig: 0, erklaerung: "звони́ть + Dativ: тебе́." },
-        { typ: "mc", satz: "Мы ду́маем о ___ .", frage: "„Wir denken an ihn.“ Was passt?", optionen: ["нём", "нем", "ним", "него́"], richtig: 0, erklaerung: "о + Präpositiv: о нём." },
-        { typ: "mc", satz: "У ___ есть дочь.", frage: "„Sie (Frau) hat eine Tochter.“ Was passt?", optionen: ["неё", "её", "ней", "ей"], richtig: 0, erklaerung: "Nach у: неё (mit н)." },
+        { typ: "luecken", frage: "„Ich liebe dich, und ich rufe dich oft an.“ Ergänze ты in der richtigen Form.", text: "Я {1} люблю́, и я ча́сто {2} звоню́.", luecken: [["тебя́"], ["тебе́"]], erklaerung: "люби́ть + Akkusativ: тебя́. звони́ть + Dativ: тебе́." },
+        { typ: "input", satz: "Мы ду́маем о ___ .", frage: "„Wir denken an ihn.“ Ergänze das Pronomen.", antworten: ["нём"], erklaerung: "о + Präpositiv: о нём (mit н)." },
+        { typ: "input", satz: "У ___ есть дочь.", frage: "„Sie (Frau) hat eine Tochter.“ Ergänze das Pronomen.", antworten: ["неё"], erklaerung: "Nach у: неё (mit н)." },
         { typ: "mc", satz: "Он рабо́тает с ___ .", frage: "„Er arbeitet mit uns.“ Was passt?", optionen: ["на́ми", "нас", "нам", "мы"], richtig: 0, erklaerung: "с + Instrumental: на́ми." },
         { typ: "input", satz: "Она́ ду́мает обо мне.", frage: "Übersetze ins Deutsche.", antworten: ["Sie denkt an mich", "Sie denkt über mich nach"], erklaerung: "обо мне = über mich / an mich." },
         { typ: "reihenfolge", frage: "Bilde: „Ich gebe ihnen Tee.“", teile: ["Я", "даю́", "им", "чай."], erklaerung: "им = ihnen (Dativ)." },
@@ -95,13 +92,13 @@
           typ: "tabelle",
           kopf: ["", "е-Gruppe (чита́ть)", "и-Gruppe (говори́ть)"],
           zeilen: [
-            ["я", "чита́ю", "говорю́"],
-            ["ты", "чита́ешь", "говори́шь"],
-            ["он, она́", "чита́ет", "говори́т"],
-            ["мы", "чита́ем", "говори́м"],
-            ["вы", "чита́ете", "говори́те"],
-            ["они́", "чита́ют", "говоря́т"],
-            ["Vergangenheit", "чита́л, -ла, -ли", "говори́л, -ла, -ли"]
+            ["я", "чита́<b>ю</b>", "говор<b>ю́</b>"],
+            ["ты", "чита́<b>ешь</b>", "говор<b>и́шь</b>"],
+            ["он, она́", "чита́<b>ет</b>", "говор<b>и́т</b>"],
+            ["мы", "чита́<b>ем</b>", "говор<b>и́м</b>"],
+            ["вы", "чита́<b>ете</b>", "говор<b>и́те</b>"],
+            ["они́", "чита́<b>ют</b>", "говор<b>я́т</b>"],
+            ["Vergangenheit", "чита́<b>л</b>, -ла, -ли", "говори́<b>л</b>, -ла, -ли"]
           ]
         },
         {
@@ -115,11 +112,11 @@
       ],
       links: [{ typ: "lektion", ziel: "7", text: "Siehe auch: Lektion 7 · е-Konjugation" }],
       aufgaben: [
-        { typ: "mc", satz: "Они́ ___ по-ру́сски.", frage: "„Sie sprechen Russisch.“ Welche Form passt?", optionen: ["говоря́т", "говори́т", "говорю́т", "говоря́"], richtig: 0, erklaerung: "и-Gruppe, они́: -ят." },
-        { typ: "mc", satz: "Вы ___ кни́гу?", frage: "„Lesen Sie das Buch?“ Welche Form passt?", optionen: ["чита́ете", "чита́ите", "чита́ет", "чита́ют"], richtig: 0, erklaerung: "е-Gruppe, вы: -ете." },
-        { typ: "mc", satz: "Вчера́ мы ___ конце́рт.", frage: "„Gestern haben wir ein Konzert angeschaut.“ Welche Form passt?", optionen: ["смотре́ли", "смотре́л", "смо́трим", "смотре́ла"], richtig: 0, erklaerung: "мы: -ли." },
+        { typ: "input", satz: "Они́ ___ по-ру́сски.", frage: "„Sie sprechen Russisch.“ Ergänze говори́ть.", antworten: ["говоря́т"], erklaerung: "и-Gruppe, они́: -ят." },
+        { typ: "input", satz: "Вы ___ кни́гу?", frage: "„Lesen Sie das Buch?“ Ergänze чита́ть.", antworten: ["чита́ете"], erklaerung: "е-Gruppe, вы: -ете." },
+        { typ: "input", satz: "Вчера́ мы ___ конце́рт.", frage: "„Gestern haben wir ein Konzert angeschaut.“ Ergänze смотре́ть in der Vergangenheit.", antworten: ["смотре́ли"], erklaerung: "Vergangenheit, мы: -ли." },
         { typ: "mc", satz: "Ма́ма ча́сто ___ ключи́.", frage: "„Mama hat die Schlüssel oft vergessen.“ (забыва́ть) Welche Form passt?", optionen: ["забыва́ла", "забыва́л", "забыва́ли", "забыва́ет"], richtig: 0, erklaerung: "ма́ма = она́: -ла." },
-        { typ: "mc", satz: "Мой мла́дший брат ___ пла́вать.", frage: "„Mein jüngerer Bruder will schwimmen.“ Welche Form passt?", optionen: ["хо́чет", "хоти́т", "хочу́", "хотя́т"], richtig: 0, erklaerung: "он хо́чет." },
+        { typ: "input", satz: "Мой мла́дший брат ___ пла́вать.", frage: "„Mein jüngerer Bruder will schwimmen.“ Ergänze хоте́ть.", antworten: ["хо́чет"], erklaerung: "хоте́ть, Einzahl wie die е-Gruppe: он хо́чет." },
         { typ: "input", satz: "Ра́ньше мы жи́ли в Ташке́нте.", frage: "Übersetze ins Deutsche.", antworten: ["Früher haben wir in Taschkent gewohnt", "Früher wohnten wir in Taschkent", "Früher lebten wir in Taschkent", "Früher haben wir in Taschkent gelebt", "Wir haben früher in Taschkent gewohnt", "Wir wohnten früher in Taschkent", "Früher haben wir in Tashkent gewohnt", "Früher wohnten wir in Tashkent"], erklaerung: "жи́ли = Vergangenheit, Mehrzahl." },
         { typ: "reihenfolge", frage: "Bilde: „Endlich habe ich Zeit.“", teile: ["Наконе́ц", "у", "меня́", "есть", "вре́мя."], erklaerung: "наконе́ц = endlich, у меня́ есть = ich habe." }
       ]
@@ -142,9 +139,9 @@
       ],
       merke: ["1 – 2 bis 4 – ab 5: год / го́да / лет, час / часа́ / часо́в."],
       aufgaben: [
-        { typ: "mc", satz: "Мне три́дцать ___ .", frage: "„Ich bin 30.“ Was passt?", optionen: ["лет", "год", "го́да"], richtig: 0, erklaerung: "Endet auf 0: лет." },
-        { typ: "mc", satz: "Сейча́с два ___ .", frage: "„Es ist zwei Uhr.“ Was passt?", optionen: ["часа́", "час", "часо́в"], richtig: 0, erklaerung: "2–4: часа́." },
-        { typ: "mc", satz: "Я рабо́таю в ___ .", frage: "„Ich arbeite am Mittwoch.“ Welche Form passt?", optionen: ["сре́ду", "среда́", "среде́", "среды́"], richtig: 0, erklaerung: "в + Akkusativ." },
+        { typ: "input", satz: "Мне три́дцать ___ .", frage: "„Ich bin 30.“ Ergänze das Wort für „Jahre“.", antworten: ["лет"], erklaerung: "Endet auf 0: лет." },
+        { typ: "input", satz: "Сейча́с два ___ .", frage: "„Es ist zwei Uhr.“ Ergänze час in der richtigen Form.", antworten: ["часа́"], erklaerung: "2–4: часа́." },
+        { typ: "input", satz: "Я рабо́таю в ___ .", frage: "„Ich arbeite am Mittwoch.“ Ergänze среда́ in der richtigen Form.", antworten: ["сре́ду"], erklaerung: "в + Wochentag im Akkusativ: сре́ду." },
         { typ: "mc", frage: "Wie fragst du nach dem Preis?", optionen: ["Ско́лько сто́ит?", "Ско́лько вре́мени?", "Ско́лько лет?"], richtig: 0, erklaerung: "сто́ить = kosten." },
         { typ: "input", satz: "Ле́том здесь осо́бенно краси́во.", frage: "Übersetze ins Deutsche.", antworten: ["Im Sommer ist es hier besonders schön", "Hier ist es im Sommer besonders schön"], erklaerung: "осо́бенно = besonders." },
         { typ: "reihenfolge", frage: "Bilde: „Am Samstag um acht Uhr.“", teile: ["В", "суббо́ту", "в", "во́семь", "часо́в."], erklaerung: "в + Wochentag, в + Uhrzeit." }

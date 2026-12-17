@@ -53,13 +53,13 @@
           typ: "tabelle",
           kopf: ["Einzahl", "Mehrzahl", "Regel"],
           zeilen: [
-            ["стол", "столы́", "Konsonant + ы"],
-            ["телефо́н", "телефо́ны", "Konsonant + ы"],
-            ["ко́мната", "ко́мнаты", "а → ы"],
-            ["маши́на", "маши́ны", "а → ы"],
-            ["ку́хня", "ку́хни", "я → и"],
-            ["дверь", "две́ри", "ь → и"],
-            ["музе́й", "музе́и", "й → и"]
+            ["стол", "стол<b>ы́</b>", "Konsonant + ы"],
+            ["телефо́н", "телефо́н<b>ы</b>", "Konsonant + ы"],
+            ["ко́мната", "ко́мнат<b>ы</b>", "а → ы"],
+            ["маши́на", "маши́н<b>ы</b>", "а → ы"],
+            ["ку́хня", "ку́хн<b>и</b>", "я → и"],
+            ["дверь", "две́р<b>и</b>", "ь → и"],
+            ["музе́й", "музе́<b>и</b>", "й → и"]
           ]
         },
         {
@@ -75,10 +75,10 @@
       ],
       links: [{ typ: "detail", ziel: "regel7", text: "Ausführlich erklärt: die Regel mit den sieben Buchstaben" }],
       aufgaben: [
-        { typ: "mc", wort: "маши́на", frage: "Wie lautet die Mehrzahl?", optionen: ["маши́ны", "маши́на", "маши́ни"], richtig: 0, erklaerung: "-а wird zu -ы: маши́ны." },
-        { typ: "mc", wort: "кни́га", frage: "Wie lautet die Mehrzahl?", optionen: ["кни́ги", "кни́гы", "кни́га", "кни́гов"], richtig: 0, erklaerung: "Nach г steht nie ы, deshalb кни́ги." },
-        { typ: "mc", wort: "ку́хня", frage: "Wie lautet die Mehrzahl?", optionen: ["ку́хни", "ку́хны", "ку́хня", "ку́хна"], richtig: 0, erklaerung: "-я wird zu -и: ку́хни." },
-        { typ: "mc", wort: "дверь", frage: "Wie lautet die Mehrzahl?", optionen: ["две́ри", "две́ры", "дверь"], richtig: 0, erklaerung: "-ь wird zu -и: две́ри." },
+        { typ: "input", wort: "маши́на", frage: "Wie lautet die Mehrzahl?", antworten: ["маши́ны"], erklaerung: "-а wird zu -ы: маши́ны." },
+        { typ: "input", wort: "кни́га", frage: "Wie lautet die Mehrzahl?", antworten: ["кни́ги"], erklaerung: "Nach г steht nie ы, deshalb кни́ги." },
+        { typ: "raster", frage: "Bilde die Mehrzahl.", kopf: ["Einzahl", "Mehrzahl"], zeilen: [["стол", ["столы́"]], ["ко́мната", ["ко́мнаты"]], ["ку́хня", ["ку́хни"]]], erklaerung: "Konsonant + ы (столы́), -а → -ы (ко́мнаты), -я → -и (ку́хни)." },
+        { typ: "input", wort: "дверь", frage: "Wie lautet die Mehrzahl?", antworten: ["две́ри"], erklaerung: "-ь wird zu -и: две́ри." },
         { typ: "mc", wort: "парк", frage: "Wie lautet die Mehrzahl?", optionen: ["па́рки", "па́ркы", "па́рка"], richtig: 0, erklaerung: "парк endet auf к, danach immer и: па́рки." },
         { typ: "reihenfolge", frage: "Bilde die Mehrzahl von стол: „Tische“", teile: ["стол", "ы́"], erklaerung: "стол + ы = столы́. Die Betonung wandert auf die Endung." },
         { typ: "reihenfolge", frage: "Bilde die Mehrzahl von ко́мната: „Zimmer“ (Mehrzahl)", teile: ["ко́мнат", "ы"], erklaerung: "а fällt weg, dafür kommt ы: ко́мнаты." },
@@ -102,11 +102,11 @@
           typ: "tabelle",
           kopf: ["Einzahl", "Mehrzahl", "Hinweis"],
           zeilen: [
-            ["окно́", "о́кна", "о → а, Betonung nach vorn"],
-            ["письмо́", "пи́сьма", "о → а, Betonung nach vorn"],
-            ["сло́во", "слова́", "о → а, Betonung nach hinten"],
-            ["ме́сто", "места́", "о → а, Betonung nach hinten"],
-            ["мо́ре", "моря́", "е → я, Betonung nach hinten"]
+            ["окно́", "о́кн<b>а</b>", "о → а, Betonung nach vorn"],
+            ["письмо́", "пи́сьм<b>а</b>", "о → а, Betonung nach vorn"],
+            ["сло́во", "слов<b>а́</b>", "о → а, Betonung nach hinten"],
+            ["ме́сто", "мест<b>а́</b>", "о → а, Betonung nach hinten"],
+            ["мо́ре", "мор<b>я́</b>", "е → я, Betonung nach hinten"]
           ]
         },
         {
@@ -114,10 +114,10 @@
           titel: "Häufige Ausnahmen: einfach mitlernen",
           kopf: ["Einzahl", "Mehrzahl", "Deutsch"],
           zeilen: [
-            ["дом", "дома́", "Häuser (männlich, aber -а)"],
-            ["го́род", "города́", "Städte (männlich, aber -а)"],
-            ["стул", "сту́лья", "Stühle"],
-            ["друг", "друзья́", "Freunde"],
+            ["дом", "дом<b>а́</b>", "Häuser (männlich, aber -а)"],
+            ["го́род", "город<b>а́</b>", "Städte (männlich, aber -а)"],
+            ["стул", "сту́л<b>ья</b>", "Stühle"],
+            ["друг", "дру<b>зья́</b>", "Freunde"],
             ["ребёнок", "де́ти", "Kinder (ganz anderes Wort)"],
             ["челове́к", "лю́ди", "Menschen (ganz anderes Wort)"]
           ]
@@ -129,10 +129,10 @@
         "In Anki und im Wörterbuch steht meist nur die Einzahl."
       ],
       aufgaben: [
-        { typ: "mc", wort: "окно́", frage: "Wie lautet die Mehrzahl?", optionen: ["о́кна", "окны́", "окно́"], richtig: 0, erklaerung: "о → а, die Betonung springt nach vorn: о́кна." },
+        { typ: "input", wort: "окно́", frage: "Wie lautet die Mehrzahl?", antworten: ["о́кна"], erklaerung: "о → а, die Betonung springt nach vorn: о́кна." },
         { typ: "mc", wort: "письмо́", frage: "Wie lautet die Mehrzahl?", optionen: ["пи́сьма", "письмы́", "письми́", "письмо́"], richtig: 0, erklaerung: "о → а: пи́сьма." },
-        { typ: "mc", wort: "ребёнок", frage: "Wie lautet die Mehrzahl?", optionen: ["де́ти", "ребёнки", "ребёнка", "ребёнокы"], richtig: 0, erklaerung: "Die Mehrzahl ist ein ganz anderes Wort: де́ти." },
-        { typ: "mc", wort: "дом", frage: "Wie lautet die Mehrzahl?", optionen: ["дома́", "до́мы", "доми́"], richtig: 0, erklaerung: "дом gehört zu den Ausnahmen mit -а: дома́." },
+        { typ: "input", wort: "ребёнок", frage: "Wie lautet die Mehrzahl?", antworten: ["де́ти"], erklaerung: "Die Mehrzahl ist ein ganz anderes Wort: де́ти." },
+        { typ: "input", wort: "дом", frage: "Wie lautet die Mehrzahl?", antworten: ["дома́"], erklaerung: "дом gehört zu den Ausnahmen mit -а: дома́." },
         { typ: "mc", wort: "друзья́", frage: "Welche Einzahl gehört dazu?", optionen: ["друг", "друго́й", "дру́жба"], richtig: 0, erklaerung: "друг → друзья́ ist unregelmäßig." },
         { typ: "input", wort: "де́ти", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["Kinder"], erklaerung: "де́ти = Kinder, Mehrzahl von ребёнок." },
         { typ: "input", satz: "Вот пи́сьма.", frage: "Übersetze ins Deutsche.", antworten: ["Hier sind Briefe", "Hier sind die Briefe", "Da sind Briefe", "Da sind die Briefe"], erklaerung: "вот = hier (sind), пи́сьма = Briefe, Mehrzahl von письмо́." },
@@ -162,7 +162,7 @@
         { typ: "input", satz: "Э́то столы́.", frage: "Übersetze ins Deutsche.", antworten: ["Das sind Tische", "Das sind die Tische", "Dies sind Tische"], erklaerung: "столы́ ist Mehrzahl, also „Das sind Tische“." },
         { typ: "input", satz: "Там де́ти.", frage: "Übersetze ins Deutsche.", antworten: ["Dort sind Kinder", "Da sind Kinder", "Dort sind die Kinder", "Da sind die Kinder", "Da drüben sind Kinder"], erklaerung: "там = dort, де́ти = Kinder." },
         { typ: "reihenfolge", frage: "Bilde den Satz: „Hier sind Zimmer und eine Küche.“", teile: ["Здесь", "ко́мнаты", "и", "ку́хня."], erklaerung: "Здесь ко́мнаты и ку́хня. Ohne „sind“, ohne Artikel." },
-        { typ: "mc", satz: "Э́то ___ .", frage: "„Das sind Autos.“ Was passt?", optionen: ["маши́ны", "маши́на", "маши́ни"], richtig: 0, erklaerung: "Mehrzahl von маши́на: маши́ны." },
+        { typ: "input", satz: "Э́то ___ .", frage: "„Das sind Autos.“ Ergänze die Form von маши́на.", antworten: ["маши́ны"], erklaerung: "Mehrzahl von маши́на: маши́ны." },
         { typ: "mc", satz: "Вот о́кна.", frage: "Was bedeutet das?", optionen: ["Hier sind die Fenster.", "Hier ist ein Fenster.", "Die Fenster sind dort."], richtig: 0, erklaerung: "вот = hier (ist/sind), о́кна = Fenster (Mehrzahl)." }
       ]
     }
@@ -180,10 +180,10 @@
           typ: "tabelle",
           kopf: ["Einzahl", "Mehrzahl", "Buchstabe davor"],
           zeilen: [
-            ["кни́га", "кни́ги", "г"],
-            ["парк", "па́рки", "к"],
-            ["ба́бушка", "ба́бушки", "к"],
-            ["у́лица", "у́лицы", "ц (gehört nicht dazu)"]
+            ["кни́га", "кни́г<b>и</b>", "г"],
+            ["парк", "па́рк<b>и</b>", "к"],
+            ["ба́бушка", "ба́бушк<b>и</b>", "к"],
+            ["у́лица", "у́лиц<b>ы</b>", "ц (gehört nicht dazu)"]
           ]
         },
         {
@@ -202,7 +202,7 @@
     runde: 12,
     aufgaben: [
       { typ: "mc", frage: "Welche Mehrzahl ist richtig?", optionen: ["ко́мнаты, о́кна, две́ри", "ко́мнати, окны́, две́ры", "ко́мнаты, окно́, дверь"], richtig: 0, erklaerung: "а → ы, о → а, ь → и." },
-      { typ: "mc", wort: "у́лица", frage: "Wie lautet die Mehrzahl?", optionen: ["у́лицы", "у́лици", "у́лица"], richtig: 0, erklaerung: "ц gehört nicht zu den sieben Buchstaben, darum у́лицы." }
+      { typ: "input", wort: "у́лица", frage: "Wie lautet die Mehrzahl?", antworten: ["у́лицы"], erklaerung: "ц gehört nicht zu den sieben Buchstaben, darum у́лицы." }
     ]
   },
   wiederholung: [

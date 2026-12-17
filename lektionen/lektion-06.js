@@ -37,10 +37,10 @@
         { typ: "mc", wort: "мы", frage: "Was bedeutet das?", optionen: ["wir", "ihr", "sie", "ich"], richtig: 0, erklaerung: "мы = wir." },
         { typ: "mc", wort: "они́", frage: "Was bedeutet das?", optionen: ["sie (Mehrzahl)", "sie (Einzahl)", "er", "wir"], richtig: 0, erklaerung: "они́ = sie, für mehrere Personen oder Dinge." },
         { typ: "mc", satz: "Где маши́на? – Вот ___.", frage: "Welches Pronomen passt?", optionen: ["она́", "он", "оно́", "они́"], richtig: 0, erklaerung: "маши́на ist weiblich, also она́." },
-        { typ: "mc", satz: "Где телефо́н? – Вот ___.", frage: "Welches Pronomen passt?", optionen: ["он", "она́", "оно́", "они́"], richtig: 0, erklaerung: "телефо́н ist männlich, also он. Auf Deutsch „es“, auf Russisch „er“." },
-        { typ: "mc", satz: "Где письмо́? – Вот ___.", frage: "Welches Pronomen passt?", optionen: ["оно́", "он", "она́", "они́"], richtig: 0, erklaerung: "письмо́ ist sächlich, also оно́." },
-        { typ: "mc", satz: "Где де́ти? – Вот ___.", frage: "Welches Pronomen passt?", optionen: ["они́", "он", "она́", "оно́"], richtig: 0, erklaerung: "де́ти ist Mehrzahl, also они́." },
-        { typ: "mc", satz: "Где дверь? – Вот ___.", frage: "Welches Pronomen passt?", optionen: ["она́", "он", "оно́"], richtig: 0, erklaerung: "дверь ist weiblich (Lektion 5), also она́." },
+        { typ: "input", satz: "Где телефо́н? – Вот ___.", frage: "Ergänze das Pronomen (он, она́, оно́ oder они́).", antworten: ["он"], erklaerung: "телефо́н ist männlich, also он. Auf Deutsch „es“, auf Russisch „er“." },
+        { typ: "input", satz: "Где письмо́? – Вот ___.", frage: "Ergänze das Pronomen (он, она́, оно́ oder они́).", antworten: ["оно́"], erklaerung: "письмо́ ist sächlich, also оно́." },
+        { typ: "input", satz: "Где де́ти? – Вот ___.", frage: "Ergänze das Pronomen (он, она́, оно́ oder они́).", antworten: ["они́"], erklaerung: "де́ти ist Mehrzahl, also они́." },
+        { typ: "input", satz: "Где дверь? – Вот ___.", frage: "Ergänze das Pronomen (он, она́, оно́ oder они́).", antworten: ["она́"], erklaerung: "дверь ist weiblich (Lektion 5), also она́." },
         { typ: "input", wort: "она́", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["sie"], erklaerung: "она́ = sie (eine Person oder ein weibliches Wort)." }
       ]
     },
@@ -95,10 +95,10 @@
           typ: "tabelle",
           kopf: ["", "männlich", "weiblich", "sächlich", "Mehrzahl"],
           zeilen: [
-            ["mein", "мой", "моя́", "моё", "мои́"],
-            ["dein", "твой", "твоя́", "твоё", "твои́"],
-            ["unser", "наш", "на́ша", "на́ше", "на́ши"],
-            ["euer, Ihr", "ваш", "ва́ша", "ва́ше", "ва́ши"]
+            ["mein", "мо<b>й</b>", "мо<b>я́</b>", "мо<b>ё</b>", "мо<b>и́</b>"],
+            ["dein", "тво<b>й</b>", "тво<b>я́</b>", "тво<b>ё</b>", "тво<b>и́</b>"],
+            ["unser", "наш", "на́ш<b>а</b>", "на́ш<b>е</b>", "на́ш<b>и</b>"],
+            ["euer, Ihr", "ваш", "ва́ш<b>а</b>", "ва́ш<b>е</b>", "ва́ш<b>и</b>"]
           ]
         },
         {
@@ -120,12 +120,12 @@
         "ваш ist auch die höfliche Form zu вы: Ihr."
       ],
       aufgaben: [
-        { typ: "mc", satz: "___ сестра́", frage: "„meine Schwester“: Was passt?", optionen: ["моя́", "мой", "моё", "мои́"], richtig: 0, erklaerung: "сестра́ ist weiblich: моя́." },
-        { typ: "mc", satz: "___ оте́ц", frage: "„mein Vater“: Was passt?", optionen: ["мой", "моя́", "моё", "мои́"], richtig: 0, erklaerung: "оте́ц ist männlich: мой." },
+        { typ: "raster", frage: "Setze die passende Form von „mein“ ein.", kopf: ["Wort", "mein …"], zeilen: [["сын", ["мой"]], ["мать", ["моя́"]], ["письмо́", ["моё"]], ["де́ти", ["мои́"]]], erklaerung: "Männlich мой, weiblich моя́ (auch мать auf -ь), sächlich моё, Mehrzahl мои́." },
+        { typ: "input", satz: "___ оте́ц", frage: "„mein Vater“: Ergänze.", antworten: ["мой"], erklaerung: "оте́ц ist männlich: мой." },
         { typ: "mc", satz: "___ роди́тели", frage: "„meine Eltern“: Was passt?", optionen: ["мои́", "моя́", "мой", "моё"], richtig: 0, erklaerung: "роди́тели ist Mehrzahl: мои́." },
-        { typ: "mc", satz: "___ де́душка", frage: "„unser Opa“: Was passt?", optionen: ["наш", "на́ша", "на́ше", "на́ши"], richtig: 0, erklaerung: "де́душка ist männlich, auch wenn es auf -а endet: наш." },
-        { typ: "mc", satz: "___ дочь", frage: "„deine Tochter“: Was passt?", optionen: ["твоя́", "твой", "твоё", "твои́"], richtig: 0, erklaerung: "дочь ist weiblich: твоя́." },
-        { typ: "mc", satz: "___ письмо́", frage: "„euer Brief“: Was passt?", optionen: ["ва́ше", "ваш", "ва́ша", "ва́ши"], richtig: 0, erklaerung: "письмо́ ist sächlich: ва́ше." },
+        { typ: "input", satz: "___ де́душка", frage: "„unser Opa“: Ergänze.", antworten: ["наш"], erklaerung: "де́душка ist männlich, auch wenn es auf -а endet: наш." },
+        { typ: "input", satz: "___ дочь", frage: "„deine Tochter“: Ergänze.", antworten: ["твоя́"], erklaerung: "дочь ist weiblich: твоя́." },
+        { typ: "input", satz: "___ письмо́", frage: "„euer Brief“: Ergänze.", antworten: ["ва́ше"], erklaerung: "письмо́ ist sächlich: ва́ше." },
         { typ: "reihenfolge", frage: "Bilde: „Das ist meine Familie.“", teile: ["Э́то", "моя́", "семья́."], erklaerung: "семья́ ist weiblich: Э́то моя́ семья́." },
         { typ: "reihenfolge", frage: "Bilde: „Das sind unsere Kinder.“", teile: ["Э́то", "на́ши", "де́ти."], erklaerung: "де́ти ist Mehrzahl: на́ши." },
         { typ: "input", satz: "Э́то мой муж.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist mein Mann", "Das ist mein Ehemann"], erklaerung: "муж = Ehemann, männlich, darum мой." },
@@ -160,7 +160,7 @@
       ],
       links: [{ typ: "lektion", ziel: "14", text: "Vorschau: Lektion 14 · у меня́ есть (ich habe)" }],
       aufgaben: [
-        { typ: "mc", satz: "Э́то Ди́ма и ___ сестра́.", frage: "„Das ist Dima und seine Schwester.“ Was passt?", optionen: ["его́", "её", "их"], richtig: 0, erklaerung: "Die Schwester gehört zu Dima, einem Mann: его́. Es ändert sich nicht." },
+        { typ: "input", satz: "Э́то Ди́ма и ___ сестра́.", frage: "„Das ist Dima und seine Schwester.“ Ergänze.", antworten: ["его́"], erklaerung: "Die Schwester gehört zu Dima, einem Mann: его́. Es ändert sich nicht." },
         { typ: "mc", satz: "Э́то Ле́на и ___ брат.", frage: "„Das ist Lena und ihr Bruder.“ Was passt?", optionen: ["её", "его́", "их"], richtig: 0, erklaerung: "Der Bruder gehört zu Lena: её." },
         { typ: "mc", satz: "Э́то роди́тели и ___ де́ти.", frage: "„Das sind die Eltern und ihre Kinder.“ Was passt?", optionen: ["их", "её", "его́"], richtig: 0, erklaerung: "Mehrere Besitzer: их." },
         { typ: "mc", wort: "его́", frage: "Wie spricht man das aus?", optionen: ["jewo", "jego", "ego"], richtig: 0, erklaerung: "Das г klingt hier wie w: „jewo“, wie bei сего́дня." },
@@ -199,7 +199,7 @@
   festigung: {
     runde: 12,
     aufgaben: [
-      { typ: "mc", satz: "Где ба́бушка? – Вот ___.", frage: "Welches Pronomen passt?", optionen: ["она́", "он", "оно́"], richtig: 0, erklaerung: "ба́бушка ist weiblich: она́." },
+      { typ: "input", satz: "Где ба́бушка? – Вот ___.", frage: "Ergänze das Pronomen (он, она́, оно́ oder они́).", antworten: ["она́"], erklaerung: "ба́бушка ist weiblich: она́." },
       { typ: "mc", frage: "Welche Reihe ist richtig?", optionen: ["мой сын, моя́ дочь, мои́ де́ти", "моя́ сын, мой дочь, моё де́ти", "мой сын, мой дочь, мой де́ти"], richtig: 0, erklaerung: "сын männlich, дочь weiblich, де́ти Mehrzahl." },
       { typ: "input", satz: "Э́то на́ши роди́тели.", frage: "Übersetze ins Deutsche.", antworten: ["Das sind unsere Eltern"], erklaerung: "на́ши, weil роди́тели Mehrzahl ist." }
     ]

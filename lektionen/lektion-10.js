@@ -30,8 +30,8 @@
       ],
       aufgaben: [
         { typ: "mc", wort: "и́ли", frage: "Was bedeutet das?", optionen: ["oder", "und", "aber", "weil"], richtig: 0, erklaerung: "и́ли = oder." },
-        { typ: "mc", satz: "Чай ___ сок?", frage: "„Tee oder Saft?“ Was passt?", optionen: ["и́ли", "и", "но"], richtig: 0, erklaerung: "Auswahl: и́ли." },
-        { typ: "mc", satz: "Брат ___ сестра́ живу́т здесь.", frage: "„Bruder und Schwester wohnen hier.“ Was passt?", optionen: ["и", "и́ли", "но"], richtig: 0, erklaerung: "Beides zusammen: и." },
+        { typ: "input", satz: "Чай ___ сок?", frage: "„Tee oder Saft?“ Schreib das fehlende Wort.", antworten: ["и́ли"], erklaerung: "Auswahl: и́ли = oder." },
+        { typ: "input", satz: "Брат ___ сестра́ живу́т здесь.", frage: "„Bruder und Schwester wohnen hier.“ Schreib das fehlende Wort.", antworten: ["и"], erklaerung: "Beides zusammen: и = und." },
         { typ: "input", satz: "Ты рабо́таешь и́ли отдыха́ешь?", frage: "Übersetze ins Deutsche.", antworten: ["Arbeitest du oder ruhst du dich aus", "Arbeitest du oder entspannst du", "Arbeitest du oder erholst du dich", "Arbeitest du oder ruhst du"], erklaerung: "и́ли = oder." },
         { typ: "reihenfolge", frage: "Bilde: „Sowohl Mama als auch Papa arbeiten.“", teile: ["И", "ма́ма,", "и", "па́па", "рабо́тают."], erklaerung: "и …, и … = sowohl … als auch." },
         { typ: "input", satz: "Чай и́ли сок?", frage: "Übersetze ins Deutsche.", antworten: ["Tee oder Saft"], erklaerung: "и́ли = oder." }
@@ -68,9 +68,9 @@
       aufgaben: [
         { typ: "mc", satz: "Я рабо́таю, ___ брат отдыха́ет.", frage: "Was passt?", optionen: ["а", "но", "и́ли"], richtig: 0, erklaerung: "Zwei Personen werden gegenübergestellt: а." },
         { typ: "mc", satz: "Я понима́ю, ___ не говорю́.", frage: "Was passt?", optionen: ["но", "а", "и́ли"], richtig: 0, erklaerung: "„Ich verstehe, spreche aber trotzdem nicht“: но." },
-        { typ: "mc", satz: "Он хо́чет спать, ___ рабо́тает.", frage: "Was passt?", optionen: ["но", "а", "и́ли"], richtig: 0, erklaerung: "Er will schlafen, arbeitet aber trotzdem: но." },
-        { typ: "mc", satz: "Ма́ма гото́вит, ___ па́па чита́ет.", frage: "Was passt?", optionen: ["а", "но", "и́ли"], richtig: 0, erklaerung: "Zwei Personen, jede macht etwas anderes: а." },
-        { typ: "mc", satz: "Хорошо́, спаси́бо. ___ ты?", frage: "„Gut, danke. Und du?“ Was passt?", optionen: ["А", "Но", "И́ли"], richtig: 0, erklaerung: "Die Rückfrage geht immer mit а: А ты?" },
+        { typ: "input", satz: "Он хо́чет спать, ___ рабо́тает.", frage: "„Er will schlafen, arbeitet aber.“ Schreib das fehlende Wort (а oder но?).", antworten: ["но"], erklaerung: "Er will schlafen, arbeitet aber trotzdem: но." },
+        { typ: "input", satz: "Ма́ма гото́вит, ___ па́па чита́ет.", frage: "„Mama kocht, und Papa liest.“ Schreib das fehlende Wort (а oder но?).", antworten: ["а"], erklaerung: "Zwei Personen, jede macht etwas anderes: а." },
+        { typ: "input", satz: "Хорошо́, спаси́бо. ___ ты?", frage: "„Gut, danke. Und du?“ Schreib das fehlende Wort.", antworten: ["А"], erklaerung: "Die Rückfrage geht immer mit а: А ты?" },
         { typ: "input", satz: "Я понима́ю, но не говорю́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich verstehe, aber ich spreche nicht", "Ich verstehe, aber spreche nicht", "Ich verstehe es, aber ich spreche nicht", "Ich verstehe, spreche aber nicht", "Ich verstehe aber spreche nicht", "Ich verstehe aber ich spreche nicht"], erklaerung: "но = aber (trotzdem)." },
         { typ: "reihenfolge", frage: "Bilde: „Ich arbeite, und er ruht sich aus.“", teile: ["Я", "рабо́таю,", "а", "он", "отдыха́ет."], erklaerung: "Gegenüberstellung: а." },
         { typ: "mc", frage: "Fehler finden: In welchem Satz passt das Bindewort nicht?", optionen: ["Он хо́чет спать, и́ли рабо́тает.", "Он хо́чет спать, но рабо́тает.", "Я рабо́таю, а он спит.", "Я понима́ю, но не говорю́."], richtig: 0, erklaerung: "Er will schlafen, arbeitet aber trotzdem: Hier braucht es но." }
@@ -100,9 +100,9 @@
         "Nach потому́ что normale Wortstellung."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я не сплю, ___ рабо́таю.", frage: "„Ich schlafe nicht, weil ich arbeite.“ Was passt?", optionen: ["потому́ что", "поэ́тому", "но"], richtig: 0, erklaerung: "Grund: потому́ что = weil." },
+        { typ: "input", satz: "Я не сплю, ___ рабо́таю.", frage: "„Ich schlafe nicht, weil ich arbeite.“ Schreib die fehlenden Wörter.", antworten: ["потому́ что"], erklaerung: "Grund: потому́ что = weil." },
         { typ: "mc", satz: "Я рабо́таю, ___ не сплю.", frage: "„Ich arbeite, deshalb schlafe ich nicht.“ Was passt?", optionen: ["поэ́тому", "потому́ что", "и́ли"], richtig: 0, erklaerung: "Folge: поэ́тому = deshalb." },
-        { typ: "mc", satz: "Почему́ ты до́ма? – ___ я отдыха́ю.", frage: "Was passt?", optionen: ["Потому́ что", "Поэ́тому", "И́ли"], richtig: 0, erklaerung: "Antwort auf почему́: потому́ что." },
+        { typ: "input", satz: "Почему́ ты до́ма? – ___ я отдыха́ю.", frage: "Wie beginnt die Antwort? Schreib die fehlenden Wörter.", antworten: ["Потому́ что"], erklaerung: "Antwort auf почему́: потому́ что." },
         { typ: "input", satz: "Я до́ма, потому́ что я отдыха́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich bin zu Hause, weil ich mich ausruhe", "Ich bin zuhause, weil ich mich ausruhe", "Ich bin zu Hause, weil ich mich erhole", "Ich bin zu Hause, weil ich entspanne", "Ich bin daheim, weil ich mich ausruhe"], erklaerung: "Im Deutschen wandert das Verb nach „weil“ ans Ende, im Russischen nicht." },
         { typ: "reihenfolge", frage: "Bilde: „Er arbeitet, deshalb schläft er nicht.“", teile: ["Он", "рабо́тает,", "поэ́тому", "не", "спит."], erklaerung: "поэ́тому leitet die Folge ein." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz ergibt keinen Sinn?", optionen: ["Я хочу́ спать, поэ́тому я рабо́таю.", "Я хочу́ спать, но я рабо́таю.", "Я не сплю, потому́ что рабо́таю.", "Я рабо́таю, поэ́тому не сплю."], richtig: 0, erklaerung: "„Ich will schlafen, deshalb arbeite ich“ passt nicht. Richtig wäre но (aber)." }
@@ -171,8 +171,8 @@
   festigung: {
     runde: 12,
     aufgaben: [
-      { typ: "mc", satz: "Сосе́д ча́сто звони́т, ___ я не отвеча́ю.", frage: "„Der Nachbar ruft oft an, aber ich gehe nicht ran.“ Was passt?", optionen: ["но", "и́ли", "поэ́тому"], richtig: 0, erklaerung: "Widerspruch: но. сосе́д = Nachbar, отвеча́ть = antworten." },
-      { typ: "mc", satz: "Ты хо́чешь чай ___ пи́во?", frage: "Was passt?", optionen: ["и́ли", "а", "потому́ что"], richtig: 0, erklaerung: "Auswahl: и́ли. пи́во = Bier." }
+      { typ: "luecken", frage: "„Der Nachbar ruft oft an, aber ich gehe nicht ran, weil ich arbeite.“ Ergänze die Bindewörter.", text: "Сосе́д ча́сто звони́т, {1} я не отвеча́ю, {2} рабо́таю.", luecken: [["но"], ["потому́ что"]], erklaerung: "Widerspruch: но. Grund: потому́ что. сосе́д = Nachbar, отвеча́ть = antworten." },
+      { typ: "input", satz: "Ты хо́чешь чай ___ пи́во?", frage: "„Willst du Tee oder Bier?“ Schreib das fehlende Wort.", antworten: ["и́ли"], erklaerung: "Auswahl: и́ли. пи́во = Bier." }
     ]
   },
   wiederholung: [

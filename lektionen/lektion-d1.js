@@ -41,9 +41,9 @@
       links: [{ typ: "lektion", ziel: "4", text: "Siehe auch: Lektion 4 · Vorstellen, Grüße, ты/вы" }],
       aufgaben: [
         { typ: "mc", satz: "Здра́вствуйте! Вы Макс?", frage: "Was fragt die Tante?", optionen: ["Sind Sie Max?", "Wie heißen Sie?", "Wie geht es Max?"], richtig: 0, erklaerung: "Ohne Fragewort, nur mit der Stimme: „Sind Sie Max?“. Das „sind“ fehlt im Russischen." },
-        { typ: "mc", satz: "Ната́лья Ива́новна. О́чень прия́тно.", frage: "Was antwortet Max darauf?", optionen: ["Мне то́же о́чень прия́тно.", "Пока́!", "Как тебя́ зову́т?"], richtig: 0, erklaerung: "Auf О́чень прия́тно antwortet man Мне то́же (о́чень прия́тно)." },
-        { typ: "mc", frage: "Wie heißt der Vater der Tante?", optionen: ["Ива́н", "Ната́лья", "Макс"], richtig: 0, erklaerung: "Ива́новна = Tochter von Ива́н." },
-        { typ: "mc", satz: "Спаси́бо, хорошо́. А у ___?", frage: "Was gehört in die Lücke? Max spricht mit der Tante.", optionen: ["вас", "тебя́"], richtig: 0, erklaerung: "Max siezt die Tante: А у вас?" },
+        { typ: "input", satz: "Ната́лья Ива́новна. О́чень прия́тно.", frage: "Was antwortet Max darauf? (Mich auch, auf Russisch)", antworten: ["Мне то́же", "Мне то́же о́чень прия́тно", "Мне то́же прия́тно"], erklaerung: "Auf О́чень прия́тно antwortet man Мне то́же (о́чень прия́тно)." },
+        { typ: "input", satz: "Ната́лья Ива́новна", frage: "Wie heißt der Vater der Tante? (auf Russisch)", antworten: ["Ива́н"], erklaerung: "Ива́новна = Tochter von Ива́н." },
+        { typ: "input", satz: "Спаси́бо, хорошо́. А у ___?", frage: "Max spricht mit der Tante. Ergänze: тебя́ oder вас?", antworten: ["вас"], erklaerung: "Max siezt die Tante: А у вас?" },
         { typ: "input", satz: "То́же хорошо́, спаси́бо.", frage: "Übersetze ins Deutsche.", antworten: ["Auch gut, danke", "Ebenfalls gut, danke", "Mir geht es auch gut, danke", "Auch gut danke", "Mir geht's auch gut, danke"], erklaerung: "то́же = auch, хорошо́ = gut, спаси́бо = danke." },
         { typ: "input", satz: "Как вас зову́т?", frage: "Übersetze ins Deutsche.", antworten: ["Wie heißen Sie", "Wie ist Ihr Name"], erklaerung: "вас gehört zu вы: „Wie heißen Sie?“" },
         { typ: "reihenfolge", frage: "Bilde Max' Antwort: „Ja. Ich heiße Max.“", teile: ["Да.", "Меня́", "зову́т", "Макс."], erklaerung: "Да. Меня́ зову́т Макс." },
@@ -98,7 +98,7 @@
   festigung: {
     runde: 12,
     aufgaben: [
-      { typ: "mc", frage: "Du verabschiedest dich abends von Ната́лья Ива́новна. Was passt?", optionen: ["До свида́ния, Ната́лья Ива́новна!", "Пока́, Ната́ша!", "Приве́т!"], richtig: 0, erklaerung: "Höflich verabschieden: До свида́ния und der volle Name." },
+      { typ: "luecken", frage: "Du verabschiedest dich höflich von Ната́лья Ива́новна. Ergänze.", text: "{1} {2}, Ната́лья Ива́новна!", luecken: [["До"], ["свида́ния"]], erklaerung: "Höflich verabschieden: До свида́ния und der volle Name." },
       { typ: "mc", satz: "Коне́чно!", frage: "Was bedeutet das?", optionen: ["Natürlich!", "Schlecht!", "Heute!"], richtig: 0, erklaerung: "коне́чно = natürlich, klar. Das ч spricht man hier wie sch: „kanjeschna“." },
       { typ: "mc", satz: "Как дела́? – Пло́хо.", frage: "Wie geht es der Person?", optionen: ["schlecht", "gut", "sehr gut"], richtig: 0, erklaerung: "пло́хо = schlecht, das Gegenteil von хорошо́." }
     ]

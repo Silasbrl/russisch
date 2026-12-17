@@ -14,13 +14,13 @@
           typ: "tabelle",
           kopf: ["Grundform", "Genitiv", "Regel"],
           zeilen: [
-            ["брат, стол", "бра́та, стола́", "Konsonant + а"],
-            ["музе́й", "музе́я", "й → я"],
-            ["окно́", "окна́", "о → а"],
-            ["сестра́, ры́ба", "сестры́, ры́бы", "а → ы"],
-            ["кни́га, соба́ка", "кни́ги, соба́ки", "а → и (nach г к х ж ш щ ч)"],
-            ["Росси́я", "Росси́и", "я → и"],
-            ["дверь", "две́ри", "ь → и (weiblich)"]
+            ["брат, стол", "бра́т<b>а</b>, стол<b>а́</b>", "Konsonant + а"],
+            ["музе́й", "музе́<b>я</b>", "й → я"],
+            ["окно́", "окн<b>а́</b>", "о → а"],
+            ["сестра́, ры́ба", "сестр<b>ы́</b>, ры́б<b>ы</b>", "а → ы"],
+            ["кни́га, соба́ка", "кни́г<b>и</b>, соба́к<b>и</b>", "а → и (nach г к х ж ш щ ч)"],
+            ["Росси́я", "Росси́<b>и</b>", "я → и"],
+            ["дверь", "две́р<b>и</b>", "ь → и (weiblich)"]
           ]
         },
         {
@@ -36,11 +36,11 @@
       ],
       links: [{ typ: "lektion", ziel: "14", text: "Siehe auch: Lektion 14 · У меня́ нет …" }],
       aufgaben: [
-        { typ: "mc", wort: "стол", frage: "Wie lautet der Genitiv?", optionen: ["стола́", "столы́", "столу́", "столе́"], richtig: 0, erklaerung: "Männlich: + а. Die Betonung springt auf die Endung." },
-        { typ: "mc", wort: "ры́ба", frage: "Wie lautet der Genitiv?", optionen: ["ры́бы", "ры́би", "ры́бу", "ры́бе"], richtig: 0, erklaerung: "Weiblich -а → -ы." },
+        { typ: "input", wort: "стол", frage: "Schreibe den Genitiv.", antworten: ["стола́"], erklaerung: "Männlich: + а. Die Betonung springt auf die Endung: стола́." },
+        { typ: "input", wort: "ры́ба", frage: "Schreibe den Genitiv.", antworten: ["ры́бы"], erklaerung: "Weiblich -а → -ы." },
         { typ: "mc", wort: "кни́га", frage: "Wie lautet der Genitiv?", optionen: ["кни́ги", "кни́гы", "кни́гу", "кни́ге"], richtig: 0, erklaerung: "Nach г steht и: кни́ги." },
-        { typ: "mc", wort: "окно́", frage: "Wie lautet der Genitiv?", optionen: ["окна́", "окны́", "окну́", "окне́"], richtig: 0, erklaerung: "Sächlich -о → -а." },
-        { typ: "mc", wort: "музе́й", frage: "Wie lautet der Genitiv?", optionen: ["музе́я", "музе́йа", "музе́и", "музе́ю"], richtig: 0, erklaerung: "й → я: музе́я." },
+        { typ: "raster", frage: "Ergänze den Genitiv.", kopf: ["Grundform", "Genitiv"], zeilen: [["брат", ["бра́та"]], ["окно́", ["окна́"]], ["Росси́я", ["Росси́и"]], ["дверь", ["две́ри"]]], erklaerung: "Konsonant + а, -о → -а, -я → -и, weiblich -ь → -и." },
+        { typ: "input", wort: "музе́й", frage: "Schreibe den Genitiv.", antworten: ["музе́я"], erklaerung: "й → я: музе́я." },
         { typ: "mc", wort: "мать", frage: "Wie lautet der Genitiv?", optionen: ["ма́тери", "ма́ти", "ма́тя", "ма́ты"], richtig: 0, erklaerung: "Ausnahme: мать → ма́тери." },
         { typ: "reihenfolge", frage: "Bilde den Genitiv von сестра́ aus Stamm und Endung.", teile: ["сестр", "ы́"], erklaerung: "а → ы: сестры́." },
         { typ: "mc", frage: "Fehler finden: Welche Genitivform ist falsch?", optionen: ["соба́кы", "соба́ки", "бра́та", "сестры́"], richtig: 0, erklaerung: "Nach к steht nie ы: соба́ки." }
@@ -57,12 +57,12 @@
           typ: "tabelle",
           kopf: ["Russisch", "Deutsch"],
           zeilen: [
-            ["дом бра́та", "das Haus des Bruders"],
-            ["маши́на па́пы", "Papas Auto"],
-            ["кни́га сестры́", "das Buch der Schwester"],
-            ["столи́ца Узбекиста́на", "die Hauptstadt Usbekistans"],
-            ["У ма́мы есть сестра́.", "Mama hat eine Schwester."],
-            ["У бра́та нет маши́ны.", "Der Bruder hat kein Auto."]
+            ["дом бра́т<b>а</b>", "das Haus des Bruders"],
+            ["маши́на па́п<b>ы</b>", "Papas Auto"],
+            ["кни́га сестр<b>ы́</b>", "das Buch der Schwester"],
+            ["столи́ца Узбекиста́н<b>а</b>", "die Hauptstadt Usbekistans"],
+            ["У ма́м<b>ы</b> есть сестра́.", "Mama hat eine Schwester."],
+            ["У бра́т<b>а</b> нет маши́н<b>ы</b>.", "Der Bruder hat kein Auto."]
           ]
         },
         {
@@ -75,9 +75,9 @@
         "у + Genitiv = X hat: У ма́мы есть сестра́."
       ],
       aufgaben: [
-        { typ: "mc", satz: "маши́на ___", frage: "„Papas Auto“: Welche Form passt?", optionen: ["па́пы", "па́па", "па́пу", "па́пе"], richtig: 0, erklaerung: "па́па endet auf -а: Genitiv па́пы." },
+        { typ: "input", satz: "маши́на ___", frage: "„Papas Auto“: Schreibe die Form von па́па.", antworten: ["па́пы"], erklaerung: "па́па endet auf -а: Genitiv па́пы." },
         { typ: "mc", satz: "дом ___", frage: "„das Haus des Bruders“: Welche Form passt?", optionen: ["бра́та", "брат", "бра́ту", "бра́те"], richtig: 0, erklaerung: "Männlich + а: бра́та." },
-        { typ: "mc", satz: "У ___ есть ко́шка.", frage: "„Oma hat eine Katze.“ Welche Form passt?", optionen: ["ба́бушки", "ба́бушка", "ба́бушку", "ба́бушкы"], richtig: 0, erklaerung: "у + Genitiv, nach к steht и: ба́бушки." },
+        { typ: "input", satz: "У ___ есть ко́шка.", frage: "„Oma hat eine Katze.“ Schreibe die Form von ба́бушка.", antworten: ["ба́бушки"], erklaerung: "у + Genitiv, nach к steht и: ба́бушки." },
         { typ: "mc", satz: "столи́ца ___", frage: "„die Hauptstadt Russlands“: Welche Form passt?", optionen: ["Росси́и", "Росси́я", "Росси́ю", "Росси́е"], richtig: 0, erklaerung: "-я → -и: Росси́и." },
         { typ: "input", satz: "Ташке́нт – столи́ца Узбекиста́на.", frage: "Übersetze ins Deutsche.", antworten: ["Taschkent ist die Hauptstadt Usbekistans", "Taschkent ist die Hauptstadt von Usbekistan", "Tashkent ist die Hauptstadt Usbekistans", "Tashkent ist die Hauptstadt von Usbekistan", "Taschkent ist Usbekistans Hauptstadt"], erklaerung: "Der Gedankenstrich ersetzt „ist“. Узбекиста́на = Genitiv." },
         { typ: "input", satz: "У бра́та нет маши́ны.", frage: "Übersetze ins Deutsche.", antworten: ["Der Bruder hat kein Auto", "Mein Bruder hat kein Auto", "Bruder hat kein Auto"], erklaerung: "у бра́та = der Bruder hat, нет маши́ны = kein Auto." },
@@ -91,13 +91,13 @@
           typ: "tabelle",
           kopf: ["Wort", "Bedeutung", "Beispiel"],
           zeilen: [
-            ["из", "aus", "Я из Герма́нии. (Ich komme aus Deutschland.)"],
-            ["без", "ohne", "чай без са́хара (Tee ohne Zucker)"],
-            ["для", "für", "пода́рок для ма́мы (Geschenk für Mama)"],
-            ["от", "von (jemandem)", "пода́рок от бра́та (Geschenk vom Bruder)"],
-            ["по́сле", "nach (zeitlich)", "по́сле обе́да (nach dem Mittagessen)"],
-            ["до", "bis, vor", "до ве́чера (bis zum Abend)"],
-            ["о́коло", "in der Nähe von", "о́коло до́ма (beim Haus)"]
+            ["из", "aus", "Я из Герма́ни<b>и</b>. (Ich komme aus Deutschland.)"],
+            ["без", "ohne", "чай без са́хар<b>а</b> (Tee ohne Zucker)"],
+            ["для", "für", "пода́рок для ма́м<b>ы</b> (Geschenk für Mama)"],
+            ["от", "von (jemandem)", "пода́рок от бра́т<b>а</b> (Geschenk vom Bruder)"],
+            ["по́сле", "nach (zeitlich)", "по́сле обе́д<b>а</b> (nach dem Mittagessen)"],
+            ["до", "bis, vor", "до ве́чер<b>а</b> (bis zum Abend)"],
+            ["о́коло", "in der Nähe von", "о́коло до́м<b>а</b> (beim Haus)"]
           ]
         },
         {
@@ -114,11 +114,11 @@
       links: [{ typ: "detail", ziel: "praep", text: "Ausführlich erklärt: welcher Fall nach welchem Wort" }],
       aufgaben: [
         { typ: "mc", satz: "Я из ___ .", frage: "„Ich komme aus Deutschland.“ Welche Form passt?", optionen: ["Герма́нии", "Герма́ния", "Герма́нию", "Герма́ние"], richtig: 0, erklaerung: "из + Genitiv: Герма́нии." },
-        { typ: "mc", satz: "Моя́ ма́ма из ___ .", frage: "„Meine Mama kommt aus Taschkent.“ Welche Form passt?", optionen: ["Ташке́нта", "Ташке́нт", "Ташке́нте", "Ташке́нту"], richtig: 0, erklaerung: "Männlich + а: Ташке́нта." },
+        { typ: "input", satz: "Моя́ ма́ма из ___ .", frage: "„Meine Mama kommt aus Taschkent.“ Schreibe die Form von Ташке́нт.", antworten: ["Ташке́нта"], erklaerung: "из + Genitiv, männlich + а: Ташке́нта." },
         { typ: "mc", satz: "Чай без ___ , пожа́луйста.", frage: "„Tee ohne Zucker, bitte.“ Welche Form passt?", optionen: ["са́хара", "са́хар", "са́харе", "са́хару"], richtig: 0, erklaerung: "без + Genitiv: са́хара." },
-        { typ: "mc", satz: "Э́то пода́рок для ___ .", frage: "„Das ist ein Geschenk für Mama.“ Welche Form passt?", optionen: ["ма́мы", "ма́ма", "ма́му", "ма́ме"], richtig: 0, erklaerung: "для + Genitiv: ма́мы." },
+        { typ: "input", satz: "Э́то пода́рок для ___ .", frage: "„Das ist ein Geschenk für Mama.“ Schreibe die Form von ма́ма.", antworten: ["ма́мы"], erklaerung: "для + Genitiv: ма́мы." },
         { typ: "mc", satz: "Э́то для ___ .", frage: "„Das ist für ihn.“ Was passt?", optionen: ["него́", "его́", "он", "ему́"], richtig: 0, erklaerung: "Nach Präpositionen mit н: для него́." },
-        { typ: "mc", satz: "по́сле ___", frage: "„nach dem Mittagessen“: Welche Form passt?", optionen: ["обе́да", "обе́д", "обе́де", "обе́ду"], richtig: 0, erklaerung: "по́сле + Genitiv: обе́да." },
+        { typ: "input", satz: "по́сле ___", frage: "„nach dem Mittagessen“: Schreibe die Form von обе́д.", antworten: ["обе́да"], erklaerung: "по́сле + Genitiv: обе́да." },
         { typ: "input", satz: "Отку́да ты? – Я из Герма́нии.", frage: "Übersetze die Antwort ins Deutsche.", antworten: ["Ich komme aus Deutschland", "Ich bin aus Deutschland"], erklaerung: "из Герма́нии = aus Deutschland." },
         { typ: "input", satz: "Э́то пода́рок от бра́та.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist ein Geschenk vom Bruder", "Das ist ein Geschenk von meinem Bruder", "Das ist ein Geschenk von dem Bruder", "Das ist ein Geschenk von Bruder"], erklaerung: "от + Genitiv = von (jemandem)." },
         { typ: "reihenfolge", frage: "Bilde: „Ich komme aus Usbekistan.“", teile: ["Я", "из", "Узбекиста́на."], erklaerung: "из + Genitiv: Узбекиста́на." },
@@ -136,10 +136,10 @@
           typ: "tabelle",
           kopf: ["Russisch", "Deutsch"],
           zeilen: [
-            ["Здесь нет ры́бы.", "Hier gibt es keinen Fisch."],
-            ["У меня́ нет ключа́.", "Ich habe keinen Schlüssel."],
-            ["Ма́мы нет до́ма.", "Mama ist nicht zu Hause."],
-            ["Па́пы сего́дня нет.", "Papa ist heute nicht da."]
+            ["Здесь нет ры́б<b>ы</b>.", "Hier gibt es keinen Fisch."],
+            ["У меня́ нет ключ<b>а́</b>.", "Ich habe keinen Schlüssel."],
+            ["Ма́м<b>ы</b> нет до́ма.", "Mama ist nicht zu Hause."],
+            ["Па́п<b>ы</b> сего́дня нет.", "Papa ist heute nicht da."]
           ]
         }
       ],
@@ -148,7 +148,7 @@
         "Jemand ist nicht da: Ма́мы нет до́ма."
       ],
       aufgaben: [
-        { typ: "mc", satz: "У меня́ нет ___ .", frage: "„Ich habe keinen Schlüssel.“ Welche Form passt?", optionen: ["ключа́", "ключ", "ключу́", "ключе́"], richtig: 0, erklaerung: "нет + Genitiv: ключа́." },
+        { typ: "input", satz: "У меня́ нет ___ .", frage: "„Ich habe keinen Schlüssel.“ Schreibe die Form von ключ.", antworten: ["ключа́"], erklaerung: "нет + Genitiv: ключа́ (Betonung auf der Endung)." },
         { typ: "mc", satz: "___ нет до́ма.", frage: "„Mama ist nicht zu Hause.“ Welche Form passt?", optionen: ["Ма́мы", "Ма́ма", "Ма́му", "Ма́ме"], richtig: 0, erklaerung: "Wer nicht da ist, steht nach нет im Genitiv: Ма́мы нет до́ма." },
         { typ: "mc", satz: "Здесь нет ___ .", frage: "„Hier gibt es keinen Fisch.“ Welche Form passt?", optionen: ["ры́бы", "ры́ба", "ры́бу", "ры́бе"], richtig: 0, erklaerung: "нет + Genitiv: ры́бы." },
         { typ: "input", satz: "Па́пы сего́дня нет.", frage: "Übersetze ins Deutsche.", antworten: ["Papa ist heute nicht da", "Papa ist heute nicht hier", "Papa ist heute nicht zu Hause", "Papa ist heute weg"], erklaerung: "Па́пы нет = Papa ist nicht da." },

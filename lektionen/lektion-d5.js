@@ -45,11 +45,9 @@
       links: [{ typ: "lektion", ziel: "21", text: "Siehe auch: Lektion 21 · Instrumental" }],
       aufgaben: [
         { typ: "mc", frage: "Jemand hat Geburtstag. Was sagst du?", optionen: ["С днём рожде́ния!", "Прия́тного аппети́та!", "Всё, спаси́бо."], richtig: 0, erklaerung: "С днём рожде́ния! = Alles Gute zum Geburtstag!" },
-        { typ: "mc", frage: "Du überreichst der Tante ein Geschenk (sie wird gesiezt). Was sagst du?", optionen: ["Э́то вам.", "Э́то вас.", "Э́то ваш."], richtig: 0, erklaerung: "Dativ: вам." },
-        { typ: "mc", frage: "Du überreichst deinem Cousin ein Geschenk. Was sagst du?", optionen: ["Э́то тебе́.", "Э́то тебя́.", "Э́то ты."], richtig: 0, erklaerung: "Dativ von ты: тебе́." },
+        { typ: "raster", frage: "Geschenke und Dank: Ergänze die Dativform.", kopf: ["Wem?", "", "Dativ"], zeilen: [["der Tante (gesiezt)", "Э́то", ["вам"]], ["deinem Cousin", "Э́то", ["тебе́"]], ["Mama (danken)", "Спаси́бо", ["ма́ме"]]], erklaerung: "Wem? Dativ: вам (von вы), тебе́ (von ты), ма́ме (-а → -е)." },
         { typ: "mc", satz: "Проходи́те, пожа́луйста!", frage: "Was sagt die Gastgeberin?", optionen: ["Kommt bitte herein!", "Setzt euch bitte!", "Esst bitte!"], richtig: 0, erklaerung: "Проходи́те = kommt herein, geht durch." },
         { typ: "mc", satz: "Сади́тесь за стол!", frage: "Was bedeutet das?", optionen: ["Setzt euch an den Tisch!", "Deckt den Tisch!", "Steht vom Tisch auf!"], richtig: 0, erklaerung: "Сади́тесь = setzt euch. за стол = an den Tisch (hier mit Akkusativ, weil es eine Richtung ist)." },
-        { typ: "mc", satz: "Спаси́бо ___ !", frage: "„Danke an Mama!“ Welche Form passt?", optionen: ["ма́ме", "ма́му", "ма́мой", "ма́мы"], richtig: 0, erklaerung: "Wem danken? Dativ: ма́ме." },
         { typ: "input", satz: "Поздравля́ю вас!", frage: "Übersetze ins Deutsche.", antworten: ["Herzlichen Glückwunsch", "Ich gratuliere Ihnen", "Ich gratuliere euch", "Glückwunsch", "Gratuliere"], erklaerung: "поздравля́ть = gratulieren." },
         { typ: "input", satz: "Каки́е краси́вые цветы́!", frage: "Übersetze ins Deutsche.", antworten: ["Was für schöne Blumen", "Welche schönen Blumen", "So schöne Blumen", "Wie schön die Blumen sind"], erklaerung: "Каки́е …! = Was für …!" },
         { typ: "reihenfolge", frage: "Bring die Begrüßung in die richtige Reihenfolge.", teile: ["Здра́вствуйте! Проходи́те, пожа́луйста!", "Тётя Гу́ля, с днём рожде́ния!", "Поздравля́ю вас! Э́то вам."], erklaerung: "Hereinbitten, gratulieren, Geschenk überreichen." }
@@ -86,10 +84,10 @@
       ],
       aufgaben: [
         { typ: "mc", satz: "Угоща́йтесь!", frage: "Was bedeutet das?", optionen: ["Greift zu!", "Kommt herein!", "Auf Wiedersehen!"], richtig: 0, erklaerung: "Угоща́йтесь = bedient euch." },
-        { typ: "mc", satz: "Ещё ___ ?", frage: "„Noch etwas Kuchen?“ Welche Form passt?", optionen: ["пирога́", "пиро́г", "пирогу́", "пирого́м"], richtig: 0, erklaerung: "Genitiv: „etwas vom Kuchen“." },
+        { typ: "input", satz: "Ещё ___ ?", frage: "„Noch etwas Kuchen?“ Ergänze пиро́г in der richtigen Form.", antworten: ["пирога́"], erklaerung: "Genitiv: „etwas vom Kuchen“, пиро́г → пирога́." },
         { typ: "mc", frage: "Du willst dich verabschieden, weil du gehen musst. Was sagst du?", optionen: ["Мне пора́.", "Я пора́.", "Меня́ пора́."], richtig: 0, erklaerung: "Мне пора́ – Dativ." },
-        { typ: "mc", frage: "Lena (eine Frau) ist satt. Was sagt sie?", optionen: ["Спаси́бо, я уже́ сыта́.", "Спаси́бо, я уже́ сыт.", "Спаси́бо, я уже́ сы́ты."], richtig: 0, erklaerung: "Frau: сыта́." },
-        { typ: "mc", satz: "Спаси́бо за ___ !", frage: "„Danke für alles!“ Was passt?", optionen: ["всё", "всем", "всего́"], richtig: 0, erklaerung: "спаси́бо за + Akkusativ: всё." },
+        { typ: "input", satz: "Спаси́бо, я уже́ ___ .", frage: "Lena (eine Frau) ist satt. Ergänze сыт in der richtigen Form.", antworten: ["сыта́"], erklaerung: "Kurzform nach dem Geschlecht: Mann сыт, Frau сыта́." },
+        { typ: "input", satz: "Спаси́бо за ___ !", frage: "„Danke für alles!“ Ergänze das fehlende Wort.", antworten: ["всё"], erklaerung: "спаси́бо за + Akkusativ: всё." },
         { typ: "input", satz: "Как вку́сно!", frage: "Übersetze ins Deutsche.", antworten: ["Wie lecker", "Wie köstlich", "Wie gut das schmeckt", "Lecker", "Das ist lecker", "Wie lecker das ist"], erklaerung: "вку́сно = lecker." },
         { typ: "input", satz: "Приходи́те ещё!", frage: "Übersetze ins Deutsche.", antworten: ["Kommt wieder", "Kommen Sie wieder", "Kommt noch mal", "Kommt mal wieder", "Kommen Sie noch mal"], erklaerung: "Feste Wendung beim Abschied." },
         { typ: "reihenfolge", frage: "Bilde: „Na, wir müssen los. Danke für alles!“", teile: ["Ну,", "нам", "пора́.", "Спаси́бо", "за", "всё!"], erklaerung: "нам пора́ (Dativ), спаси́бо за всё." },

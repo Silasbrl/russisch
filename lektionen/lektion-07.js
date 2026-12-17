@@ -21,12 +21,12 @@
           titel: "чита́ть (lesen)",
           kopf: ["Person", "Form", "Endung"],
           zeilen: [
-            ["я", "чита́ю", "-ю"],
-            ["ты", "чита́ешь", "-ешь"],
-            ["он / она́", "чита́ет", "-ет"],
-            ["мы", "чита́ем", "-ем"],
-            ["вы", "чита́ете", "-ете"],
-            ["они́", "чита́ют", "-ют"]
+            ["я", "чита́<b>ю</b>", "-ю"],
+            ["ты", "чита́<b>ешь</b>", "-ешь"],
+            ["он / она́", "чита́<b>ет</b>", "-ет"],
+            ["мы", "чита́<b>ем</b>", "-ем"],
+            ["вы", "чита́<b>ете</b>", "-ете"],
+            ["они́", "чита́<b>ют</b>", "-ют"]
           ]
         },
         {
@@ -40,10 +40,10 @@
         "Ein Präsens für „ich lese“ und „ich lese gerade“."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я ___ .", frage: "„Ich lese.“ Welche Form passt?", optionen: ["чита́ю", "чита́ет", "чита́ешь", "чита́ют"], richtig: 0, erklaerung: "я → Endung -ю: чита́ю." },
+        { typ: "input", satz: "Я ___ .", frage: "„Ich lese.“ Schreib die passende Form von чита́ть.", antworten: ["чита́ю"], erklaerung: "я → Endung -ю: чита́ю." },
         { typ: "mc", satz: "Ты ___ ?", frage: "„Liest du?“ Welche Form passt?", optionen: ["чита́ешь", "чита́ю", "чита́ет", "чита́ете"], richtig: 0, erklaerung: "ты → Endung -ешь: чита́ешь." },
-        { typ: "mc", satz: "Она́ ___ .", frage: "„Sie liest.“ Welche Form passt?", optionen: ["чита́ет", "чита́ешь", "чита́ют", "чита́ем"], richtig: 0, erklaerung: "он/она́ → Endung -ет: чита́ет." },
-        { typ: "mc", satz: "Мы ___ .", frage: "„Wir lesen.“ Welche Form passt?", optionen: ["чита́ем", "чита́ете", "чита́ют", "чита́ю"], richtig: 0, erklaerung: "мы → Endung -ем: чита́ем." },
+        { typ: "input", satz: "Она́ ___ .", frage: "„Sie liest.“ Schreib die passende Form von чита́ть.", antworten: ["чита́ет"], erklaerung: "он/она́ → Endung -ет: чита́ет." },
+        { typ: "raster", frage: "Ergänze die Formen von рабо́тать (arbeiten).", kopf: ["Person", "Form"], zeilen: [["я", ["рабо́таю"]], ["ты", ["рабо́таешь"]], ["мы", ["рабо́таем"]], ["вы", ["рабо́таете"]], ["они́", ["рабо́тают"]]], erklaerung: "Stamm рабо́та- + -ю, -ешь, -ем, -ете, -ют." },
         { typ: "mc", satz: "Они́ ___ .", frage: "„Sie lesen.“ Welche Form passt?", optionen: ["чита́ют", "чита́ет", "чита́ем", "чита́ете"], richtig: 0, erklaerung: "они́ → Endung -ют: чита́ют." },
         { typ: "reihenfolge", frage: "Bilde „ihr lest“ aus Stamm und Endung.", teile: ["чита́", "ете"], erklaerung: "вы чита́ете: Stamm чита́- + Endung -ете." },
         { typ: "reihenfolge", frage: "Bilde „ich arbeite“ aus Stamm und Endung.", teile: ["рабо́та", "ю"], erklaerung: "я рабо́таю: Stamm рабо́та- + Endung -ю." },
@@ -58,15 +58,15 @@
           typ: "tabelle",
           kopf: ["Grundform", "Deutsch", "я", "он / она́"],
           zeilen: [
-            ["де́лать", "machen", "де́лаю", "де́лает"],
-            ["рабо́тать", "arbeiten", "рабо́таю", "рабо́тает"],
-            ["знать", "wissen", "зна́ю", "зна́ет"],
-            ["понима́ть", "verstehen", "понима́ю", "понима́ет"],
-            ["ду́мать", "denken", "ду́маю", "ду́мает"],
-            ["слу́шать", "zuhören", "слу́шаю", "слу́шает"],
-            ["игра́ть", "spielen", "игра́ю", "игра́ет"],
-            ["отдыха́ть", "sich ausruhen", "отдыха́ю", "отдыха́ет"],
-            ["гуля́ть", "spazieren gehen", "гуля́ю", "гуля́ет"]
+            ["де́лать", "machen", "де́ла<b>ю</b>", "де́ла<b>ет</b>"],
+            ["рабо́тать", "arbeiten", "рабо́та<b>ю</b>", "рабо́та<b>ет</b>"],
+            ["знать", "wissen", "зна́<b>ю</b>", "зна́<b>ет</b>"],
+            ["понима́ть", "verstehen", "понима́<b>ю</b>", "понима́<b>ет</b>"],
+            ["ду́мать", "denken", "ду́ма<b>ю</b>", "ду́ма<b>ет</b>"],
+            ["слу́шать", "zuhören", "слу́ша<b>ю</b>", "слу́ша<b>ет</b>"],
+            ["игра́ть", "spielen", "игра́<b>ю</b>", "игра́<b>ет</b>"],
+            ["отдыха́ть", "sich ausruhen", "отдыха́<b>ю</b>", "отдыха́<b>ет</b>"],
+            ["гуля́ть", "spazieren gehen", "гуля́<b>ю</b>", "гуля́<b>ет</b>"]
           ]
         },
         {
@@ -80,10 +80,10 @@
         "Что ты де́лаешь? – Я рабо́таю / отдыха́ю / гуля́ю."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Что ты ___ ?", frage: "„Was machst du?“ Welche Form passt?", optionen: ["де́лаешь", "де́лаю", "де́лает", "де́лают"], richtig: 0, erklaerung: "ты → де́лаешь." },
-        { typ: "mc", satz: "Он ___ .", frage: "„Er arbeitet.“ Welche Form passt?", optionen: ["рабо́тает", "рабо́таю", "рабо́таешь", "рабо́тают"], richtig: 0, erklaerung: "он → рабо́тает." },
+        { typ: "input", satz: "Что ты ___ ?", frage: "„Was machst du?“ Schreib die passende Form von де́лать.", antworten: ["де́лаешь"], erklaerung: "ты → Endung -ешь: де́лаешь." },
+        { typ: "input", satz: "Он ___ .", frage: "„Er arbeitet.“ Schreib die passende Form von рабо́тать.", antworten: ["рабо́тает"], erklaerung: "он → Endung -ет: рабо́тает." },
         { typ: "mc", satz: "Мы ___ .", frage: "„Wir gehen spazieren.“ Welche Form passt?", optionen: ["гуля́ем", "гуля́ют", "гуля́ете", "гуля́ю"], richtig: 0, erklaerung: "мы → гуля́ем." },
-        { typ: "mc", satz: "Де́ти ___ .", frage: "„Die Kinder spielen.“ Welche Form passt?", optionen: ["игра́ют", "игра́ет", "игра́ем", "игра́ешь"], richtig: 0, erklaerung: "де́ти = они́ → игра́ют." },
+        { typ: "input", satz: "Де́ти ___ .", frage: "„Die Kinder spielen.“ Schreib die passende Form von игра́ть.", antworten: ["игра́ют"], erklaerung: "де́ти = они́ → Endung -ют: игра́ют." },
         { typ: "mc", satz: "Вы ___ ?", frage: "„Verstehen Sie?“ Welche Form passt?", optionen: ["понима́ете", "понима́ем", "понима́ет", "понима́ю"], richtig: 0, erklaerung: "вы → понима́ете." },
         { typ: "input", satz: "Я зна́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß", "Ich weiss"], erklaerung: "знать = wissen, я зна́ю = ich weiß." },
         { typ: "input", satz: "Ба́бушка отдыха́ет.", frage: "Übersetze ins Deutsche.", antworten: ["Oma ruht sich aus", "Die Oma ruht sich aus", "Großmutter ruht sich aus", "Die Großmutter ruht sich aus", "Oma entspannt", "Die Oma entspannt", "Oma erholt sich", "Die Oma erholt sich", "Oma entspannt sich", "Die Oma entspannt sich", "Die Großmutter entspannt sich", "Großmutter entspannt sich"], erklaerung: "отдыха́ть = sich ausruhen, entspannen." },
@@ -103,12 +103,12 @@
           typ: "tabelle",
           kopf: ["", "жить (wohnen, leben)", "ждать (warten)", "писа́ть (schreiben)"],
           zeilen: [
-            ["я", "живу́", "жду", "пишу́"],
-            ["ты", "живёшь", "ждёшь", "пи́шешь"],
-            ["он / она́", "живёт", "ждёт", "пи́шет"],
-            ["мы", "живём", "ждём", "пи́шем"],
-            ["вы", "живёте", "ждёте", "пи́шете"],
-            ["они́", "живу́т", "ждут", "пи́шут"]
+            ["я", "жив<b>у́</b>", "жд<b>у</b>", "пиш<b>у́</b>"],
+            ["ты", "жив<b>ёшь</b>", "жд<b>ёшь</b>", "пи́ш<b>ешь</b>"],
+            ["он / она́", "жив<b>ёт</b>", "жд<b>ёт</b>", "пи́ш<b>ет</b>"],
+            ["мы", "жив<b>ём</b>", "жд<b>ём</b>", "пи́ш<b>ем</b>"],
+            ["вы", "жив<b>ёте</b>", "жд<b>ёте</b>", "пи́ш<b>ете</b>"],
+            ["они́", "жив<b>у́т</b>", "жд<b>ут</b>", "пи́ш<b>ут</b>"]
           ]
         },
         {
@@ -123,11 +123,11 @@
       ],
       links: [{ typ: "detail", ziel: "formen", text: "Ausführlich erklärt: warum manche Verben anders aussehen" }],
       aufgaben: [
-        { typ: "mc", satz: "Я ___ здесь.", frage: "„Ich wohne hier.“ Welche Form passt?", optionen: ["живу́", "живёт", "живёшь", "жить"], richtig: 0, erklaerung: "я живу́: der Stamm wird zu жив-, Endung -у." },
+        { typ: "input", satz: "Я ___ здесь.", frage: "„Ich wohne hier.“ Schreib die passende Form von жить.", antworten: ["живу́"], erklaerung: "я живу́: der Stamm wird zu жив-, Endung -у." },
         { typ: "mc", satz: "Где ты ___ ?", frage: "„Wo wohnst du?“ Welche Form passt?", optionen: ["живёшь", "живу́", "живёт", "живу́т"], richtig: 0, erklaerung: "ты живёшь: betonte Endung, deshalb ё." },
-        { typ: "mc", satz: "Мы ___ .", frage: "„Wir warten.“ Welche Form passt?", optionen: ["ждём", "ждут", "жду", "ждёте"], richtig: 0, erklaerung: "мы ждём." },
+        { typ: "input", satz: "Мы ___ .", frage: "„Wir warten.“ Schreib die passende Form von ждать.", antworten: ["ждём"], erklaerung: "мы → betonte Endung -ём: ждём." },
         { typ: "mc", satz: "Он ___ письмо́.", frage: "„Er schreibt einen Brief.“ Welche Form passt?", optionen: ["пи́шет", "писа́ет", "пишу́", "пи́шут"], richtig: 0, erklaerung: "писа́ть → пи́шет. Nicht писа́ет: der Stamm ändert sich." },
-        { typ: "mc", satz: "Они́ ___ там.", frage: "„Sie wohnen dort.“ Welche Form passt?", optionen: ["живу́т", "живёт", "живю́т", "живём"], richtig: 0, erklaerung: "Nach dem Konsonanten в: -ут, also живу́т." },
+        { typ: "raster", frage: "Ergänze die Formen von писа́ть (schreiben).", kopf: ["Person", "Form"], zeilen: [["я", ["пишу́"]], ["ты", ["пи́шешь"]], ["он / она́", ["пи́шет"]], ["они́", ["пи́шут"]]], erklaerung: "с wird zu ш: пишу́, пи́шешь, пи́шет, пи́шут (nach Konsonant -у/-ут)." },
         { typ: "input", satz: "Я жду.", frage: "Übersetze ins Deutsche.", antworten: ["Ich warte", "Ich warte gerade"], erklaerung: "ждать = warten, я жду." },
         { typ: "input", satz: "Где ты живёшь?", frage: "Übersetze ins Deutsche.", antworten: ["Wo wohnst du", "Wo lebst du"], erklaerung: "где = wo, живёшь = wohnst (du)." },
         { typ: "mc", frage: "Fehler finden: Welche Form ist falsch?", optionen: ["я писа́ю", "я пишу́", "ты пи́шешь", "они́ пи́шут"], richtig: 0, erklaerung: "писа́ть ändert den Stamm: richtig ist я пишу́." },
@@ -164,7 +164,7 @@
         { typ: "input", satz: "Мы гуля́ем.", frage: "Übersetze ins Deutsche.", antworten: ["Wir gehen spazieren", "Wir spazieren", "Wir machen einen Spaziergang", "Wir bummeln"], erklaerung: "гуля́ть = spazieren gehen." },
         { typ: "input", wort: "пра́вильно", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["richtig", "korrekt", "stimmt"], erklaerung: "пра́вильно = richtig." },
         { typ: "reihenfolge", frage: "Bring den Mini-Dialog in die richtige Reihenfolge.", teile: ["Что ты де́лаешь?", "Я чита́ю. А ты?", "Я отдыха́ю."], erklaerung: "Frage, Antwort mit Rückfrage, Antwort." },
-        { typ: "mc", satz: "Ма́ма слу́шает, а па́па ___ .", frage: "„Mama hört zu, und Papa denkt nach.“ Welche Form passt?", optionen: ["ду́мает", "ду́маю", "ду́мают"], richtig: 0, erklaerung: "па́па = он → ду́мает." }
+        { typ: "input", satz: "Ма́ма слу́шает, а па́па ___ .", frage: "„Mama hört zu, und Papa denkt nach.“ Schreib die passende Form von ду́мать.", antworten: ["ду́мает"], erklaerung: "па́па = он → Endung -ет: ду́мает." }
       ]
     }
   ],
@@ -193,7 +193,7 @@
     runde: 12,
     aufgaben: [
       { typ: "mc", frage: "Welche Reihe ist richtig?", optionen: ["я зна́ю, ты зна́ешь, они́ зна́ют", "я зна́ю, ты зна́еш, они́ зна́ет", "я зна́ет, ты зна́ю, они́ зна́ем"], richtig: 0, erklaerung: "-ю, -ешь, -ют." },
-      { typ: "mc", satz: "Ле́на ___ письмо́.", frage: "„Lena schreibt einen Brief.“ Welche Form passt?", optionen: ["пи́шет", "писа́ет", "пи́шут"], richtig: 0, erklaerung: "писа́ть → она́ пи́шет." },
+      { typ: "luecken", frage: "„Lena schreibt einen Brief, und wir warten.“ Ergänze die Verben.", text: "Ле́на {1} письмо́, а мы {2}.", luecken: [["пи́шет"], ["ждём"]], erklaerung: "писа́ть → она́ пи́шет (Stamm пиш-), ждать → мы ждём (betonte Endung mit ё)." },
       { typ: "input", satz: "Они́ живу́т здесь.", frage: "Übersetze ins Deutsche.", antworten: ["Sie wohnen hier", "Sie leben hier"], erklaerung: "живу́т = (sie) wohnen." }
     ]
   },

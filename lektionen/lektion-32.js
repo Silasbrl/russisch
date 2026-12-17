@@ -14,9 +14,9 @@
           typ: "tabelle",
           kopf: ["Где? (wo)", "Куда́? (wohin)", "Отку́да? (woher)"],
           zeilen: [
-            ["в шко́ле", "в шко́лу", "из шко́лы"],
-            ["на рабо́те", "на рабо́ту", "с рабо́ты"],
-            ["у врача́", "к врачу́", "от врача́"],
+            ["в шко́л<b>е</b>", "в шко́л<b>у</b>", "из шко́л<b>ы</b>"],
+            ["на рабо́т<b>е</b>", "на рабо́т<b>у</b>", "с рабо́т<b>ы</b>"],
+            ["у врач<b>а́</b>", "к врач<b>у́</b>", "от врач<b>а́</b>"],
             ["до́ма", "домо́й", "из до́ма"]
           ]
         },
@@ -34,11 +34,11 @@
       ],
       links: [{ typ: "detail", ziel: "praepfall", text: "Ausführlich erklärt: alle Präpositionen nach Fall" }],
       aufgaben: [
-        { typ: "mc", satz: "Па́па идёт с ___ .", frage: "„Papa kommt von der Arbeit.“ Welche Form passt?", optionen: ["рабо́ты", "рабо́ту", "рабо́те", "рабо́той"], richtig: 0, erklaerung: "на рабо́ту → с рабо́ты (Genitiv)." },
+        { typ: "raster", frage: "Ergänze wohin und woher.", kopf: ["Где?", "Куда́?", "Отку́да?"], zeilen: [["в Москве́", ["в Москву́"], ["из Москвы́"]], ["на рабо́те", ["на рабо́ту"], ["с рабо́ты"]], ["у врача́", ["к врачу́"], ["от врача́"]]], erklaerung: "Paare: в → из, на → с, у / к → от. Woher immer mit Genitiv, к + Dativ." },
         { typ: "mc", satz: "Де́ти иду́т ___ шко́лы.", frage: "„Die Kinder kommen aus der Schule.“ Was passt?", optionen: ["из", "с", "от"], richtig: 0, erklaerung: "в шко́лу → из шко́лы." },
         { typ: "mc", satz: "Я иду́ ___ врача́.", frage: "„Ich komme vom Arzt.“ Was passt?", optionen: ["от", "из", "с"], richtig: 0, erklaerung: "Personen: от + Genitiv." },
-        { typ: "mc", satz: "Мы е́дем на ___ .", frage: "„Wir fahren an den Fluss.“ Welche Form passt?", optionen: ["ре́ку", "реке́", "реки́", "река́"], richtig: 0, erklaerung: "Wohin? на + Akkusativ: на ре́ку." },
-        { typ: "mc", satz: "Мы гуля́ли в ___ .", frage: "„Wir sind im Wald spazieren gegangen.“ Welche Form passt?", optionen: ["лесу́", "лес", "ле́са", "ле́се"], richtig: 0, erklaerung: "Wo? в + Präpositiv. лес hat die Sonderform в лесу́ (wie в саду́)." },
+        { typ: "input", satz: "Мы е́дем на ___ .", frage: "„Wir fahren an den Fluss.“ Setze река́ in der richtigen Form ein.", antworten: ["ре́ку", "реку́"], erklaerung: "Wohin? на + Akkusativ: на ре́ку." },
+        { typ: "input", satz: "Мы гуля́ли в ___ .", frage: "„Wir sind im Wald spazieren gegangen.“ Setze лес in der richtigen Form ein (Sonderform wie в саду́).", antworten: ["лесу́"], erklaerung: "Wo? в + Präpositiv. лес hat die Sonderform в лесу́ (wie в саду́)." },
         { typ: "input", satz: "Я иду́ с рабо́ты.", frage: "Übersetze ins Deutsche.", antworten: ["Ich komme von der Arbeit", "Ich gehe von der Arbeit nach Hause", "Ich komme gerade von der Arbeit"], erklaerung: "с + Genitiv = von … her." },
         { typ: "reihenfolge", frage: "Bilde: „Dima kommt aus Moskau.“ (gerade unterwegs)", teile: ["Ди́ма", "е́дет", "из", "Москвы́."], erklaerung: "из + Genitiv, mit Fahrzeug: е́дет." },
         { typ: "mc", frage: "Fehler finden: Welches Präpositionspaar passt nicht zusammen?", optionen: ["на рабо́ту – из рабо́ты", "в шко́лу – из шко́лы", "на рабо́ту – с рабо́ты", "к врачу́ – от врача́"], richtig: 0, erklaerung: "на gehört zu с: с рабо́ты." }
@@ -51,12 +51,12 @@
           typ: "tabelle",
           kopf: ["Präposition", "Beispiel", "Deutsch"],
           zeilen: [
-            ["в + Akkusativ", "в пя́тницу, в три часа́", "am Freitag, um drei"],
-            ["че́рез + Akkusativ", "че́рез неде́лю", "in einer Woche"],
-            ["на + Akkusativ", "на неде́лю", "für eine Woche"],
-            ["до / по́сле + Genitiv", "до обе́да, по́сле рабо́ты", "vor dem Mittagessen, nach der Arbeit"],
-            ["в + Präpositiv", "в ма́е, в про́шлом году́", "im Mai, letztes Jahr"],
-            ["по + Dativ (Mz)", "по понеде́льникам", "montags (jeden Montag)"]
+            ["в + Akkusativ", "в пя́тниц<b>у</b>, в три часа́", "am Freitag, um drei"],
+            ["че́рез + Akkusativ", "че́рез неде́л<b>ю</b>", "in einer Woche"],
+            ["на + Akkusativ", "на неде́л<b>ю</b>", "für eine Woche"],
+            ["до / по́сле + Genitiv", "до обе́д<b>а</b>, по́сле рабо́т<b>ы</b>", "vor dem Mittagessen, nach der Arbeit"],
+            ["в + Präpositiv", "в ма́<b>е</b>, в про́шл<b>ом</b> год<b>у́</b>", "im Mai, letztes Jahr"],
+            ["по + Dativ (Mz)", "по понеде́льник<b>ам</b>", "montags (jeden Montag)"]
           ]
         },
         {
@@ -73,9 +73,9 @@
       aufgaben: [
         { typ: "mc", satz: "Мы е́дем в Ташке́нт ___ две неде́ли.", frage: "„Wir fahren für zwei Wochen nach Taschkent.“ Was passt?", optionen: ["на", "че́рез", "в"], richtig: 0, erklaerung: "Dauer des Aufenthalts: на." },
         { typ: "mc", satz: "Я позвоню́ ___ час.", frage: "„Ich rufe in einer Stunde an.“ Was passt?", optionen: ["че́рез", "на", "до"], richtig: 0, erklaerung: "in (ab jetzt): че́рез." },
-        { typ: "mc", satz: "По́сле ___ я отдыха́ю.", frage: "„Nach der Arbeit ruhe ich mich aus.“ Welche Form passt?", optionen: ["рабо́ты", "рабо́ту", "рабо́те", "рабо́та"], richtig: 0, erklaerung: "по́сле + Genitiv." },
-        { typ: "mc", satz: "По ___ я хожу́ в бассе́йн.", frage: "„Mittwochs gehe ich ins Schwimmbad.“ Welche Form passt?", optionen: ["сре́дам", "сре́ду", "среде́", "сре́дах"], richtig: 0, erklaerung: "по + Dativ Mehrzahl: по сре́дам. бассе́йн = Schwimmbad (neu)." },
-        { typ: "mc", satz: "Мы бы́ли там в ___ году́.", frage: "„Wir waren letztes Jahr dort.“ Welche Form passt?", optionen: ["про́шлом", "про́шлый", "про́шлого", "про́шлым"], richtig: 0, erklaerung: "в + Präpositiv: в про́шлом году́." },
+        { typ: "input", satz: "По́сле ___ я отдыха́ю.", frage: "„Nach der Arbeit ruhe ich mich aus.“ Setze рабо́та in der richtigen Form ein.", antworten: ["рабо́ты"], erklaerung: "по́сле + Genitiv: рабо́ты." },
+        { typ: "input", satz: "По ___ я хожу́ в бассе́йн.", frage: "„Mittwochs gehe ich ins Schwimmbad.“ Setze среда́ in der richtigen Form ein. (бассе́йн = Schwimmbad)", antworten: ["сре́дам", "среда́м"], erklaerung: "по + Dativ Mehrzahl: по сре́дам (wie по суббо́там)." },
+        { typ: "input", satz: "Мы бы́ли там в ___ году́.", frage: "„Wir waren letztes Jahr dort.“ Setze про́шлый in der richtigen Form ein.", antworten: ["про́шлом"], erklaerung: "в + Präpositiv: в про́шлом году́." },
         { typ: "input", satz: "до обе́да", frage: "Übersetze ins Deutsche.", antworten: ["vor dem Mittagessen", "bis zum Mittagessen", "vor dem Essen", "bis Mittag", "vor Mittag"], erklaerung: "до + Genitiv = vor / bis." },
         { typ: "reihenfolge", frage: "Bilde: „Ich arbeite montags.“", teile: ["Я", "рабо́таю", "по", "понеде́льникам."], erklaerung: "по + Dativ Mehrzahl." },
         { typ: "mc", frage: "Fehler finden: Welche Zeitangabe ist falsch?", optionen: ["по́сле рабо́ту", "по́сле рабо́ты", "до обе́да", "че́рез неде́лю"], richtig: 0, erklaerung: "по́сле + Genitiv: по́сле рабо́ты." }
@@ -88,10 +88,10 @@
           typ: "tabelle",
           kopf: ["Bedeutung", "Beispiel", "Deutsch"],
           zeilen: [
-            ["entlang, durch", "гуля́ть по у́лице, по го́роду", "die Straße entlang, durch die Stadt"],
-            ["per, über (Medium)", "по телефо́ну, по Интерне́ту", "am Telefon, im Internet"],
-            ["wiederholt", "по суббо́там", "samstags"],
-            ["Fach, Bereich", "уро́к по исто́рии", "Geschichtsstunde"]
+            ["entlang, durch", "гуля́ть по у́лиц<b>е</b>, по го́род<b>у</b>", "die Straße entlang, durch die Stadt"],
+            ["per, über (Medium)", "по телефо́н<b>у</b>, по Интерне́т<b>у</b>", "am Telefon, im Internet"],
+            ["wiederholt", "по суббо́т<b>ам</b>", "samstags"],
+            ["Fach, Bereich", "уро́к по исто́ри<b>и</b>", "Geschichtsstunde"]
           ]
         },
         {
@@ -106,7 +106,7 @@
         "по суббо́там = samstags."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Мы гуля́ем по ___ .", frage: "„Wir spazieren durch die Stadt.“ Welche Form passt?", optionen: ["го́роду", "го́род", "го́роде", "го́рода"], richtig: 0, erklaerung: "по + Dativ." },
+        { typ: "input", satz: "Мы гуля́ем по ___ .", frage: "„Wir spazieren durch die Stadt.“ Setze го́род in der richtigen Form ein.", antworten: ["го́роду"], erklaerung: "по + Dativ: го́роду." },
         { typ: "mc", satz: "Я говорю́ с ма́мой по ___ .", frage: "„Ich spreche mit Mama am Telefon.“ Welche Form passt?", optionen: ["телефо́ну", "телефо́не", "телефо́н", "телефо́ном"], richtig: 0, erklaerung: "по + Dativ: по телефо́ну." },
         { typ: "mc", satz: "Я купи́л биле́т по ___ .", frage: "„Ich habe das Ticket im Internet gekauft.“ Welche Form passt?", optionen: ["Интерне́ту", "Интерне́те", "Интерне́т"], richtig: 0, erklaerung: "по + Dativ (auch в Интерне́те ist möglich)." },
         { typ: "input", satz: "Мы до́лго говори́ли по телефо́ну.", frage: "Übersetze ins Deutsche.", antworten: ["Wir haben lange telefoniert", "Wir haben lange am Telefon gesprochen", "Wir sprachen lange am Telefon", "Wir telefonierten lange"], erklaerung: "по телефо́ну = am Telefon." },
@@ -120,10 +120,10 @@
           typ: "tabelle",
           kopf: ["Präposition", "wo? (Ruhe)", "wohin? (Richtung)"],
           zeilen: [
-            ["в", "в шкафу́ (Präpositiv)", "в шкаф (Akkusativ)"],
-            ["на", "на столе́ (Präpositiv)", "на стол (Akkusativ)"],
-            ["под", "под столо́м (Instrumental)", "под стол (Akkusativ)"],
-            ["за", "за до́мом (Instrumental)", "за дом (Akkusativ)"]
+            ["в", "в шкаф<b>у́</b> (Präpositiv)", "в шкаф (Akkusativ)"],
+            ["на", "на стол<b>е́</b> (Präpositiv)", "на стол (Akkusativ)"],
+            ["под", "под стол<b>о́м</b> (Instrumental)", "под стол (Akkusativ)"],
+            ["за", "за до́м<b>ом</b> (Instrumental)", "за дом (Akkusativ)"]
           ]
         },
         {
@@ -139,11 +139,11 @@
         "с + Instrumental = mit, с + Genitiv = von … her."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Молоко́ стои́т в ___ .", frage: "„Die Milch steht im Kühlschrank.“ Welche Form passt?", optionen: ["холоди́льнике", "холоди́льник", "холоди́льника", "холоди́льником"], richtig: 0, erklaerung: "Wo? в + Präpositiv." },
+        { typ: "input", satz: "Молоко́ стои́т в ___ .", frage: "„Die Milch steht im Kühlschrank.“ Setze холоди́льник in der richtigen Form ein.", antworten: ["холоди́льнике"], erklaerung: "Wo? в + Präpositiv: холоди́льнике." },
         { typ: "mc", satz: "Поста́вь молоко́ в ___ .", frage: "„Stell die Milch in den Kühlschrank.“ Welche Form passt?", optionen: ["холоди́льник", "холоди́льнике", "холоди́льника"], richtig: 0, erklaerung: "Wohin? в + Akkusativ." },
-        { typ: "mc", satz: "Ко́шка лежи́т под ___ .", frage: "„Die Katze liegt unter dem Sofa.“ Welche Form passt?", optionen: ["дива́ном", "дива́н", "дива́не", "дива́на"], richtig: 0, erklaerung: "Wo? под + Instrumental." },
+        { typ: "input", satz: "Ко́шка лежи́т под ___ .", frage: "„Die Katze liegt unter dem Sofa.“ Setze дива́н in der richtigen Form ein.", antworten: ["дива́ном"], erklaerung: "Wo? под + Instrumental: дива́ном." },
         { typ: "mc", satz: "Ко́шка побежа́ла под ___ .", frage: "„Die Katze ist unter das Sofa gelaufen.“ Welche Form passt?", optionen: ["дива́н", "дива́ном", "дива́не"], richtig: 0, erklaerung: "Wohin? под + Akkusativ." },
-        { typ: "mc", satz: "Я живу́ с ___ .", frage: "„Ich wohne mit dem Freund.“ Welche Form passt?", optionen: ["дру́гом", "дру́га", "дру́гу"], richtig: 0, erklaerung: "mit = с + Instrumental." },
+        { typ: "input", satz: "Я живу́ с ___ .", frage: "„Ich wohne mit dem Freund.“ Setze друг in der richtigen Form ein.", antworten: ["дру́гом"], erklaerung: "mit = с + Instrumental: дру́гом." },
         { typ: "input", satz: "Кни́га лежи́т на столе́.", frage: "Übersetze ins Deutsche.", antworten: ["Das Buch liegt auf dem Tisch"], erklaerung: "Wo? на + Präpositiv." },
         { typ: "reihenfolge", frage: "Bilde: „Leg das Buch auf den Tisch.“", teile: ["Положи́", "кни́гу", "на", "стол."], erklaerung: "Wohin? на + Akkusativ." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz verwechselt wo und wohin?", optionen: ["Кни́га лежи́т на стол.", "Кни́га лежи́т на столе́.", "Положи́ кни́гу на стол.", "Молоко́ в холоди́льнике."], richtig: 0, erklaerung: "лежа́ть = Ruhe: на столе́." }

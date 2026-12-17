@@ -14,12 +14,12 @@
           typ: "tabelle",
           kopf: ["", "идти́ (eine Richtung, jetzt)", "ходи́ть (hin und her, oft)"],
           zeilen: [
-            ["я", "иду́", "хожу́"],
-            ["ты", "идёшь", "хо́дишь"],
-            ["он, она́", "идёт", "хо́дит"],
-            ["мы", "идём", "хо́дим"],
-            ["вы", "идёте", "хо́дите"],
-            ["они́", "иду́т", "хо́дят"]
+            ["я", "ид<b>у́</b>", "хож<b>у́</b>"],
+            ["ты", "ид<b>ёшь</b>", "хо́д<b>ишь</b>"],
+            ["он, она́", "ид<b>ёт</b>", "хо́д<b>ит</b>"],
+            ["мы", "ид<b>ём</b>", "хо́д<b>им</b>"],
+            ["вы", "ид<b>ёте</b>", "хо́д<b>ите</b>"],
+            ["они́", "ид<b>у́т</b>", "хо́д<b>ят</b>"]
           ]
         },
         {
@@ -40,11 +40,11 @@
       ],
       links: [{ typ: "detail", ziel: "bewegung", text: "Ausführlich erklärt: alle Bewegungspaare" }],
       aufgaben: [
-        { typ: "mc", satz: "Сейча́с я ___ домо́й.", frage: "„Ich gehe gerade nach Hause.“ Was passt?", optionen: ["иду́", "хожу́"], richtig: 0, erklaerung: "Jetzt, eine Richtung: идти́." },
-        { typ: "mc", satz: "Ка́ждый день я ___ на рабо́ту.", frage: "„Jeden Tag gehe ich zur Arbeit.“ Was passt?", optionen: ["хожу́", "иду́"], richtig: 0, erklaerung: "Regelmäßig: ходи́ть." },
-        { typ: "mc", satz: "Куда́ ты ___ ?", frage: "„Wohin gehst du (gerade)?“ Was passt?", optionen: ["идёшь", "хо́дишь", "хожу́", "иду́т"], richtig: 0, erklaerung: "Jetzt unterwegs: идёшь." },
+        { typ: "input", satz: "Сейча́с я ___ домо́й.", frage: "„Ich gehe gerade nach Hause.“ Setze идти́ oder ходи́ть in der richtigen Form ein.", antworten: ["иду́"], erklaerung: "Jetzt, eine Richtung: идти́ → я иду́." },
+        { typ: "input", satz: "Ка́ждый день я ___ на рабо́ту.", frage: "„Jeden Tag gehe ich zur Arbeit.“ Setze идти́ oder ходи́ть in der richtigen Form ein.", antworten: ["хожу́"], erklaerung: "Regelmäßig: ходи́ть → я хожу́." },
+        { typ: "input", satz: "Куда́ ты ___ ?", frage: "„Wohin gehst du (gerade)?“ Setze идти́ oder ходи́ть in der richtigen Form ein.", antworten: ["идёшь"], erklaerung: "Jetzt unterwegs: ты идёшь." },
         { typ: "mc", satz: "Мой сын уже́ ___ .", frage: "„Mein Sohn kann schon laufen.“ Was passt?", optionen: ["хо́дит", "идёт"], richtig: 0, erklaerung: "Fähigkeit, allgemein: ходи́ть." },
-        { typ: "mc", satz: "Они́ ___ в парк.", frage: "„Sie gehen (gerade) in den Park.“ Welche Form passt?", optionen: ["иду́т", "идя́т", "идёт", "хо́дит"], richtig: 0, erklaerung: "они́ иду́т." },
+        { typ: "raster", frage: "Ergänze die Formen von идти́ und ходи́ть.", kopf: ["", "идти́", "ходи́ть"], zeilen: [["ты", "идёшь", ["хо́дишь"]], ["мы", ["идём"], ["хо́дим"]], ["они́", ["иду́т"], ["хо́дят"]]], erklaerung: "идти́ geht wie ein е-Verb (иду́т), ходи́ть wie ein и-Verb (хо́дят)." },
         { typ: "input", satz: "Мы ча́сто хо́дим в парк.", frage: "Übersetze ins Deutsche.", antworten: ["Wir gehen oft in den Park", "Wir gehen oft in den Park spazieren"], erklaerung: "ча́сто → ходи́ть." },
         { typ: "reihenfolge", frage: "Bilde: „Ich gehe jetzt in den Laden.“", teile: ["Сейча́с", "я", "иду́", "в", "магази́н."], erklaerung: "Jetzt, eine Richtung: иду́." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit „gehen“ passt nicht zum Signalwort?", optionen: ["Ка́ждый день я иду́ в шко́лу.", "Ка́ждый день я хожу́ в шко́лу.", "Сейча́с я иду́ в шко́лу.", "Я ча́сто хожу́ в парк."], richtig: 0, erklaerung: "ка́ждый день = regelmäßig: хожу́." }
@@ -57,12 +57,12 @@
           typ: "tabelle",
           kopf: ["", "е́хать (eine Richtung, jetzt)", "е́здить (hin und her, oft)"],
           zeilen: [
-            ["я", "е́ду", "е́зжу"],
-            ["ты", "е́дешь", "е́здишь"],
-            ["он, она́", "е́дет", "е́здит"],
-            ["мы", "е́дем", "е́здим"],
-            ["вы", "е́дете", "е́здите"],
-            ["они́", "е́дут", "е́здят"]
+            ["я", "е́д<b>у</b>", "е́зж<b>у</b>"],
+            ["ты", "е́д<b>ешь</b>", "е́зд<b>ишь</b>"],
+            ["он, она́", "е́д<b>ет</b>", "е́зд<b>ит</b>"],
+            ["мы", "е́д<b>ем</b>", "е́зд<b>им</b>"],
+            ["вы", "е́д<b>ете</b>", "е́зд<b>ите</b>"],
+            ["они́", "е́д<b>ут</b>", "е́зд<b>ят</b>"]
           ]
         },
         {
@@ -78,10 +78,10 @@
         "In andere Städte: fast immer е́хать / е́здить (mit dem Flugzeug: лете́ть)."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Ле́том мы ___ в Ташке́нт.", frage: "„Im Sommer fahren wir nach Taschkent.“ (diese eine Reise) Was passt?", optionen: ["е́дем", "идём"], richtig: 0, erklaerung: "Fahrzeug: е́хать." },
-        { typ: "mc", satz: "Ка́ждое ле́то мы ___ в Ташке́нт.", frage: "„Jeden Sommer fahren wir nach Taschkent.“ Was passt?", optionen: ["е́здим", "е́дем"], richtig: 0, erklaerung: "Regelmäßig: е́здить." },
-        { typ: "mc", satz: "Я ___ на рабо́ту на маши́не.", frage: "„Ich fahre (immer) mit dem Auto zur Arbeit.“ Welche Form passt?", optionen: ["е́зжу", "е́здю", "е́здит", "е́здишь"], richtig: 0, erklaerung: "я е́зжу – mit ж." },
-        { typ: "mc", satz: "Куда́ вы ___ ?", frage: "„Wohin fahren Sie (gerade)?“ (im Taxi) Was passt?", optionen: ["е́дете", "е́здите", "идёте"], richtig: 0, erklaerung: "Jetzt, mit Fahrzeug: е́дете." },
+        { typ: "input", satz: "Ле́том мы ___ в Ташке́нт.", frage: "„Im Sommer fahren wir nach Taschkent.“ (diese eine Reise) Setze е́хать oder е́здить in der richtigen Form ein.", antworten: ["е́дем"], erklaerung: "Fahrzeug, eine Reise in eine Richtung: мы е́дем." },
+        { typ: "input", satz: "Ка́ждое ле́то мы ___ в Ташке́нт.", frage: "„Jeden Sommer fahren wir nach Taschkent.“ Setze е́хать oder е́здить in der richtigen Form ein.", antworten: ["е́здим"], erklaerung: "Regelmäßig: е́здить → мы е́здим." },
+        { typ: "input", satz: "Я ___ на рабо́ту на маши́не.", frage: "„Ich fahre (immer) mit dem Auto zur Arbeit.“ Schreibe е́здить in der richtigen Form.", antworten: ["е́зжу"], erklaerung: "я е́зжу – mit ж statt д." },
+        { typ: "raster", frage: "Ergänze die Formen von е́хать und е́здить.", kopf: ["", "е́хать", "е́здить"], zeilen: [["ты", "е́дешь", ["е́здишь"]], ["вы", ["е́дете"], ["е́здите"]], ["они́", ["е́дут"], ["е́здят"]]], erklaerung: "е́хать: е́д- + е-Endungen (е́дут). е́здить: и-Verb (е́здят)." },
         { typ: "mc", satz: "Я ___ ка́ждое у́тро.", frage: "„Ich jogge jeden Morgen.“ Was passt?", optionen: ["бе́гаю", "бегу́"], richtig: 0, erklaerung: "Regelmäßig: бе́гать." },
         { typ: "input", satz: "Ты ча́сто е́здишь в Москву́?", frage: "Übersetze ins Deutsche.", antworten: ["Fährst du oft nach Moskau"], erklaerung: "е́здить: regelmäßig." },
         { typ: "reihenfolge", frage: "Bilde: „Wir fahren jetzt nach Hause.“", teile: ["Сейча́с", "мы", "е́дем", "домо́й."], erklaerung: "е́хать, eine Richtung." },
@@ -95,11 +95,11 @@
           typ: "tabelle",
           kopf: ["Где? (wo) – Präpositiv", "Куда́? (wohin) – Akkusativ"],
           zeilen: [
-            ["Я в шко́ле.", "Я иду́ в шко́лу."],
-            ["Я на рабо́те.", "Я иду́ на рабо́ту."],
-            ["Я в Москве́.", "Я е́ду в Москву́."],
-            ["Я до́ма.", "Я иду́ домо́й."],
-            ["Я у врача́.", "Я иду́ к врачу́."]
+            ["Я в шко́л<b>е</b>.", "Я иду́ в шко́л<b>у</b>."],
+            ["Я на рабо́т<b>е</b>.", "Я иду́ на рабо́т<b>у</b>."],
+            ["Я в Москв<b>е́</b>.", "Я е́ду в Москв<b>у́</b>."],
+            ["Я до́м<b>а</b>.", "Я иду́ дом<b>о́й</b>."],
+            ["Я у врач<b>а́</b>.", "Я иду́ к врач<b>у́</b>."]
           ]
         },
         {
@@ -114,9 +114,9 @@
         "до́ма = zu Hause, домо́й = nach Hause."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я иду́ в ___ .", frage: "„Ich gehe in die Schule.“ Welche Form passt?", optionen: ["шко́лу", "шко́ле", "шко́ла", "шко́лы"], richtig: 0, erklaerung: "Wohin? в + Akkusativ." },
+        { typ: "input", satz: "Я иду́ в ___ .", frage: "„Ich gehe in die Schule.“ Schreibe шко́ла in der richtigen Form.", antworten: ["шко́лу"], erklaerung: "Wohin? в + Akkusativ: шко́ла → шко́лу." },
         { typ: "mc", satz: "Мы е́дем на ___ .", frage: "„Wir fahren zum Basar.“ Welche Form passt?", optionen: ["база́р", "база́ре", "база́ра", "база́ру"], richtig: 0, erklaerung: "Wohin? на + Akkusativ (Ding männlich bleibt gleich)." },
-        { typ: "mc", satz: "Ве́чером я иду́ к ___ .", frage: "„Am Abend gehe ich zu Oma.“ Welche Form passt?", optionen: ["ба́бушке", "ба́бушку", "ба́бушки", "ба́бушка"], richtig: 0, erklaerung: "к + Dativ." },
+        { typ: "input", satz: "Ве́чером я иду́ к ___ .", frage: "„Am Abend gehe ich zu Oma.“ Schreibe ба́бушка in der richtigen Form.", antworten: ["ба́бушке"], erklaerung: "к + Dativ: ба́бушка → ба́бушке." },
         { typ: "mc", satz: "Я иду́ ___ .", frage: "„Ich gehe nach Hause.“ Was passt?", optionen: ["домо́й", "до́ма", "в до́ме"], richtig: 0, erklaerung: "nach Hause = домо́й." },
         { typ: "mc", frage: "Welche Frage passt zu „Я е́ду в Москву́“?", optionen: ["Куда́ ты е́дешь?", "Где ты е́дешь?", "Отку́да ты е́дешь?"], richtig: 0, erklaerung: "Richtung: куда́." },
         { typ: "input", satz: "Я иду́ к врачу́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich gehe zum Arzt", "Ich gehe zur Ärztin"], erklaerung: "к + Dativ." },
@@ -131,11 +131,11 @@
           typ: "tabelle",
           kopf: ["Russisch", "Bedeutung"],
           zeilen: [
-            ["Вчера́ я ходи́л в парк.", "Ich war gestern im Park (hin und zurück)."],
-            ["Ле́том мы е́здили в Ташке́нт.", "Im Sommer waren wir in Taschkent (und sind zurück)."],
-            ["Я шёл домо́й и уви́дел Ди́му.", "Ich war auf dem Heimweg und sah Dima."],
-            ["Он пошёл в магази́н.", "Er ist in den Laden gegangen (losgegangen, noch weg)."],
-            ["Они́ пое́хали на база́р.", "Sie sind zum Basar losgefahren."]
+            ["Вчера́ я <b>ходи́л</b> в парк.", "Ich war gestern im Park (hin und zurück)."],
+            ["Ле́том мы <b>е́здили</b> в Ташке́нт.", "Im Sommer waren wir in Taschkent (und sind zurück)."],
+            ["Я <b>шёл</b> домо́й и уви́дел Ди́му.", "Ich war auf dem Heimweg und sah Dima."],
+            ["Он <b>пошёл</b> в магази́н.", "Er ist in den Laden gegangen (losgegangen, noch weg)."],
+            ["Они́ <b>пое́хали</b> на база́р.", "Sie sind zum Basar losgefahren."]
           ]
         },
         {
@@ -154,7 +154,7 @@
         { typ: "mc", satz: "Вчера́ я ___ в парк.", frage: "„Gestern war ich im Park.“ Was passt?", optionen: ["ходи́л", "шёл", "иду́"], richtig: 0, erklaerung: "Hin und zurück: ходи́л." },
         { typ: "mc", satz: "Когда́ я ___ домо́й, я уви́дел Ди́му.", frage: "„Als ich nach Hause ging, sah ich Dima.“ Was passt?", optionen: ["шёл", "ходи́л", "пошёл"], richtig: 0, erklaerung: "Unterwegs, Hintergrund: шёл." },
         { typ: "mc", satz: "Ма́ма ___ в магази́н.", frage: "„Mama ist in den Laden gegangen (und noch nicht zurück).“ Was passt?", optionen: ["пошла́", "ходи́ла", "шла"], richtig: 0, erklaerung: "Losgegangen: пошла́." },
-        { typ: "mc", satz: "Ле́том мы ___ в Ташке́нт.", frage: "„Im Sommer waren wir in Taschkent.“ (hin und zurück) Was passt?", optionen: ["е́здили", "е́хали", "ходи́ли"], richtig: 0, erklaerung: "Reise hin und zurück: е́здили." },
+        { typ: "input", satz: "Ле́том мы ___ в Ташке́нт.", frage: "„Im Sommer waren wir in Taschkent.“ (hin und zurück) Setze е́хать oder е́здить in der Vergangenheit ein.", antworten: ["е́здили"], erklaerung: "Reise hin und zurück: е́здить → мы е́здили." },
         { typ: "input", satz: "Он пое́хал на рабо́ту.", frage: "Übersetze ins Deutsche.", antworten: ["Er ist zur Arbeit gefahren", "Er fuhr zur Arbeit", "Er ist zur Arbeit losgefahren"], erklaerung: "пое́хал = losgefahren." },
         { typ: "reihenfolge", frage: "Bilde: „Gestern war ich beim Arzt.“ (hingegangen und zurück)", teile: ["Вчера́", "я", "ходи́л", "к", "врачу́."], erklaerung: "ходи́л = war dort." }
       ]

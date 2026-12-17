@@ -48,9 +48,9 @@
       aufgaben: [
         { typ: "mc", satz: "Макс, сади́тесь, пожа́луйста!", frage: "Was bedeutet das?", optionen: ["Max, setzen Sie sich bitte!", "Max, essen Sie bitte!", "Max, kommen Sie bitte!"], richtig: 0, erklaerung: "Сади́тесь = Setzen Sie sich." },
         { typ: "mc", satz: "Ещё плов?", frage: "Max ist satt. Was antwortet er höflich?", optionen: ["Нет, спаси́бо, я уже́ сыт.", "Нет, не вку́сно.", "Да, я голо́дный."], richtig: 0, erklaerung: "Höflich ablehnen: Нет, спаси́бо, я уже́ сыт." },
-        { typ: "mc", frage: "Lena ist satt. Was sagt sie?", optionen: ["Я уже́ сыта́.", "Я уже́ сыт.", "Я уже́ сы́тый."], richtig: 0, erklaerung: "Frauen sagen сыта́, Männer сыт." },
+        { typ: "input", satz: "Ле́на: „Я уже́ ___ .“", frage: "Lena ist satt. Ergänze die passende Form.", antworten: ["сыта́"], erklaerung: "Frauen sagen сыта́, Männer сыт." },
         { typ: "mc", satz: "Бери́те лепёшку!", frage: "Warum heißt es лепёшку und nicht лепёшка?", optionen: ["Akkusativ: was nimmt man?", "Mehrzahl", "Präpositiv nach Бери́те"], richtig: 0, erklaerung: "Was soll man nehmen? Akkusativ: -а → -у." },
-        { typ: "mc", satz: "Вы лю́бите плов?", frage: "Warum bleibt плов unverändert?", optionen: ["Männliches Ding: Akkusativ wie Grundform", "Weil es ein Fremdwort ist", "Weil es Mehrzahl ist"], richtig: 0, erklaerung: "Männliche Dinge ändern sich im Akkusativ nicht." },
+        { typ: "raster", frage: "Бери́те …! (Nehmen Sie …!) Ergänze den Akkusativ.", kopf: ["Grundform", "Бери́те …"], zeilen: [["лепёшка", ["лепёшку"]], ["плов", ["плов"]], ["ча́шка", ["ча́шку"]], ["мя́со", ["мя́со"]]], erklaerung: "Weiblich -а → -у. Männliche und sächliche Dinge bleiben im Akkusativ gleich." },
         { typ: "input", satz: "О́чень вку́сно!", frage: "Übersetze ins Deutsche.", antworten: ["Sehr lecker", "Sehr gut", "Sehr köstlich", "Schmeckt sehr gut", "Das schmeckt sehr gut", "Das ist sehr lecker"], erklaerung: "вку́сно = lecker." },
         { typ: "input", satz: "Чай и́ли ко́фе?", frage: "Übersetze ins Deutsche.", antworten: ["Tee oder Kaffee"], erklaerung: "и́ли = oder." },
         { typ: "reihenfolge", frage: "Bilde: „Nein, danke, ich bin schon satt.“ (Mann)", teile: ["Нет,", "спаси́бо,", "я", "уже́", "сыт."], erklaerung: "уже́ = schon, сыт = satt." },
@@ -93,8 +93,8 @@
       aufgaben: [
         { typ: "mc", satz: "Ты голо́дный?", frage: "Was bedeutet das?", optionen: ["Hast du Hunger?", "Bist du satt?", "Isst du gern?"], richtig: 0, erklaerung: "голо́дный = hungrig." },
         { typ: "mc", satz: "Есть лепёшка, сала́т и ко́фе.", frage: "Was bedeutet есть hier?", optionen: ["es gibt", "essen", "ist"], richtig: 0, erklaerung: "Am Satzanfang vor Dingen: есть = es gibt." },
-        { typ: "mc", satz: "А где нож? – Вот ___ .", frage: "Welches Pronomen passt?", optionen: ["он", "она́", "оно́"], richtig: 0, erklaerung: "нож ist männlich: Вот он." },
-        { typ: "mc", satz: "А где ви́лка? – Вот ___ .", frage: "Welches Pronomen passt?", optionen: ["она́", "он", "оно́"], richtig: 0, erklaerung: "ви́лка ist weiblich: Вот она́." },
+        { typ: "input", satz: "А где нож? – Вот ___ .", frage: "Ergänze das passende Pronomen.", antworten: ["он"], erklaerung: "нож ist männlich: Вот он." },
+        { typ: "input", satz: "А где ви́лка? – Вот ___ .", frage: "Ergänze das passende Pronomen.", antworten: ["она́"], erklaerung: "ви́лка ist weiblich: Вот она́." },
         { typ: "mc", frage: "Was sagt man, bevor alle anfangen zu essen?", optionen: ["Прия́тного аппети́та!", "Споко́йной но́чи!", "До свида́ния!"], richtig: 0, erklaerung: "Прия́тного аппети́та! = Guten Appetit!" },
         { typ: "mc", wort: "у́жин", frage: "Was bedeutet das?", optionen: ["Abendessen", "Frühstück", "Mittagessen", "Teller"], richtig: 0, erklaerung: "за́втрак – обе́д – у́жин: Frühstück – Mittag – Abend." },
         { typ: "input", satz: "Я пью то́лько ко́фе.", frage: "Übersetze ins Deutsche.", antworten: ["Ich trinke nur Kaffee"], erklaerung: "то́лько = nur." },
@@ -118,7 +118,7 @@
           kopf: ["Situation", "Russisch", "Deutsch"],
           zeilen: [
             ["annehmen", "Да, спаси́бо!", "Ja, danke!"],
-            ["ablehnen", "Спаси́бо, я уже́ сыт / сыта́.", "Danke, ich bin schon satt."],
+            ["ablehnen", "Спаси́бо, я уже́ сыт / сыт<b>а́</b>.", "Danke, ich bin schon satt."],
             ["loben", "Всё о́чень вку́сно!", "Alles ist sehr lecker!"],
             ["nach dem Essen", "Спаси́бо, бы́ло о́чень вку́сно!", "Danke, es war sehr lecker!"]
           ]

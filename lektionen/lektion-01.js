@@ -41,8 +41,8 @@
           antworten: ["Kater", "Katze"], erklaerung: "к-о-т = „kot“, der Kater."
         },
         {
-          typ: "mc", wort: "ма́ма", frage: "Was bedeutet dieses Wort?",
-          optionen: ["Mama", "Papa", "Oma", "Kind"], richtig: 0,
+          typ: "input", wort: "ма́ма", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Mama", "Mutter"],
           erklaerung: "ма́ма besteht nur aus echten Freunden: „mama“."
         }
       ]
@@ -69,28 +69,29 @@
       ],
       aufgaben: [
         {
-          typ: "mc", wort: "В", frage: "Wie wird dieser Buchstabe gesprochen?",
-          optionen: ["w", "b", "f", "n"], richtig: 0,
+          typ: "input", wort: "В", frage: "Wie wird dieser Buchstabe gesprochen? (lateinischer Buchstabe)",
+          antworten: ["w", "v"],
           erklaerung: "В sieht aus wie ein B, ist aber ein W: вода́ (Wasser)."
         },
         {
-          typ: "mc", wort: "Н", frage: "Wie wird dieser Buchstabe gesprochen?",
-          optionen: ["h", "n", "m", "p"], richtig: 1,
-          erklaerung: "Н ist ein N: нос heißt Nase."
+          typ: "raster", frage: "Wie klingen diese Buchstaben? Schreibe den Laut mit lateinischen Buchstaben.",
+          kopf: ["Buchstabe", "Laut"],
+          zeilen: [["Н", ["n"]], ["Р", ["r"]], ["С", ["s", "ss"]]],
+          erklaerung: "Falsche Freunde: Н = n (нос), Р = r (парк), С = s (сок)."
         },
         {
-          typ: "mc", wort: "Р", frage: "Wie wird dieser Buchstabe gesprochen?",
-          optionen: ["p", "r (vorne gerollt)", "b", "f"], richtig: 1,
-          erklaerung: "Р sieht aus wie ein P, ist aber ein gerolltes R: парк = „park“."
+          typ: "input", wort: "сок", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Saft"],
+          erklaerung: "с-о-к = „sok“. С ist ein S, kein K."
         },
         {
-          typ: "mc", wort: "С", frage: "Wie wird dieser Buchstabe gesprochen?",
-          optionen: ["k", "s", "z", "ch"], richtig: 1,
-          erklaerung: "С ist ein scharfes S: сок (Saft) = „sok“."
+          typ: "input", wort: "теа́тр", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
+          antworten: ["Theater"],
+          erklaerung: "т-е-а-т-р = „tjeatr“. Р am Ende ist ein R."
         },
         {
-          typ: "mc", wort: "У", frage: "Wie wird dieser Buchstabe gesprochen?",
-          optionen: ["u", "y", "ü", "j"], richtig: 0,
+          typ: "input", wort: "У", frage: "Wie wird dieser Buchstabe gesprochen? (lateinischer Buchstabe)",
+          antworten: ["u"],
           erklaerung: "У ist ein U: суп (Suppe) = „sup“."
         },
         {
@@ -157,13 +158,13 @@
       links: [{ typ: "lektion", ziel: "2", text: "Vorschau: Lektion 2 (Zahlen und erste Sätze)" }],
       aufgaben: [
         {
-          typ: "mc", wort: "Ш", frage: "Wie wird dieser Buchstabe gesprochen?",
-          optionen: ["sch", "tsch", "z", "s"], richtig: 0,
+          typ: "input", wort: "Ш", frage: "Wie wird dieser Buchstabe gesprochen? (mit lateinischen Buchstaben)",
+          antworten: ["sch", "sh"],
           erklaerung: "Ш ist „sch“. Ч dagegen ist „tsch“."
         },
         {
-          typ: "mc", wort: "Ч", frage: "Wie wird dieser Buchstabe gesprochen?",
-          optionen: ["sch", "tsch", "z", "ch"], richtig: 1,
+          typ: "input", wort: "Ч", frage: "Wie wird dieser Buchstabe gesprochen? (mit lateinischen Buchstaben)",
+          antworten: ["tsch", "tch"],
           erklaerung: "Ч ist „tsch“: чай (Tee) = „tschaj“."
         },
         {
@@ -177,8 +178,8 @@
           erklaerung: "Ж ist das stimmhafte „sch“ aus „Journal“. Das „s“ aus „Sonne“ ist З."
         },
         {
-          typ: "mc", wort: "Я", frage: "Wie wird dieser Buchstabe gesprochen?",
-          optionen: ["ja", "ra", "ä", "ju"], richtig: 0,
+          typ: "input", wort: "Я", frage: "Wie wird dieser Buchstabe gesprochen? (mit lateinischen Buchstaben)",
+          antworten: ["ja", "ya"],
           erklaerung: "Я sieht aus wie ein gespiegeltes R, klingt aber „ja“."
         },
         {
@@ -186,8 +187,8 @@
           antworten: ["Kaffee"], erklaerung: "ко́фе (ungefähr „kofe“): Ф ist ein F. Nach einem Konsonanten klingt Е ohne j."
         },
         {
-          typ: "mc", wort: "спаси́бо", frage: "Was bedeutet dieses Wort?",
-          optionen: ["Danke", "Bitte", "Hallo", "Tschüss"], richtig: 0,
+          typ: "input", wort: "спаси́бо", frage: "Was bedeutet dieses Wort? (auf Deutsch)",
+          antworten: ["Danke", "Danke schön", "Dankeschön"],
           erklaerung: "спаси́бо heißt „danke“."
         },
         {

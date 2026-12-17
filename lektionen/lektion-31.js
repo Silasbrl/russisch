@@ -14,11 +14,11 @@
           typ: "tabelle",
           kopf: ["Zahl", "der …", "Zahl", "der …"],
           zeilen: [
-            ["1", "пе́рвый", "6", "шесто́й"],
-            ["2", "второ́й", "7", "седьмо́й"],
-            ["3", "тре́тий", "8", "восьмо́й"],
-            ["4", "четвёртый", "9", "девя́тый"],
-            ["5", "пя́тый", "10", "деся́тый"]
+            ["1", "пе́рв<b>ый</b>", "6", "шест<b>о́й</b>"],
+            ["2", "втор<b>о́й</b>", "7", "седьм<b>о́й</b>"],
+            ["3", "тре́т<b>ий</b>", "8", "восьм<b>о́й</b>"],
+            ["4", "четвёрт<b>ый</b>", "9", "девя́т<b>ый</b>"],
+            ["5", "пя́т<b>ый</b>", "10", "деся́т<b>ый</b>"]
           ]
         },
         {
@@ -34,11 +34,11 @@
         "тре́тий, тре́тья, тре́тье."
       ],
       aufgaben: [
-        { typ: "mc", wort: "второ́й", frage: "Was bedeutet das?", optionen: ["der zweite", "zwei", "zweimal", "der zwölfte"], richtig: 0, erklaerung: "второ́й = der zweite." },
+        { typ: "raster", frage: "Schreibe die Ordnungszahl (männlich).", kopf: ["Zahl", "der …"], zeilen: [["2", ["второ́й"]], ["3", ["тре́тий"]], ["5", ["пя́тый"]], ["7", ["седьмо́й"]], ["10", ["деся́тый"]]], erklaerung: "Ordnungszahlen sind Adjektive auf -ый / -о́й; тре́тий ist besonders, семь → седьмо́й mit д." },
         { typ: "mc", wort: "седьмо́й", frage: "Was bedeutet das?", optionen: ["der siebte", "der sechste", "der achte", "siebzig"], richtig: 0, erklaerung: "семь → седьмо́й (mit д)." },
         { typ: "mc", satz: "Я здесь ___ раз.", frage: "„Ich bin zum ersten Mal hier.“ Was passt?", optionen: ["пе́рвый", "оди́н", "пе́рвая"], richtig: 0, erklaerung: "раз ist männlich: пе́рвый раз." },
-        { typ: "mc", satz: "Мы живём на ___ этаже́.", frage: "„Wir wohnen im dritten Stock.“ Welche Form passt?", optionen: ["тре́тьем", "тре́тий", "тре́тьего", "три"], richtig: 0, erklaerung: "на + Präpositiv: на тре́тьем этаже́." },
-        { typ: "mc", satz: "Э́то моя́ ___ неде́ля в Москве́.", frage: "„Das ist meine zweite Woche in Moskau.“ Welche Form passt?", optionen: ["втора́я", "второ́й", "второ́е", "две"], richtig: 0, erklaerung: "неде́ля ist weiblich: втора́я." },
+        { typ: "input", satz: "Мы живём на ___ этаже́.", frage: "„Wir wohnen im dritten Stock.“ Setze тре́тий in der richtigen Form ein.", antworten: ["тре́тьем"], erklaerung: "на + Präpositiv: на тре́тьем этаже́." },
+        { typ: "input", satz: "Э́то моя́ ___ неде́ля в Москве́.", frage: "„Das ist meine zweite Woche in Moskau.“ Setze второ́й in der richtigen Form ein.", antworten: ["втора́я"], erklaerung: "неде́ля ist weiblich: втора́я (Adjektivendung -ая)." },
         { typ: "input", wort: "пя́тый", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["der fünfte", "fünfter", "der Fünfte", "fünfte"], erklaerung: "пять → пя́тый." },
         { typ: "reihenfolge", frage: "Ordne: der erste, der zweite, der dritte.", teile: ["пе́рвый", "второ́й", "тре́тий"], erklaerung: "Die ersten drei Ordnungszahlen." },
         { typ: "mc", frage: "Fehler finden: Welche Ordnungszahl ist falsch?", optionen: ["семо́й (7.)", "шесто́й (6.)", "восьмо́й (8.)", "девя́тый (9.)"], richtig: 0, erklaerung: "Der siebte heißt седьмо́й." }
@@ -52,11 +52,11 @@
           kopf: ["Russisch", "Deutsch"],
           zeilen: [
             ["Како́е сего́дня число́?", "Der Wievielte ist heute?"],
-            ["Сего́дня пе́рвое ма́я.", "Heute ist der erste Mai."],
-            ["Сего́дня два́дцать пя́тое декабря́.", "Heute ist der 25. Dezember."],
+            ["Сего́дня пе́рв<b>ое</b> ма́<b>я</b>.", "Heute ist der erste Mai."],
+            ["Сего́дня два́дцать пя́т<b>ое</b> декабр<b>я́</b>.", "Heute ist der 25. Dezember."],
             ["Когда́ у тебя́ день рожде́ния?", "Wann hast du Geburtstag?"],
-            ["Пя́того ма́рта.", "Am fünften März."],
-            ["Я роди́лся деся́того ию́ня.", "Ich (Mann) bin am 10. Juni geboren."]
+            ["Пя́т<b>ого</b> ма́рт<b>а</b>.", "Am fünften März."],
+            ["Я роди́лся деся́т<b>ого</b> ию́н<b>я</b>.", "Ich (Mann) bin am 10. Juni geboren."]
           ]
         },
         {
@@ -72,9 +72,9 @@
         "Како́е сего́дня число́? = Der Wievielte ist heute?"
       ],
       aufgaben: [
-        { typ: "mc", satz: "Сего́дня ___ ма́я.", frage: "„Heute ist der erste Mai.“ Was passt?", optionen: ["пе́рвое", "пе́рвый", "пе́рвого", "оди́н"], richtig: 0, erklaerung: "Datum: sächlich, пе́рвое." },
-        { typ: "mc", satz: "Сего́дня пя́тое ___ .", frage: "„Heute ist der 5. Juni.“ Welche Form passt?", optionen: ["ию́ня", "ию́нь", "ию́не", "ию́ню"], richtig: 0, erklaerung: "Monat im Genitiv: ию́ня." },
-        { typ: "mc", satz: "Мой день рожде́ния ___ ма́рта.", frage: "„Mein Geburtstag ist am achten März.“ Was passt?", optionen: ["восьмо́го", "восьмо́е", "во́семь", "восьмо́м"], richtig: 0, erklaerung: "„am …“: Genitiv, восьмо́го." },
+        { typ: "input", satz: "Сего́дня ___ ма́я.", frage: "„Heute ist der erste Mai.“ Setze die Ordnungszahl ein.", antworten: ["пе́рвое"], erklaerung: "Datum: sächlich (gemeint ist число́), пе́рвое." },
+        { typ: "input", satz: "Сего́дня пя́тое ___ .", frage: "„Heute ist der 5. Juni.“ Setze ию́нь in der richtigen Form ein.", antworten: ["ию́ня"], erklaerung: "Monat im Genitiv: ию́нь → ию́ня." },
+        { typ: "input", satz: "Мой день рожде́ния ___ ма́рта.", frage: "„Mein Geburtstag ist am achten März.“ Setze die Ordnungszahl ein.", antworten: ["восьмо́го"], erklaerung: "„am …“: Ordnungszahl im Genitiv, восьмо́го." },
         { typ: "mc", frage: "Wie fragst du nach dem Datum?", optionen: ["Како́е сего́дня число́?", "Ско́лько сего́дня?", "Како́й сего́дня день?"], richtig: 0, erklaerung: "Како́й сего́дня день? fragt nach dem Wochentag." },
         { typ: "mc", satz: "Сего́дня тре́тье ___ .", frage: "„Heute ist der 3. Januar.“ Welche Form passt?", optionen: ["января́", "янва́ря", "янва́рь", "январе́"], richtig: 0, erklaerung: "янва́рь → января́, Betonung auf der Endung." },
         { typ: "input", satz: "Сего́дня деся́тое ию́ля.", frage: "Übersetze ins Deutsche.", antworten: ["Heute ist der zehnte Juli", "Heute ist der 10. Juli", "Heute ist der 10 Juli"], erklaerung: "деся́тое = der zehnte." },
@@ -89,11 +89,11 @@
           typ: "tabelle",
           kopf: ["Zahl", "Genitiv", "Zahl", "Genitiv"],
           zeilen: [
-            ["1", "одного́ / одно́й", "6", "шести́"],
-            ["2", "двух", "7", "семи́"],
-            ["3", "трёх", "8", "восьми́"],
-            ["4", "четырёх", "9", "девяти́"],
-            ["5", "пяти́", "10", "десяти́"]
+            ["1", "одн<b>ого́</b> / одн<b>о́й</b>", "6", "шест<b>и́</b>"],
+            ["2", "дв<b>ух</b>", "7", "сем<b>и́</b>"],
+            ["3", "тр<b>ёх</b>", "8", "восьм<b>и́</b>"],
+            ["4", "четыр<b>ёх</b>", "9", "девят<b>и́</b>"],
+            ["5", "пят<b>и́</b>", "10", "десят<b>и́</b>"]
           ]
         },
         {
@@ -107,8 +107,8 @@
         "двух, трёх, четырёх; пяти́, шести́ … (-и)."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я рабо́таю с ___ до пяти́.", frage: "„Ich arbeite von neun bis fünf.“ Welche Form passt?", optionen: ["девяти́", "де́вять", "девя́тый", "девятью́"], richtig: 0, erklaerung: "с … до … + Genitiv." },
-        { typ: "mc", satz: "Магази́н рабо́тает до ___ .", frage: "„Der Laden hat bis acht geöffnet.“ Welche Form passt?", optionen: ["восьми́", "во́семь", "восьмо́й"], richtig: 0, erklaerung: "до + Genitiv." },
+        { typ: "luecken", text: "Я рабо́таю с {1} до {2}.", frage: "„Ich arbeite von neun bis fünf.“ Setze die Zahlen ein.", luecken: [["девяти́"], ["пяти́"]], erklaerung: "с … до … + Genitiv: де́вять → девяти́, пять → пяти́." },
+        { typ: "input", satz: "Магази́н рабо́тает до ___ .", frage: "„Der Laden hat bis acht geöffnet.“ Setze во́семь in der richtigen Form ein.", antworten: ["восьми́"], erklaerung: "до + Genitiv: во́семь → восьми́." },
         { typ: "mc", satz: "Я бу́ду до́ма по́сле ___ .", frage: "„Ich bin nach drei zu Hause.“ Welche Form passt?", optionen: ["трёх", "три", "тре́тий", "тро́е"], richtig: 0, erklaerung: "по́сле + Genitiv: трёх." },
         { typ: "input", satz: "с семи́ до десяти́", frage: "Übersetze ins Deutsche.", antworten: ["von sieben bis zehn", "von 7 bis 10", "von sieben bis zehn Uhr", "von 7 bis 10 Uhr"], erklaerung: "семь → семи́, де́сять → десяти́." },
         { typ: "reihenfolge", frage: "Bilde: „Von zwei bis vier.“", teile: ["С", "двух", "до", "четырёх."], erklaerung: "Genitiv: двух, четырёх." }
@@ -121,8 +121,8 @@
           typ: "tabelle",
           kopf: ["Russisch", "Deutsch"],
           zeilen: [
-            ["ты́сяча, две ты́сячи, пять ты́сяч", "1000, 2000, 5000"],
-            ["миллио́н, два миллио́на, пять миллио́нов", "1, 2, 5 Millionen"],
+            ["ты́сяча, две ты́сяч<b>и</b>, пять ты́сяч", "1000, 2000, 5000"],
+            ["миллио́н, два миллио́н<b>а</b>, пять миллио́н<b>ов</b>", "1, 2, 5 Millionen"],
             ["У нас дво́е дете́й.", "Wir haben zwei Kinder."],
             ["У них тро́е дете́й.", "Sie haben drei Kinder."],
             ["Нас бы́ло че́тверо.", "Wir waren zu viert."]
@@ -140,7 +140,7 @@
         "У нас дво́е / тро́е дете́й. = Wir haben zwei / drei Kinder."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Э́то сто́ит три ___ рубле́й.", frage: "„Das kostet 3000 Rubel.“ Was passt?", optionen: ["ты́сячи", "ты́сяч", "ты́сяча"], richtig: 0, erklaerung: "2–4: Genitiv Einzahl, ты́сячи." },
+        { typ: "input", satz: "Э́то сто́ит три ___ рубле́й.", frage: "„Das kostet 3000 Rubel.“ Setze ты́сяча in der richtigen Form ein.", antworten: ["ты́сячи"], erklaerung: "2–4: Genitiv Einzahl, ты́сячи." },
         { typ: "mc", satz: "В Ташке́нте живёт бо́льше двух ___ челове́к.", frage: "„In Taschkent leben mehr als zwei Millionen Menschen.“ Welche Form passt?", optionen: ["миллио́нов", "миллио́на", "миллио́н"], richtig: 0, erklaerung: "Nach двух (Genitiv) folgt hier Genitiv Mehrzahl: миллио́нов." },
         { typ: "mc", satz: "У мое́й сестры́ ___ дете́й.", frage: "„Meine Schwester hat zwei Kinder.“ Was passt?", optionen: ["дво́е", "два", "две", "второ́й"], richtig: 0, erklaerung: "Bei Kindern: дво́е дете́й." },
         { typ: "mc", satz: "Ско́лько у вас дете́й? – ___ : ма́льчик и две де́вочки.", frage: "„Drei: ein Junge und zwei Mädchen.“ Was passt?", optionen: ["Тро́е", "Три", "Тре́тий"], richtig: 0, erklaerung: "Bei Kindern: тро́е." },

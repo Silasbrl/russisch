@@ -16,10 +16,10 @@
           titel: "но́вый (neu)",
           kopf: ["", "Endung", "Beispiel"],
           zeilen: [
-            ["männlich", "-ый", "но́вый дом"],
-            ["weiblich", "-ая", "но́вая кварти́ра"],
-            ["sächlich", "-ое", "но́вое окно́"],
-            ["Mehrzahl", "-ые", "но́вые дома́"]
+            ["männlich", "-ый", "но́в<b>ый</b> дом"],
+            ["weiblich", "-ая", "но́в<b>ая</b> кварти́ра"],
+            ["sächlich", "-ое", "но́в<b>ое</b> окно́"],
+            ["Mehrzahl", "-ые", "но́в<b>ые</b> дома́"]
           ]
         },
         {
@@ -36,10 +36,10 @@
       ],
       links: [{ typ: "lektion", ziel: "4", text: "Siehe auch: Lektion 4 · до́брый день, до́брое у́тро" }],
       aufgaben: [
-        { typ: "mc", satz: "___ кварти́ра", frage: "„eine neue Wohnung“: Welche Form passt?", optionen: ["но́вая", "но́вый", "но́вое", "но́вые"], richtig: 0, erklaerung: "кварти́ра ist weiblich: -ая." },
-        { typ: "mc", satz: "___ дом", frage: "„ein altes Haus“: Welche Form passt?", optionen: ["ста́рый", "ста́рая", "ста́рое", "ста́рые"], richtig: 0, erklaerung: "дом ist männlich: -ый." },
-        { typ: "mc", satz: "___ вино́", frage: "„Rotwein“ (roter Wein): Welche Form passt?", optionen: ["кра́сное", "кра́сный", "кра́сная", "кра́сные"], richtig: 0, erklaerung: "вино́ ist sächlich: -ое." },
-        { typ: "mc", satz: "___ маши́ны", frage: "„weiße Autos“: Welche Form passt?", optionen: ["бе́лые", "бе́лый", "бе́лая", "бе́лое"], richtig: 0, erklaerung: "Mehrzahl: -ые." },
+        { typ: "input", satz: "___ кварти́ра", frage: "„eine neue Wohnung“: Schreibe die passende Form von но́вый.", antworten: ["но́вая"], erklaerung: "кварти́ра ist weiblich: -ая." },
+        { typ: "raster", frage: "Ergänze die Formen von ста́рый (alt).", kopf: ["Nomen", "ста́рый"], zeilen: [["дом", "ста́рый"], ["кварти́ра", ["ста́рая"]], ["окно́", ["ста́рое"]], ["дома́", ["ста́рые"]]], erklaerung: "-ый (männlich), -ая (weiblich), -ое (sächlich), -ые (Mehrzahl)." },
+        { typ: "input", satz: "___ вино́", frage: "„Rotwein“ (roter Wein): Schreibe die passende Form von кра́сный.", antworten: ["кра́сное"], erklaerung: "вино́ ist sächlich: -ое." },
+        { typ: "input", satz: "___ маши́ны", frage: "„weiße Autos“: Schreibe die passende Form von бе́лый.", antworten: ["бе́лые"], erklaerung: "Mehrzahl: -ые." },
         { typ: "mc", satz: "___ ко́мната", frage: "„ein schönes Zimmer“: Welche Form passt?", optionen: ["краси́вая", "краси́вый", "краси́вое", "краси́вые"], richtig: 0, erklaerung: "ко́мната ist weiblich: -ая." },
         { typ: "reihenfolge", frage: "Bilde: „Das ist ein neues Auto.“", teile: ["Э́то", "но́вая", "маши́на."], erklaerung: "маши́на ist weiblich: но́вая." },
         { typ: "reihenfolge", frage: "Bilde „ein neues Fenster“ aus Stamm und Endung.", teile: ["но́в", "ое", "окно́"], erklaerung: "окно́ ist sächlich: но́вое." },
@@ -59,11 +59,11 @@
           typ: "tabelle",
           kopf: ["männlich", "weiblich", "sächlich", "Mehrzahl"],
           zeilen: [
-            ["большо́й (groß)", "больша́я", "большо́е", "больши́е"],
-            ["молодо́й (jung)", "молода́я", "молодо́е", "молоды́е"],
-            ["ма́ленький (klein)", "ма́ленькая", "ма́ленькое", "ма́ленькие"],
-            ["хоро́ший (gut)", "хоро́шая", "хоро́шее", "хоро́шие"],
-            ["си́ний (blau)", "си́няя", "си́нее", "си́ние"]
+            ["больш<b>о́й</b> (groß)", "больш<b>а́я</b>", "больш<b>о́е</b>", "больш<b>и́е</b>"],
+            ["молод<b>о́й</b> (jung)", "молод<b>а́я</b>", "молод<b>о́е</b>", "молод<b>ы́е</b>"],
+            ["ма́леньк<b>ий</b> (klein)", "ма́леньк<b>ая</b>", "ма́леньк<b>ое</b>", "ма́леньк<b>ие</b>"],
+            ["хоро́ш<b>ий</b> (gut)", "хоро́ш<b>ая</b>", "хоро́ш<b>ее</b>", "хоро́ш<b>ие</b>"],
+            ["си́н<b>ий</b> (blau)", "си́н<b>яя</b>", "си́н<b>ее</b>", "си́н<b>ие</b>"]
           ]
         },
         {
@@ -79,10 +79,10 @@
       links: [{ typ: "detail", ziel: "endungen", text: "Ausführlich erklärt: alle Endungen auf einen Blick" }],
       aufgaben: [
         { typ: "mc", satz: "___ дом", frage: "„ein großes Haus“: Welche Form passt?", optionen: ["большо́й", "большы́й", "больша́я", "большо́е"], richtig: 0, erklaerung: "Betonte Endung, männlich: большо́й." },
-        { typ: "mc", satz: "___ ку́хня", frage: "„eine kleine Küche“: Welche Form passt?", optionen: ["ма́ленькая", "ма́ленький", "ма́ленькое", "ма́ленькие"], richtig: 0, erklaerung: "ку́хня ist weiblich: -ая." },
-        { typ: "mc", satz: "___ де́ти", frage: "„gute Kinder“: Welche Form passt?", optionen: ["хоро́шие", "хоро́шые", "хоро́шая", "хоро́ший"], richtig: 0, erklaerung: "Mehrzahl, nach ш: -ие." },
-        { typ: "mc", satz: "___ ма́ма", frage: "„eine junge Mama“: Welche Form passt?", optionen: ["молода́я", "молодо́й", "молодо́е", "молоды́е"], richtig: 0, erklaerung: "ма́ма ist weiblich: молода́я." },
-        { typ: "mc", satz: "___ маши́на", frage: "„ein blaues Auto“: Welche Form passt?", optionen: ["си́няя", "си́ная", "си́ний", "си́нее"], richtig: 0, erklaerung: "Weiches Adjektiv: си́няя." },
+        { typ: "input", satz: "___ ку́хня", frage: "„eine kleine Küche“: Schreibe die passende Form von ма́ленький.", antworten: ["ма́ленькая"], erklaerung: "ку́хня ist weiblich: -ая." },
+        { typ: "input", satz: "___ де́ти", frage: "„gute Kinder“: Schreibe die passende Form von хоро́ший.", antworten: ["хоро́шие"], erklaerung: "Mehrzahl, nach ш steht и: -ие." },
+        { typ: "input", satz: "___ ма́ма", frage: "„eine junge Mama“: Schreibe die passende Form von молодо́й.", antworten: ["молода́я"], erklaerung: "ма́ма ist weiblich, Endung betont: молода́я." },
+        { typ: "raster", frage: "Ergänze die Formen von си́ний (blau).", kopf: ["Nomen", "си́ний"], zeilen: [["дом", "си́ний"], ["маши́на", ["си́няя"]], ["окно́", ["си́нее"]], ["маши́ны", ["си́ние"]]], erklaerung: "Weiches Adjektiv: я, е, и statt а, о, ы." },
         { typ: "mc", satz: "___ города́", frage: "„große Städte“: Welche Form passt?", optionen: ["больши́е", "большы́е", "большо́й", "больша́я"], richtig: 0, erklaerung: "Nach ш steht и: больши́е." },
         { typ: "input", satz: "Э́то хоро́ший вопро́с.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist eine gute Frage", "Gute Frage"], erklaerung: "вопро́с ist männlich: хоро́ший." },
         { typ: "mc", frage: "Fehler finden: Was ist falsch geschrieben?", optionen: ["ма́ленькый", "ма́ленький", "большо́й", "хоро́шие"], richtig: 0, erklaerung: "Nach к steht nie ы: ма́ленький." }
@@ -130,7 +130,7 @@
       aufgaben: [
         { typ: "mc", wort: "зелёный", frage: "Was bedeutet das?", optionen: ["grün", "gelb", "blau", "rot"], richtig: 0, erklaerung: "зелёный = grün." },
         { typ: "mc", wort: "холо́дный", frage: "Was ist das Gegenteil?", optionen: ["тёплый", "ста́рый", "плохо́й", "но́вый"], richtig: 0, erklaerung: "холо́дный (kalt) – тёплый (warm)." },
-        { typ: "mc", wort: "гру́стный", frage: "Was ist das Gegenteil?", optionen: ["весёлый", "молодо́й", "краси́вый", "большо́й"], richtig: 0, erklaerung: "гру́стный (traurig) – весёлый (fröhlich)." },
+        { typ: "input", wort: "гру́стный", frage: "Schreibe das Gegenteil (fröhlich) auf Russisch.", antworten: ["весёлый"], erklaerung: "гру́стный (traurig) – весёлый (fröhlich)." },
         { typ: "mc", satz: "Чай горя́чий.", frage: "Was bedeutet das?", optionen: ["Der Tee ist heiß.", "Ein heißer Tee.", "Der Tee ist kalt."], richtig: 0, erklaerung: "Adjektiv nach dem Nomen = Aussage: „Der Tee ist heiß.“" },
         { typ: "input", satz: "Дом большо́й.", frage: "Übersetze ins Deutsche.", antworten: ["Das Haus ist groß", "Das Haus ist gross"], erklaerung: "Adjektiv nach dem Nomen: „Das Haus ist groß.“" },
         { typ: "input", satz: "Ба́бушка весёлая.", frage: "Übersetze ins Deutsche.", antworten: ["Oma ist fröhlich", "Die Oma ist fröhlich", "Großmutter ist fröhlich", "Die Großmutter ist fröhlich", "Oma ist lustig", "Die Oma ist lustig"], erklaerung: "ба́бушка ist weiblich: весёлая." },
@@ -149,9 +149,9 @@
           typ: "tabelle",
           kopf: ["Bedeutung", "Mann (я, он)", "Frau (я, она́)", "Mehrzahl (мы, вы, они́)"],
           zeilen: [
-            ["froh", "рад", "ра́да", "ра́ды"],
-            ["beschäftigt", "за́нят", "занята́", "за́няты"],
-            ["krank", "бо́лен", "больна́", "больны́"]
+            ["froh", "рад", "ра́д<b>а</b>", "ра́д<b>ы</b>"],
+            ["beschäftigt", "за́нят", "занят<b>а́</b>", "за́нят<b>ы</b>"],
+            ["krank", "бо́лен", "больн<b>а́</b>", "больн<b>ы́</b>"]
           ]
         },
         {
@@ -166,10 +166,10 @@
         "бо́лен / больна́ / больны́ = krank. Bei вы immer Mehrzahl."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Ле́на: „Я о́чень ___ !“", frage: "„Ich freue mich sehr!“ Was sagt Lena?", optionen: ["ра́да", "рад", "ра́ды"], richtig: 0, erklaerung: "Eine Frau sagt ра́да." },
+        { typ: "input", satz: "Ле́на: „Я о́чень ___ !“", frage: "„Ich freue mich sehr!“ Schreibe die Form von рад, die Lena sagt.", antworten: ["ра́да"], erklaerung: "Eine Frau sagt ра́да." },
         { typ: "mc", satz: "Макс: „Я о́чень ___ !“", frage: "„Ich freue mich sehr!“ Was sagt Max?", optionen: ["рад", "ра́да", "ра́ды"], richtig: 0, erklaerung: "Ein Mann sagt рад." },
-        { typ: "mc", satz: "Ма́ма сейча́с ___ .", frage: "„Mama ist gerade beschäftigt.“ Was passt?", optionen: ["занята́", "за́нят", "за́няты"], richtig: 0, erklaerung: "Frau: занята́." },
-        { typ: "mc", satz: "Вы ___ ?", frage: "„Sind Sie beschäftigt?“ Was passt?", optionen: ["за́няты", "за́нят", "занята́"], richtig: 0, erklaerung: "Bei вы immer die Mehrzahl: за́няты." },
+        { typ: "input", satz: "Ма́ма сейча́с ___ .", frage: "„Mama ist gerade beschäftigt.“ Schreibe die passende Kurzform.", antworten: ["занята́"], erklaerung: "Frau: занята́." },
+        { typ: "input", satz: "Вы ___ ?", frage: "„Sind Sie beschäftigt?“ Schreibe die passende Kurzform.", antworten: ["за́няты"], erklaerung: "Bei вы immer die Mehrzahl: за́няты." },
         { typ: "mc", satz: "Де́душка ___ .", frage: "„Opa ist krank.“ Was passt?", optionen: ["бо́лен", "больна́", "больны́"], richtig: 0, erklaerung: "Mann: бо́лен." },
         { typ: "input", satz: "Мы о́чень ра́ды.", frage: "Übersetze ins Deutsche.", antworten: ["Wir freuen uns sehr", "Wir sind sehr froh", "Wir sind sehr erfreut"], erklaerung: "ра́ды = froh (Mehrzahl)." },
         { typ: "input", satz: "Он бо́лен.", frage: "Übersetze ins Deutsche.", antworten: ["Er ist krank"], erklaerung: "бо́лен = krank (Mann)." },

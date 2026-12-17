@@ -39,10 +39,10 @@
         "Выздора́вливай(те)! = Gute Besserung!"
       ],
       aufgaben: [
-        { typ: "mc", satz: "У меня́ ___ голова́.", frage: "„Ich habe Kopfschmerzen.“ Was passt?", optionen: ["боли́т", "боля́т", "боле́ю", "бо́лен"], richtig: 0, erklaerung: "Ein Körperteil: боли́т." },
-        { typ: "mc", satz: "У меня́ ___ зу́бы.", frage: "„Mir tun die Zähne weh.“ Was passt?", optionen: ["боля́т", "боли́т", "боле́ют"], richtig: 0, erklaerung: "Mehrere: боля́т." },
+        { typ: "input", satz: "У меня́ ___ голова́.", frage: "„Ich habe Kopfschmerzen.“ Ergänze das Verb.", antworten: ["боли́т"], erklaerung: "Ein Körperteil: боли́т." },
+        { typ: "raster", frage: "Was tut weh? Ergänze боли́т oder боля́т.", kopf: ["У меня́ …", "Körperteil"], zeilen: [[["боля́т"], "зу́бы"], [["боли́т"], "живо́т"], [["боли́т"], "го́рло"]], erklaerung: "Ein Körperteil: боли́т, mehrere (зу́бы): боля́т." },
         { typ: "mc", satz: "Что ___ ?", frage: "„Was fehlt Ihnen?“ (Arzt) Was passt?", optionen: ["с ва́ми", "у вас", "вам"], richtig: 0, erklaerung: "Feste Frage: Что с ва́ми?" },
-        { typ: "mc", satz: "Да́йте, пожа́луйста, что́-нибудь от ___ .", frage: "„… etwas gegen Halsschmerzen.“ Welche Form passt?", optionen: ["го́рла", "го́рло", "го́рлу", "го́рлом"], richtig: 0, erklaerung: "от + Genitiv." },
+        { typ: "input", satz: "Да́йте, пожа́луйста, что́-нибудь от ___ .", frage: "„… etwas gegen Halsschmerzen.“ Setze го́рло in der richtigen Form ein.", antworten: ["го́рла"], erklaerung: "от + Genitiv: го́рла." },
         { typ: "mc", frage: "Jemand ist krank. Was wünschst du?", optionen: ["Выздора́вливай!", "Прия́тного аппети́та!", "С днём рожде́ния!"], richtig: 0, erklaerung: "Выздора́вливай! = Gute Besserung!" },
         { typ: "mc", satz: "Я боле́ю.", frage: "Was bedeutet das?", optionen: ["Ich bin krank.", "Mir tut etwas weh.", "Ich bin müde."], richtig: 0, erklaerung: "боле́ть (я боле́ю) = krank sein." },
         { typ: "input", satz: "У меня́ боли́т живо́т.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe Bauchschmerzen", "Mir tut der Bauch weh", "Mein Bauch tut weh"], erklaerung: "живо́т = Bauch." },
@@ -80,8 +80,8 @@
         "бо́льше люблю́ = mag lieber."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я игра́ю в ___ .", frage: "„Ich spiele Fußball.“ Welche Form passt?", optionen: ["футбо́л", "футбо́ле", "футбо́лом", "футбо́ла"], richtig: 0, erklaerung: "игра́ть в + Akkusativ." },
-        { typ: "mc", satz: "Ты занима́ешься ___ ?", frage: "„Treibst du Sport?“ Welche Form passt?", optionen: ["спо́ртом", "спорт", "спо́рту", "спо́рте"], richtig: 0, erklaerung: "занима́ться + Instrumental." },
+        { typ: "input", satz: "Я игра́ю в ___ .", frage: "„Ich spiele Fußball.“ Setze футбо́л in der richtigen Form ein.", antworten: ["футбо́л"], erklaerung: "игра́ть в + Akkusativ, männlich unbelebt = Grundform: футбо́л." },
+        { typ: "input", satz: "Ты занима́ешься ___ ?", frage: "„Treibst du Sport?“ Setze спорт in der richtigen Form ein.", antworten: ["спо́ртом"], erklaerung: "занима́ться + Instrumental: спо́ртом." },
         { typ: "mc", satz: "Что ты лю́бишь де́лать в свобо́дное вре́мя?", frage: "Was wird gefragt?", optionen: ["Was machst du gern in der Freizeit?", "Wann hast du frei?", "Hast du heute Zeit?"], richtig: 0, erklaerung: "свобо́дное вре́мя = Freizeit." },
         { typ: "mc", satz: "Я ___ люблю́ кино́, чем футбо́л.", frage: "„Ich mag Kino lieber als Fußball.“ Was passt?", optionen: ["бо́льше", "лу́чше всех", "са́мый"], richtig: 0, erklaerung: "бо́льше люблю́ = mag lieber." },
         { typ: "input", satz: "Я бе́гаю по утра́м.", frage: "Übersetze ins Deutsche.", antworten: ["Ich jogge morgens", "Ich laufe morgens", "Ich jogge jeden Morgen", "Ich laufe jeden Morgen", "Morgens jogge ich"], erklaerung: "по утра́м = morgens (regelmäßig)." },

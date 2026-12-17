@@ -17,8 +17,8 @@
           zeilen: [
             ["Frage", "Was tat man? Wie lange? Wie oft?", "Was ist erledigt?"],
             ["Bild", "eine Linie: ———", "ein Punkt: •"],
-            ["Beispiel", "Я чита́л кни́гу. (Ich habe gelesen, war dabei.)", "Я прочита́л кни́гу. (Ich habe sie ausgelesen.)"],
-            ["Beispiel", "Он писа́л письмо́ весь день.", "Он написа́л письмо́."]
+            ["Beispiel", "Я чита́л кни́гу. (Ich habe gelesen, war dabei.)", "Я <b>про</b>чита́л кни́гу. (Ich habe sie ausgelesen.)"],
+            ["Beispiel", "Он писа́л письмо́ весь день.", "Он <b>на</b>писа́л письмо́."]
           ]
         },
         {
@@ -49,15 +49,15 @@
           typ: "tabelle",
           kopf: ["imperfektiv", "perfektiv", "Bedeutung"],
           zeilen: [
-            ["де́лать", "сде́лать", "machen"],
-            ["чита́ть", "прочита́ть", "lesen"],
-            ["писа́ть", "написа́ть", "schreiben"],
-            ["ви́деть", "уви́деть", "sehen"],
-            ["ду́мать", "поду́мать", "denken"],
-            ["звони́ть", "позвони́ть", "anrufen"],
-            ["плати́ть", "заплати́ть", "bezahlen"],
-            ["ждать", "подожда́ть", "warten"],
-            ["покупа́ть", "купи́ть", "kaufen"],
+            ["де́лать", "<b>с</b>де́лать", "machen"],
+            ["чита́ть", "<b>про</b>чита́ть", "lesen"],
+            ["писа́ть", "<b>на</b>писа́ть", "schreiben"],
+            ["ви́деть", "<b>у</b>ви́деть", "sehen"],
+            ["ду́мать", "<b>по</b>ду́мать", "denken"],
+            ["звони́ть", "<b>по</b>звони́ть", "anrufen"],
+            ["плати́ть", "<b>за</b>плати́ть", "bezahlen"],
+            ["ждать", "<b>подо</b>жда́ть", "warten"],
+            ["покуп<b>а́ть</b>", "куп<b>и́ть</b>", "kaufen"],
             ["говори́ть", "сказа́ть", "sagen"]
           ]
         },
@@ -73,12 +73,12 @@
         "Verben immer als Paar lernen."
       ],
       aufgaben: [
-        { typ: "mc", wort: "писа́ть", frage: "Welches ist der perfektive Partner?", optionen: ["написа́ть", "прописа́ть", "списа́ть", "писа́л"], richtig: 0, erklaerung: "писа́ть / написа́ть." },
-        { typ: "mc", wort: "де́лать", frage: "Welches ist der perfektive Partner?", optionen: ["сде́лать", "поде́лать", "наде́лать", "де́лал"], richtig: 0, erklaerung: "де́лать / сде́лать." },
+        { typ: "input", wort: "писа́ть", frage: "Schreibe den perfektiven Partner.", antworten: ["написа́ть"], erklaerung: "писа́ть / написа́ть, Vorsilbe на-." },
+        { typ: "raster", frage: "Ergänze die perfektiven Partner.", kopf: ["imperfektiv", "perfektiv"], zeilen: [["де́лать", ["сде́лать"]], ["чита́ть", ["прочита́ть"]], ["ду́мать", ["поду́мать"]], ["звони́ть", ["позвони́ть"]]], erklaerung: "Vorsilben: с-, про-, по-, по-. Welche, lernt man pro Verb." },
         { typ: "mc", wort: "говори́ть", frage: "Welches Verb ist der perfektive Partner (sagen)?", optionen: ["сказа́ть", "поговори́ть", "сговори́ть"], richtig: 0, erklaerung: "говори́ть / сказа́ть – ein ganz anderes Wort." },
         { typ: "mc", wort: "купи́ть", frage: "Welches ist der imperfektive Partner?", optionen: ["покупа́ть", "купа́ть", "скупи́ть"], richtig: 0, erklaerung: "покупа́ть / купи́ть." },
         { typ: "mc", wort: "уви́деть", frage: "Welcher Aspekt ist das?", optionen: ["perfektiv", "imperfektiv"], richtig: 0, erklaerung: "ви́деть → уви́деть (Vorsilbe у-)." },
-        { typ: "mc", wort: "ждать", frage: "Welches ist der perfektive Partner?", optionen: ["подожда́ть", "прожда́ть", "сжда́ть"], richtig: 0, erklaerung: "ждать / подожда́ть." },
+        { typ: "input", wort: "ждать", frage: "Schreibe den perfektiven Partner.", antworten: ["подожда́ть"], erklaerung: "ждать / подожда́ть, Vorsilbe по- (mit eingeschobenem о)." },
         { typ: "reihenfolge", frage: "Ordne das Paar: zuerst imperfektiv, dann perfektiv (bezahlen).", teile: ["плати́ть", "заплати́ть"], erklaerung: "плати́ть / заплати́ть." },
         { typ: "mc", frage: "Fehler finden: Welches Aspektpaar ist falsch?", optionen: ["чита́ть / счита́ть", "чита́ть / прочита́ть", "звони́ть / позвони́ть", "ду́мать / поду́мать"], richtig: 0, erklaerung: "Der Partner von чита́ть ist прочита́ть. счита́ть heißt „zählen“." }
       ]
@@ -108,11 +108,11 @@
         "Vergangenheit bei beiden: -л, -ла, -ли."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я ___ купи́л хлеб.", frage: "„Ich habe schon Brot gekauft.“ Was passt?", optionen: ["уже́", "до́лго", "ча́сто"], richtig: 0, erklaerung: "уже́ + Ergebnis: perfektiv." },
-        { typ: "mc", satz: "Ра́ньше я ка́ждый день ___ ма́ме.", frage: "„Früher habe ich Mama jeden Tag angerufen.“ Welche Form passt?", optionen: ["звони́л", "позвони́л"], richtig: 0, erklaerung: "ка́ждый день = Wiederholung: imperfektiv." },
-        { typ: "mc", satz: "Наконе́ц он ___ письмо́.", frage: "„Endlich hat er den Brief geschrieben.“ Welche Form passt?", optionen: ["написа́л", "писа́л"], richtig: 0, erklaerung: "наконе́ц + Ergebnis: perfektiv." },
-        { typ: "mc", satz: "Мы ___ жда́ли тебя́.", frage: "„Wir haben lange auf dich gewartet.“ Was passt?", optionen: ["до́лго", "уже́", "наконе́ц"], richtig: 0, erklaerung: "Dauer: до́лго + imperfektiv." },
-        { typ: "mc", satz: "Ма́ма ___ : „Сади́тесь!“", frage: "„Mama sagte: Setzt euch!“ Welche Form passt?", optionen: ["сказа́ла", "говори́ла"], richtig: 0, erklaerung: "Einmal gesagt, mit konkretem Inhalt: perfektiv." },
+        { typ: "input", satz: "Я ___ купи́л хлеб.", frage: "„Ich habe schon Brot gekauft.“ Welches Wort fehlt?", antworten: ["уже́"], erklaerung: "уже́ (schon) + Ergebnis: perfektiv." },
+        { typ: "input", satz: "Ра́ньше я ка́ждый день ___ ма́ме.", frage: "„Früher habe ich Mama jeden Tag angerufen.“ Setze звони́ть oder позвони́ть in der Vergangenheit ein.", antworten: ["звони́л"], erklaerung: "ка́ждый день = Wiederholung: imperfektiv звони́л." },
+        { typ: "input", satz: "Наконе́ц он ___ письмо́.", frage: "„Endlich hat er den Brief geschrieben.“ Setze писа́ть oder написа́ть in der Vergangenheit ein.", antworten: ["написа́л"], erklaerung: "наконе́ц + Ergebnis: perfektiv написа́л." },
+        { typ: "input", satz: "Мы ___ жда́ли тебя́.", frage: "„Wir haben lange auf dich gewartet.“ Welches Wort fehlt?", antworten: ["до́лго"], erklaerung: "Dauer: до́лго (lange) + imperfektiv." },
+        { typ: "input", satz: "Ма́ма ___ : „Сади́тесь!“", frage: "„Mama sagte: Setzt euch!“ Setze говори́ть oder сказа́ть in der Vergangenheit ein.", antworten: ["сказа́ла"], erklaerung: "Einmal gesagt, mit konkretem Inhalt: perfektiv сказа́ла (ма́ма: -ла)." },
         { typ: "input", satz: "Я уже́ прочита́л э́ту кни́гу.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe dieses Buch schon gelesen", "Ich habe das Buch schon gelesen", "Ich habe dieses Buch schon ausgelesen", "Ich habe das Buch schon ausgelesen"], erklaerung: "уже́ + perfektiv." },
         { typ: "input", satz: "Он весь день рабо́тал.", frage: "Übersetze ins Deutsche.", antworten: ["Er hat den ganzen Tag gearbeitet", "Er arbeitete den ganzen Tag"], erklaerung: "весь день = den ganzen Tag (imperfektiv)." },
         { typ: "reihenfolge", frage: "Bilde: „Ich habe schon alles gemacht.“", teile: ["Я", "уже́", "всё", "сде́лал."], erklaerung: "уже́ + perfektiv." },
@@ -126,9 +126,9 @@
           typ: "tabelle",
           kopf: ["", "imperfektiv", "perfektiv"],
           zeilen: [
-            ["Gegenwart", "я чита́ю (ich lese)", "–"],
-            ["Zukunft", "я бу́ду чита́ть", "я прочита́ю (ich werde lesen, fertig)"],
-            ["Vergangenheit", "я чита́л", "я прочита́л"]
+            ["Gegenwart", "я чита́<b>ю</b> (ich lese)", "–"],
+            ["Zukunft", "я <b>бу́ду</b> чита́ть", "я <b>про</b>чита́<b>ю</b> (ich werde lesen, fertig)"],
+            ["Vergangenheit", "я чита́<b>л</b>", "я <b>про</b>чита́<b>л</b>"]
           ]
         },
         {
@@ -142,11 +142,11 @@
           titel: "Häufige Formen",
           kopf: ["Infinitiv", "я", "ты"],
           zeilen: [
-            ["купи́ть", "куплю́", "ку́пишь"],
-            ["сказа́ть", "скажу́", "ска́жешь"],
-            ["написа́ть", "напишу́", "напи́шешь"],
-            ["сде́лать", "сде́лаю", "сде́лаешь"],
-            ["уви́деть", "уви́жу", "уви́дишь"]
+            ["купи́ть", "купл<b>ю́</b>", "ку́п<b>ишь</b>"],
+            ["сказа́ть", "скаж<b>у́</b>", "ска́ж<b>ешь</b>"],
+            ["написа́ть", "напиш<b>у́</b>", "напи́ш<b>ешь</b>"],
+            ["сде́лать", "сде́ла<b>ю</b>", "сде́ла<b>ешь</b>"],
+            ["уви́деть", "уви́ж<b>у</b>", "уви́д<b>ишь</b>"]
           ]
         }
       ],
@@ -156,9 +156,9 @@
       ],
       aufgaben: [
         { typ: "mc", satz: "За́втра я куплю́ хлеб.", frage: "Wann wird gekauft?", optionen: ["morgen (Zukunft)", "jetzt gerade", "gestern"], richtig: 0, erklaerung: "купи́ть ist perfektiv: куплю́ = Zukunft." },
-        { typ: "mc", satz: "Я тебе́ ___ за́втра.", frage: "„Ich sage es dir morgen.“ Welche Form passt?", optionen: ["скажу́", "сказа́л", "бу́ду сказа́ть", "говорю́"], richtig: 0, erklaerung: "Zukunft perfektiv: скажу́." },
-        { typ: "mc", frage: "„Ich werde einen Brief schreiben (fertig).“ Was ist richtig?", optionen: ["Я напишу́ письмо́.", "Я бу́ду написа́ть письмо́.", "Я пишу́ письмо́."], richtig: 0, erklaerung: "perfektiv: напишу́. бу́ду + perfektiv gibt es nicht." },
-        { typ: "mc", satz: "Ты ___ ?", frage: "„Wirst du es machen (erledigen)?“ Welche Form passt?", optionen: ["сде́лаешь", "сде́лаю", "сде́лал", "де́лаю"], richtig: 0, erklaerung: "ты сде́лаешь = du wirst erledigen." },
+        { typ: "input", satz: "Я тебе́ ___ за́втра.", frage: "„Ich sage es dir morgen.“ Schreibe сказа́ть in der richtigen Form.", antworten: ["скажу́"], erklaerung: "Zukunft perfektiv: сказа́ть → скажу́." },
+        { typ: "raster", frage: "Ergänze die Zukunftsformen der perfektiven Verben.", kopf: ["Infinitiv", "я", "ты"], zeilen: [["купи́ть", "куплю́", ["ку́пишь"]], ["написа́ть", ["напишу́"], ["напи́шешь"]], ["уви́деть", ["уви́жу"], "уви́дишь"]], erklaerung: "Perfektive Verben mit Gegenwartsendung bedeuten Zukunft: куплю́, напишу́, уви́жу." },
+        { typ: "input", satz: "Ты ___ ?", frage: "„Wirst du es machen (erledigen)?“ Schreibe сде́лать in der richtigen Form.", antworten: ["сде́лаешь"], erklaerung: "ты сде́лаешь = du wirst erledigen (perfektiv, Endung -ешь)." },
         { typ: "input", satz: "Я тебе́ напишу́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich schreibe dir", "Ich werde dir schreiben"], erklaerung: "напишу́ = Zukunft." },
         { typ: "reihenfolge", frage: "Bilde: „Ich werde dich morgen sehen.“", teile: ["За́втра", "я", "тебя́", "уви́жу."], erklaerung: "уви́жу = ich werde sehen." },
         { typ: "mc", frage: "Fehler finden: Welche Zukunftsform ist falsch?", optionen: ["я бу́ду купи́ть", "я куплю́", "я бу́ду покупа́ть", "я скажу́"], richtig: 0, erklaerung: "бу́ду nur mit imperfektiven Verben." }

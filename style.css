@@ -303,3 +303,13 @@ mark.abweichung { background: var(--schlecht-bg); color: var(--schlecht); font-w
 .geuebt-marke { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; padding: 2px 8px; border-radius: 99px; background: var(--gut-bg); color: var(--gut); font-size: 13px; font-weight: 600; vertical-align: middle; }
 .heute-zeile { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 6px 10px; margin-top: 4px; border: 1px solid var(--rand); border-radius: var(--radius-klein); background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 h1:focus { outline: none; }
+
+/* ---------- Lücken und Raster ---------- */
+.luecken-text { line-height: 2.2; }
+input.luecke { width: auto; min-width: 3em; min-height: 44px; margin: 0 4px; padding: 4px 8px; font: inherit; font-size: 22px; text-align: center;
+  color: var(--text); background: var(--karte); border: 2px solid var(--rand); border-radius: 8px; }
+input.luecke:focus { border-color: var(--akzent); outline: none; }
+input.luecke.richtig { border-color: var(--gut); background: var(--gut-bg); }
+input.luecke.falsch { border-color: var(--schlecht); background: var(--schlecht-bg); }
+.raster td { font-size: 20px; vertical-align: middle; }
+.raster input.luecke { margin: 0; font-size: 20px; text-align: left; }

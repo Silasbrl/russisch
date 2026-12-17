@@ -39,8 +39,8 @@
       aufgaben: [
         { typ: "mc", wort: "со́рок", frage: "Welche Zahl ist das?", optionen: ["40", "14", "4", "400"], richtig: 0, erklaerung: "со́рок = 40, unregelmäßig." },
         { typ: "mc", wort: "девяно́сто", frage: "Welche Zahl ist das?", optionen: ["90", "19", "9", "900"], richtig: 0, erklaerung: "девяно́сто = 90." },
-        { typ: "mc", wort: "пятьсо́т", frage: "Welche Zahl ist das?", optionen: ["500", "50", "15", "5000"], richtig: 0, erklaerung: "пятьсо́т = 500, пятьдеся́т = 50." },
-        { typ: "mc", wort: "две́сти", frage: "Welche Zahl ist das?", optionen: ["200", "20", "12", "2000"], richtig: 0, erklaerung: "две́сти = 200." },
+        { typ: "input", wort: "500", frage: "Schreibe die Zahl auf Russisch.", antworten: ["пятьсо́т"], erklaerung: "пять + сот = пятьсо́т, Betonung am Ende. 50 wäre пятьдеся́т." },
+        { typ: "input", wort: "200", frage: "Schreibe die Zahl auf Russisch.", antworten: ["две́сти"], erklaerung: "200 ist unregelmäßig: две́сти." },
         { typ: "input", wort: "шестьдеся́т", frage: "Welche Zahl ist das? (Ziffern)", antworten: ["60", "sechzig"], erklaerung: "шесть + деся́т = 60." },
         { typ: "input", wort: "со́рок пять", frage: "Welche Zahl ist das? (Ziffern)", antworten: ["45", "fünfundvierzig"], erklaerung: "со́рок (40) + пять (5) = 45." },
         { typ: "input", wort: "сто два́дцать три", frage: "Welche Zahl ist das? (Ziffern)", antworten: ["123", "hundertdreiundzwanzig", "einhundertdreiundzwanzig"], erklaerung: "сто (100) + два́дцать (20) + три (3)." },
@@ -57,8 +57,8 @@
           kopf: ["endet auf …", "Form", "Beispiel"],
           zeilen: [
             ["1 (nicht 11)", "Grundform", "два́дцать оди́н год, со́рок оди́н рубль"],
-            ["2, 3, 4 (nicht 12–14)", "Genitiv Einzahl", "два́дцать два го́да, три рубля́"],
-            ["5–9, 0, 11–19", "Genitiv Mehrzahl", "два́дцать пять лет, сто рубле́й"]
+            ["2, 3, 4 (nicht 12–14)", "Genitiv Einzahl", "два́дцать два го́д<b>а</b>, три рубл<b>я́</b>"],
+            ["5–9, 0, 11–19", "Genitiv Mehrzahl", "два́дцать пять лет, сто рубл<b>е́й</b>"]
           ]
         },
         {
@@ -73,11 +73,9 @@
         "…5–0 und 11–14: Genitiv Mehrzahl (со́рок пять лет)."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Мне два́дцать оди́н ___ .", frage: "„Ich bin 21.“ Was passt?", optionen: ["год", "го́да", "лет"], richtig: 0, erklaerung: "Endet auf 1: Grundform год." },
-        { typ: "mc", satz: "Мне три́дцать три ___ .", frage: "„Ich bin 33.“ Was passt?", optionen: ["го́да", "год", "лет"], richtig: 0, erklaerung: "Endet auf 3: го́да." },
-        { typ: "mc", satz: "Ба́бушке во́семьдесят ___ .", frage: "„Oma ist 80.“ Was passt?", optionen: ["лет", "год", "го́да"], richtig: 0, erklaerung: "Endet auf 0: лет. ба́бушке ist wie мне eine Dativform (Lektion 20)." },
-        { typ: "mc", satz: "Мне двена́дцать ___ .", frage: "„Ich bin 12.“ Was passt?", optionen: ["лет", "го́да", "год"], richtig: 0, erklaerung: "11–14 gehen wie 5: лет." },
-        { typ: "mc", satz: "Э́то сто́ит сто ___ .", frage: "„Das kostet 100 Rubel.“ Was passt?", optionen: ["рубле́й", "рубля́", "рубль"], richtig: 0, erklaerung: "Endet auf 0: Genitiv Mehrzahl." },
+        { typ: "raster", frage: "Ergänze год, го́да oder лет.", kopf: ["Alter", "Zahl", "Jahr(e)"], zeilen: [["21", "два́дцать оди́н", ["год"]], ["33", "три́дцать три", ["го́да"]], ["12", "двена́дцать", ["лет"]], ["44", "со́рок четы́ре", ["го́да"]]], erklaerung: "Die letzte Ziffer zählt: 1 → год, 2–4 → го́да, ab 5 und 11–14 → лет." },
+        { typ: "input", satz: "Ба́бушке во́семьдесят ___ .", frage: "„Oma ist 80.“ Ergänze das Wort für „Jahre“.", antworten: ["лет"], erklaerung: "Endet auf 0: лет. ба́бушке ist wie мне eine Dativform (Lektion 20)." },
+        { typ: "input", satz: "Э́то сто́ит сто ___ .", frage: "„Das kostet 100 Rubel.“ Ergänze рубль in der richtigen Form.", antworten: ["рубле́й"], erklaerung: "Endet auf 0: Genitiv Mehrzahl рубле́й." },
         { typ: "input", satz: "Мне со́рок оди́н год.", frage: "Übersetze ins Deutsche.", antworten: ["Ich bin 41", "Ich bin 41 Jahre alt", "Ich bin einundvierzig", "Ich bin einundvierzig Jahre alt"], erklaerung: "Endet auf 1: год." },
         { typ: "reihenfolge", frage: "Bilde: „Ich bin 25.“", teile: ["Мне", "два́дцать", "пять", "лет."], erklaerung: "Endet auf 5: лет." },
         { typ: "mc", frage: "Fehler finden: Welche Altersangabe ist falsch?", optionen: ["два́дцать пять го́да", "два́дцать пять лет", "два́дцать два го́да", "два́дцать оди́н год"], richtig: 0, erklaerung: "Endet auf 5: лет." }
@@ -92,11 +90,11 @@
           zeilen: [
             ["Ско́лько сейча́с вре́мени?", "Wie spät ist es?"],
             ["Сейча́с час.", "Es ist ein Uhr."],
-            ["Сейча́с два часа́.", "Es ist zwei Uhr."],
-            ["Сейча́с пять часо́в.", "Es ist fünf Uhr."],
-            ["Сейча́с два часа́ два́дцать мину́т.", "Es ist 2:20 Uhr."],
+            ["Сейча́с два час<b>а́</b>.", "Es ist zwei Uhr."],
+            ["Сейча́с пять час<b>о́в</b>.", "Es ist fünf Uhr."],
+            ["Сейча́с два час<b>а́</b> два́дцать мину́т.", "Es ist 2:20 Uhr."],
             ["В кото́ром часу́?", "Um wie viel Uhr?"],
-            ["В три часа́.", "Um drei Uhr."]
+            ["В три час<b>а́</b>.", "Um drei Uhr."]
           ]
         },
         {
@@ -112,8 +110,8 @@
         "um … = в: в семь часо́в."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Сейча́с три ___ .", frage: "„Es ist drei Uhr.“ Was passt?", optionen: ["часа́", "час", "часо́в"], richtig: 0, erklaerung: "2–4: часа́." },
-        { typ: "mc", satz: "Сейча́с семь ___ .", frage: "„Es ist sieben Uhr.“ Was passt?", optionen: ["часо́в", "часа́", "час"], richtig: 0, erklaerung: "Ab 5: часо́в." },
+        { typ: "input", satz: "Сейча́с три ___ .", frage: "„Es ist drei Uhr.“ Ergänze час in der richtigen Form.", antworten: ["часа́"], erklaerung: "2–4: часа́." },
+        { typ: "input", satz: "Сейча́с семь ___ .", frage: "„Es ist sieben Uhr.“ Ergänze час in der richtigen Form.", antworten: ["часо́в"], erklaerung: "Ab 5: часо́в." },
         { typ: "mc", satz: "Обе́д в ___ часа́.", frage: "„Mittagessen um zwei Uhr.“ Was passt?", optionen: ["два", "две", "двух"], richtig: 0, erklaerung: "час ist männlich: два часа́." },
         { typ: "mc", frage: "Wie fragt man nach der Uhrzeit?", optionen: ["Ско́лько сейча́с вре́мени?", "Ско́лько тебе́ лет?", "Ско́лько сто́ит?"], richtig: 0, erklaerung: "Wörtlich „Wie viel Zeit ist jetzt?“" },
         { typ: "input", satz: "Сейча́с пять часо́в.", frage: "Übersetze ins Deutsche.", antworten: ["Es ist fünf Uhr", "Es ist 5 Uhr", "Jetzt ist es fünf Uhr", "Jetzt ist es 5 Uhr", "Es ist jetzt fünf Uhr"], erklaerung: "пять часо́в = fünf Uhr." },
@@ -131,10 +129,10 @@
           zeilen: [
             ["понеде́льник (Montag)", "в понеде́льник"],
             ["вто́рник (Dienstag)", "во вто́рник"],
-            ["среда́ (Mittwoch)", "в сре́ду"],
+            ["среда́ (Mittwoch)", "в сре́д<b>у</b>"],
             ["четве́рг (Donnerstag)", "в четве́рг"],
-            ["пя́тница (Freitag)", "в пя́тницу"],
-            ["суббо́та (Samstag)", "в суббо́ту"],
+            ["пя́тница (Freitag)", "в пя́тниц<b>у</b>"],
+            ["суббо́та (Samstag)", "в суббо́т<b>у</b>"],
             ["воскресе́нье (Sonntag)", "в воскресе́нье"]
           ]
         },
@@ -153,9 +151,9 @@
       aufgaben: [
         { typ: "mc", wort: "четве́рг", frage: "Welcher Tag ist das?", optionen: ["Donnerstag", "Dienstag", "Mittwoch", "Freitag"], richtig: 0, erklaerung: "четве́рг = Donnerstag (von четы́ре: der vierte Tag)." },
         { typ: "mc", wort: "суббо́та", frage: "Welcher Tag ist das?", optionen: ["Samstag", "Sonntag", "Freitag", "Montag"], richtig: 0, erklaerung: "суббо́та = Samstag." },
-        { typ: "mc", satz: "Мы отдыха́ем в ___ .", frage: "„Wir ruhen uns am Samstag aus.“ Welche Form passt?", optionen: ["суббо́ту", "суббо́та", "суббо́те", "суббо́ты"], richtig: 0, erklaerung: "в + Akkusativ: суббо́ту." },
+        { typ: "input", satz: "Мы отдыха́ем в ___ .", frage: "„Wir ruhen uns am Samstag aus.“ Ergänze суббо́та in der richtigen Form.", antworten: ["суббо́ту"], erklaerung: "в + Akkusativ, -а → -у: суббо́ту." },
         { typ: "mc", satz: "___ вто́рник", frage: "„am Dienstag“: Was passt?", optionen: ["во", "в", "на"], richtig: 0, erklaerung: "Vor вт- sagt man во." },
-        { typ: "mc", satz: "в ___", frage: "„am Mittwoch“: Welche Form passt?", optionen: ["сре́ду", "среда́", "среде́", "среды́"], richtig: 0, erklaerung: "в + Akkusativ, -а → -у. Die Betonung springt: сре́ду." },
+        { typ: "input", satz: "в ___", frage: "„am Mittwoch“: Ergänze среда́ in der richtigen Form.", antworten: ["сре́ду"], erklaerung: "в + Akkusativ, -а → -у. Die Betonung springt: сре́ду." },
         { typ: "input", satz: "Сего́дня воскресе́нье.", frage: "Übersetze ins Deutsche.", antworten: ["Heute ist Sonntag", "Es ist heute Sonntag"], erklaerung: "воскресе́нье = Sonntag." },
         { typ: "input", satz: "В пя́тницу я рабо́таю.", frage: "Übersetze ins Deutsche.", antworten: ["Am Freitag arbeite ich", "Freitags arbeite ich", "Ich arbeite am Freitag", "Ich arbeite freitags"], erklaerung: "в пя́тницу = am Freitag." },
         { typ: "reihenfolge", frage: "Bilde: „Am Montag um neun Uhr.“", teile: ["В", "понеде́льник", "в", "де́вять", "часо́в."], erklaerung: "Zweimal в: am Tag und um die Uhrzeit." },

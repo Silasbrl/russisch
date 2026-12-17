@@ -14,9 +14,9 @@
           typ: "tabelle",
           kopf: ["Frage", "Fall", "Beispiel"],
           zeilen: [
-            ["Где? (wo?), о чём? (worüber?)", "Präpositiv: -е / -и", "в Ташке́нте, о ма́ме"],
-            ["Кого́? Что? (wen? was?)", "Akkusativ: -у / -ю, Person + а", "Я ви́жу ма́му, бра́та."],
-            ["Отку́да? Чей? Чего́ нет?", "Genitiv: -а / -ы / -и", "из Ташке́нта, дом бра́та, нет вре́мени"]
+            ["Где? (wo?), о чём? (worüber?)", "Präpositiv: -е / -и", "в Ташке́нт<b>е</b>, о ма́м<b>е</b>"],
+            ["Кого́? Что? (wen? was?)", "Akkusativ: -у / -ю, Person + а", "Я ви́жу ма́м<b>у</b>, бра́т<b>а</b>."],
+            ["Отку́да? Чей? Чего́ нет?", "Genitiv: -а / -ы / -и", "из Ташке́нт<b>а</b>, дом бра́т<b>а</b>, нет вре́м<b>ени</b>"]
           ]
         },
         {
@@ -24,10 +24,10 @@
           titel: "Ein Wort, vier Formen: ма́ма",
           kopf: ["Fall", "Form", "Beispiel"],
           zeilen: [
-            ["Nominativ", "ма́ма", "Ма́ма до́ма."],
-            ["Genitiv", "ма́мы", "Ма́мы нет до́ма."],
-            ["Akkusativ", "ма́му", "Я жду ма́му."],
-            ["Präpositiv", "ма́ме", "Я ду́маю о ма́ме."]
+            ["Nominativ", "ма́м<b>а</b>", "Ма́ма до́ма."],
+            ["Genitiv", "ма́м<b>ы</b>", "Ма́мы нет до́ма."],
+            ["Akkusativ", "ма́м<b>у</b>", "Я жду ма́му."],
+            ["Präpositiv", "ма́м<b>е</b>", "Я ду́маю о ма́ме."]
           ]
         }
       ],
@@ -38,14 +38,14 @@
       ],
       links: [{ typ: "detail", ziel: "faelle", text: "Ausführlich erklärt: drei Fälle in einer Tabelle" }],
       aufgaben: [
-        { typ: "mc", satz: "Я живу́ в ___ .", frage: "„Ich wohne in Moskau.“ Welche Form passt?", optionen: ["Москве́", "Москву́", "Москвы́", "Москва́"], richtig: 0, erklaerung: "Wo? в + Präpositiv: Москве́." },
-        { typ: "mc", satz: "Я люблю́ ___ .", frage: "„Ich liebe Moskau.“ Welche Form passt?", optionen: ["Москву́", "Москве́", "Москвы́", "Москва́"], richtig: 0, erklaerung: "Wen/was liebe ich? Akkusativ: Москву́." },
-        { typ: "mc", satz: "Я из ___ .", frage: "„Ich komme aus Moskau.“ Welche Form passt?", optionen: ["Москвы́", "Москве́", "Москву́", "Москва́"], richtig: 0, erklaerung: "из + Genitiv: Москвы́." },
-        { typ: "mc", satz: "Мы говори́м о ___ .", frage: "„Wir sprechen über die Schwester.“ Welche Form passt?", optionen: ["сестре́", "сестру́", "сестры́", "сестра́"], richtig: 0, erklaerung: "о + Präpositiv: сестре́." },
-        { typ: "mc", satz: "Я жду ___ .", frage: "„Ich warte auf die Schwester.“ Welche Form passt?", optionen: ["сестру́", "сестре́", "сестры́", "сестра́"], richtig: 0, erklaerung: "ждать + Akkusativ: сестру́." },
+        { typ: "raster", frage: "Ergänze die passende Form von Москва́.", kopf: ["Satz", "Москва́"], zeilen: [["Я живу́ в …", ["Москве́"]], ["Я люблю́ …", ["Москву́"]], ["Я из …", ["Москвы́"]]], erklaerung: "wo? в + Präpositiv: Москве́. wen/was? Akkusativ: Москву́. из + Genitiv: Москвы́." },
+        { typ: "luecken", frage: "„Ich wohne in Taschkent und liebe Taschkent.“ Ergänze die Formen von Ташке́нт.", text: "Я живу́ в {1} и люблю́ {2} .", luecken: [["Ташке́нте"], ["Ташке́нт"]], erklaerung: "wo? Präpositiv: Ташке́нте. Akkusativ: Ein männliches Ding bleibt gleich: Ташке́нт." },
+        { typ: "input", satz: "Я из ___ .", frage: "„Ich komme aus Russland.“ Schreibe die Form von Росси́я.", antworten: ["Росси́и"], erklaerung: "из + Genitiv, -ия → -ии: Росси́и." },
+        { typ: "input", satz: "Мы говори́м о ___ .", frage: "„Wir sprechen über die Schwester.“ Schreibe die Form von сестра́.", antworten: ["сестре́"], erklaerung: "о + Präpositiv: сестре́." },
+        { typ: "input", satz: "Я жду ___ .", frage: "„Ich warte auf die Schwester.“ Schreibe die Form von сестра́.", antworten: ["сестру́"], erklaerung: "ждать + Akkusativ: -а → -у, сестру́." },
         { typ: "mc", satz: "У меня́ нет ___ .", frage: "„Ich habe keine Schwester.“ Welche Form passt?", optionen: ["сестры́", "сестре́", "сестру́", "сестра́"], richtig: 0, erklaerung: "нет + Genitiv: сестры́." },
         { typ: "mc", satz: "Ты ви́дишь ___ ?", frage: "„Siehst du den Bruder?“ Welche Form passt?", optionen: ["бра́та", "брат", "бра́те", "бра́ту"], richtig: 0, erklaerung: "Akkusativ, Person männlich: бра́та." },
-        { typ: "mc", satz: "Мы ду́маем о ___ .", frage: "„Wir denken an den Bruder.“ Welche Form passt?", optionen: ["бра́те", "бра́та", "брат", "бра́ту"], richtig: 0, erklaerung: "о + Präpositiv: бра́те." },
+        { typ: "input", satz: "Мы ду́маем о ___ .", frage: "„Wir denken an den Bruder.“ Schreibe die Form von брат.", antworten: ["бра́те"], erklaerung: "о + Präpositiv: бра́те." },
         { typ: "mc", frage: "Fehler finden: In welchem Satz ist der Fall falsch?", optionen: ["Я живу́ в Москву́.", "Я люблю́ Москву́.", "Я из Москвы́.", "Я ду́маю о Москве́."], richtig: 0, erklaerung: "Wo? Präpositiv: в Москве́." }
       ]
     },
@@ -80,7 +80,7 @@
       aufgaben: [
         { typ: "mc", satz: "Сего́дня хо́лодно.", frage: "Was bedeutet das?", optionen: ["Heute ist es kalt.", "Heute ist es heiß.", "Heute regnet es."], richtig: 0, erklaerung: "хо́лодно = es ist kalt." },
         { typ: "mc", satz: "Идёт снег.", frage: "Was bedeutet das?", optionen: ["Es schneit.", "Es regnet.", "Die Sonne scheint."], richtig: 0, erklaerung: "снег = Schnee, идёт снег = es schneit." },
-        { typ: "mc", satz: "Сего́дня нет ___ .", frage: "„Heute regnet es nicht.“ Welche Form passt?", optionen: ["дождя́", "дождь", "дожде́", "дождю́"], richtig: 0, erklaerung: "нет + Genitiv: дождя́ (ь → я)." },
+        { typ: "input", satz: "Сего́дня нет ___ .", frage: "„Heute regnet es nicht.“ Schreibe die Form von дождь.", antworten: ["дождя́"], erklaerung: "нет + Genitiv: дождя́ (ь → я)." },
         { typ: "mc", frage: "Wie fragt man nach dem Wetter?", optionen: ["Кака́я сего́дня пого́да?", "Како́й сего́дня пого́да?", "Где пого́да?"], richtig: 0, erklaerung: "пого́да ist weiblich: кака́я." },
         { typ: "input", satz: "Идёт дождь.", frage: "Übersetze ins Deutsche.", antworten: ["Es regnet", "Es regnet gerade"], erklaerung: "Wörtlich „Regen geht“." },
         { typ: "input", satz: "Сего́дня жа́рко.", frage: "Übersetze ins Deutsche.", antworten: ["Heute ist es heiß", "Es ist heute heiß", "Heute ist es sehr warm"], erklaerung: "жа́рко = es ist heiß." },
@@ -95,10 +95,10 @@
           typ: "tabelle",
           kopf: ["Jahreszeit", "im …", "Deutsch"],
           zeilen: [
-            ["зима́", "зимо́й", "Winter, im Winter"],
-            ["весна́", "весно́й", "Frühling, im Frühling"],
-            ["ле́то", "ле́том", "Sommer, im Sommer"],
-            ["о́сень", "о́сенью", "Herbst, im Herbst"]
+            ["зима́", "зим<b>о́й</b>", "Winter, im Winter"],
+            ["весна́", "весн<b>о́й</b>", "Frühling, im Frühling"],
+            ["ле́то", "ле́т<b>ом</b>", "Sommer, im Sommer"],
+            ["о́сень", "о́сен<b>ью</b>", "Herbst, im Herbst"]
           ]
         },
         {
@@ -115,8 +115,8 @@
       aufgaben: [
         { typ: "mc", wort: "ле́то", frage: "Was bedeutet das?", optionen: ["Sommer", "Winter", "Frühling", "Herbst"], richtig: 0, erklaerung: "ле́то = Sommer." },
         { typ: "mc", wort: "о́сень", frage: "Was bedeutet das?", optionen: ["Herbst", "Frühling", "Winter", "Sommer"], richtig: 0, erklaerung: "о́сень = Herbst." },
-        { typ: "mc", satz: "В Герма́нии ___ хо́лодно.", frage: "„In Deutschland ist es im Winter kalt.“ Was passt?", optionen: ["зимо́й", "в зиме́", "зима́", "в зи́му"], richtig: 0, erklaerung: "im Winter = зимо́й, ohne в." },
-        { typ: "mc", satz: "В Ташке́нте ___ жа́рко.", frage: "„In Taschkent ist es im Sommer heiß.“ Was passt?", optionen: ["ле́том", "в ле́те", "ле́то", "ле́та"], richtig: 0, erklaerung: "im Sommer = ле́том." },
+        { typ: "input", satz: "В Герма́нии ___ хо́лодно.", frage: "„In Deutschland ist es im Winter kalt.“ Ergänze „im Winter“.", antworten: ["зимо́й"], erklaerung: "im Winter = зимо́й, ohne в." },
+        { typ: "input", satz: "В Ташке́нте ___ жа́рко.", frage: "„In Taschkent ist es im Sommer heiß.“ Ergänze „im Sommer“.", antworten: ["ле́том"], erklaerung: "im Sommer = ле́том, ohne в." },
         { typ: "input", satz: "В Ташке́нте ле́том жа́рко.", frage: "Übersetze ins Deutsche.", antworten: ["In Taschkent ist es im Sommer heiß", "Im Sommer ist es in Taschkent heiß", "In Tashkent ist es im Sommer heiß", "Im Sommer ist es in Tashkent heiß"], erklaerung: "в Ташке́нте = in Taschkent (Präpositiv), ле́том = im Sommer." },
         { typ: "input", wort: "весно́й", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["im Frühling", "im Frühjahr"], erklaerung: "весна́ → весно́й = im Frühling." },
         { typ: "reihenfolge", frage: "Bilde: „Im Winter schneit es oft.“", teile: ["Зимо́й", "ча́сто", "идёт", "снег."], erklaerung: "ча́сто steht vor dem Verb." }
@@ -149,7 +149,7 @@
       aufgaben: [
         { typ: "mc", satz: "А в Ташке́нте?", frage: "Welcher Fall steht nach в hier?", optionen: ["Präpositiv (wo?)", "Akkusativ", "Genitiv"], richtig: 0, erklaerung: "в + wo? = Präpositiv: в Ташке́нте." },
         { typ: "mc", satz: "У нас тепло́, нет дождя́.", frage: "Warum heißt es дождя́?", optionen: ["Genitiv nach нет", "Akkusativ nach тепло́", "Mehrzahl"], richtig: 0, erklaerung: "нет + Genitiv." },
-        { typ: "mc", satz: "Я ду́маю о ___ .", frage: "„Ich denke an Opa.“ Welche Form passt?", optionen: ["де́душке", "де́душку", "де́душки", "де́душка"], richtig: 0, erklaerung: "о + Präpositiv: -а → -е." },
+        { typ: "input", satz: "Я ду́маю о ___ .", frage: "„Ich denke an Opa.“ Schreibe die Form von де́душка.", antworten: ["де́душке"], erklaerung: "о + Präpositiv: -а → -е, де́душке." },
         { typ: "mc", satz: "Мы ждём ___ ле́том.", frage: "„Wir warten im Sommer auf dich.“ Was passt?", optionen: ["тебя́", "ты", "тебе́", "твой"], richtig: 0, erklaerung: "ждать + Akkusativ: тебя́." },
         { typ: "input", satz: "Кака́я у вас пого́да?", frage: "Übersetze ins Deutsche.", antworten: ["Wie ist bei euch das Wetter", "Wie ist das Wetter bei euch", "Wie ist bei Ihnen das Wetter", "Wie ist das Wetter bei Ihnen"], erklaerung: "у вас = bei euch / bei Ihnen." },
         { typ: "reihenfolge", frage: "Bring das Telefonat in die richtige Reihenfolge.", teile: ["Ле́на, кака́я у вас пого́да?", "Хо́лодно, идёт дождь. А в Ташке́нте?", "У нас тепло́, нет дождя́."], erklaerung: "Frage, Antwort mit Rückfrage, Antwort." }
@@ -164,12 +164,12 @@
           typ: "tabelle",
           kopf: ["", "Präpositiv", "Akkusativ", "Genitiv"],
           zeilen: [
-            ["männlich, Ding (стол)", "столе́", "стол", "стола́"],
-            ["männlich, Person (брат)", "бра́те", "бра́та", "бра́та"],
-            ["sächlich (окно́)", "окне́", "окно́", "окна́"],
-            ["weiblich -а (ма́ма)", "ма́ме", "ма́му", "ма́мы"],
-            ["weiblich -ия (Росси́я)", "Росси́и", "Росси́ю", "Росси́и"],
-            ["weiblich -ь (дверь)", "о две́ри (wo?: на двери́)", "дверь", "две́ри"]
+            ["männlich, Ding (стол)", "стол<b>е́</b>", "стол", "стол<b>а́</b>"],
+            ["männlich, Person (брат)", "бра́т<b>е</b>", "бра́т<b>а</b>", "бра́т<b>а</b>"],
+            ["sächlich (окно́)", "окн<b>е́</b>", "окно́", "окн<b>а́</b>"],
+            ["weiblich -а (ма́ма)", "ма́м<b>е</b>", "ма́м<b>у</b>", "ма́м<b>ы</b>"],
+            ["weiblich -ия (Росси́я)", "Росси́<b>и</b>", "Росси́<b>ю</b>", "Росси́<b>и</b>"],
+            ["weiblich -ь (дверь)", "о две́р<b>и</b> (wo?: на двер<b>и́</b>)", "дверь", "две́р<b>и</b>"]
           ]
         },
         {

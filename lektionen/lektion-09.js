@@ -41,10 +41,10 @@
       links: [{ typ: "detail", ziel: "fragen", text: "Ausführlich erklärt: како́й, чей und Fragen mit ли" }],
       aufgaben: [
         { typ: "mc", wort: "когда́", frage: "Was bedeutet das?", optionen: ["wann", "wo", "warum", "wie"], richtig: 0, erklaerung: "когда́ = wann." },
-        { typ: "mc", wort: "почему́", frage: "Was bedeutet das?", optionen: ["warum", "wann", "wohin", "wie viel"], richtig: 0, erklaerung: "почему́ = warum." },
+        { typ: "input", wort: "почему́", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["warum", "wieso", "weshalb"], erklaerung: "почему́ = warum." },
         { typ: "mc", wort: "куда́", frage: "Was bedeutet das?", optionen: ["wohin", "wo", "woher", "wann"], richtig: 0, erklaerung: "куда́ = wohin. где = wo." },
-        { typ: "mc", satz: "___ ты живёшь? – Здесь.", frage: "Welches Fragewort passt?", optionen: ["Где", "Куда́", "Когда́", "Кто"], richtig: 0, erklaerung: "Antwort „hier“: gefragt ist „wo“, also где." },
-        { typ: "mc", satz: "___ ты рабо́таешь? – Сего́дня.", frage: "Welches Fragewort passt?", optionen: ["Когда́", "Где", "Как", "Почему́"], richtig: 0, erklaerung: "Antwort „heute“: gefragt ist „wann“, also когда́." },
+        { typ: "input", satz: "___ ты живёшь? – Здесь.", frage: "Schreib das passende Fragewort (Antwort: „hier“).", antworten: ["Где"], erklaerung: "Antwort „hier“: gefragt ist „wo“, also где." },
+        { typ: "input", satz: "___ ты рабо́таешь? – Сего́дня.", frage: "Schreib das passende Fragewort (Antwort: „heute“).", antworten: ["Когда́"], erklaerung: "Antwort „heute“: gefragt ist „wann“, also когда́." },
         { typ: "mc", satz: "___ дела́? – Хорошо́.", frage: "Welches Fragewort passt?", optionen: ["Как", "Что", "Где", "Ско́лько"], richtig: 0, erklaerung: "Как дела́? = Wie geht's?" },
         { typ: "input", satz: "Когда́ ты рабо́таешь?", frage: "Übersetze ins Deutsche.", antworten: ["Wann arbeitest du"], erklaerung: "Fragewort vorn, sonst normale Wortstellung." },
         { typ: "input", wort: "отку́да", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["woher"], erklaerung: "отку́да = woher." },
@@ -87,7 +87,7 @@
         { typ: "reihenfolge", frage: "Bilde: „Papa arbeitet heute nicht.“", teile: ["Па́па", "сего́дня", "не", "рабо́тает."], erklaerung: "не vor рабо́тает, weil das Arbeiten verneint wird. Auch Сего́дня па́па не рабо́тает. ist möglich." },
         { typ: "input", satz: "Я не зна́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß nicht", "Ich weiß es nicht", "Ich weiss nicht", "Ich weiss es nicht", "Keine Ahnung"], erklaerung: "не = nicht." },
         { typ: "input", satz: "Э́то не чай.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist kein Tee", "Das ist nicht Tee", "Das ist nicht der Tee"], erklaerung: "не vor einem Nomen heißt auf Deutsch oft „kein“." },
-        { typ: "mc", satz: "Ты понима́ешь? – ___, я не понима́ю.", frage: "Was gehört in die Lücke?", optionen: ["Нет", "Не", "Да"], richtig: 0, erklaerung: "Als Antwort „nein“: нет. не steht dann im Satz." },
+        { typ: "input", satz: "Ты понима́ешь? – ___, я не понима́ю.", frage: "Was gehört in die Lücke? Schreib das Wort.", antworten: ["Нет"], erklaerung: "Als Antwort „nein“: нет. не steht dann im Satz." },
         { typ: "mc", satz: "Почему́ ты не спишь?", frage: "Was bedeutet das?", optionen: ["Warum schläfst du nicht?", "Warum schläfst du?", "Wann schläfst du?"], richtig: 0, erklaerung: "почему́ = warum, не спишь = schläfst nicht." },
         { typ: "mc", frage: "Fehler finden: In welchem Satz steht не an der falschen Stelle?", optionen: ["Я зна́ю не.", "Я не зна́ю.", "Он не рабо́тает.", "Мы не спим."], richtig: 0, erklaerung: "не steht vor dem Verb: Я не зна́ю." },
         { typ: "mc", satz: "Э́то не кни́га, э́то письмо́.", frage: "Was bedeutet das?", optionen: ["Das ist kein Buch, das ist ein Brief.", "Das ist ein Buch und ein Brief.", "Das ist nicht hier, das ist dort."], richtig: 0, erklaerung: "не кни́га = kein Buch. письмо́ = Brief." }
@@ -122,7 +122,7 @@
         "Ничего́! = Macht nichts! / Geht so."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Никто́ ___ зна́ет.", frage: "„Niemand weiß es.“ Was fehlt?", optionen: ["не", "нет", "ни", "nichts, der Satz ist fertig"], richtig: 0, erklaerung: "Doppelte Verneinung: никто́ + не." },
+        { typ: "input", satz: "Никто́ ___ зна́ет.", frage: "„Niemand weiß es.“ Welches Wort fehlt?", antworten: ["не"], erklaerung: "Doppelte Verneinung: никто́ + не vor dem Verb." },
         { typ: "mc", satz: "Я ничего́ не понима́ю.", frage: "Was bedeutet das?", optionen: ["Ich verstehe nichts.", "Ich verstehe alles.", "Ich verstehe nicht immer."], richtig: 0, erklaerung: "ничего́ не = nichts." },
         { typ: "mc", wort: "никогда́", frage: "Was bedeutet das?", optionen: ["nie", "niemand", "nichts", "nicht jetzt"], richtig: 0, erklaerung: "никогда́ = nie, niemals (когда́ = wann)." },
         { typ: "mc", wort: "ничего́", frage: "Wie spricht man das aus?", optionen: ["nitschewo", "nitschego", "nitscheko"], richtig: 0, erklaerung: "Das г klingt hier wie w, wie bei его́ und сего́дня." },
@@ -168,8 +168,8 @@
           typ: "tabelle",
           kopf: ["", "männlich", "weiblich", "sächlich", "Mehrzahl"],
           zeilen: [
-            ["welcher", "како́й", "кака́я", "како́е", "каки́е"],
-            ["wessen", "чей", "чья", "чьё", "чьи"]
+            ["welcher", "как<b>о́й</b>", "как<b>а́я</b>", "как<b>о́е</b>", "как<b>и́е</b>"],
+            ["wessen", "ч<b>ей</b>", "чь<b>я</b>", "чь<b>ё</b>", "чь<b>и</b>"]
           ]
         },
         {
@@ -188,7 +188,7 @@
   festigung: {
     runde: 12,
     aufgaben: [
-      { typ: "mc", satz: "___ ты не рабо́таешь? – Я сего́дня отдыха́ю.", frage: "Welches Fragewort passt?", optionen: ["Почему́", "Где", "Кто", "Ско́лько"], richtig: 0, erklaerung: "Die Antwort nennt einen Grund: почему́ = warum." },
+      { typ: "input", satz: "___ ты не рабо́таешь? – Я сего́дня отдыха́ю.", frage: "Schreib das passende Fragewort.", antworten: ["Почему́"], erklaerung: "Die Antwort nennt einen Grund: почему́ = warum." },
       { typ: "input", satz: "Где ты живёшь? – Я не зна́ю!", frage: "Übersetze die Antwort ins Deutsche.", antworten: ["Ich weiß nicht", "Ich weiß es nicht", "Ich weiss nicht", "Ich weiss es nicht", "Keine Ahnung"], erklaerung: "не зна́ю = weiß nicht." }
     ]
   },

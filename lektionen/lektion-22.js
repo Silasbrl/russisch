@@ -15,13 +15,13 @@
           typ: "tabelle",
           kopf: ["", "хоте́ть (wollen)", "мочь (können)"],
           zeilen: [
-            ["я", "хочу́", "могу́"],
-            ["ты", "хо́чешь", "мо́жешь"],
-            ["он, она́", "хо́чет", "мо́жет"],
-            ["мы", "хоти́м", "мо́жем"],
-            ["вы", "хоти́те", "мо́жете"],
-            ["они́", "хотя́т", "мо́гут"],
-            ["Vergangenheit", "хоте́л, хоте́ла", "мог, могла́"]
+            ["я", "хоч<b>у́</b>", "мог<b>у́</b>"],
+            ["ты", "хо́ч<b>ешь</b>", "мо́ж<b>ешь</b>"],
+            ["он, она́", "хо́ч<b>ет</b>", "мо́ж<b>ет</b>"],
+            ["мы", "хот<b>и́м</b>", "мо́ж<b>ем</b>"],
+            ["вы", "хот<b>и́те</b>", "мо́ж<b>ете</b>"],
+            ["они́", "хот<b>я́т</b>", "мо́г<b>ут</b>"],
+            ["Vergangenheit", "хоте́<b>л</b>, хоте́<b>ла</b>", "мог, мог<b>ла́</b>"]
           ]
         },
         {
@@ -38,11 +38,9 @@
       ],
       links: [{ typ: "lektion", ziel: "8", text: "Siehe auch: Lektion 8 · и-Konjugation" }],
       aufgaben: [
-        { typ: "mc", satz: "Мы ___ чай.", frage: "„Wir wollen Tee.“ Welche Form passt?", optionen: ["хоти́м", "хо́чем", "хочу́", "хотя́т"], richtig: 0, erklaerung: "Mehrzahl wie die и-Gruppe: хоти́м." },
-        { typ: "mc", satz: "Они́ ___ спать.", frage: "„Sie wollen schlafen.“ Welche Form passt?", optionen: ["хотя́т", "хо́чут", "хоти́т", "хо́чет"], richtig: 0, erklaerung: "они́: хотя́т." },
-        { typ: "mc", satz: "Я не ___ .", frage: "„Ich kann nicht.“ Welche Form passt?", optionen: ["могу́", "мо́жу", "мочу́", "мо́гу"], richtig: 0, erklaerung: "я могу́ (mit г)." },
-        { typ: "mc", satz: "Они́ не ___ прийти́.", frage: "„Sie können nicht kommen.“ Welche Form passt?", optionen: ["мо́гут", "мо́жут", "мо́жет", "мо́жете"], richtig: 0, erklaerung: "они́ мо́гут (wieder mit г). прийти́ = kommen (neu)." },
-        { typ: "mc", satz: "Вы ___ говори́ть ме́дленно?", frage: "„Können Sie langsam sprechen?“ Welche Form passt?", optionen: ["мо́жете", "мо́жешь", "мо́гут", "мо́жем"], richtig: 0, erklaerung: "вы мо́жете. ме́дленно = langsam (neu)." },
+        { typ: "raster", frage: "Ergänze die fehlenden Formen.", kopf: ["", "хоте́ть", "мочь"], zeilen: [["мы", ["хоти́м"], "мо́жем"], ["они́", ["хотя́т"], ["мо́гут"]]], erklaerung: "хоте́ть: Mehrzahl wie die и-Gruppe (хоти́м, хотя́т). мочь: я und они́ mit г (могу́, мо́гут)." },
+        { typ: "input", satz: "Я не ___ .", frage: "„Ich kann nicht.“ Ergänze мочь.", antworten: ["могу́"], erklaerung: "я могу́ (mit г)." },
+        { typ: "input", satz: "Вы ___ говори́ть ме́дленно?", frage: "„Können Sie langsam sprechen?“ Ergänze мочь.", antworten: ["мо́жете"], erklaerung: "вы мо́жете (mit ж). ме́дленно = langsam (neu)." },
         { typ: "input", satz: "Я хочу́ спать.", frage: "Übersetze ins Deutsche.", antworten: ["Ich will schlafen", "Ich möchte schlafen", "Ich bin müde"], erklaerung: "хоте́ть + Infinitiv." },
         { typ: "input", satz: "Ты мо́жешь мне помо́чь?", frage: "Übersetze ins Deutsche.", antworten: ["Kannst du mir helfen"], erklaerung: "помо́чь = helfen (einmal), мне = mir." },
         { typ: "reihenfolge", frage: "Bilde: „Wir wollen Russisch sprechen.“", teile: ["Мы", "хоти́м", "говори́ть", "по-ру́сски."], erklaerung: "хоте́ть + Infinitiv." },
@@ -72,9 +70,9 @@
         "Я говорю́ по-ру́сски = Ich kann Russisch."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Мой брат ___ пла́вать.", frage: "„Mein Bruder kann schwimmen.“ (gelernt) Was passt?", optionen: ["уме́ет", "мо́жет", "хо́чет"], richtig: 0, erklaerung: "Fähigkeit: уме́ть." },
+        { typ: "input", satz: "Мой брат ___ пла́вать.", frage: "„Mein Bruder kann schwimmen.“ (gelernt) Ergänze мочь oder уме́ть in der richtigen Form.", antworten: ["уме́ет"], erklaerung: "Fähigkeit: уме́ть, он уме́ет." },
         { typ: "mc", satz: "Извини́, сего́дня я не ___ .", frage: "„Entschuldige, heute kann ich nicht.“ Was passt?", optionen: ["могу́", "уме́ю", "хочу́"], richtig: 0, erklaerung: "Keine Zeit: мочь." },
-        { typ: "mc", satz: "Ты ___ гото́вить плов?", frage: "„Kannst du Plov kochen?“ (Weißt du, wie?) Was passt?", optionen: ["уме́ешь", "мо́жешь", "мо́гут"], richtig: 0, erklaerung: "Fähigkeit: уме́ть." },
+        { typ: "input", satz: "Ты ___ гото́вить плов?", frage: "„Kannst du Plov kochen?“ (Weißt du, wie?) Ergänze мочь oder уме́ть in der richtigen Form.", antworten: ["уме́ешь"], erklaerung: "Fähigkeit: уме́ть, ты уме́ешь." },
         { typ: "input", satz: "Я не уме́ю пла́вать.", frage: "Übersetze ins Deutsche.", antworten: ["Ich kann nicht schwimmen"], erklaerung: "уме́ть = gelernt haben." },
         { typ: "reihenfolge", frage: "Bilde: „Oma kann gut kochen.“", teile: ["Ба́бушка", "хорошо́", "уме́ет", "гото́вить."], erklaerung: "Fähigkeit: уме́ть. Auch „Ба́бушка уме́ет хорошо́ гото́вить.“ ist möglich." }
       ]
@@ -90,8 +88,8 @@
             ["Тебе́ ну́жно спать.", "Du musst schlafen."],
             ["Ма́ме на́до отдыха́ть.", "Mama muss sich ausruhen."],
             ["Я до́лжен позвони́ть.", "Ich (Mann) muss anrufen."],
-            ["Она́ должна́ рабо́тать.", "Sie muss arbeiten."],
-            ["Мы должны́ спеши́ть.", "Wir müssen uns beeilen."]
+            ["Она́ должн<b>а́</b> рабо́тать.", "Sie muss arbeiten."],
+            ["Мы должн<b>ы́</b> спеши́ть.", "Wir müssen uns beeilen."]
           ]
         },
         {
@@ -110,10 +108,9 @@
       links: [{ typ: "detail", ziel: "nuzhen", text: "Ausführlich erklärt: мне ну́жен = ich brauche" }],
       aufgaben: [
         { typ: "mc", satz: "___ на́до рабо́тать.", frage: "„Ich muss arbeiten.“ Was passt?", optionen: ["Мне", "Я", "Меня́"], richtig: 0, erklaerung: "на́до + Dativ: мне." },
-        { typ: "mc", satz: "___ ну́жно отдыха́ть.", frage: "„Papa muss sich ausruhen.“ Welche Form passt?", optionen: ["Па́пе", "Па́па", "Па́пу", "Па́пой"], richtig: 0, erklaerung: "Dativ: па́пе." },
-        { typ: "mc", satz: "Ле́на ___ рабо́тать.", frage: "„Lena muss arbeiten.“ Was passt?", optionen: ["должна́", "до́лжен", "должны́"], richtig: 0, erklaerung: "Frau: должна́." },
-        { typ: "mc", satz: "Мы ___ спеши́ть.", frage: "„Wir müssen uns beeilen.“ Was passt?", optionen: ["должны́", "до́лжен", "должна́"], richtig: 0, erklaerung: "Mehrzahl: должны́." },
-        { typ: "mc", satz: "Вчера́ мне на́до ___ рабо́тать.", frage: "„Gestern musste ich arbeiten.“ Was passt?", optionen: ["бы́ло", "был", "была́"], richtig: 0, erklaerung: "Immer бы́ло." },
+        { typ: "input", satz: "___ ну́жно отдыха́ть.", frage: "„Papa muss sich ausruhen.“ Ergänze па́па in der richtigen Form.", antworten: ["Па́пе"], erklaerung: "ну́жно + Dativ: па́пе." },
+        { typ: "raster", frage: "„… muss arbeiten.“ Ergänze до́лжен in der richtigen Form.", kopf: ["Wer?", "muss", ""], zeilen: [["Макс", ["до́лжен"], "рабо́тать."], ["Ле́на", ["должна́"], "рабо́тать."], ["Мы", ["должны́"], "рабо́тать."]], erklaerung: "до́лжен richtet sich nach dem Geschlecht: до́лжен (Mann), должна́ (Frau), должны́ (Mehrzahl)." },
+        { typ: "input", satz: "Вчера́ мне на́до ___ рабо́тать.", frage: "„Gestern musste ich arbeiten.“ Ergänze быть in der Vergangenheit.", antworten: ["бы́ло"], erklaerung: "Nach на́до immer бы́ло." },
         { typ: "input", satz: "Тебе́ ну́жно спать.", frage: "Übersetze ins Deutsche.", antworten: ["Du musst schlafen", "Du solltest schlafen"], erklaerung: "тебе́ ну́жно = du musst." },
         { typ: "input", satz: "Я до́лжен позвони́ть ма́ме.", frage: "Übersetze ins Deutsche.", antworten: ["Ich muss Mama anrufen", "Ich muss meine Mutter anrufen", "Ich muss die Mutter anrufen", "Ich muss meine Mama anrufen"], erklaerung: "позвони́ть + Dativ." },
         { typ: "reihenfolge", frage: "Bilde: „Wir müssen Oma helfen.“", teile: ["Нам", "на́до", "помо́чь", "ба́бушке."], erklaerung: "нам (Dativ) на́до + Infinitiv + Dativ. Einmal konkret helfen: помо́чь." },
@@ -148,8 +145,8 @@
       ],
       aufgaben: [
         { typ: "mc", frage: "Du willst fragen, ob du hereinkommen darfst. Was sagst du?", optionen: ["Мо́жно?", "Нельзя́?", "На́до?"], richtig: 0, erklaerung: "Мо́жно? = Darf ich?" },
-        { typ: "mc", satz: "Здесь ___ спать.", frage: "„Hier darf man nicht schlafen.“ Was passt?", optionen: ["нельзя́", "мо́жно", "на́до"], richtig: 0, erklaerung: "нельзя́ = darf man nicht." },
-        { typ: "mc", satz: "___ нельзя́ пить.", frage: "„Du darfst nicht trinken.“ Was passt?", optionen: ["Тебе́", "Ты", "Тебя́"], richtig: 0, erklaerung: "нельзя́ + Dativ." },
+        { typ: "input", satz: "Здесь ___ спать.", frage: "„Hier darf man nicht schlafen.“ Ergänze das fehlende Wort.", antworten: ["нельзя́"], erklaerung: "нельзя́ = darf man nicht." },
+        { typ: "input", satz: "___ нельзя́ пить.", frage: "„Du darfst nicht trinken.“ Ergänze das Pronomen.", antworten: ["Тебе́"], erklaerung: "нельзя́ + Dativ: тебе́." },
         { typ: "mc", satz: "Мне не хо́чется рабо́тать.", frage: "Was bedeutet das?", optionen: ["Ich habe keine Lust zu arbeiten.", "Ich darf nicht arbeiten.", "Ich kann nicht arbeiten."], richtig: 0, erklaerung: "хо́чется = Lust haben." },
         { typ: "input", satz: "Здесь мо́жно сесть?", frage: "Übersetze ins Deutsche.", antworten: ["Darf man sich hier setzen", "Kann man sich hier setzen", "Darf ich mich hier setzen", "Kann ich mich hier setzen", "Ist hier frei"], erklaerung: "мо́жно = darf man, сесть = sich setzen." },
         { typ: "reihenfolge", frage: "Bilde: „Mama darf keinen Zucker essen.“", teile: ["Ма́ме", "нельзя́", "есть", "са́хар."], erklaerung: "Dativ + нельзя́ + Infinitiv." },
@@ -170,9 +167,9 @@
           kopf: ["Russisch", "Deutsch"],
           zeilen: [
             ["Мне ну́жен врач.", "Ich brauche einen Arzt."],
-            ["Мне нужна́ су́мка.", "Ich brauche eine Tasche."],
-            ["Мне ну́жно молоко́.", "Ich brauche Milch."],
-            ["Мне нужны́ де́ньги.", "Ich brauche Geld."]
+            ["Мне нужн<b>а́</b> су́мка.", "Ich brauche eine Tasche."],
+            ["Мне ну́жн<b>о</b> молоко́.", "Ich brauche Milch."],
+            ["Мне нужн<b>ы́</b> де́ньги.", "Ich brauche Geld."]
           ]
         },
         {

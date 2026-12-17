@@ -14,13 +14,13 @@
           typ: "tabelle",
           kopf: ["", "занима́ться (sich beschäftigen)", "учи́ться (lernen, studieren)"],
           zeilen: [
-            ["я", "занима́юсь", "учу́сь"],
-            ["ты", "занима́ешься", "у́чишься"],
-            ["он, она́", "занима́ется", "у́чится"],
-            ["мы", "занима́емся", "у́чимся"],
-            ["вы", "занима́етесь", "у́читесь"],
-            ["они́", "занима́ются", "у́чатся"],
-            ["Vergangenheit", "занима́лся, занима́лась", "учи́лся, учи́лась"]
+            ["я", "занима́<b>юсь</b>", "уч<b>у́сь</b>"],
+            ["ты", "занима́<b>ешься</b>", "у́ч<b>ишься</b>"],
+            ["он, она́", "занима́<b>ется</b>", "у́ч<b>ится</b>"],
+            ["мы", "занима́<b>емся</b>", "у́ч<b>имся</b>"],
+            ["вы", "занима́<b>етесь</b>", "у́ч<b>итесь</b>"],
+            ["они́", "занима́<b>ются</b>", "у́ч<b>атся</b>"],
+            ["Vergangenheit", "занима́<b>лся</b>, занима́<b>лась</b>", "учи́<b>лся</b>, учи́<b>лась</b>"]
           ]
         },
         {
@@ -36,10 +36,10 @@
         "-тся / -ться spricht man „-zza“."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я ___ в шко́ле.", frage: "„Ich lerne in der Schule.“ Welche Form passt?", optionen: ["учу́сь", "учу́ся", "у́чится", "учу́"], richtig: 0, erklaerung: "Nach Vokal: -сь." },
+        { typ: "input", satz: "Я ___ в шко́ле.", frage: "„Ich lerne in der Schule.“ Setze учи́ться ein.", antworten: ["учу́сь"], erklaerung: "я учу́ + сь: nach Vokal -сь." },
         { typ: "mc", satz: "Где ты ___ ?", frage: "„Wo lernst / studierst du?“ Welche Form passt?", optionen: ["у́чишься", "у́чишсь", "учу́сь", "у́чится"], richtig: 0, erklaerung: "Nach Konsonant: -ся." },
-        { typ: "mc", satz: "Мы ___ спо́ртом.", frage: "„Wir treiben Sport.“ (занима́ться + Instrumental) Welche Form passt?", optionen: ["занима́емся", "занима́емсь", "занима́ется", "занима́ем"], richtig: 0, erklaerung: "мы занима́ем + ся." },
-        { typ: "mc", satz: "Ра́ньше она́ ___ в Москве́.", frage: "„Früher hat sie in Moskau studiert.“ Welche Form passt?", optionen: ["учи́лась", "учи́лся", "учи́ласья", "у́чится"], richtig: 0, erklaerung: "Vergangenheit weiblich: учи́ла + сь." },
+        { typ: "raster", frage: "Konjugiere занима́ться.", kopf: ["", "занима́ться"], zeilen: [["я", ["занима́юсь"]], ["ты", ["занима́ешься"]], ["она́", ["занима́ется"]], ["мы", ["занима́емся"]], ["они́", ["занима́ются"]]], erklaerung: "Endung wie bei чита́ть, dann nach Vokal -сь (занима́юсь), nach Konsonant -ся." },
+        { typ: "input", satz: "Ра́ньше она́ ___ в Москве́.", frage: "„Früher hat sie in Moskau studiert.“ Setze учи́ться in der Vergangenheit ein.", antworten: ["учи́лась"], erklaerung: "Vergangenheit weiblich: учи́ла + сь." },
         { typ: "mc", satz: "Они́ ___ .", frage: "„Sie lachen.“ (смея́ться) Welche Form passt?", optionen: ["смею́тся", "смея́тся", "смеётся", "смею́сь"], richtig: 0, erklaerung: "они́ смею́тся." },
         { typ: "input", satz: "Чем ты занима́ешься?", frage: "Übersetze ins Deutsche.", antworten: ["Was machst du", "Womit beschäftigst du dich", "Was machst du beruflich", "Was machst du so"], erklaerung: "Feste Frage nach Beruf oder Hobby." },
         { typ: "reihenfolge", frage: "Bilde: „Mein Bruder studiert in Taschkent.“", teile: ["Мой", "брат", "у́чится", "в", "Ташке́нте."], erklaerung: "он у́чится." },
@@ -82,10 +82,10 @@
         "встава́ть (aufstehen) ohne -ся: я встаю́."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я ___ в семь часо́в.", frage: "„Ich wache um sieben Uhr auf.“ Welche Form passt?", optionen: ["просыпа́юсь", "просыпа́ю", "просыпа́ется", "просыпа́юся"], richtig: 0, erklaerung: "я просыпа́ю + сь." },
-        { typ: "mc", satz: "Ребёнок ___ сам.", frage: "„Das Kind zieht sich selbst an.“ Welche Form passt?", optionen: ["одева́ется", "одева́ет", "одева́юсь", "одева́тся"], richtig: 0, erklaerung: "он одева́ет + ся." },
+        { typ: "input", satz: "Я ___ в семь часо́в.", frage: "„Ich wache um sieben Uhr auf.“ Setze просыпа́ться ein.", antworten: ["просыпа́юсь"], erklaerung: "я просыпа́ю + сь (nach Vokal)." },
+        { typ: "input", satz: "Ребёнок ___ сам.", frage: "„Das Kind zieht sich selbst an.“ Setze одева́ться ein.", antworten: ["одева́ется"], erklaerung: "он одева́ет + ся (nach Konsonant)." },
         { typ: "mc", satz: "Почему́ ты ___ ?", frage: "„Warum lachst du?“ Welche Form passt?", optionen: ["смеёшься", "смеёшь", "смею́сь", "смеётся"], richtig: 0, erklaerung: "ты смеёшь + ся." },
-        { typ: "mc", satz: "Конце́рт ___ в семь.", frage: "„Das Konzert beginnt um sieben.“ Welche Form passt?", optionen: ["начина́ется", "начина́ет", "начина́юсь", "начина́ешься"], richtig: 0, erklaerung: "Geschieht von selbst: -ся." },
+        { typ: "input", satz: "Конце́рт ___ в семь.", frage: "„Das Konzert beginnt um sieben.“ Setze начина́ться ein.", antworten: ["начина́ется"], erklaerung: "Geschieht von selbst: начина́ет + ся." },
         { typ: "mc", satz: "Я ___ в семь и иду́ на рабо́ту.", frage: "„Ich stehe um sieben auf …“ Was passt?", optionen: ["встаю́", "встаю́сь", "встава́юсь"], richtig: 0, erklaerung: "встава́ть hat kein -ся: я встаю́." },
         { typ: "input", satz: "Ве́чером я возвраща́юсь домо́й.", frage: "Übersetze ins Deutsche.", antworten: ["Am Abend komme ich nach Hause zurück", "Abends komme ich nach Hause zurück", "Am Abend komme ich nach Hause", "Abends komme ich nach Hause", "Abends kehre ich nach Hause zurück"], erklaerung: "возвраща́ться = zurückkommen." },
         { typ: "input", satz: "Не торопи́сь!", frage: "Übersetze ins Deutsche.", antworten: ["Beeil dich nicht", "Keine Eile", "Lass dir Zeit", "Hetz dich nicht", "Nur keine Eile"], erklaerung: "Imperativ: торопи́ + сь." },
@@ -99,10 +99,10 @@
           typ: "tabelle",
           kopf: ["Fall", "Form", "Beispiel"],
           zeilen: [
-            ["Genitiv/Akkusativ", "себя́", "Он лю́бит то́лько себя́."],
-            ["Dativ", "себе́", "Я купи́л себе́ ку́ртку."],
-            ["Instrumental", "собо́й", "Возьми́ с собо́й ша́пку!"],
-            ["Präpositiv", "о себе́", "Расскажи́ о себе́."]
+            ["Genitiv/Akkusativ", "себ<b>я́</b>", "Он лю́бит то́лько себя́."],
+            ["Dativ", "себ<b>е́</b>", "Я купи́л себе́ ку́ртку."],
+            ["Instrumental", "соб<b>о́й</b>", "Возьми́ с собо́й ша́пку!"],
+            ["Präpositiv", "о себ<b>е́</b>", "Расскажи́ о себе́."]
           ]
         },
         {
@@ -117,8 +117,8 @@
         "с собо́й = mit (dabei)."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я купи́ла ___ пла́тье.", frage: "„Ich habe mir ein Kleid gekauft.“ Was passt?", optionen: ["себе́", "себя́", "мне себя́", "собо́й"], richtig: 0, erklaerung: "Dativ: себе́." },
-        { typ: "mc", satz: "Возьми́ с ___ ку́ртку!", frage: "„Nimm eine Jacke mit!“ Was passt?", optionen: ["собо́й", "себя́", "себе́"], richtig: 0, erklaerung: "с собо́й = mit dir." },
+        { typ: "input", satz: "Я купи́ла ___ пла́тье.", frage: "„Ich habe mir ein Kleid gekauft.“ Setze die passende Form von себя́ ein.", antworten: ["себе́"], erklaerung: "„mir“ ist hier Dativ: себе́ (für alle Personen)." },
+        { typ: "input", satz: "Возьми́ с ___ ку́ртку!", frage: "„Nimm eine Jacke mit!“ Setze die passende Form von себя́ ein.", antworten: ["собо́й"], erklaerung: "с + Instrumental: с собо́й = mit (dabei)." },
         { typ: "mc", satz: "Расскажи́ о ___ .", frage: "„Erzähl von dir.“ Was passt?", optionen: ["себе́", "тебе́", "себя́", "собо́й"], richtig: 0, erklaerung: "о + Präpositiv: о себе́ (rückbezüglich auf das Subjekt „du“)." },
         { typ: "input", satz: "Он купи́л себе́ руба́шку.", frage: "Übersetze ins Deutsche.", antworten: ["Er hat sich ein Hemd gekauft", "Er kaufte sich ein Hemd"], erklaerung: "себе́ = sich (Dativ)." },
         { typ: "reihenfolge", frage: "Bilde: „Nimm eine Mütze mit!“", teile: ["Возьми́", "с", "собо́й", "ша́пку!"], erklaerung: "с собо́й + Akkusativ." }
@@ -151,7 +151,7 @@
       ],
       aufgaben: [
         { typ: "mc", satz: "Ди́ма звони́т ___ ма́ме.", frage: "„Dima ruft seine (eigene) Mama an.“ Was passt?", optionen: ["свое́й", "его́", "свою́", "своя́"], richtig: 0, erklaerung: "Eigene Mama, Dativ: свое́й." },
-        { typ: "mc", satz: "Она́ лю́бит ___ рабо́ту.", frage: "„Sie liebt ihre (eigene) Arbeit.“ Was passt?", optionen: ["свою́", "её", "своя́", "свое́й"], richtig: 0, erklaerung: "Akkusativ weiblich: свою́." },
+        { typ: "input", satz: "Она́ лю́бит ___ рабо́ту.", frage: "„Sie liebt ihre (eigene) Arbeit.“ Setze свой in der richtigen Form ein.", antworten: ["свою́"], erklaerung: "Akkusativ weiblich wie мою́: свою́." },
         { typ: "mc", satz: "Макс ви́дит ___ бра́та.", frage: "„Max sieht seinen (eigenen) Bruder.“ Was passt?", optionen: ["своего́", "его́", "свой", "своему́"], richtig: 0, erklaerung: "Akkusativ belebt: своего́." },
         { typ: "mc", frage: "„Er wohnt in seinem (eigenen) Haus.“ Was ist richtig?", optionen: ["Он живёт в своём до́ме.", "Он живёт в его́ до́ме.", "Он живёт в свой дом."], richtig: 0, erklaerung: "в + Präpositiv: в своём до́ме. в его́ до́ме = im Haus eines anderen." },
         { typ: "input", satz: "Я люблю́ свою́ семью́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich liebe meine Familie"], erklaerung: "свою́ = meine (eigene)." },

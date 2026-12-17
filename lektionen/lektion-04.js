@@ -40,9 +40,9 @@
       links: [{ typ: "lektion", ziel: "13", text: "Vorschau: Lektion 13 · Adjektive (до́брый, до́брое)" }],
       aufgaben: [
         { typ: "mc", satz: "Здра́вствуйте!", frage: "Was bedeutet das?", optionen: ["Guten Tag! (höflich)", "Tschüss!", "Danke!", "Gute Nacht!"], richtig: 0, erklaerung: "здра́вствуйте ist der höfliche Gruß für jede Tageszeit." },
-        { typ: "mc", frage: "Es ist 8 Uhr morgens. Wie grüßt du die Nachbarin?", optionen: ["До́брое у́тро!", "До́брый ве́чер!", "Споко́йной но́чи!", "Пока́!"], richtig: 0, erklaerung: "у́тро = Morgen, also До́брое у́тро!" },
+        { typ: "input", frage: "Es ist 8 Uhr morgens. Wie grüßt du die Nachbarin? (auf Russisch)", antworten: ["До́брое у́тро", "Здра́вствуйте"], erklaerung: "у́тро = Morgen, also До́брое у́тро! (Здра́вствуйте geht zu jeder Tageszeit.)" },
         { typ: "mc", frage: "Es ist 20 Uhr, du kommst zu Besuch. Welcher Gruß passt?", optionen: ["До́брый ве́чер!", "До́брое у́тро!", "До свида́ния!", "Пока́!"], richtig: 0, erklaerung: "ве́чер = Abend, also До́брый ве́чер!" },
-        { typ: "mc", frage: "Du verabschiedest dich von einem Freund. Was ist locker?", optionen: ["Пока́!", "До свида́ния!", "Здра́вствуйте!", "До́брый день!"], richtig: 0, erklaerung: "Пока́! ist locker, До свида́ния! ist höflich." },
+        { typ: "input", frage: "Du verabschiedest dich locker von einem Freund. Was sagst du? (ein Wort, auf Russisch)", antworten: ["Пока́"], erklaerung: "Пока́! ist locker, До свида́ния! ist höflich." },
         { typ: "input", satz: "До свида́ния!", frage: "Übersetze ins Deutsche.", antworten: ["Auf Wiedersehen", "Auf Wiedersehn"], erklaerung: "До свида́ния = Auf Wiedersehen, die höfliche Verabschiedung." },
         { typ: "input", satz: "Споко́йной но́чи!", frage: "Übersetze ins Deutsche.", antworten: ["Gute Nacht", "Schlaf gut", "Schlaf schön"], erklaerung: "ночь = Nacht. Споко́йной но́чи sagt man vor dem Schlafengehen." },
         { typ: "mc", wort: "здра́вствуйте", frage: "Welcher Buchstabe wird nicht gesprochen?", optionen: ["das erste в", "das д", "das й", "das т"], richtig: 0, erklaerung: "здра́вствуйте spricht man „sdrastwujtje“, das erste в fällt weg." },
@@ -79,7 +79,7 @@
         { typ: "mc", frage: "Du sprichst mit der Ärztin. Was sagst du?", optionen: ["вы", "ты"], richtig: 0, erklaerung: "Fremde und Menschen im Beruf spricht man mit вы an." },
         { typ: "mc", frage: "Du sprichst mit zwei guten Freunden gleichzeitig. Was sagst du?", optionen: ["вы", "ты"], richtig: 0, erklaerung: "Mehrere Personen: immer вы, hier im Sinn von „ihr“." },
         { typ: "mc", frage: "Du lernst die Großtante deiner Partnerin zum ersten Mal kennen. Was ist am sichersten?", optionen: ["вы", "ты"], richtig: 0, erklaerung: "Ältere, die man noch nicht kennt: erst einmal вы. Bietet sie ты an, wechselst du." },
-        { typ: "mc", satz: "Приве́т! Как ___?", frage: "Welches Wort passt zu приве́т?", optionen: ["ты", "вы"], richtig: 0, erklaerung: "Приве́т ist locker und passt zu ты." },
+        { typ: "input", satz: "Приве́т! Как ___?", frage: "Ergänze: ты oder вы? (zu einer Person)", antworten: ["ты"], erklaerung: "Приве́т ist locker und passt zu ты." },
         { typ: "input", wort: "вы", frage: "Was kann dieses Wort bedeuten? (eine Bedeutung genügt)", antworten: ["Sie", "ihr"], erklaerung: "вы = Sie (höflich) oder ihr (mehrere Personen)." },
         { typ: "mc", frage: "Fehler finden: Welche Kombination passt nicht zusammen?", optionen: ["Здра́вствуйте + ты", "Приве́т + ты", "Здра́вствуйте + вы"], richtig: 0, erklaerung: "Здра́вствуйте ist höflich und gehört zu вы. Wer sich duzt, sagt приве́т." }
       ]
@@ -114,12 +114,12 @@
       aufgaben: [
         { typ: "input", satz: "Как тебя́ зову́т?", frage: "Übersetze ins Deutsche.", antworten: ["Wie heißt du", "Wie ist dein Name"], erklaerung: "тебя́ gehört zu ты, also „Wie heißt du?“." },
         { typ: "input", satz: "Как вас зову́т?", frage: "Übersetze ins Deutsche.", antworten: ["Wie heißen Sie", "Wie ist Ihr Name", "Wie heißt ihr"], erklaerung: "вас gehört zu вы: „Wie heißen Sie?“ (oder zu mehreren „Wie heißt ihr?“)." },
-        { typ: "mc", satz: "Как вас зову́т?", frage: "Welche Antwort passt?", optionen: ["Меня́ зову́т О́льга.", "Хорошо́, спаси́бо.", "Пока́!"], richtig: 0, erklaerung: "Auf die Frage nach dem Namen: Меня́ зову́т …" },
-        { typ: "mc", satz: "Меня́ зову́т Макс. – ___", frage: "Was sagt man höflich danach?", optionen: ["О́чень прия́тно.", "Споко́йной но́чи.", "Что э́то?"], richtig: 0, erklaerung: "О́чень прия́тно = Freut mich (wörtlich „sehr angenehm“)." },
+        { typ: "luecken", frage: "Ergänze die Antwort: „Ich heiße Olga.“", text: "Как вас зову́т? – {1} {2} О́льга.", luecken: [["Меня́"], ["зову́т"]], erklaerung: "Auf die Frage nach dem Namen: Меня́ зову́т …" },
+        { typ: "input", satz: "Меня́ зову́т Макс. – ___", frage: "Was sagt man höflich danach? (Freut mich, auf Russisch)", antworten: ["О́чень прия́тно", "Прия́тно"], erklaerung: "О́чень прия́тно = Freut mich (wörtlich „sehr angenehm“)." },
         { typ: "mc", wort: "Извини́те!", frage: "Was bedeutet das?", optionen: ["Entschuldigen Sie!", "Danke!", "Bitte!", "Hallo!"], richtig: 0, erklaerung: "извини́те = Entschuldigen Sie, zum Beispiel um jemanden höflich anzusprechen." },
         { typ: "reihenfolge", frage: "Bilde die Frage: „Wie heißt du?“", teile: ["Как", "тебя́", "зову́т?"], erklaerung: "Как тебя́ зову́т? Wörtlich „Wie dich ruft man?“." },
         { typ: "reihenfolge", frage: "Bilde den Satz: „Ich heiße Anna.“", teile: ["Меня́", "зову́т", "А́нна."], erklaerung: "Меня́ зову́т А́нна. Wörtlich „Mich ruft man Anna“." },
-        { typ: "mc", satz: "Как ___ зову́т? – Меня́ зову́т И́горь.", frage: "Du sprichst einen älteren Herrn an. Was gehört in die Lücke?", optionen: ["вас", "тебя́"], richtig: 0, erklaerung: "Fremde Ältere siezt man: Как вас зову́т?" }
+        { typ: "input", satz: "Как ___ зову́т? – Меня́ зову́т И́горь.", frage: "Du sprichst einen älteren Herrn an. Ergänze: тебя́ oder вас?", antworten: ["вас"], erklaerung: "Fremde Ältere siezt man: Как вас зову́т?" }
       ]
     },
     {
@@ -135,8 +135,8 @@
           titel: "Vatersname (erfundene Beispiele)",
           kopf: ["Vater heißt", "Sohn: -ович", "Tochter: -овна"],
           zeilen: [
-            ["Пётр", "Петро́вич", "Петро́вна"],
-            ["Ива́н", "Ива́нович", "Ива́новна"]
+            ["Пётр", "Петр<b>о́вич</b>", "Петр<b>о́вна</b>"],
+            ["Ива́н", "Ива́н<b>ович</b>", "Ива́н<b>овна</b>"]
           ]
         },
         {
@@ -154,7 +154,7 @@
       aufgaben: [
         { typ: "mc", wort: "о́тчество", frage: "Was ist das?", optionen: ["der Vatersname", "der Nachname", "der Spitzname", "die Familie"], richtig: 0, erklaerung: "о́тчество wird aus dem Vornamen des Vaters gebildet." },
         { typ: "mc", satz: "Ива́н Петро́вич", frage: "Wie heißt Ivans Vater?", optionen: ["Пётр", "Ива́н", "Пе́тя Ива́нов"], richtig: 0, erklaerung: "Петро́вич = Sohn von Пётр." },
-        { typ: "mc", frage: "Die Tochter von Ива́н heißt Мари́я. Wie lautet ihr Vatersname?", optionen: ["Ива́новна", "Ива́нович", "Ива́нова"], richtig: 0, erklaerung: "Töchter bekommen -овна: Мари́я Ива́новна." },
+        { typ: "raster", frage: "Bilde die Vatersnamen.", kopf: ["Vater heißt", "Sohn", "Tochter"], zeilen: [["Ива́н", ["Ива́нович"], ["Ива́новна"]], ["Пётр", ["Петро́вич"], ["Петро́вна"]]], erklaerung: "Sohn -ович, Tochter -овна. Bei Пётр fällt das ё weg: Петро́вич." },
         { typ: "input", satz: "Как дела́?", frage: "Übersetze ins Deutsche.", antworten: ["Wie geht's", "Wie geht es dir", "Wie geht es", "Wie geht es Ihnen", "Wie läuft's", "Wie geht's dir", "Wie geht es euch", "Wie geht's euch"], erklaerung: "Как дела́? ist die übliche Frage nach dem Befinden." },
         { typ: "mc", satz: "Как дела́?", frage: "Welche Antwort passt?", optionen: ["Хорошо́, спаси́бо.", "Меня́ зову́т Ди́ма.", "Здра́вствуйте!"], richtig: 0, erklaerung: "Хорошо́, спаси́бо = Gut, danke." },
         { typ: "mc", satz: "Хорошо́, спаси́бо. А у вас?", frage: "Was bedeutet „А у вас?“", optionen: ["Und Ihnen?", "Und dir?", "Wie heißen Sie?"], richtig: 0, erklaerung: "вас gehört zu вы, also höflich „Und Ihnen?“." },
@@ -195,7 +195,7 @@
   festigung: {
     runde: 12,
     aufgaben: [
-      { typ: "mc", frage: "Du triffst abends die Mutter eines Freundes zum ersten Mal. Was sagst du?", optionen: ["До́брый ве́чер! Меня́ зову́т …", "Приве́т! Как тебя́ зову́т?", "Пока́!"], richtig: 0, erklaerung: "Abends, älter, erstes Treffen: До́брый ве́чер und вы." },
+      { typ: "luecken", frage: "Du triffst abends die Mutter eines Freundes zum ersten Mal. Ergänze.", text: "{1} ве́чер! Как {2} зову́т?", luecken: [["До́брый"], ["вас"]], erklaerung: "Abends: До́брый ве́чер. Ältere beim ersten Treffen siezt man: вас." },
       { typ: "mc", satz: "О́чень прия́тно.", frage: "Wann sagt man das?", optionen: ["nachdem man sich vorgestellt hat", "zum Abschied am Abend", "wenn man etwas nicht versteht"], richtig: 0, erklaerung: "О́чень прия́тно = Freut mich, nach dem Kennenlernen." }
     ]
   },

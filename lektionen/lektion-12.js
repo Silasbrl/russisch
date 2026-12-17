@@ -15,11 +15,11 @@
           typ: "tabelle",
           kopf: ["Grundform", "Akkusativ", "Beispiel"],
           zeilen: [
-            ["газе́та", "газе́ту", "Па́па чита́ет газе́ту."],
-            ["му́зыка", "му́зыку", "Я люблю́ му́зыку."],
-            ["ма́ма", "ма́му", "Я жду ма́му."],
-            ["фами́лия", "фами́лию", "Я зна́ю фами́лию."],
-            ["Москва́", "Москву́", "Я люблю́ Москву́."]
+            ["газе́та", "газе́т<b>у</b>", "Па́па чита́ет газе́ту."],
+            ["му́зыка", "му́зык<b>у</b>", "Я люблю́ му́зыку."],
+            ["ма́ма", "ма́м<b>у</b>", "Я жду ма́му."],
+            ["фами́лия", "фами́ли<b>ю</b>", "Я зна́ю фами́лию."],
+            ["Москва́", "Москв<b>у́</b>", "Я люблю́ Москву́."]
           ]
         },
         {
@@ -34,10 +34,10 @@
         "-ь bleibt: дверь, вещь."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Па́па чита́ет ___ .", frage: "„Papa liest die Zeitung.“ Welche Form passt?", optionen: ["газе́ту", "газе́та", "газе́те", "газе́ты"], richtig: 0, erklaerung: "Wen oder was liest er? Akkusativ: -а → -у." },
-        { typ: "mc", satz: "Я люблю́ ___ .", frage: "„Ich liebe Musik.“ Welche Form passt?", optionen: ["му́зыку", "му́зыка", "му́зыке", "му́зыки"], richtig: 0, erklaerung: "-а → -у: му́зыку." },
-        { typ: "mc", satz: "Мы ждём ___ .", frage: "„Wir warten auf Oma.“ Welche Form passt?", optionen: ["ба́бушку", "ба́бушка", "ба́бушке", "ба́бушки"], richtig: 0, erklaerung: "ждать + Akkusativ: ба́бушку. Im Deutschen „auf Oma“." },
-        { typ: "mc", satz: "Я ви́жу ___ .", frage: "„Ich sehe Papa.“ Welche Form passt?", optionen: ["па́пу", "па́па", "па́пе", "па́пы"], richtig: 0, erklaerung: "Auch männliche Wörter auf -а: па́па → па́пу." },
+        { typ: "input", satz: "Па́па чита́ет ___ .", frage: "„Papa liest die Zeitung.“ Schreib die Form von газе́та.", antworten: ["газе́ту"], erklaerung: "Wen oder was liest er? Akkusativ: -а → -у." },
+        { typ: "input", satz: "Я люблю́ ___ .", frage: "„Ich liebe Musik.“ Schreib die Form von му́зыка.", antworten: ["му́зыку"], erklaerung: "Akkusativ: -а → -у: му́зыку." },
+        { typ: "input", satz: "Мы ждём ___ .", frage: "„Wir warten auf Oma.“ Schreib die Form von ба́бушка.", antworten: ["ба́бушку"], erklaerung: "ждать + Akkusativ: ба́бушку. Im Deutschen „auf Oma“." },
+        { typ: "raster", frage: "Ergänze den Akkusativ (wen oder was?).", kopf: ["Grundform", "Akkusativ"], zeilen: [["ма́ма", ["ма́му"]], ["па́па", ["па́пу"]], ["фами́лия", ["фами́лию"]], ["дверь", ["дверь"]]], erklaerung: "-а → -у (auch па́па → па́пу), -я → -ю, -ь bleibt gleich." },
         { typ: "mc", satz: "Ты зна́ешь мою́ ___ ?", frage: "„Kennst du meine Schwester?“ Welche Form passt?", optionen: ["сестру́", "сестра́", "сестре́", "сестры́"], richtig: 0, erklaerung: "-а → -у: сестру́. Auch моя́ wird zu мою́." },
         { typ: "reihenfolge", frage: "Bilde: „Mama kauft eine Zeitung.“", teile: ["Ма́ма", "покупа́ет", "газе́ту."], erklaerung: "покупа́ть + Akkusativ: газе́ту." },
         { typ: "input", satz: "Я жду ма́му.", frage: "Übersetze ins Deutsche.", antworten: ["Ich warte auf Mama", "Ich warte auf die Mama", "Ich warte auf meine Mama"], erklaerung: "ждать + Akkusativ = warten auf." },
@@ -67,10 +67,10 @@
           titel: "брать (nehmen)",
           kopf: ["Person", "Form"],
           zeilen: [
-            ["я / ты", "беру́ / берёшь"],
-            ["он / она́", "берёт"],
-            ["мы / вы", "берём / берёте"],
-            ["они́", "беру́т"]
+            ["я / ты", "бер<b>у́</b> / бер<b>ёшь</b>"],
+            ["он / она́", "бер<b>ёт</b>"],
+            ["мы / вы", "бер<b>ём</b> / бер<b>ёте</b>"],
+            ["они́", "бер<b>у́т</b>"]
           ]
         }
       ],
@@ -81,9 +81,9 @@
       ],
       aufgaben: [
         { typ: "mc", satz: "Я смотрю́ ___ .", frage: "„Ich schaue einen Film.“ Welche Form passt?", optionen: ["фильм", "фи́льма", "фи́льму", "фи́льме"], richtig: 0, erklaerung: "Ding, männlich: bleibt фильм." },
-        { typ: "mc", satz: "Мы покупа́ем ___ .", frage: "„Wir kaufen Wein.“ Welche Form passt?", optionen: ["вино́", "вину́", "вина́", "вине́"], richtig: 0, erklaerung: "Sächlich: bleibt вино́." },
-        { typ: "mc", satz: "Она́ ___ телефо́н.", frage: "„Sie nimmt das Telefon.“ Welche Form passt?", optionen: ["берёт", "бра́ет", "беру́", "беру́т"], richtig: 0, erklaerung: "брать → она́ берёт." },
-        { typ: "mc", satz: "Я покупа́ю ___ .", frage: "„Ich kaufe Bücher.“ Welche Form passt?", optionen: ["кни́ги", "кни́гу", "кни́га", "кни́гах"], richtig: 0, erklaerung: "Dinge in der Mehrzahl bleiben gleich: кни́ги." },
+        { typ: "input", satz: "Мы покупа́ем ___ .", frage: "„Wir kaufen Wein.“ Schreib die Form von вино́.", antworten: ["вино́"], erklaerung: "Sächlich, ein Ding: bleibt вино́." },
+        { typ: "raster", frage: "Ergänze die Formen von брать (nehmen).", kopf: ["Person", "Form"], zeilen: [["я", ["беру́"]], ["ты", ["берёшь"]], ["она́", ["берёт"]], ["они́", ["беру́т"]]], erklaerung: "Stamm бер-: беру́, берёшь, берёт, беру́т (betonte Endung mit ё)." },
+        { typ: "input", satz: "Я покупа́ю ___ .", frage: "„Ich kaufe Bücher.“ Schreib die Form von кни́ги.", antworten: ["кни́ги"], erklaerung: "Dinge in der Mehrzahl bleiben gleich: кни́ги." },
         { typ: "input", satz: "Он пи́шет письмо́.", frage: "Übersetze ins Deutsche.", antworten: ["Er schreibt einen Brief", "Er schreibt den Brief"], erklaerung: "письмо́ bleibt im Akkusativ gleich." },
         { typ: "input", satz: "Я беру́ де́ньги.", frage: "Übersetze ins Deutsche.", antworten: ["Ich nehme das Geld", "Ich nehme Geld", "Ich nehme mir Geld", "Ich hole Geld", "Ich hole das Geld"], erklaerung: "де́ньги (Geld) gibt es nur in der Mehrzahl. Als Ding bleibt es gleich." },
         { typ: "reihenfolge", frage: "Bilde: „Wir schauen einen Film.“", teile: ["Мы", "смо́трим", "фильм."], erklaerung: "смотре́ть → мы смо́трим. фильм bleibt gleich." }
@@ -101,11 +101,11 @@
           typ: "tabelle",
           kopf: ["Grundform", "Akkusativ", "Beispiel"],
           zeilen: [
-            ["брат", "бра́та", "Я люблю́ бра́та."],
-            ["друг", "дру́га", "Я жду дру́га."],
-            ["сосе́д", "сосе́да", "Ты зна́ешь сосе́да?"],
-            ["кот", "кота́", "Я ви́жу кота́."],
-            ["оте́ц", "отца́", "Он лю́бит отца́. (е fällt weg)"]
+            ["брат", "бра́т<b>а</b>", "Я люблю́ бра́та."],
+            ["друг", "дру́г<b>а</b>", "Я жду дру́га."],
+            ["сосе́д", "сосе́д<b>а</b>", "Ты зна́ешь сосе́да?"],
+            ["кот", "кот<b>а́</b>", "Я ви́жу кота́."],
+            ["оте́ц", "отц<b>а́</b>", "Он лю́бит отца́. (е fällt weg)"]
           ]
         },
         {
@@ -113,8 +113,8 @@
           titel: "Vergleich: Ding oder Person?",
           kopf: ["Ding (bleibt)", "Person (-а)"],
           zeilen: [
-            ["Я ви́жу дом.", "Я ви́жу бра́та."],
-            ["Я покупа́ю телефо́н.", "Я жду дру́га."]
+            ["Я ви́жу дом.", "Я ви́жу бра́т<b>а</b>."],
+            ["Я покупа́ю телефо́н.", "Я жду дру́г<b>а</b>."]
           ]
         }
       ],
@@ -125,11 +125,11 @@
       ],
       links: [{ typ: "detail", ziel: "belebt", text: "Ausführlich erklärt: belebt und unbelebt" }],
       aufgaben: [
-        { typ: "mc", satz: "Я люблю́ ___ .", frage: "„Ich liebe meinen Bruder.“ Welche Form passt?", optionen: ["бра́та", "брат", "бра́ту", "бра́те"], richtig: 0, erklaerung: "Person, männlich: + а." },
-        { typ: "mc", satz: "Я жду ___ .", frage: "„Ich warte auf einen Freund.“ Welche Form passt?", optionen: ["дру́га", "друг", "дру́гу", "дру́ге"], richtig: 0, erklaerung: "Person, männlich: дру́га." },
+        { typ: "input", satz: "Я люблю́ ___ .", frage: "„Ich liebe meinen Bruder.“ Schreib die Form von брат.", antworten: ["бра́та"], erklaerung: "Person, männlich: + а." },
+        { typ: "input", satz: "Я жду ___ .", frage: "„Ich warte auf einen Freund.“ Schreib die Form von друг.", antworten: ["дру́га"], erklaerung: "Person, männlich: + а → дру́га." },
         { typ: "mc", satz: "Я ви́жу ___ .", frage: "„Ich sehe das Haus.“ Welche Form passt?", optionen: ["дом", "до́ма", "до́му", "до́ме"], richtig: 0, erklaerung: "Ding, männlich: bleibt дом." },
-        { typ: "mc", satz: "Он лю́бит ___ .", frage: "„Er liebt seinen Vater.“ Welche Form passt?", optionen: ["отца́", "отеца́", "оте́ц", "отцу́"], richtig: 0, erklaerung: "Das е fällt weg: отца́." },
-        { typ: "mc", satz: "Де́ти ви́дят ___ .", frage: "„Die Kinder sehen den Kater.“ Welche Form passt?", optionen: ["кота́", "кот", "коту́", "коте́"], richtig: 0, erklaerung: "Tiere zählen wie Personen: кота́." },
+        { typ: "input", satz: "Он лю́бит ___ .", frage: "„Er liebt seinen Vater.“ Schreib die Form von оте́ц.", antworten: ["отца́"], erklaerung: "Person + а, das е fällt weg: отца́." },
+        { typ: "raster", frage: "Akkusativ: Ding oder Lebewesen? Ergänze.", kopf: ["Grundform", "Akkusativ"], zeilen: [["кот", ["кота́"]], ["сосе́д", ["сосе́да"]], ["телефо́н", ["телефо́н"]], ["фильм", ["фильм"]]], erklaerung: "Tiere und Personen + а (кота́, сосе́да), männliche Dinge bleiben gleich (телефо́н, фильм)." },
         { typ: "input", satz: "Ты зна́ешь сосе́да?", frage: "Übersetze ins Deutsche.", antworten: ["Kennst du den Nachbarn", "Kennst du den Nachbar", "Kennst du unseren Nachbarn", "Kennst du einen Nachbarn"], erklaerung: "сосе́д ist eine Person: сосе́да." },
         { typ: "reihenfolge", frage: "Bilde: „Ich liebe meinen Bruder.“", teile: ["Я", "люблю́", "бра́та."], erklaerung: "брат → бра́та." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit einer Person ist falsch?", optionen: ["Я ви́жу брат.", "Я ви́жу бра́та.", "Я ви́жу дом.", "Я ви́жу ма́му."], richtig: 0, erklaerung: "брат ist eine Person: бра́та." }
@@ -165,10 +165,10 @@
       links: [{ typ: "lektion", ziel: "4", text: "Siehe auch: Lektion 4 · Как тебя́ зову́т?" }],
       aufgaben: [
         { typ: "mc", satz: "Ты ___ понима́ешь?", frage: "„Verstehst du mich?“ Was passt?", optionen: ["меня́", "я", "мне", "мой"], richtig: 0, erklaerung: "я → меня́." },
-        { typ: "mc", satz: "Я ___ зна́ю.", frage: "„Ich kenne ihn.“ Was passt?", optionen: ["его́", "он", "ему́", "её"], richtig: 0, erklaerung: "он → его́." },
-        { typ: "mc", satz: "Они́ ___ ждут.", frage: "„Sie warten auf uns.“ Was passt?", optionen: ["нас", "мы", "наш", "вас"], richtig: 0, erklaerung: "мы → нас." },
+        { typ: "input", satz: "Я ___ зна́ю.", frage: "„Ich kenne ihn.“ Schreib das Pronomen.", antworten: ["его́"], erklaerung: "он → Akkusativ его́ (gesprochen „jewo“)." },
+        { typ: "input", satz: "Они́ ___ ждут.", frage: "„Sie warten auf uns.“ Schreib das Pronomen.", antworten: ["нас"], erklaerung: "мы → Akkusativ нас." },
         { typ: "mc", satz: "Где ма́ма? Я ___ не ви́жу.", frage: "„Ich sehe sie nicht.“ Was passt?", optionen: ["её", "она́", "его́", "их"], richtig: 0, erklaerung: "она́ → её." },
-        { typ: "mc", satz: "Где де́ти? Я ___ жду.", frage: "„Ich warte auf sie.“ Was passt?", optionen: ["их", "они́", "её", "нас"], richtig: 0, erklaerung: "они́ → их." },
+        { typ: "input", satz: "Где де́ти? Я ___ жду.", frage: "„Ich warte auf sie.“ Schreib das Pronomen.", antworten: ["их"], erklaerung: "они́ → Akkusativ их." },
         { typ: "input", satz: "Я вас не понима́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich verstehe Sie nicht", "Ich verstehe euch nicht"], erklaerung: "вы → вас: Sie (höflich) oder euch." },
         { typ: "input", satz: "Он меня́ лю́бит.", frage: "Übersetze ins Deutsche.", antworten: ["Er liebt mich", "Er hat mich lieb", "Er mag mich"], erklaerung: "я → меня́." },
         { typ: "reihenfolge", frage: "Bilde: „Ich kenne sie.“ (eine Frau)", teile: ["Я", "её", "зна́ю."], erklaerung: "Pronomen vor dem Verb: Я её зна́ю." },

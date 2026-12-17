@@ -14,12 +14,12 @@
           typ: "tabelle",
           kopf: ["Grundform", "Dativ", "Regel"],
           zeilen: [
-            ["брат, друг", "бра́ту, дру́гу", "männlich: + у"],
-            ["учи́тель", "учи́телю", "-ь → -ю"],
-            ["ма́ма, сестра́", "ма́ме, сестре́", "-а → -е"],
-            ["па́па, де́душка", "па́пе, де́душке", "auch männlich auf -а: -е"],
-            ["Мари́я, Росси́я", "Мари́и, Росси́и", "-ия → -ии"],
-            ["мать, дочь", "ма́тери, до́чери", "Sonderformen"]
+            ["брат, друг", "бра́т<b>у</b>, дру́г<b>у</b>", "männlich: + у"],
+            ["учи́тель", "учи́тел<b>ю</b>", "-ь → -ю"],
+            ["ма́ма, сестра́", "ма́м<b>е</b>, сестр<b>е́</b>", "-а → -е"],
+            ["па́па, де́душка", "па́п<b>е</b>, де́душк<b>е</b>", "auch männlich auf -а: -е"],
+            ["Мари́я, Росси́я", "Мари́<b>и</b>, Росси́<b>и</b>", "-ия → -ии"],
+            ["мать, дочь", "ма́тер<b>и</b>, до́чер<b>и</b>", "Sonderformen"]
           ]
         },
         {
@@ -34,11 +34,9 @@
       ],
       links: [{ typ: "detail", ziel: "dativ", text: "Ausführlich erklärt: wann man den Dativ braucht" }],
       aufgaben: [
-        { typ: "mc", satz: "Я звоню́ ___ .", frage: "„Ich rufe den Bruder an.“ Welche Form passt?", optionen: ["бра́ту", "бра́та", "бра́те", "брат"], richtig: 0, erklaerung: "звони́ть + Dativ, männlich: + у." },
-        { typ: "mc", satz: "Я звоню́ ___ .", frage: "„Ich rufe Mama an.“ Welche Form passt?", optionen: ["ма́ме", "ма́му", "ма́мы", "ма́ма"], richtig: 0, erklaerung: "Weiblich: -а → -е." },
-        { typ: "mc", satz: "Я помога́ю ___ .", frage: "„Ich helfe Opa.“ Welche Form passt?", optionen: ["де́душке", "де́душку", "де́душки", "де́душка"], richtig: 0, erklaerung: "де́душка endet auf -а: -е." },
-        { typ: "mc", satz: "Я пишу́ ___ .", frage: "„Ich schreibe dem Lehrer.“ Welche Form passt?", optionen: ["учи́телю", "учи́телу", "учи́теле", "учи́теля"], richtig: 0, erklaerung: "-ь → -ю." },
-        { typ: "mc", satz: "Ма́ма помога́ет ___ .", frage: "„Mama hilft der Tochter.“ Welche Form passt?", optionen: ["до́чери", "до́черью", "до́чи", "дочь"], richtig: 0, erklaerung: "дочь → до́чери (Sonderform)." },
+        { typ: "raster", frage: "Я звоню́ … (Ich rufe … an.) Setze in den Dativ.", kopf: ["Grundform", "Dativ"], zeilen: [["брат", ["бра́ту"]], ["ма́ма", ["ма́ме"]], ["де́душка", ["де́душке"]]], erklaerung: "звони́ть + Dativ. Männlich: + у, auf -а (auch де́душка): -е." },
+        { typ: "input", satz: "Я пишу́ ___ .", frage: "„Ich schreibe dem Lehrer.“ Ergänze учи́тель im Dativ.", antworten: ["учи́телю"], erklaerung: "-ь → -ю." },
+        { typ: "input", satz: "Ма́ма помога́ет ___ .", frage: "„Mama hilft der Tochter.“ Ergänze дочь im Dativ.", antworten: ["до́чери"], erklaerung: "дочь → до́чери (Sonderform)." },
         { typ: "input", satz: "Я пишу́ дру́гу.", frage: "Übersetze ins Deutsche.", antworten: ["Ich schreibe einem Freund", "Ich schreibe dem Freund", "Ich schreibe meinem Freund"], erklaerung: "дру́гу = (dem) Freund, Dativ." },
         { typ: "reihenfolge", frage: "Bilde: „Ich rufe Oma an.“", teile: ["Я", "звоню́", "ба́бушке."], erklaerung: "Im Deutschen Akkusativ (Oma anrufen), im Russischen Dativ." },
         { typ: "mc", frage: "Fehler finden: Welche Dativform ist falsch?", optionen: ["бра́те", "бра́ту", "сестре́", "па́пе"], richtig: 0, erklaerung: "Männlich: бра́ту. бра́те ist Präpositiv." }
@@ -51,12 +49,12 @@
           typ: "tabelle",
           kopf: ["Verb", "Formen", "Beispiel"],
           zeilen: [
-            ["дава́ть (geben)", "даю́, даёшь, даёт", "Я даю́ бра́ту кни́гу."],
-            ["дари́ть (schenken)", "дарю́, да́ришь", "Я дарю́ ма́ме цветы́."],
-            ["пока́зывать (zeigen)", "пока́зываю, пока́зываешь", "Я пока́зываю дру́гу фо́то."],
-            ["помога́ть (helfen)", "помога́ю, помога́ешь", "Я помога́ю па́пе."],
-            ["отвеча́ть (antworten)", "отвеча́ю, отвеча́ешь", "Я отвеча́ю учи́телю."],
-            ["звони́ть (anrufen)", "звоню́, звони́шь", "Я звоню́ сестре́."]
+            ["дава́ть (geben)", "да<b>ю́</b>, да<b>ёшь</b>, да<b>ёт</b>", "Я даю́ бра́ту кни́гу."],
+            ["дари́ть (schenken)", "дар<b>ю́</b>, да́р<b>ишь</b>", "Я дарю́ ма́ме цветы́."],
+            ["пока́зывать (zeigen)", "пока́зыва<b>ю</b>, пока́зыва<b>ешь</b>", "Я пока́зываю дру́гу фо́то."],
+            ["помога́ть (helfen)", "помога́<b>ю</b>, помога́<b>ешь</b>", "Я помога́ю па́пе."],
+            ["отвеча́ть (antworten)", "отвеча́<b>ю</b>, отвеча́<b>ешь</b>", "Я отвеча́ю учи́телю."],
+            ["звони́ть (anrufen)", "звон<b>ю́</b>, звон<b>и́шь</b>", "Я звоню́ сестре́."]
           ]
         },
         {
@@ -71,9 +69,9 @@
         "Я даю́ бра́ту (wem) кни́гу (was)."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я ___ бра́ту кни́гу.", frage: "„Ich gebe dem Bruder ein Buch.“ Welche Form passt?", optionen: ["даю́", "дава́ю", "дам", "даёт"], richtig: 0, erklaerung: "дава́ть: я даю́ (ohne -ва-)." },
-        { typ: "mc", satz: "Ты ___ ма́ме цветы́?", frage: "„Schenkst du Mama Blumen?“ Welche Form passt?", optionen: ["да́ришь", "дари́шь", "дарю́", "да́рит"], richtig: 0, erklaerung: "дари́ть: ты да́ришь (Betonung springt nach vorn)." },
-        { typ: "mc", satz: "Я пока́зываю ___ фо́то.", frage: "„Ich zeige der Schwester das Foto.“ Welche Form passt?", optionen: ["сестре́", "сестру́", "сестры́", "сестра́"], richtig: 0, erklaerung: "wem? Dativ: сестре́." },
+        { typ: "input", satz: "Я ___ бра́ту кни́гу.", frage: "„Ich gebe dem Bruder ein Buch.“ Ergänze дава́ть.", antworten: ["даю́"], erklaerung: "дава́ть: я даю́ (ohne -ва-)." },
+        { typ: "input", satz: "Ты ___ ма́ме цветы́?", frage: "„Schenkst du Mama Blumen?“ Ergänze дари́ть.", antworten: ["да́ришь"], erklaerung: "дари́ть: ты да́ришь (Betonung springt nach vorn)." },
+        { typ: "input", satz: "Я пока́зываю ___ фо́то.", frage: "„Ich zeige der Schwester das Foto.“ Ergänze сестра́ im Dativ.", antworten: ["сестре́"], erklaerung: "wem? Dativ: сестре́." },
         { typ: "mc", satz: "Я дарю́ па́пе ___ .", frage: "„Ich schenke Papa ein Buch.“ Welche Form passt?", optionen: ["кни́гу", "кни́ге", "кни́ги", "кни́га"], richtig: 0, erklaerung: "was? Akkusativ: кни́гу. wem? Dativ: па́пе." },
         { typ: "input", satz: "Я помога́ю ма́ме.", frage: "Übersetze ins Deutsche.", antworten: ["Ich helfe Mama", "Ich helfe der Mutter", "Ich helfe meiner Mutter", "Ich helfe meiner Mama"], erklaerung: "помога́ть + Dativ." },
         { typ: "input", satz: "Он отвеча́ет учи́телю.", frage: "Übersetze ins Deutsche.", antworten: ["Er antwortet dem Lehrer", "Er antwortet einem Lehrer"], erklaerung: "отвеча́ть + Dativ." },
@@ -107,8 +105,8 @@
         "Э́то вам! = Das ist für Sie / euch!"
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я ___ помога́ю.", frage: "„Ich helfe ihm.“ Was passt?", optionen: ["ему́", "его́", "он", "им"], richtig: 0, erklaerung: "ему́ = ihm (Dativ), его́ = ihn (Akkusativ)." },
-        { typ: "mc", satz: "Я ___ пишу́.", frage: "„Ich schreibe ihr.“ Was passt?", optionen: ["ей", "её", "она́", "ним"], richtig: 0, erklaerung: "ей = ihr (Dativ)." },
+        { typ: "input", satz: "Я ___ помога́ю.", frage: "„Ich helfe ihm.“ Ergänze das Pronomen.", antworten: ["ему́"], erklaerung: "ему́ = ihm (Dativ), его́ = ihn (Akkusativ)." },
+        { typ: "input", satz: "Я ___ пишу́.", frage: "„Ich schreibe ihr.“ Ergänze das Pronomen.", antworten: ["ей"], erklaerung: "ей = ihr (Dativ)." },
         { typ: "mc", satz: "Ты ___ звони́шь?", frage: "„Rufst du mich an?“ Was passt?", optionen: ["мне", "меня́", "я", "мной"], richtig: 0, erklaerung: "звони́ть + Dativ: мне." },
         { typ: "mc", satz: "Э́то ___ !", frage: "„Das ist für Sie!“ (beim Schenken) Was passt?", optionen: ["вам", "вас", "вы", "ваш"], richtig: 0, erklaerung: "Э́то вам! – Dativ von вы." },
         { typ: "input", satz: "Я тебе́ помога́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich helfe dir"], erklaerung: "тебе́ = dir." },
@@ -124,8 +122,8 @@
           typ: "tabelle",
           kopf: ["Russisch", "Deutsch"],
           zeilen: [
-            ["Мне нра́вится Москва́.", "Mir gefällt Moskau."],
-            ["Мне нра́вятся цветы́.", "Mir gefallen Blumen."],
+            ["Мне нра́в<b>ится</b> Москва́.", "Mir gefällt Moskau."],
+            ["Мне нра́в<b>ятся</b> цветы́.", "Mir gefallen Blumen."],
             ["Тебе́ нра́вится чай?", "Magst du Tee?"],
             ["Ей нра́вится чита́ть.", "Sie liest gern."],
             ["Ма́ме не нра́вится шум.", "Mama mag keinen Lärm."]
@@ -145,10 +143,9 @@
         "Мне хо́лодно. = Mir ist kalt."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Мне ___ Ташке́нт.", frage: "„Mir gefällt Taschkent.“ Was passt?", optionen: ["нра́вится", "нра́вятся", "нра́влюсь"], richtig: 0, erklaerung: "Eine Sache: нра́вится." },
-        { typ: "mc", satz: "Мне ___ я́блоки.", frage: "„Ich mag Äpfel.“ Was passt?", optionen: ["нра́вятся", "нра́вится", "нра́вишься"], richtig: 0, erklaerung: "Mehrere: нра́вятся." },
+        { typ: "luecken", frage: "„Mir gefällt Taschkent, und ich mag Äpfel.“ Ergänze нра́виться.", text: "Мне {1} Ташке́нт, и мне {2} я́блоки.", luecken: [["нра́вится"], ["нра́вятся"]], erklaerung: "Eine Sache: нра́вится, mehrere: нра́вятся." },
         { typ: "mc", satz: "___ нра́вится чай?", frage: "„Magst du Tee?“ Was passt?", optionen: ["Тебе́", "Ты", "Тебя́"], richtig: 0, erklaerung: "Wer mag: Dativ." },
-        { typ: "mc", satz: "___ нра́вится гото́вить.", frage: "„Papa kocht gern.“ Welche Form passt?", optionen: ["Па́пе", "Па́па", "Па́пу", "Па́пы"], richtig: 0, erklaerung: "Dativ: па́пе." },
+        { typ: "input", satz: "___ нра́вится гото́вить.", frage: "„Papa kocht gern.“ Ergänze па́па in der richtigen Form.", antworten: ["Па́пе"], erklaerung: "Wer mag, steht im Dativ: па́пе." },
         { typ: "mc", satz: "Мне ___ .", frage: "„Mir ist kalt.“ Was passt?", optionen: ["хо́лодно", "холо́дный", "хо́лод"], richtig: 0, erklaerung: "Мне хо́лодно – Dativ + Wort auf -о." },
         { typ: "input", satz: "Мне нра́вится ваш дом.", frage: "Übersetze ins Deutsche.", antworten: ["Mir gefällt euer Haus", "Mir gefällt Ihr Haus", "Ich mag euer Haus", "Ich mag Ihr Haus", "Euer Haus gefällt mir", "Ihr Haus gefällt mir"], erklaerung: "Мне нра́вится = mir gefällt." },
         { typ: "input", satz: "Ей не нра́вится шум.", frage: "Übersetze ins Deutsche.", antworten: ["Sie mag keinen Lärm", "Ihr gefällt der Lärm nicht", "Ihr gefällt Lärm nicht", "Sie mag den Lärm nicht", "Sie mag Lärm nicht"], erklaerung: "ей = ihr, шум = Lärm." },

@@ -15,12 +15,12 @@
           typ: "tabelle",
           kopf: ["Grundform", "Instrumental", "Regel"],
           zeilen: [
-            ["брат, стол", "бра́том, столо́м", "männlich, sächlich: + ом"],
-            ["учи́тель, чай", "учи́телем, ча́ем", "-ь, -й: -ем"],
-            ["молоко́", "молоко́м", "-о → -ом"],
-            ["ма́ма, сестра́", "ма́мой, сестро́й", "-а → -ой"],
-            ["Мари́я", "Мари́ей", "-я → -ей"],
-            ["мать, дочь", "ма́терью, до́черью", "-ь → -ью"]
+            ["брат, стол", "бра́т<b>ом</b>, стол<b>о́м</b>", "männlich, sächlich: + ом"],
+            ["учи́тель, чай", "учи́тел<b>ем</b>, ча́<b>ем</b>", "-ь, -й: -ем"],
+            ["молоко́", "молок<b>о́м</b>", "-о → -ом"],
+            ["ма́ма, сестра́", "ма́м<b>ой</b>, сестр<b>о́й</b>", "-а → -ой"],
+            ["Мари́я", "Мари́<b>ей</b>", "-я → -ей"],
+            ["мать, дочь", "ма́тер<b>ью</b>, до́чер<b>ью</b>", "-ь → -ью"]
           ]
         },
         {
@@ -35,11 +35,9 @@
         "Mehrzahl: -ами (с друзья́ми), с детьми́."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я живу́ с ___ .", frage: "„Ich wohne mit dem Bruder.“ Welche Form passt?", optionen: ["бра́том", "бра́та", "бра́ту", "бра́те"], richtig: 0, erklaerung: "с + Instrumental, männlich: -ом." },
-        { typ: "mc", satz: "Я гуля́ю с ___ .", frage: "„Ich gehe mit Mama spazieren.“ Welche Form passt?", optionen: ["ма́мой", "ма́му", "ма́ме", "ма́мы"], richtig: 0, erklaerung: "Weiblich: -а → -ой." },
-        { typ: "mc", satz: "чай с ___", frage: "„Tee mit Milch“: Welche Form passt?", optionen: ["молоко́м", "молока́", "молоку́", "молоко́"], richtig: 0, erklaerung: "Sächlich: -ом." },
-        { typ: "mc", satz: "Я говорю́ с ___ .", frage: "„Ich spreche mit dem Lehrer.“ Welche Form passt?", optionen: ["учи́телем", "учи́телом", "учи́телю", "учи́теля"], richtig: 0, erklaerung: "-ь → -ем." },
-        { typ: "mc", satz: "Ба́бушка живёт с ___ .", frage: "„Oma wohnt mit der Tochter.“ Welche Form passt?", optionen: ["до́черью", "до́чью", "до́черой", "до́чери"], richtig: 0, erklaerung: "дочь → до́черью." },
+        { typ: "raster", frage: "Setze nach с in den Instrumental.", kopf: ["Grundform", "mit …"], zeilen: [["брат", ["бра́том"]], ["ма́ма", ["ма́мой"]], ["молоко́", ["молоко́м"]]], erklaerung: "с + Instrumental: männlich und sächlich -ом, weiblich -а → -ой." },
+        { typ: "input", satz: "Я говорю́ с ___ .", frage: "„Ich spreche mit dem Lehrer.“ Ergänze учи́тель im Instrumental.", antworten: ["учи́телем"], erklaerung: "-ь → -ем." },
+        { typ: "input", satz: "Ба́бушка живёт с ___ .", frage: "„Oma wohnt mit der Tochter.“ Ergänze дочь im Instrumental.", antworten: ["до́черью"], erklaerung: "-ь → -ью: дочь → до́черью." },
         { typ: "mc", satz: "Мы отдыха́ем с ___ .", frage: "„Wir erholen uns mit den Kindern.“ Welche Form passt?", optionen: ["детьми́", "детя́ми", "дете́й", "де́тям"], richtig: 0, erklaerung: "Ausnahme: с детьми́." },
         { typ: "input", satz: "ко́фе с са́харом", frage: "Übersetze ins Deutsche.", antworten: ["Kaffee mit Zucker"], erklaerung: "с + Instrumental = mit." },
         { typ: "reihenfolge", frage: "Bilde: „Ich spreche mit der Schwester.“", teile: ["Я", "говорю́", "с", "сестро́й."], erklaerung: "сестра́ → сестро́й." },
@@ -74,9 +72,9 @@
         "Мы с бра́том = mein Bruder und ich."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Я говорю́ с ___ .", frage: "„Ich spreche mit ihm.“ Was passt?", optionen: ["ним", "им", "его́", "ему́"], richtig: 0, erklaerung: "Nach с: ним (mit н)." },
-        { typ: "mc", satz: "Ты рабо́таешь ___ ?", frage: "„Arbeitest du mit mir?“ Was passt?", optionen: ["со мной", "с мной", "с меня́", "со мне"], richtig: 0, erklaerung: "Vor мной: со." },
-        { typ: "mc", satz: "Я живу́ с ___ .", frage: "„Ich wohne mit ihr.“ Was passt?", optionen: ["ней", "ей", "её", "она́"], richtig: 0, erklaerung: "Nach с: ней." },
+        { typ: "input", satz: "Я говорю́ с ___ .", frage: "„Ich spreche mit ihm.“ Ergänze das Pronomen.", antworten: ["ним"], erklaerung: "Nach с: ним (mit н)." },
+        { typ: "input", satz: "Ты рабо́таешь ___ ?", frage: "„Arbeitest du mit mir?“ Ergänze „mit mir“.", antworten: ["со мной"], erklaerung: "Vor мной: со." },
+        { typ: "input", satz: "Я живу́ с ___ .", frage: "„Ich wohne mit ihr.“ Ergänze das Pronomen.", antworten: ["ней"], erklaerung: "Nach с: ней (mit н)." },
         { typ: "mc", satz: "Мы с ма́мой гото́вим.", frage: "Was bedeutet das?", optionen: ["Mama und ich kochen.", "Wir kochen für Mama.", "Wir kochen Mamas Essen."], richtig: 0, erklaerung: "Мы с … = … und ich." },
         { typ: "input", satz: "Мы с бра́том живём в Москве́.", frage: "Übersetze ins Deutsche.", antworten: ["Mein Bruder und ich wohnen in Moskau", "Mein Bruder und ich leben in Moskau", "Ich und mein Bruder wohnen in Moskau", "Ich und mein Bruder leben in Moskau"], erklaerung: "Мы с бра́том = mein Bruder und ich." },
         { typ: "input", satz: "Я с тобо́й.", frage: "Übersetze ins Deutsche.", antworten: ["Ich bin bei dir", "Ich bin mit dir", "Ich bin für dich da"], erklaerung: "с тобо́й = mit dir." },
@@ -90,10 +88,10 @@
           typ: "tabelle",
           kopf: ["Beruf", "Он рабо́тает …"],
           zeilen: [
-            ["врач (Arzt)", "врачо́м"],
-            ["учи́тель (Lehrer)", "учи́телем"],
-            ["води́тель (Fahrer)", "води́телем"],
-            ["продаве́ц (Verkäufer)", "продавцо́м"]
+            ["врач (Arzt)", "врач<b>о́м</b>"],
+            ["учи́тель (Lehrer)", "учи́тел<b>ем</b>"],
+            ["води́тель (Fahrer)", "води́тел<b>ем</b>"],
+            ["продаве́ц (Verkäufer)", "продавц<b>о́м</b>"]
           ]
         },
         {
@@ -111,9 +109,9 @@
         "Кем вы рабо́таете? = Als was arbeiten Sie?"
       ],
       aufgaben: [
-        { typ: "mc", satz: "Па́па рабо́тает ___ .", frage: "„Papa arbeitet als Fahrer.“ Welche Form passt?", optionen: ["води́телем", "води́тель", "води́теля", "води́телю"], richtig: 0, erklaerung: "рабо́тать + Instrumental." },
-        { typ: "mc", satz: "Ма́ма рабо́тает ___ .", frage: "„Mama arbeitet als Ärztin.“ Welche Form passt?", optionen: ["врачо́м", "врач", "врача́", "врачу́"], richtig: 0, erklaerung: "врач → врачо́м (Betonung auf der Endung)." },
-        { typ: "mc", satz: "Де́душка ___ учи́телем.", frage: "„Opa war Lehrer.“ Was passt?", optionen: ["был", "была́", "бы́ли"], richtig: 0, erklaerung: "де́душка = он: был." },
+        { typ: "input", satz: "Па́па рабо́тает ___ .", frage: "„Papa arbeitet als Fahrer.“ Ergänze води́тель in der richtigen Form.", antworten: ["води́телем"], erklaerung: "рабо́тать + Instrumental, -ь → -ем." },
+        { typ: "input", satz: "Ма́ма рабо́тает ___ .", frage: "„Mama arbeitet als Ärztin.“ Ergänze врач in der richtigen Form.", antworten: ["врачо́м"], erklaerung: "врач → врачо́м (Betonung auf der Endung)." },
+        { typ: "input", satz: "Де́душка ___ учи́телем.", frage: "„Opa war Lehrer.“ Ergänze быть in der Vergangenheit.", antworten: ["был"], erklaerung: "де́душка = он: был." },
         { typ: "mc", frage: "„Er ist Arzt.“ (jetzt) Was ist richtig?", optionen: ["Он врач.", "Он врачо́м.", "Он есть врачо́м."], richtig: 0, erklaerung: "Gegenwart ohne Verb: Grundform." },
         { typ: "mc", frage: "Wie fragt man höflich nach dem Beruf?", optionen: ["Кем вы рабо́таете?", "Кто вы рабо́таете?", "Где вы рабо́таете кем?"], richtig: 0, erklaerung: "кем = Instrumental von кто." },
         { typ: "input", satz: "Я хочу́ быть врачо́м.", frage: "Übersetze ins Deutsche.", antworten: ["Ich will Arzt werden", "Ich möchte Arzt werden", "Ich will Arzt sein", "Ich möchte Arzt sein", "Ich will Ärztin werden", "Ich möchte Ärztin werden"], erklaerung: "быть + Instrumental." },
@@ -129,11 +127,11 @@
           typ: "tabelle",
           kopf: ["Präposition", "Beispiel", "Deutsch"],
           zeilen: [
-            ["под", "под столо́м", "unter dem Tisch"],
-            ["над", "над столо́м", "über dem Tisch"],
-            ["пе́ред", "пе́ред до́мом", "vor dem Haus"],
-            ["за", "за до́мом", "hinter dem Haus"],
-            ["ме́жду", "ме́жду до́мом и шко́лой", "zwischen Haus und Schule"]
+            ["под", "под стол<b>о́м</b>", "unter dem Tisch"],
+            ["над", "над стол<b>о́м</b>", "über dem Tisch"],
+            ["пе́ред", "пе́ред до́м<b>ом</b>", "vor dem Haus"],
+            ["за", "за до́м<b>ом</b>", "hinter dem Haus"],
+            ["ме́жду", "ме́жду до́м<b>ом</b> и шко́л<b>ой</b>", "zwischen Haus und Schule"]
           ]
         },
         {
@@ -148,8 +146,8 @@
         "Begleiter mit с: с бра́том."
       ],
       aufgaben: [
-        { typ: "mc", satz: "Соба́ка спит под ___ .", frage: "„Der Hund schläft unter dem Tisch.“ Welche Form passt?", optionen: ["столо́м", "стола́", "столе́", "стол"], richtig: 0, erklaerung: "под + Instrumental." },
-        { typ: "mc", satz: "Маши́на стои́т пе́ред ___ .", frage: "„Das Auto steht vor dem Haus.“ Welche Form passt?", optionen: ["до́мом", "до́ма", "до́ме", "дом"], richtig: 0, erklaerung: "пе́ред + Instrumental." },
+        { typ: "input", satz: "Соба́ка спит под ___ .", frage: "„Der Hund schläft unter dem Tisch.“ Ergänze стол in der richtigen Form.", antworten: ["столо́м"], erklaerung: "под + Instrumental: столо́м." },
+        { typ: "input", satz: "Маши́на стои́т пе́ред ___ .", frage: "„Das Auto steht vor dem Haus.“ Ergänze дом in der richtigen Form.", antworten: ["до́мом"], erklaerung: "пе́ред + Instrumental: до́мом." },
         { typ: "mc", wort: "за до́мом", frage: "Was bedeutet das?", optionen: ["hinter dem Haus", "vor dem Haus", "im Haus", "neben dem Haus"], richtig: 0, erklaerung: "за + Instrumental = hinter." },
         { typ: "mc", frage: "„Ich esse mit dem Löffel.“ Was ist richtig?", optionen: ["Я ем ло́жкой.", "Я ем с ло́жкой.", "Я ем ло́жку."], richtig: 0, erklaerung: "Werkzeug: Instrumental ohne с." },
         { typ: "input", satz: "над столо́м", frage: "Übersetze ins Deutsche.", antworten: ["über dem Tisch"], erklaerung: "над = über." },

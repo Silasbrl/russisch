@@ -43,13 +43,13 @@
       links: [{ typ: "lektion", ziel: "1", text: "Siehe auch: Lektion 1 · unbetontes о und das Zeichen ь" }],
       aufgaben: [
         {
-          typ: "mc", wort: "три", frage: "Welche Zahl ist das?",
-          optionen: ["3", "2", "8", "10"], richtig: 0,
+          typ: "input", wort: "три", frage: "Welche Zahl ist das? (Ziffer oder Wort)",
+          antworten: ["3", "drei"],
           erklaerung: "три = 3. Leicht zu merken: klingt fast wie „drei“."
         },
         {
-          typ: "mc", wort: "пять", frage: "Welche Zahl ist das?",
-          optionen: ["4", "5", "9", "6"], richtig: 1,
+          typ: "input", wort: "пять", frage: "Welche Zahl ist das? (Ziffer oder Wort)",
+          antworten: ["5", "fünf"],
           erklaerung: "пять = 5. Das ь am Ende macht das т weich: „pjat“."
         },
         {
@@ -73,8 +73,8 @@
           erklaerung: "8 = во́семь. Es steckt семь (7) darin, mit во- davor."
         },
         {
-          typ: "mc", wort: "ноль", frage: "Welche Zahl ist das?",
-          optionen: ["0", "1", "9", "10"], richtig: 0,
+          typ: "input", wort: "ноль", frage: "Welche Zahl ist das? (Ziffer oder Wort)",
+          antworten: ["0", "null"],
           erklaerung: "ноль = 0, wie das deutsche „Null“."
         },
         {
@@ -101,16 +101,16 @@
           typ: "tabelle",
           kopf: ["Zahl", "Russisch", "Achtung"],
           zeilen: [
-            ["11", "оди́ннадцать", "Betonung bleibt auf и"],
-            ["12", "двена́дцать", "две- statt два-"],
-            ["13", "трина́дцать", ""],
-            ["14", "четы́рнадцать", "четы́ре ohne -е"],
-            ["15", "пятна́дцать", "ohne ь"],
-            ["16", "шестна́дцать", "ohne ь, т kaum hörbar"],
-            ["17", "семна́дцать", "ohne ь"],
-            ["18", "восемна́дцать", "ohne ь"],
-            ["19", "девятна́дцать", "ohne ь"],
-            ["20", "два́дцать", "два + дцать (zwei Zehner)"]
+            ["11", "оди́н<b>надцать</b>", "Betonung bleibt auf и"],
+            ["12", "две<b>на́дцать</b>", "две- statt два-"],
+            ["13", "три<b>на́дцать</b>", ""],
+            ["14", "четы́р<b>надцать</b>", "четы́ре ohne -е"],
+            ["15", "пят<b>на́дцать</b>", "ohne ь"],
+            ["16", "шест<b>на́дцать</b>", "ohne ь, т kaum hörbar"],
+            ["17", "сем<b>на́дцать</b>", "ohne ь"],
+            ["18", "восем<b>на́дцать</b>", "ohne ь"],
+            ["19", "девят<b>на́дцать</b>", "ohne ь"],
+            ["20", "два́<b>дцать</b>", "два + дцать (zwei Zehner)"]
           ]
         }
       ],
@@ -122,9 +122,10 @@
       links: [{ typ: "detail", ziel: "kto", text: "Ausführlich erklärt: wie sich 11 bis 19 zusammensetzen" }],
       aufgaben: [
         {
-          typ: "mc", wort: "трина́дцать", frage: "Welche Zahl ist das?",
-          optionen: ["13", "3", "30", "23"], richtig: 0,
-          erklaerung: "три + на́дцать = „drei auf zehn“ = 13."
+          typ: "raster", frage: "Welche Zahlen sind das? Schreibe die Ziffern.",
+          kopf: ["Russisch", "Zahl"],
+          zeilen: [["трина́дцать", ["13", "dreizehn"]], ["оди́ннадцать", ["11", "elf"]], ["шестна́дцать", ["16", "sechzehn"]]],
+          erklaerung: "Grundzahl + на́дцать: три → 13, оди́н → 11, шесть → 16."
         },
         {
           typ: "input", wort: "пятна́дцать", frage: "Welche Zahl ist das? (Ziffer oder Wort)",
@@ -137,8 +138,8 @@
           erklaerung: "два́дцать = 20, wörtlich „zwei Zehner“. Ohne на!"
         },
         {
-          typ: "mc", wort: "восемна́дцать", frage: "Welche Zahl ist das?",
-          optionen: ["18", "8", "80", "17"], richtig: 0,
+          typ: "input", wort: "восемна́дцать", frage: "Welche Zahl ist das? (Ziffer oder Wort)",
+          antworten: ["18", "achtzehn"],
           erklaerung: "во́семь + на́дцать = 18."
         },
         {
@@ -209,8 +210,8 @@
           erklaerung: "там = dort. Das „ist“ ergänzt du im Deutschen."
         },
         {
-          typ: "mc", satz: "Здесь банк.", frage: "Was bedeutet der Satz?",
-          optionen: ["Hier ist eine Bank.", "Dort ist eine Bank.", "Wo ist die Bank?", "Das ist ein Park."], richtig: 0,
+          typ: "input", satz: "Здесь банк.", frage: "Übersetze ins Deutsche.",
+          antworten: ["Hier ist eine Bank", "Hier ist die Bank", "Hier ist Bank", "Hier gibt es eine Bank"],
           erklaerung: "здесь = hier, банк = Bank."
         },
         {
@@ -299,8 +300,8 @@
           erklaerung: "Э́то сок? ist eine Ja-Nein-Frage (Ist das Saft?). Antwort: Да, э́то сок."
         },
         {
-          typ: "mc", satz: "Э́то чай? – Нет, э́то сок.", frage: "Was bedeutet die Antwort?",
-          optionen: ["Nein, das ist Saft.", "Ja, das ist Tee.", "Nein, das ist Tee."], richtig: 0,
+          typ: "input", satz: "Э́то чай? – Нет, э́то сок.", frage: "Übersetze die Antwort ins Deutsche.",
+          antworten: ["Nein, das ist Saft", "Nein, das ist ein Saft", "Nein, das ist der Saft", "Nein, das ist Saft.", "Nein, es ist Saft", "Nein, dies ist Saft"],
           erklaerung: "нет = nein, сок = Saft."
         },
         {
@@ -352,8 +353,8 @@
         erklaerung: "два́дцать = 20, двена́дцать = 12."
       },
       {
-        typ: "mc", satz: "Вот па́па и ма́ма.", frage: "Was bedeutet der Satz?",
-        optionen: ["Da sind Papa und Mama.", "Wer sind Papa und Mama?", "Papa und Mama sind dort drüben nicht."], richtig: 0,
+        typ: "input", satz: "Вот па́па и ма́ма.", frage: "Übersetze ins Deutsche.",
+        antworten: ["Da sind Papa und Mama", "Hier sind Papa und Mama", "Da ist Papa und Mama", "Hier ist Papa und Mama", "Da sind Vater und Mutter", "Hier sind Vater und Mutter"],
         erklaerung: "вот = da ist / da sind (zeigend), и = und."
       }
     ]
