@@ -60,8 +60,8 @@
   function schluessel(stufe, t) { return stufe.id + ":" + t; }
 
   function bewerte(ueberdeckung, genauigkeit) {
-    if (ueberdeckung >= 0.7 && genauigkeit >= 0.75) return "gut";
-    if (ueberdeckung >= 0.5 && genauigkeit >= 0.55) return "fast";
+    if (ueberdeckung >= 0.7 && genauigkeit >= 0.7) return "gut";
+    if (ueberdeckung >= 0.45 && genauigkeit >= 0.5) return "fast";
     return "nochmal";
   }
 
@@ -152,6 +152,7 @@
       const w = Math.round(flaeche.clientWidth);
       if (!w || w === breite) return;
       breite = w;
+      vorlageDaten = null;
       hoehe = Math.round(Math.max(220, Math.min(breite * (stufe.id === "woerter" ? 0.45 : 0.58), 420)));
       const dpr = window.devicePixelRatio || 1;
       flaeche.style.height = hoehe + "px";
@@ -160,55 +161,150 @@
       allesZeichnen();
     }
 
-    // ---------- Grobe Prüfung, unabhängig von Lage und Größe ----------
-    function maske(zeichner) {
+    // ---------- Grobe Prüfung: erst bestmöglich überlagern, dann vergleichen ----------
+    // Alles in Maskenpunkten (MASSSTAB der Fläche). Vorlage: Mittellinie (Skelett) und Abstandskarte.
+    let vorlageDaten = null;
+    function vorlageVorbereiten() {
+      if (vorlageDaten) return vorlageDaten;
       const w = Math.max(1, Math.round(breite * MASSSTAB)), hh = Math.max(1, Math.round(hoehe * MASSSTAB));
       const c = document.createElement("canvas");
       c.width = w; c.height = hh;
       const ctx = c.getContext("2d");
       ctx.scale(MASSSTAB, MASSSTAB);
-      ctx.fillStyle = "#000"; ctx.strokeStyle = "#000";
-      zeichner(ctx);
-      return { d: ctx.getImageData(0, 0, w, hh).data, w: w };
+      ctx.fillStyle = "#000";
+      zeichneVorlage(ctx, mass, 0);
+      const d = ctx.getImageData(0, 0, w, hh).data;
+      const tinte = new Uint8Array(w * hh);
+      for (let i = 0; i < tinte.length; i++) tinte[i] = d[i * 4 + 3] > 60 ? 1 : 0;
+      // Abstandskarte (Chamfer 3-4): Abstand jedes Punkts zur nächsten Tinte
+      const ab = new Float32Array(w * hh);
+      for (let i = 0; i < ab.length; i++) ab[i] = tinte[i] ? 0 : 1e9;
+      for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) {
+        const i = y * w + x; let v = ab[i];
+        if (x > 0) v = Math.min(v, ab[i - 1] + 3);
+        if (y > 0) { v = Math.min(v, ab[i - w] + 3); if (x > 0) v = Math.min(v, ab[i - w - 1] + 4); if (x < w - 1) v = Math.min(v, ab[i - w + 1] + 4); }
+        ab[i] = v;
+      }
+      for (let y = hh - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+        const i = y * w + x; let v = ab[i];
+        if (x < w - 1) v = Math.min(v, ab[i + 1] + 3);
+        if (y < hh - 1) { v = Math.min(v, ab[i + w] + 3); if (x < w - 1) v = Math.min(v, ab[i + w + 1] + 4); if (x > 0) v = Math.min(v, ab[i + w - 1] + 4); }
+        ab[i] = v;
+      }
+      for (let i = 0; i < ab.length; i++) ab[i] /= 3;
+      // Skelett (Zhang-Suen-Verdünnung) = Mittellinie der Vorlage
+      const m = tinte.slice();
+      const P = function (x, y) { return m[y * w + x]; };
+      let geaendert = true;
+      while (geaendert) {
+        geaendert = false;
+        for (let schritt = 0; schritt < 2; schritt++) {
+          const weg = [];
+          for (let y = 1; y < hh - 1; y++) for (let x = 1; x < w - 1; x++) {
+            if (!P(x, y)) continue;
+            const n = [P(x, y - 1), P(x + 1, y - 1), P(x + 1, y), P(x + 1, y + 1), P(x, y + 1), P(x - 1, y + 1), P(x - 1, y), P(x - 1, y - 1)];
+            const B = n[0] + n[1] + n[2] + n[3] + n[4] + n[5] + n[6] + n[7];
+            if (B < 2 || B > 6) continue;
+            let A = 0; for (let k = 0; k < 8; k++) if (!n[k] && n[(k + 1) % 8]) A++;
+            if (A !== 1) continue;
+            if (schritt === 0 ? (n[0] * n[2] * n[4] || n[2] * n[4] * n[6]) : (n[0] * n[2] * n[6] || n[0] * n[4] * n[6])) continue;
+            weg.push(y * w + x);
+          }
+          for (let k = 0; k < weg.length; k++) m[weg[k]] = 0;
+          if (weg.length) geaendert = true;
+        }
+      }
+      let skelett = [];
+      for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) skelett.push([x, y]);
+      if (skelett.length < 5) for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (tinte[y * w + x]) skelett.push([x, y]);
+      if (skelett.length > 400) { const k = skelett.length / 400; skelett = skelett.filter(function (_, i) { return Math.floor(i % k) === 0; }); }
+      vorlageDaten = { w: w, h: hh, ab: ab, skelett: skelett };
+      return vorlageDaten;
+    }
+    function nutzerPunkte() {
+      // Striche gleichmäßig abtasten (etwa alle 1,5 Maskenpunkte)
+      const pts = [];
+      striche.forEach(function (s) {
+        const p = s.punkte.map(function (q) { return [q.x * breite * MASSSTAB, q.y * hoehe * MASSSTAB]; });
+        pts.push(p[0]);
+        for (let i = 1; i < p.length; i++) {
+          const dx = p[i][0] - p[i - 1][0], dy = p[i][1] - p[i - 1][1], n = Math.ceil(Math.hypot(dx, dy) / 1.5);
+          for (let k = 1; k <= n; k++) pts.push([p[i - 1][0] + dx * k / n, p[i - 1][1] + dy * k / n]);
+        }
+      });
+      if (pts.length <= 500) return pts;
+      const k = pts.length / 500;
+      return pts.filter(function (_, i) { return Math.floor(i % k) === 0; });
     }
     function messen() {
-      const V = maske(function (c) { zeichneVorlage(c, mass, 0); });
-      // Umriss der Vorlage aus der Maske
-      let vx0 = Infinity, vy0 = Infinity, vx1 = -Infinity, vy1 = -Infinity;
-      for (let i = 3, n = 0; i < V.d.length; i += 4, n++) {
-        if (V.d[i] > 60) { const x = n % V.w, yy = Math.floor(n / V.w); if (x < vx0) vx0 = x; if (x > vx1) vx1 = x; if (yy < vy0) vy0 = yy; if (yy > vy1) vy1 = yy; }
+      const V = vorlageVorbereiten(), U = nutzerPunkte(), T = V.skelett;
+      const tol = Math.max(2.5, mass.groesse * 0.04 * MASSSTAB), tol2 = tol * tol;
+      const umriss = function (pts) {
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        pts.forEach(function (q) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; });
+        return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+      };
+      const tu = umriss(T), uu = umriss(U);
+      // Gitter für die Suche nach nahen Nutzerpunkten
+      const zelle = tol, gw = Math.ceil(V.w / zelle) + 2, gh = Math.ceil(V.h / zelle) + 2;
+      function bewerteLage(p) {
+        const sx = Math.exp(p[2]), sy = Math.exp(p[3]), sh = p[4];
+        const gitter = new Map();
+        let drauf = 0;
+        U.forEach(function (q) {
+          const u = q[0] - uu.cx, v = q[1] - uu.cy;
+          const X = tu.cx + p[0] + sx * (u - sh * v), Y = tu.cy + p[1] + sy * v;
+          const xi = Math.round(X), yi = Math.round(Y);
+          if (xi >= 0 && yi >= 0 && xi < V.w && yi < V.h && V.ab[yi * V.w + xi] <= tol) drauf++;
+          const gx = Math.floor(X / zelle) + 1, gy = Math.floor(Y / zelle) + 1;
+          if (gx >= 0 && gy >= 0 && gx < gw && gy < gh) { const k = gy * gw + gx; const l = gitter.get(k); if (l) l.push(X, Y); else gitter.set(k, [X, Y]); }
+        });
+        let getroffen = 0;
+        for (let i = 0; i < T.length; i++) {
+          const tx = T[i][0], ty = T[i][1], gx = Math.floor(tx / zelle) + 1, gy = Math.floor(ty / zelle) + 1;
+          let ok = false;
+          for (let yy = gy - 1; yy <= gy + 1 && !ok; yy++) for (let xx = gx - 1; xx <= gx + 1 && !ok; xx++) {
+            const l = gitter.get(yy * gw + xx);
+            if (l) for (let k = 0; k < l.length; k += 2) { const dx = l[k] - tx, dy = l[k + 1] - ty; if (dx * dx + dy * dy <= tol2) { ok = true; break; } }
+          }
+          if (ok) getroffen++;
+        }
+        const ueber = T.length ? getroffen / T.length : 0, genau = U.length ? drauf / U.length : 0;
+        return { ueber: ueber, genau: genau, wert: Math.min(ueber, genau) + 0.2 * (ueber + genau) };
       }
-      vx0 /= MASSSTAB; vx1 /= MASSSTAB; vy0 /= MASSSTAB; vy1 /= MASSSTAB;
-      // Umriss des Geschriebenen (Strichmitten)
-      let ux0 = Infinity, uy0 = Infinity, ux1 = -Infinity, uy1 = -Infinity;
-      striche.forEach(function (s) { s.punkte.forEach(function (q) {
-        const x = q.x * breite, yy = q.y * hoehe;
-        if (x < ux0) ux0 = x; if (x > ux1) ux1 = x; if (yy < uy0) uy0 = yy; if (yy > uy1) uy1 = yy;
-      }); });
-      // Vorlage-Umriss ebenfalls auf Strichmitten beziehen (halbe Strichdicke abziehen)
-      const halb = mass.groesse * 0.04;
-      const vw = Math.max(1, vx1 - vx0 - 2 * halb), vh = Math.max(1, vy1 - vy0 - 2 * halb);
-      const uw = Math.max(1, ux1 - ux0), uh = Math.max(1, uy1 - uy0);
-      // Breite und Höhe getrennt anpassen, Verzerrung aber höchstens 1,6-fach
-      let sx = vw / uw, sy = vh / uh;
-      if (uw < vw * 0.08) sx = sy;            // fast nur senkrechte Striche
-      if (uh < vh * 0.08) sy = sx;            // fast nur waagerechte Striche
-      const mittel = Math.sqrt(sx * sy), verzerr = Math.max(1 / 1.6, Math.min(1.6, Math.sqrt(sx / sy)));
-      sx = Math.max(0.2, Math.min(5, mittel * verzerr)); sy = Math.max(0.2, Math.min(5, mittel / verzerr));
-      const ucx = (ux0 + ux1) / 2, ucy = (uy0 + uy1) / 2, vcx = (vx0 + vx1) / 2, vcy = (vy0 + vy1) / 2;
-      const abb = function (p) { return { x: (p.x - ucx) * sx + vcx, y: (p.y - ucy) * sy + vcy }; };
-      // Spielraum: etwa so groß wie die Strichdicke der Vorlage
-      const t = Math.max(4, mass.groesse * 0.035);
-      const Vbreit = maske(function (c) { zeichneVorlage(c, mass, 2 * t + mass.stift); });
-      const S = maske(function (c) { striche.forEach(function (s) { zeichneStrich(c, s, mass.stift, abb); }); });
-      const Sbreit = maske(function (c) { striche.forEach(function (s) { zeichneStrich(c, s, mass.stift + 2 * t, abb); }); });
-      let v = 0, vGetroffen = 0, s = 0, sDrauf = 0;
-      for (let i = 3; i < V.d.length; i += 4) {
-        if (V.d[i] > 60) { v++; if (Sbreit.d[i] > 60) vGetroffen++; }
-        if (S.d[i] > 60) { s++; if (Vbreit.d[i] > 60) sDrauf++; }
+      // Start: Umriss auf Umriss, dann schrittweise verschieben, strecken und neigen, solange es besser passt
+      let sx0 = Math.log(tu.w / uu.w), sy0 = Math.log(tu.h / uu.h);
+      if (uu.w < tu.w * 0.1) sx0 = sy0;
+      if (uu.h < tu.h * 0.1) sy0 = sx0;
+      const grenzen = function (p) {
+        p[2] = Math.max(sx0 - 0.7, Math.min(sx0 + 0.7, p[2])); p[3] = Math.max(sy0 - 0.7, Math.min(sy0 + 0.7, p[3]));
+        const mitte = (p[2] + p[3]) / 2, diff = Math.max(-0.6, Math.min(0.6, p[2] - p[3]));
+        p[2] = mitte + diff / 2; p[3] = mitte - diff / 2;
+        p[4] = Math.max(-0.5, Math.min(0.5, p[4]));
+        return p;
+      };
+      function suche(start) {
+        let p = grenzen(start);
+        let best = bewerteLage(p);
+        const schritte = [tu.w * 0.1, tu.h * 0.1, 0.15, 0.15, 0.15];
+        for (let runde = 0; runde < 40; runde++) {
+          let besser = false;
+          for (let k = 0; k < 5; k++) for (const vz of [1, -1]) {
+            const q = p.slice(); q[k] += vz * schritte[k]; grenzen(q);
+            const e = bewerteLage(q);
+            if (e.wert > best.wert + 1e-6) { best = e; p = q; besser = true; }
+          }
+          if (!besser) { for (let k = 0; k < 5; k++) schritte[k] /= 2; if (schritte[2] < 0.01) break; }
+        }
+        return best;
       }
-      const ueber = v ? vGetroffen / v : 0, genau = s ? sDrauf / s : 0;
-      return { ueber: ueber, genau: genau, urteil: bewerte(ueber, genau) };
+      // Mehrere Startneigungen, damit die Suche nicht in einer schlechten Lage hängen bleibt
+      let best = null;
+      [0, 0.3, -0.3].forEach(function (neigung) {
+        const e = suche([0, 0, sx0, sy0, neigung]);
+        if (!best || e.wert > best.wert) best = e;
+      });
+      return { ueber: best.ueber, genau: best.genau, urteil: bewerte(best.ueber, best.genau) };
     }
     function melde(art, text) {
       meldung.className = "schreib-meldung " + art;
@@ -279,7 +375,7 @@
 
     requestAnimationFrame(groesseAnpassen);
     if (document.fonts && document.fonts.load) {
-      document.fonts.load("40px " + stufe.schrift, vorlageText(stufe, text)).then(function () { allesZeichnen(); }, function () {});
+      document.fonts.load("40px " + stufe.schrift, vorlageText(stufe, text)).then(function () { vorlageDaten = null; allesZeichnen(); }, function () {});
     }
     function beimAendern() {
       if (!flaeche.isConnected) { window.removeEventListener("resize", beimAendern); return; }
