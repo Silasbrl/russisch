@@ -26,7 +26,7 @@
         },
         {
           typ: "text",
-          html: "<p><strong>У меня́ боли́т …</strong> = Mir tut … weh (wörtlich „bei mir schmerzt …“). Mehrere Körperteile: боля́т (У меня́ боля́т зу́бы). " +
+          html: "<p><strong>У меня́ боли́т …</strong> = Mir tut … weh (wörtlich „bei mir schmerzt …“). Mehrere Körperteile: боля́т (У меня́ боля́т зу́бы). Steht das Verb vor zwei Dingen, geht auch Einzahl: боли́т голова́ и го́рло. " +
             "Nicht verwechseln: <strong>Я боле́ю</strong> = Ich bin krank.</p>" +
             "<p><strong>от</strong> + Genitiv heißt hier „gegen“: лека́рство от головы́. <strong>три ра́за в день</strong> = dreimal am Tag. " +
             "<strong>Выздора́вливай(те)!</strong> = Gute Besserung!</p>"

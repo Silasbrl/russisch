@@ -86,7 +86,7 @@
         { typ: "mc", satz: "Де́ти ___ .", frage: "„Die Kinder spielen.“ Welche Form passt?", optionen: ["игра́ют", "игра́ет", "игра́ем", "игра́ешь"], richtig: 0, erklaerung: "де́ти = они́ → игра́ют." },
         { typ: "mc", satz: "Вы ___ ?", frage: "„Verstehen Sie?“ Welche Form passt?", optionen: ["понима́ете", "понима́ем", "понима́ет", "понима́ю"], richtig: 0, erklaerung: "вы → понима́ете." },
         { typ: "input", satz: "Я зна́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß", "Ich weiss"], erklaerung: "знать = wissen, я зна́ю = ich weiß." },
-        { typ: "input", satz: "Ба́бушка отдыха́ет.", frage: "Übersetze ins Deutsche.", antworten: ["Oma ruht sich aus", "Die Oma ruht sich aus", "Großmutter ruht sich aus", "Die Großmutter ruht sich aus", "Oma entspannt", "Die Oma entspannt", "Oma erholt sich", "Die Oma erholt sich"], erklaerung: "отдыха́ть = sich ausruhen, entspannen." },
+        { typ: "input", satz: "Ба́бушка отдыха́ет.", frage: "Übersetze ins Deutsche.", antworten: ["Oma ruht sich aus", "Die Oma ruht sich aus", "Großmutter ruht sich aus", "Die Großmutter ruht sich aus", "Oma entspannt", "Die Oma entspannt", "Oma erholt sich", "Die Oma erholt sich", "Oma entspannt sich", "Die Oma entspannt sich", "Die Großmutter entspannt sich", "Großmutter entspannt sich"], erklaerung: "отдыха́ть = sich ausruhen, entspannen." },
         { typ: "input", satz: "Что ты де́лаешь?", frage: "Übersetze ins Deutsche.", antworten: ["Was machst du", "Was tust du", "Was machst du gerade", "Was machst du da"], erklaerung: "что = was, де́лаешь = machst (du)." },
         { typ: "reihenfolge", frage: "Bilde: „Papa und Mama arbeiten.“", teile: ["Па́па", "и", "ма́ма", "рабо́тают."], erklaerung: "Zwei Personen = они́, also рабо́тают." }
       ]
@@ -156,7 +156,7 @@
       ],
       merke: [
         "Die Endung zeigt die Person, in kurzen Antworten fällt я oft weg.",
-        "Ja-Nein-Frage: gleicher Satz, Stimme geht hoch. Ты понима́ешь?"
+        "Ja-Nein-Frage: gleicher Satz. Die Stimme geht auf dem erfragten Wort deutlich hoch und danach wieder runter. Ты понима́ешь?"
       ],
       aufgaben: [
         { typ: "mc", satz: "Ты понима́ешь?", frage: "Welche Antwort passt?", optionen: ["Да, понима́ю.", "Да, понима́ет.", "Да, понима́ешь."], richtig: 0, erklaerung: "Du antwortest über dich selbst: (я) понима́ю." },

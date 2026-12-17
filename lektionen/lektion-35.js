@@ -120,7 +120,7 @@
         { typ: "mc", satz: "___ у тебя́ бу́дет вре́мя, позвони́.", frage: "„Falls du Zeit hast, ruf an.“ Was passt?", optionen: ["Е́сли", "Что", "Хотя́"], richtig: 0, erklaerung: "Bedingung: е́сли." },
         { typ: "mc", satz: "Я не зна́ю, ___ он придёт.", frage: "„Ich weiß nicht, wann er kommt.“ Was passt?", optionen: ["когда́", "е́сли", "потому́ что"], richtig: 0, erklaerung: "Indirekte Frage: когда́." },
         { typ: "mc", satz: "Мы ра́ды, ___ вы пришли́.", frage: "„Wir freuen uns, dass ihr gekommen seid.“ Was passt?", optionen: ["что", "е́сли", "хотя́"], richtig: 0, erklaerung: "dass = что." },
-        { typ: "input", satz: "Хотя́ я уста́л, я сча́стлив.", frage: "Übersetze ins Deutsche.", antworten: ["Obwohl ich müde bin, bin ich glücklich"], erklaerung: "хотя́ = obwohl." },
+        { typ: "input", satz: "Хотя́ я уста́л, я сча́стлив.", frage: "Übersetze ins Deutsche.", antworten: ["Obwohl ich müde bin, bin ich glücklich", "Obwohl ich müde bin, bin ich trotzdem glücklich", "Ich bin glücklich, obwohl ich müde bin", "Obwohl ich müde bin, bin ich froh"], erklaerung: "хотя́ = obwohl." },
         { typ: "reihenfolge", frage: "Bilde: „Wenn ich in Taschkent bin, besuche ich Oma.“", teile: ["Когда́", "я", "бу́ду", "в", "Ташке́нте,", "я", "навещу́", "ба́бушку."], erklaerung: "Zukunft in beiden Teilen. навести́ть = besuchen (neu)." },
         { typ: "mc", frage: "Fehler finden: Welchem Satz fehlt das Komma?", optionen: ["Я ду́маю что ты прав.", "Я ду́маю, что ты прав.", "Е́сли хо́чешь, приходи́.", "Я до́ма, потому́ что я боле́ю."], richtig: 0, erklaerung: "Vor что steht immer ein Komma." }
       ]

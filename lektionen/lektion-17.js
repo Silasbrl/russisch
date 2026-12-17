@@ -62,7 +62,7 @@
             ["Сего́дня тепло́.", "Heute ist es warm."],
             ["Идёт дождь.", "Es regnet. (wörtlich: Regen geht)"],
             ["Идёт снег.", "Es schneit."],
-            ["Сего́дня со́лнце.", "Heute scheint die Sonne."]
+            ["Сего́дня со́лнечно.", "Heute ist es sonnig."]
           ]
         },
         {
@@ -137,7 +137,7 @@
             ["Lena", "Хо́лодно, идёт дождь. А в Ташке́нте?", "Kalt, es regnet. Und in Taschkent?"],
             ["Oma", "У нас тепло́, нет дождя́.", "Bei uns ist es warm, kein Regen."],
             ["Lena", "Я ду́маю о тебе́ и о де́душке!", "Ich denke an dich und an Opa!"],
-            ["Oma", "Мы то́же ждём тебя́ ле́том!", "Wir warten auch auf dich im Sommer!"]
+            ["Oma", "Мы то́же ждём тебя́ ле́том!", "Wir erwarten dich im Sommer!"]
           ]
         },
         {
@@ -169,7 +169,7 @@
             ["sächlich (окно́)", "окне́", "окно́", "окна́"],
             ["weiblich -а (ма́ма)", "ма́ме", "ма́му", "ма́мы"],
             ["weiblich -ия (Росси́я)", "Росси́и", "Росси́ю", "Росси́и"],
-            ["weiblich -ь (дверь)", "двери́", "дверь", "две́ри"]
+            ["weiblich -ь (дверь)", "о две́ри (wo?: на двери́)", "дверь", "две́ри"]
           ]
         },
         {
@@ -179,7 +179,7 @@
       ],
       merke: [
         "Person männlich: Akkusativ = Genitiv (бра́та).",
-        "Präpositiv fast immer -е, außer -ия/-ь → -и."
+        "Präpositiv fast immer -е, außer -ия und weiblich -ь → -и (aber дождь → о дожде́)."
       ]
     }
   },

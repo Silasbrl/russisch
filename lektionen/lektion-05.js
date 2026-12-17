@@ -47,7 +47,7 @@
         {
           typ: "text",
           html: "<p>Männliche Wörter auf Konsonant bekommen <strong>-ы</strong>, weibliche auf -а tauschen das а gegen <strong>-ы</strong>. " +
-            "Wörter auf -я und -ь tauschen die Endung gegen <strong>-и</strong>.</p>"
+            "Wörter auf -я, -й und -ь tauschen die Endung gegen <strong>-и</strong>.</p>"
         },
         {
           typ: "tabelle",
@@ -58,7 +58,8 @@
             ["ко́мната", "ко́мнаты", "а → ы"],
             ["маши́на", "маши́ны", "а → ы"],
             ["ку́хня", "ку́хни", "я → и"],
-            ["дверь", "две́ри", "ь → и"]
+            ["дверь", "две́ри", "ь → и"],
+            ["музе́й", "музе́и", "й → и"]
           ]
         },
         {
@@ -95,7 +96,7 @@
       erklaerung: [
         {
           typ: "text",
-          html: "<p>Sächliche Wörter auf -о bekommen im Plural <strong>-а</strong>. Fast immer wandert dabei die Betonung.</p>"
+          html: "<p>Sächliche Wörter auf -о bekommen im Plural <strong>-а</strong>, Wörter auf -е bekommen <strong>-я</strong>. Fast immer wandert dabei die Betonung.</p>"
         },
         {
           typ: "tabelle",
@@ -104,7 +105,8 @@
             ["окно́", "о́кна", "о → а, Betonung nach vorn"],
             ["письмо́", "пи́сьма", "о → а, Betonung nach vorn"],
             ["сло́во", "слова́", "о → а, Betonung nach hinten"],
-            ["ме́сто", "места́", "о → а, Betonung nach hinten"]
+            ["ме́сто", "места́", "о → а, Betonung nach hinten"],
+            ["мо́ре", "моря́", "е → я, Betonung nach hinten"]
           ]
         },
         {
@@ -187,7 +189,7 @@
         {
           typ: "text",
           html: "<p>Merkhilfe: „<strong>G</strong>ute <strong>K</strong>inder <strong>H</strong>aben" +
-            " <strong>Sch</strong>okolade“ deckt г, к, х und die Zischlaute ab. Das ц gehört nicht dazu, darum у́лицы.</p>"
+            " <strong>Sch</strong>okolade“ deckt г, к, х und ш ab. Die Zischlaute ж, ч, щ merkst du dir dazu. Das ц gehört nicht dazu, darum у́лицы.</p>"
         }
       ],
       merke: [

@@ -5,7 +5,7 @@
 (window.LEKTIONEN = window.LEKTIONEN || []).push({
   id: "11",
   einleitung:
-    "<p>Das ist dein <strong>erster Fall</strong>. Der Präpositiv (6. Fall) heißt so, weil er immer nach einer Präposition steht. " +
+    "<p>Das ist dein <strong>erster neuer Fall</strong> (nach dem Nominativ). Der Präpositiv (6. Fall) heißt so, weil er immer nach einer Präposition steht. " +
     "Du brauchst ihn für zwei sehr häufige Dinge: sagen, <strong>wo</strong> etwas ist (в Москве́, на рабо́те), und sagen, <strong>worüber</strong> man spricht (о ма́ме).</p>" +
     "<p>Die gute Nachricht: Fast immer ist die Endung einfach <strong>-е</strong>.</p>",
   abschnitte: [

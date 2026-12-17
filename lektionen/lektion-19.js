@@ -71,7 +71,7 @@
         {
           typ: "text",
           html: "<p>Bei у меня́ есть richtet sich die Form nach dem Ding, das man hatte: был брат, была́ соба́ка, бы́ло вре́мя. " +
-            "Bei „nicht haben“ und „nicht da sein“ heißt es immer <strong>не́ было</strong> + Genitiv: Вчера́ не́ было дождя́.</p>"
+            "Bei „nicht haben“ und „nicht da sein“ heißt es meist <strong>не́ было</strong> + Genitiv: Вчера́ не́ было дождя́. Его́ не́ было до́ма. Mit Subjekt im Nominativ: Я не́ был до́ма.</p>"
         }
       ],
       merke: [
@@ -158,7 +158,7 @@
         {
           typ: "text",
           html: "<p>Monate sind alle männlich und werden kleingeschrieben. „Im Mai“ heißt <strong>в ма́е</strong>, also в + Präpositiv wie in Lektion 11. " +
-            "Bei den Monaten auf -брь springt die Betonung auf die Endung: в сентябре́.</p>"
+            "Bei янва́рь, февра́ль und den Monaten auf -брь springt die Betonung auf die Endung: в сентябре́.</p>"
         }
       ],
       merke: [

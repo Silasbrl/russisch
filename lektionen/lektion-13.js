@@ -43,7 +43,7 @@
         { typ: "mc", satz: "___ ко́мната", frage: "„ein schönes Zimmer“: Welche Form passt?", optionen: ["краси́вая", "краси́вый", "краси́вое", "краси́вые"], richtig: 0, erklaerung: "ко́мната ist weiblich: -ая." },
         { typ: "reihenfolge", frage: "Bilde: „Das ist ein neues Auto.“", teile: ["Э́то", "но́вая", "маши́на."], erklaerung: "маши́на ist weiblich: но́вая." },
         { typ: "reihenfolge", frage: "Bilde „ein neues Fenster“ aus Stamm und Endung.", teile: ["но́в", "ое", "окно́"], erklaerung: "окно́ ist sächlich: но́вое." },
-        { typ: "input", satz: "Э́то ста́рый го́род.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist eine alte Stadt", "Das ist die alte Stadt", "Das ist ein alter Ort", "Das ist die Altstadt"], erklaerung: "го́род ist männlich: ста́рый." },
+        { typ: "input", satz: "Э́то ста́рый го́род.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist eine alte Stadt", "Das ist die alte Stadt", "Das ist ein alter Ort"], erklaerung: "го́род ist männlich: ста́рый." },
         { typ: "mc", frage: "Fehler finden: Was ist falsch?", optionen: ["кра́сный маши́на", "кра́сная маши́на", "кра́сный дом", "кра́сное окно́"], richtig: 0, erklaerung: "маши́на ist weiblich: кра́сная маши́на." }
       ]
     },
@@ -53,7 +53,7 @@
         {
           typ: "text",
           html: "<p>Ist die Endung <strong>betont</strong>, heißt sie männlich <strong>-о́й</strong>: большо́й, молодо́й, плохо́й. " +
-            "Nach г, к, х, ж, ш, щ, ч gilt die Regel aus Lektion 5: <strong>и statt ы</strong>.</p>"
+            "Nach г, к, х, ж, ш, щ, ч gilt die Regel aus Lektion 5: <strong>и statt ы</strong>. Nach ж, ш, ч, щ steht unbetont außerdem е statt о: хоро́шее.</p>"
         },
         {
           typ: "tabelle",

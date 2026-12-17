@@ -81,13 +81,14 @@
         },
         {
           typ: "text",
-          html: "<p>Nach б, в, п (Lippenlaute) kommt in der я-Form ein <strong>л</strong> dazu. д wird in der я-Form zu <strong>ж</strong>.</p>" +
+          html: "<p>Nach Lippenlauten (б, в, п, м, ф) kommt in der я-Form ein <strong>л</strong> dazu. д wird in der я-Form zu <strong>ж</strong>.</p>" +
             "<p>Bei einigen Verben wandert die Betonung ab der ты-Form nach vorn: люблю́, aber лю́бишь; смотрю́, aber смо́тришь. " +
-            "Nach ж, ш, ч, щ schreibt man nie ю oder я, sondern у und а: учу́, у́чат, слы́шат.</p>"
+            "Nach ж, ш, ч, щ schreibt man nie ю oder я, sondern у und а: учу́, у́чат, слы́шат.</p>" +
+            "<p>Ausnahme: <strong>спать</strong> (сплю, спишь, спят) gehört trotz -ать zur и-Gruppe.</p>"
         }
       ],
       merke: [
-        "б, в, п + л in der я-Form: люблю́, гото́влю, сплю.",
+        "Lippenlaut (б, в, п, м, ф) + л in der я-Form: люблю́, гото́влю, сплю.",
         "д → ж in der я-Form: ви́жу, сижу́.",
         "Alle anderen Formen bleiben regelmäßig: лю́бишь, ви́дишь."
       ],
@@ -139,7 +140,7 @@
         { typ: "mc", satz: "Я не ___ .", frage: "„Ich kann nicht.“ Welche Form passt?", optionen: ["могу́", "мо́жу", "мо́жет", "мо́гут"], richtig: 0, erklaerung: "я могу́ (mit г), aber ты мо́жешь (mit ж)." },
         { typ: "mc", satz: "Он ___ чай.", frage: "„Er trinkt Tee.“ Welche Form passt?", optionen: ["пьёт", "пит", "пьёшь", "пьют"], richtig: 0, erklaerung: "пить → он пьёт." },
         { typ: "mc", satz: "Что ты ___ ?", frage: "„Was isst du?“ Welche Form passt?", optionen: ["ешь", "ест", "ем", "еди́шь"], richtig: 0, erklaerung: "есть → ты ешь." },
-        { typ: "input", satz: "Я хочу́ спать.", frage: "Übersetze ins Deutsche.", antworten: ["Ich will schlafen", "Ich möchte schlafen", "Ich bin müde"], erklaerung: "хочу́ + Grundform: Ich will schlafen." },
+        { typ: "input", satz: "Я хочу́ спать.", frage: "Übersetze ins Deutsche.", antworten: ["Ich will schlafen", "Ich möchte schlafen"], erklaerung: "хочу́ + Grundform: Ich will schlafen." },
         { typ: "input", satz: "Ты мо́жешь?", frage: "Übersetze ins Deutsche.", antworten: ["Kannst du", "Kannst du das", "Kannst du es"], erklaerung: "мочь → ты мо́жешь = du kannst." },
         { typ: "reihenfolge", frage: "Bilde: „Wir trinken Tee.“", teile: ["Мы", "пьём", "чай."], erklaerung: "пить → мы пьём." },
         { typ: "mc", frage: "Fehler finden: Welche Form von мочь ist falsch?", optionen: ["они́ мо́жут", "они́ мо́гут", "я могу́", "ты мо́жешь"], richtig: 0, erklaerung: "я und они́ haben г: могу́, мо́гут. Die anderen ж." }
@@ -149,7 +150,7 @@
   festigung: {
     runde: 12,
     aufgaben: [
-      { typ: "mc", frage: "Welches Verb gehört zur и-Konjugation?", optionen: ["говори́ть", "чита́ть", "рабо́тать", "гуля́ть"], richtig: 0, erklaerung: "-ить: говори́ть. Die anderen enden auf -ать/-ять." },
+      { typ: "mc", frage: "Welches Verb gehört zur и-Konjugation?", optionen: ["говори́ть", "чита́ть", "рабо́тать", "гуля́ть"], richtig: 0, erklaerung: "-ить: говори́ть. Die anderen enden auf -ать/-ять und gehören zur е-Gruppe (Ausnahme: спать gehört trotz -ать zur и-Gruppe)." },
       { typ: "mc", satz: "Ма́ма гото́вит, а па́па ___ .", frage: "„Mama kocht, und Papa liest.“ Welche Form passt?", optionen: ["чита́ет", "чита́ит", "чита́ю"], richtig: 0, erklaerung: "чита́ть gehört zur е-Gruppe: он чита́ет." },
       { typ: "input", satz: "Я люблю́ чай.", frage: "Übersetze ins Deutsche.", antworten: ["Ich liebe Tee", "Ich mag Tee", "Ich trinke gern Tee"], erklaerung: "люби́ть = lieben, mögen." }
     ]

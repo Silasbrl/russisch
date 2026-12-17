@@ -24,7 +24,8 @@
         {
           typ: "text",
           html: "<p>Ordnungszahlen sind <strong>Adjektive</strong> und bekommen deren Endungen: пе́рвый раз (das erste Mal), втора́я неде́ля, на пя́том этаже́ (im fünften Stock). " +
-            "Ab 11 meist die Grundzahl + -ый: двадца́тый (20.). тре́тий hat eigene Formen: тре́тья, тре́тье.</p>"
+            "Ab 11 meist die Grundzahl + -ый: двадца́тый (20.). тре́тий hat eigene Formen: тре́тья, тре́тье.</p>" +
+            "<p>Achtung beim Stockwerk: Russisch zählt das Erdgeschoss mit. пе́рвый эта́ж = Erdgeschoss, второ́й эта́ж = 1. Stock.</p>"
         }
       ],
       merke: [
@@ -77,7 +78,7 @@
         { typ: "mc", frage: "Wie fragst du nach dem Datum?", optionen: ["Како́е сего́дня число́?", "Ско́лько сего́дня?", "Како́й сего́дня день?"], richtig: 0, erklaerung: "Како́й сего́дня день? fragt nach dem Wochentag." },
         { typ: "mc", satz: "Сего́дня тре́тье ___ .", frage: "„Heute ist der 3. Januar.“ Welche Form passt?", optionen: ["января́", "янва́ря", "янва́рь", "январе́"], richtig: 0, erklaerung: "янва́рь → января́, Betonung auf der Endung." },
         { typ: "input", satz: "Сего́дня деся́тое ию́ля.", frage: "Übersetze ins Deutsche.", antworten: ["Heute ist der zehnte Juli", "Heute ist der 10. Juli", "Heute ist der 10 Juli"], erklaerung: "деся́тое = der zehnte." },
-        { typ: "reihenfolge", frage: "Bilde: „Ich habe am zweiten Mai Geburtstag.“", teile: ["У", "меня́", "день", "рожде́ния", "второ́го", "ма́я."], erklaerung: "„am“: Genitiv, второ́го ма́я." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich habe am zweiten Mai Geburtstag.“", teile: ["У", "меня́", "день", "рожде́ния", "второ́го", "ма́я."], erklaerung: "„am“: Genitiv, второ́го ма́я. Auch „Второ́го ма́я у меня́ день рожде́ния.“ ist möglich." },
         { typ: "mc", frage: "Fehler finden: Welche Datumsangabe ist falsch?", optionen: ["Сего́дня пе́рвый ма́я.", "Сего́дня пе́рвое ма́я.", "Пе́рвого ма́я я до́ма.", "Сего́дня второ́е ма́я."], richtig: 0, erklaerung: "Das Datum ist sächlich: пе́рвое." }
       ]
     },

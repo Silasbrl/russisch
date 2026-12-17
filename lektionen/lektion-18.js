@@ -26,8 +26,8 @@
         },
         {
           typ: "text",
-          html: "<p>Zusammengesetzte Zahlen werden einfach aneinandergereiht, ohne „und“ und in deutscher Lesereihenfolge von groß nach klein: " +
-            "<strong>со́рок пять</strong> (45), <strong>сто два́дцать три</strong> (123). Unregelmäßig sind со́рок (40) und девяно́сто (90). " +
+          html: "<p>Zusammengesetzte Zahlen werden einfach aneinandergereiht, ohne „und“ und von groß nach klein, anders als im Deutschen: " +
+            "<strong>со́рок пять</strong> = vierzig-fünf (45), <strong>сто два́дцать три</strong> (123). Unregelmäßig sind со́рок (40) und девяно́сто (90). " +
             "800 heißt восемьсо́т, 900 девятьсо́т.</p>"
         }
       ],
@@ -119,7 +119,7 @@
         { typ: "input", satz: "Сейча́с пять часо́в.", frage: "Übersetze ins Deutsche.", antworten: ["Es ist fünf Uhr", "Es ist 5 Uhr", "Jetzt ist es fünf Uhr", "Jetzt ist es 5 Uhr", "Es ist jetzt fünf Uhr"], erklaerung: "пять часо́в = fünf Uhr." },
         { typ: "input", satz: "В кото́ром часу́?", frage: "Übersetze ins Deutsche.", antworten: ["Um wie viel Uhr", "Wann", "Um welche Uhrzeit", "Um wieviel Uhr"], erklaerung: "Feste Frage nach der Uhrzeit." },
         { typ: "reihenfolge", frage: "Bilde: „Um sieben Uhr.“", teile: ["В", "семь", "часо́в."], erklaerung: "um = в, ab 5: часо́в." },
-        { typ: "mc", wort: "полчаса́", frage: "Was bedeutet das?", optionen: ["eine halbe Stunde", "halb eins", "eine Viertelstunde"], richtig: 0, erklaerung: "пол- = halb, часа́ = Stunde." }
+        { typ: "mc", wort: "полчаса́", frage: "Was bedeutet das?", optionen: ["eine halbe Stunde", "halb eins", "eine Viertelstunde"], richtig: 0, erklaerung: "пол- = halb, часа́ = Genitiv von час (Stunde)." }
       ]
     },
     {

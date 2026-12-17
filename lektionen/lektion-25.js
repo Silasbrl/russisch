@@ -24,7 +24,7 @@
         {
           typ: "text",
           html: "<p>Stell dir die Frage: Geht es um das <strong>Tun</strong> an sich (dauernd, wiederholt, allgemein) oder darum, dass etwas <strong>fertig</strong> geworden ist? " +
-            "Alle Verben, die du bisher gelernt hast, waren imperfektiv: чита́ть, писа́ть, де́лать, говори́ть.</p>"
+            "Fast alle Verben, die du bisher gelernt hast, waren imperfektiv: чита́ть, писа́ть, де́лать, говори́ть.</p>"
         }
       ],
       merke: [
@@ -181,7 +181,7 @@
             ["Ich war gerade am Lesen, als …", "Я чита́л, когда́ …"],
             ["Ich habe das Buch ausgelesen.", "Я прочита́л кни́гу."],
             ["Ich lese jeden Tag.", "Я чита́ю ка́ждый день."],
-            ["Ich lese es morgen zu Ende.", "Я прочита́ю за́втра."]
+            ["Ich lese das Buch morgen zu Ende.", "Я прочита́ю кни́гу за́втра."]
           ]
         },
         {

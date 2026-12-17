@@ -76,7 +76,7 @@
         { typ: "mc", satz: "Извини́, сего́дня я не ___ .", frage: "„Entschuldige, heute kann ich nicht.“ Was passt?", optionen: ["могу́", "уме́ю", "хочу́"], richtig: 0, erklaerung: "Keine Zeit: мочь." },
         { typ: "mc", satz: "Ты ___ гото́вить плов?", frage: "„Kannst du Plov kochen?“ (Weißt du, wie?) Was passt?", optionen: ["уме́ешь", "мо́жешь", "мо́гут"], richtig: 0, erklaerung: "Fähigkeit: уме́ть." },
         { typ: "input", satz: "Я не уме́ю пла́вать.", frage: "Übersetze ins Deutsche.", antworten: ["Ich kann nicht schwimmen"], erklaerung: "уме́ть = gelernt haben." },
-        { typ: "reihenfolge", frage: "Bilde: „Oma kann gut kochen.“", teile: ["Ба́бушка", "хорошо́", "уме́ет", "гото́вить."], erklaerung: "Fähigkeit: уме́ть." }
+        { typ: "reihenfolge", frage: "Bilde: „Oma kann gut kochen.“", teile: ["Ба́бушка", "хорошо́", "уме́ет", "гото́вить."], erklaerung: "Fähigkeit: уме́ть. Auch „Ба́бушка уме́ет хорошо́ гото́вить.“ ist möglich." }
       ]
     },
     {
@@ -116,7 +116,7 @@
         { typ: "mc", satz: "Вчера́ мне на́до ___ рабо́тать.", frage: "„Gestern musste ich arbeiten.“ Was passt?", optionen: ["бы́ло", "был", "была́"], richtig: 0, erklaerung: "Immer бы́ло." },
         { typ: "input", satz: "Тебе́ ну́жно спать.", frage: "Übersetze ins Deutsche.", antworten: ["Du musst schlafen", "Du solltest schlafen"], erklaerung: "тебе́ ну́жно = du musst." },
         { typ: "input", satz: "Я до́лжен позвони́ть ма́ме.", frage: "Übersetze ins Deutsche.", antworten: ["Ich muss Mama anrufen", "Ich muss meine Mutter anrufen", "Ich muss die Mutter anrufen", "Ich muss meine Mama anrufen"], erklaerung: "позвони́ть + Dativ." },
-        { typ: "reihenfolge", frage: "Bilde: „Wir müssen Oma helfen.“", teile: ["Нам", "на́до", "помога́ть", "ба́бушке."], erklaerung: "нам (Dativ) на́до + Infinitiv + Dativ." },
+        { typ: "reihenfolge", frage: "Bilde: „Wir müssen Oma helfen.“", teile: ["Нам", "на́до", "помо́чь", "ба́бушке."], erklaerung: "нам (Dativ) на́до + Infinitiv + Dativ. Einmal konkret helfen: помо́чь." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit на́до ist falsch?", optionen: ["Я на́до рабо́тать.", "Мне на́до рабо́тать.", "Ему́ на́до рабо́тать.", "Нам на́до рабо́тать."], richtig: 0, erklaerung: "на́до steht mit Dativ: мне." }
       ]
     },

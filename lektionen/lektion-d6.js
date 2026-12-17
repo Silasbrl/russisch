@@ -30,7 +30,7 @@
           html: "<p>Am Telefon meldet man sich mit <strong>Алло́!</strong> und sagt <strong>Э́то …</strong> (Hier ist …). " +
             "<strong>Ты свобо́ден?</strong> (Frau: свобо́дна) = Hast du Zeit? wörtlich „Bist du frei?“.</p>" +
             "<p><strong>Дава́й встре́тимся</strong> = Lass uns treffen. <strong>Договори́лись!</strong> = Abgemacht! " +
-            "<strong>До</strong> + Genitiv = bis: до суббо́ты, до за́втра, до ве́чера.</p>"
+            "<strong>До</strong> + Genitiv = bis: до суббо́ты, до ве́чера. <strong>До за́втра</strong> ist eine feste Wendung, за́втра ändert sich nicht.</p>"
         }
       ],
       merke: [

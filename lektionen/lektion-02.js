@@ -320,7 +320,7 @@
           titel: "So setzen sich 11 bis 19 zusammen",
           kopf: ["Grundzahl", "+ -на́дцать", "Was passiert"],
           zeilen: [
-            ["оди́н (1)", "оди́ннадцать (11)", "один + надцать, daher нн"],
+            ["оди́н (1)", "оди́ннадцать (11)", "оди́н + на́дцать, daher нн"],
             ["два (2)", "двена́дцать (12)", "а wird zu е"],
             ["четы́ре (4)", "четы́рнадцать (14)", "-е fällt weg"],
             ["пять (5) … де́вять (9)", "пятна́дцать … девятна́дцать", "ь fällt weg"]
@@ -338,7 +338,7 @@
       ],
       merke: [
         "11 bis 19: kleine Änderungen am Wortende der Grundzahl, dann -на́дцать.",
-        "кто für alles Lebendige, что für Dinge.",
+        "кто für Menschen und Tiere, что für Dinge.",
         "Zahlen mit Nomen kommen später."
       ]
     }

@@ -104,7 +104,7 @@
         { typ: "mc", satz: "Мне на́до ___ ма́ме.", frage: "„Ich muss Mama (jetzt einmal) anrufen.“ Was passt?", optionen: ["позвони́ть", "звони́ть"], richtig: 0, erklaerung: "Konkret, einmal: perfektiv." },
         { typ: "mc", satz: "Мы продолжа́ем ___ .", frage: "„Wir arbeiten weiter.“ Was passt?", optionen: ["рабо́тать", "порабо́тать"], richtig: 0, erklaerung: "Nach продолжа́ть: imperfektiv." },
         { typ: "input", satz: "Я хочу́ купи́ть пода́рок ма́ме.", frage: "Übersetze ins Deutsche.", antworten: ["Ich will Mama ein Geschenk kaufen", "Ich möchte Mama ein Geschenk kaufen", "Ich will ein Geschenk für Mama kaufen", "Ich möchte ein Geschenk für Mama kaufen", "Ich will meiner Mutter ein Geschenk kaufen", "Ich möchte meiner Mutter ein Geschenk kaufen"], erklaerung: "купи́ть: konkret, einmal. пода́рок = Geschenk." },
-        { typ: "reihenfolge", frage: "Bilde: „Es fing an zu regnen.“ (Der Regen fing an zu gehen)", teile: ["Дождь", "на́чал", "идти́."], erklaerung: "начина́ть + imperfektiv." },
+        { typ: "reihenfolge", frage: "Bilde: „Mama fing an zu kochen.“", teile: ["Ма́ма", "начала́", "гото́вить."], erklaerung: "начина́ть + imperfektiv." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit начина́ть ist falsch?", optionen: ["Я на́чал прочита́ть кни́гу.", "Я на́чал чита́ть кни́гу.", "Он на́чал рабо́тать.", "Мы на́чали гото́вить."], richtig: 0, erklaerung: "Nach начина́ть immer imperfektiv: чита́ть." }
       ]
     },

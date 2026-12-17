@@ -38,7 +38,7 @@
         { typ: "mc", satz: "Я звоню́ ___ .", frage: "„Ich rufe Mama an.“ Welche Form passt?", optionen: ["ма́ме", "ма́му", "ма́мы", "ма́ма"], richtig: 0, erklaerung: "Weiblich: -а → -е." },
         { typ: "mc", satz: "Я помога́ю ___ .", frage: "„Ich helfe Opa.“ Welche Form passt?", optionen: ["де́душке", "де́душку", "де́душки", "де́душка"], richtig: 0, erklaerung: "де́душка endet auf -а: -е." },
         { typ: "mc", satz: "Я пишу́ ___ .", frage: "„Ich schreibe dem Lehrer.“ Welche Form passt?", optionen: ["учи́телю", "учи́телу", "учи́теле", "учи́теля"], richtig: 0, erklaerung: "-ь → -ю." },
-        { typ: "mc", satz: "Ма́ма помога́ет ___ .", frage: "„Mama hilft der Tochter.“ Welche Form passt?", optionen: ["до́чери", "до́чке", "до́чи", "дочь"], richtig: 0, erklaerung: "дочь → до́чери (Sonderform)." },
+        { typ: "mc", satz: "Ма́ма помога́ет ___ .", frage: "„Mama hilft der Tochter.“ Welche Form passt?", optionen: ["до́чери", "до́черью", "до́чи", "дочь"], richtig: 0, erklaerung: "дочь → до́чери (Sonderform)." },
         { typ: "input", satz: "Я пишу́ дру́гу.", frage: "Übersetze ins Deutsche.", antworten: ["Ich schreibe einem Freund", "Ich schreibe dem Freund", "Ich schreibe meinem Freund"], erklaerung: "дру́гу = (dem) Freund, Dativ." },
         { typ: "reihenfolge", frage: "Bilde: „Ich rufe Oma an.“", teile: ["Я", "звоню́", "ба́бушке."], erklaerung: "Im Deutschen Akkusativ (Oma anrufen), im Russischen Dativ." },
         { typ: "mc", frage: "Fehler finden: Welche Dativform ist falsch?", optionen: ["бра́те", "бра́ту", "сестре́", "па́пе"], richtig: 0, erklaerung: "Männlich: бра́ту. бра́те ist Präpositiv." }
@@ -77,7 +77,7 @@
         { typ: "mc", satz: "Я дарю́ па́пе ___ .", frage: "„Ich schenke Papa ein Buch.“ Welche Form passt?", optionen: ["кни́гу", "кни́ге", "кни́ги", "кни́га"], richtig: 0, erklaerung: "was? Akkusativ: кни́гу. wem? Dativ: па́пе." },
         { typ: "input", satz: "Я помога́ю ма́ме.", frage: "Übersetze ins Deutsche.", antworten: ["Ich helfe Mama", "Ich helfe der Mutter", "Ich helfe meiner Mutter", "Ich helfe meiner Mama"], erklaerung: "помога́ть + Dativ." },
         { typ: "input", satz: "Он отвеча́ет учи́телю.", frage: "Übersetze ins Deutsche.", antworten: ["Er antwortet dem Lehrer", "Er antwortet einem Lehrer"], erklaerung: "отвеча́ть + Dativ." },
-        { typ: "reihenfolge", frage: "Bilde: „Ich schenke Mama Blumen.“", teile: ["Я", "дарю́", "ма́ме", "цветы́."], erklaerung: "wem (ма́ме) vor was (цветы́)." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich schenke Mama Blumen.“", teile: ["Я", "дарю́", "ма́ме", "цветы́."], erklaerung: "Meist wem (ма́ме) vor was (цветы́)." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit звони́ть ist falsch?", optionen: ["Я звоню́ ма́му.", "Я звоню́ ма́ме.", "Я звоню́ бра́ту.", "Я звоню́ сестре́."], richtig: 0, erklaerung: "звони́ть + Dativ: ма́ме." }
       ]
     },
@@ -113,7 +113,7 @@
         { typ: "mc", satz: "Э́то ___ !", frage: "„Das ist für Sie!“ (beim Schenken) Was passt?", optionen: ["вам", "вас", "вы", "ваш"], richtig: 0, erklaerung: "Э́то вам! – Dativ von вы." },
         { typ: "input", satz: "Я тебе́ помога́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich helfe dir"], erklaerung: "тебе́ = dir." },
         { typ: "input", satz: "Он им отвеча́ет.", frage: "Übersetze ins Deutsche.", antworten: ["Er antwortet ihnen"], erklaerung: "им = ihnen." },
-        { typ: "reihenfolge", frage: "Bilde: „Wir rufen euch an.“", teile: ["Мы", "вам", "звони́м."], erklaerung: "Pronomen vor dem Verb." },
+        { typ: "reihenfolge", frage: "Bilde: „Wir rufen euch an.“", teile: ["Мы", "вам", "звони́м."], erklaerung: "Das Pronomen steht meist vor dem Verb. Auch „Мы звони́м вам.“ ist möglich." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit Pronomen ist falsch?", optionen: ["Я его́ помога́ю.", "Я ему́ помога́ю.", "Я его́ ви́жу.", "Я ей звоню́."], richtig: 0, erklaerung: "помога́ть + Dativ: ему́. ви́деть + Akkusativ: его́ ist richtig." }
       ]
     },

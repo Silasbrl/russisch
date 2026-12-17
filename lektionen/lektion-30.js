@@ -55,7 +55,7 @@
           zeilen: [
             ["sich selbst (sich waschen, anziehen)", "умыва́ться, одева́ться"],
             ["einander (sich treffen, kennenlernen)", "встреча́ться, знако́миться"],
-            ["etwas geschieht von selbst", "начина́ться, возвраща́ться"],
+            ["etwas geschieht von selbst", "начина́ться, конча́ться"],
             ["Gefühle, Zustand", "смея́ться, боя́ться, улыба́ться, торопи́ться"]
           ]
         },
@@ -155,7 +155,7 @@
         { typ: "mc", satz: "Макс ви́дит ___ бра́та.", frage: "„Max sieht seinen (eigenen) Bruder.“ Was passt?", optionen: ["своего́", "его́", "свой", "своему́"], richtig: 0, erklaerung: "Akkusativ belebt: своего́." },
         { typ: "mc", frage: "„Er wohnt in seinem (eigenen) Haus.“ Was ist richtig?", optionen: ["Он живёт в своём до́ме.", "Он живёт в его́ до́ме.", "Он живёт в свой дом."], richtig: 0, erklaerung: "в + Präpositiv: в своём до́ме. в его́ до́ме = im Haus eines anderen." },
         { typ: "input", satz: "Я люблю́ свою́ семью́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich liebe meine Familie"], erklaerung: "свою́ = meine (eigene)." },
-        { typ: "mc", frage: "Fehler finden: Welcher Satz sagt, dass er die Frau eines anderen liebt?", optionen: ["Он лю́бит его́ жену́.", "Он лю́бит свою́ жену́.", "Я люблю́ свою́ жену́.", "Я люблю́ мою́ жену́."], richtig: 0, erklaerung: "его́ bezieht sich auf einen anderen Mann." }
+        { typ: "mc", frage: "Welcher Satz sagt, dass er die Frau eines anderen liebt?", optionen: ["Он лю́бит его́ жену́.", "Он лю́бит свою́ жену́.", "Я люблю́ свою́ жену́.", "Я люблю́ мою́ жену́."], richtig: 0, erklaerung: "его́ bezieht sich auf einen anderen Mann." }
       ]
     }
   ],

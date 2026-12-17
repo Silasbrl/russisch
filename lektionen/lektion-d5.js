@@ -24,7 +24,7 @@
             ["Lena", "Тётя Гу́ля, с днём рожде́ния!", "Tante Gulja, alles Gute zum Geburtstag!"],
             ["Max", "Поздравля́ю вас! Э́то вам.", "Herzlichen Glückwunsch! Das ist für Sie."],
             ["Gulja", "Каки́е краси́вые цветы́! Спаси́бо!", "Was für schöne Blumen! Danke!"],
-            ["Lena", "И торт. Ма́ма пекла́ сама́.", "Und eine Torte. Mama hat sie selbst gebacken."],
+            ["Lena", "И торт. Ма́ма сама́ пекла́.", "Und eine Torte. Mama hat sie selbst gebacken."],
             ["Gulja", "Спаси́бо ма́ме! Сади́тесь за стол!", "Danke an Mama! Setzt euch an den Tisch!"]
           ]
         },

@@ -128,7 +128,7 @@
         },
         {
           typ: "text",
-          html: "<p>Wie im Deutschen (im Schrank – in den Schrank) entscheidet die Frage: <strong>wo?</strong> oder <strong>wohin?</strong> Bei Richtung steht immer der Akkusativ. " +
+          html: "<p>Wie im Deutschen (im Schrank – in den Schrank) entscheidet die Frage: <strong>wo?</strong> oder <strong>wohin?</strong> Bei diesen vier Präpositionen steht bei Richtung der Akkusativ. " +
             "Verben der Richtung: класть / положи́ть (legen), ста́вить / поста́вить (stellen). Verben der Ruhe: лежа́ть, стоя́ть, висе́ть.</p>" +
             "<p>Und с hat zwei Bedeutungen: <strong>с + Instrumental</strong> = mit (с бра́том), <strong>с + Genitiv</strong> = von … herab / ab (со стола́, с рабо́ты).</p>"
         }

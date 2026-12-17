@@ -114,7 +114,7 @@
           kopf: ["Ding (bleibt)", "Person (-а)"],
           zeilen: [
             ["Я ви́жу дом.", "Я ви́жу бра́та."],
-            ["Я жду телефо́н.", "Я жду дру́га."]
+            ["Я покупа́ю телефо́н.", "Я жду дру́га."]
           ]
         }
       ],
@@ -218,7 +218,7 @@
   wiederholung: [
     { lektion: "11", typ: "mc", wort: "Москва́", frage: "Wie heißt „in Moskau“?", optionen: ["в Москве́", "в Москва́", "в Москву́", "в Москвы́"], richtig: 0, erklaerung: "а → е: в Москве́." },
     { lektion: "11", typ: "mc", satz: "Па́па ___ рабо́те.", frage: "„Papa ist bei der Arbeit.“ Was passt?", optionen: ["на", "в"], richtig: 0, erklaerung: "Fest: на рабо́те." },
-    { lektion: "10", typ: "mc", satz: "Я понима́ю, ___ не говорю́.", frage: "Was passt?", optionen: ["но", "а", "и́ли"], richtig: 0, erklaerung: "„Ich verstehe, spreche aber trotzdem nicht“: но." },
+    { lektion: "10", typ: "mc", satz: "Я понима́ю, ___ не говорю́.", frage: "Was passt?", optionen: ["но", "и́ли", "что"], richtig: 0, erklaerung: "„Ich verstehe, spreche aber trotzdem nicht“: но." },
     { lektion: "9", typ: "mc", wort: "когда́", frage: "Was bedeutet das?", optionen: ["wann", "wo", "warum", "wie"], richtig: 0, erklaerung: "когда́ = wann." }
   ]
 });

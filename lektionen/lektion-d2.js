@@ -83,7 +83,7 @@
         },
         {
           typ: "text",
-          html: "<p>Diese Wörter stehen meist vor dem Verb: Она́ ча́сто звони́т. Neu ist auch <strong>мно́го</strong> (viel). <strong>а</strong> heißt „und“ mit einem leichten Gegensatz (Vater arbeitet, Mama dagegen ist zu Hause). Mehr dazu in Lektion 10.</p>"
+          html: "<p>всегда́, ча́сто und иногда́ stehen meist vor dem Verb: Она́ ча́сто звони́т. пото́м steht meist am Satzanfang. Neu ist auch <strong>мно́го</strong> (viel). <strong>а</strong> heißt „und“ mit einem leichten Gegensatz (Vater arbeitet, Mama dagegen ist zu Hause). Mehr dazu in Lektion 10.</p>"
         }
       ],
       merke: [
@@ -99,7 +99,7 @@
         { typ: "mc", satz: "Пото́м мы вме́сте ___ .", frage: "„Danach gehen wir zusammen spazieren.“ Welche Form passt?", optionen: ["гуля́ем", "гуля́ют", "гуля́ешь"], richtig: 0, erklaerung: "мы гуля́ем." },
         { typ: "input", wort: "вме́сте", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["zusammen", "gemeinsam", "miteinander"], erklaerung: "вме́сте = zusammen." },
         { typ: "input", satz: "Мой оте́ц рабо́тает.", frage: "Übersetze ins Deutsche.", antworten: ["Mein Vater arbeitet", "Mein Papa arbeitet"], erklaerung: "оте́ц ist männlich: мой оте́ц." },
-        { typ: "reihenfolge", frage: "Bilde: „Ich arbeite manchmal zu Hause.“", teile: ["Я", "иногда́", "рабо́таю", "до́ма."], erklaerung: "иногда́ steht vor dem Verb, до́ма am Ende." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich arbeite manchmal zu Hause.“", teile: ["Я", "иногда́", "рабо́таю", "до́ма."], erklaerung: "иногда́ steht vor dem Verb, до́ма am Ende. Auch Иногда́ я рабо́таю до́ма. ist möglich." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Моя́ оте́ц рабо́тает.", "Мой оте́ц рабо́тает.", "Моя́ сестра́ звони́т.", "Мои́ роди́тели до́ма."], richtig: 0, erklaerung: "оте́ц ist männlich: мой оте́ц." }
       ]
     }

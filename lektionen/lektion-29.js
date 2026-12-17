@@ -76,7 +76,7 @@
         { typ: "mc", satz: "Ле́том в Ташке́нте жа́рко, а в Москве́ ___ .", frage: "„… und in Moskau ist es kälter.“ Was passt?", optionen: ["холодне́е", "холо́дный", "хо́лодно"], richtig: 0, erklaerung: "Komparativ: холодне́е." },
         { typ: "mc", satz: "Э́тот фильм интере́снее, ___ тот.", frage: "„Dieser Film ist interessanter als jener.“ Was passt?", optionen: ["чем", "как", "что"], richtig: 0, erklaerung: "als = чем." },
         { typ: "mc", satz: "На такси́ ___ , чем на авто́бусе.", frage: "„Mit dem Taxi geht es schneller als mit dem Bus.“ Was passt?", optionen: ["быстре́е", "бы́стро", "бы́стрый"], richtig: 0, erklaerung: "бы́стро → быстре́е." },
-        { typ: "mc", satz: "Сего́дня ___ тепле́е.", frage: "„Heute ist es viel wärmer.“ Was passt?", optionen: ["гора́здо", "о́чень", "мно́го"], richtig: 0, erklaerung: "Vor dem Komparativ: гора́здо, nicht о́чень." },
+        { typ: "mc", satz: "Сего́дня ___ тепле́е.", frage: "„Heute ist es viel wärmer.“ Was passt?", optionen: ["гора́здо", "о́чень", "са́мый"], richtig: 0, erklaerung: "Vor dem Komparativ: гора́здо, nicht о́чень." },
         { typ: "input", satz: "В Ташке́нте тепле́е, чем в Берли́не.", frage: "Übersetze ins Deutsche.", antworten: ["In Taschkent ist es wärmer als in Berlin", "In Tashkent ist es wärmer als in Berlin"], erklaerung: "тепле́е, чем = wärmer als." },
         { typ: "reihenfolge", frage: "Bilde: „Sie ist schöner als ich.“", teile: ["Она́", "краси́вее,", "чем", "я."], erklaerung: "краси́вее, чем + Nominativ." },
         { typ: "mc", frage: "Fehler finden: Welcher Vergleich ist falsch gebildet?", optionen: ["о́чень тепле́е", "гора́здо тепле́е", "немно́го тепле́е", "чуть тепле́е"], richtig: 0, erklaerung: "о́чень steht nicht vor dem Komparativ: гора́здо тепле́е." }
@@ -115,7 +115,7 @@
         { typ: "mc", satz: "Мой брат ___ меня́.", frage: "„Mein Bruder ist jünger als ich.“ Was passt?", optionen: ["моло́же", "молоде́е", "ста́рше", "молодо́й"], richtig: 0, erklaerung: "молодо́й → моло́же, dann Genitiv меня́." },
         { typ: "mc", satz: "Я ста́рше ___ .", frage: "„Ich bin älter als meine Schwester.“ Welche Form passt?", optionen: ["сестры́", "сестра́", "сестре́", "сестру́"], richtig: 0, erklaerung: "Vergleich ohne чем: Genitiv." },
         { typ: "mc", satz: "Она́ ста́рше меня́ на ___ го́да.", frage: "„Sie ist drei Jahre älter als ich.“ Was passt?", optionen: ["три", "трёх", "тре́тий"], richtig: 0, erklaerung: "на + Akkusativ: на три го́да." },
-        { typ: "input", satz: "На база́ре деше́вле.", frage: "Übersetze ins Deutsche.", antworten: ["Auf dem Basar ist es billiger", "Auf dem Basar ist es günstiger", "Am Basar ist es billiger"], erklaerung: "дешёвый → деше́вле." },
+        { typ: "input", satz: "На база́ре деше́вле.", frage: "Übersetze ins Deutsche.", antworten: ["Auf dem Basar ist es billiger", "Auf dem Basar ist es günstiger", "Am Basar ist es billiger", "Auf dem Markt ist es billiger", "Auf dem Markt ist es günstiger"], erklaerung: "дешёвый → деше́вле." },
         { typ: "input", satz: "Ему́ сего́дня лу́чше.", frage: "Übersetze ins Deutsche.", antworten: ["Ihm geht es heute besser", "Heute geht es ihm besser"], erklaerung: "Dativ + лу́чше = es geht … besser." },
         { typ: "reihenfolge", frage: "Bilde: „Moskau ist größer als Taschkent.“", teile: ["Москва́", "бо́льше", "Ташке́нта."], erklaerung: "Vergleich mit Genitiv." },
         { typ: "mc", frage: "Fehler finden: Welche Komparativform gibt es nicht?", optionen: ["хороше́е", "лу́чше", "ху́же", "бо́льше"], richtig: 0, erklaerung: "хоро́ший hat die Sonderform лу́чше." }
@@ -185,7 +185,7 @@
     runde: 12,
     aufgaben: [
       { typ: "mc", frage: "Welcher Satz ist richtig?", optionen: ["На да́че гора́здо тепле́е, чем в го́роде.", "На да́че о́чень тепле́е, чем в го́роде.", "На да́че гора́здо тёплый, чем в го́роде."], richtig: 0, erklaerung: "гора́здо + Komparativ, чем." },
-      { typ: "input", satz: "Моя́ сестра́ моло́же меня́ на два го́да.", frage: "Übersetze ins Deutsche.", antworten: ["Meine Schwester ist zwei Jahre jünger als ich"], erklaerung: "моло́же меня́ = jünger als ich, на два го́да = um zwei Jahre." }
+      { typ: "input", satz: "Моя́ сестра́ моло́же меня́ на два го́да.", frage: "Übersetze ins Deutsche.", antworten: ["Meine Schwester ist zwei Jahre jünger als ich", "Meine Schwester ist um zwei Jahre jünger als ich"], erklaerung: "моло́же меня́ = jünger als ich, на два го́да = um zwei Jahre." }
     ]
   },
   wiederholung: [

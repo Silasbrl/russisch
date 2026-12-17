@@ -56,7 +56,7 @@
           typ: "text",
           html: "<p>Faustregel: Werden zwei <strong>verschiedene</strong> Personen oder Dinge verglichen, nimm <strong>а</strong>. " +
             "Passt „trotzdem“ in den Satz, nimm <strong>но</strong>. Auch die Rückfrage А ты? (Und du?) benutzt а.</p>" +
-            "<p>Vor а und но steht immer ein <strong>Komma</strong>.</p>"
+            "<p>Mitten im Satz steht vor а und но immer ein <strong>Komma</strong> (nicht am Satzanfang: А ты?).</p>"
         }
       ],
       merke: [
@@ -73,7 +73,7 @@
         { typ: "mc", satz: "Хорошо́, спаси́бо. ___ ты?", frage: "„Gut, danke. Und du?“ Was passt?", optionen: ["А", "Но", "И́ли"], richtig: 0, erklaerung: "Die Rückfrage geht immer mit а: А ты?" },
         { typ: "input", satz: "Я понима́ю, но не говорю́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich verstehe, aber ich spreche nicht", "Ich verstehe, aber spreche nicht", "Ich verstehe es, aber ich spreche nicht", "Ich verstehe, spreche aber nicht", "Ich verstehe aber spreche nicht", "Ich verstehe aber ich spreche nicht"], erklaerung: "но = aber (trotzdem)." },
         { typ: "reihenfolge", frage: "Bilde: „Ich arbeite, und er ruht sich aus.“", teile: ["Я", "рабо́таю,", "а", "он", "отдыха́ет."], erklaerung: "Gegenüberstellung: а." },
-        { typ: "mc", frage: "Fehler finden: In welchem Satz passt das Bindewort nicht?", optionen: ["Он хо́чет спать, а рабо́тает.", "Он хо́чет спать, но рабо́тает.", "Я рабо́таю, а он спит.", "Я понима́ю, но не говорю́."], richtig: 0, erklaerung: "Er will schlafen, arbeitet aber trotzdem: Hier braucht es но." }
+        { typ: "mc", frage: "Fehler finden: In welchem Satz passt das Bindewort nicht?", optionen: ["Он хо́чет спать, и́ли рабо́тает.", "Он хо́чет спать, но рабо́тает.", "Я рабо́таю, а он спит.", "Я понима́ю, но не говорю́."], richtig: 0, erklaerung: "Er will schlafen, arbeitet aber trotzdem: Hier braucht es но." }
       ]
     },
     {
@@ -151,7 +151,7 @@
           typ: "tabelle",
           kopf: ["Satz", "Wort", "Warum?"],
           zeilen: [
-            ["Ма́ма гото́вит, и па́па гото́вит.", "и", "beide tun dasselbe"],
+            ["Ма́ма гото́вит, и па́па то́же гото́вит.", "и", "beide tun dasselbe"],
             ["Ма́ма гото́вит, а па́па чита́ет.", "а", "zwei Personen, verschiedene Dinge"],
             ["Ма́ма уста́ла, но гото́вит.", "но", "trotz Müdigkeit"]
           ]

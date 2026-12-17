@@ -168,7 +168,7 @@
         {
           typ: "text",
           html: "<p>Die Grundform eines Verbs (Infinitiv) endet meist auf <strong>-ть</strong>: быть (sein), де́лать (machen). " +
-            "Steht danach noch -ся, heißt das oft „sich“: станови́ться (werden).</p>" +
+            "Steht danach noch -ся, heißt das oft „sich“: мы́ться (sich waschen). Aber nicht immer: станови́ться (werden).</p>" +
             "<p>Das Verb быть lässt man in der Gegenwart weg. Deshalb heißt Э́то дом. „Das ist ein Haus.“, ohne „ist“.</p>" +
             "<p>Das Neue: Fast jedes Verb gibt es <strong>doppelt</strong>, als Paar. Man nennt das <strong>Aspekt</strong>.</p>"
         },

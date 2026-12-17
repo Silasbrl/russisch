@@ -25,7 +25,7 @@
         },
         {
           typ: "text",
-          html: "<p>Die Vorsilben funktionieren genauso mit е́здить: приезжа́ть (ankommen, mit Fahrzeug), уезжа́ть (wegfahren), перее́хать (umziehen). " +
+          html: "<p>Die Vorsilben funktionieren genauso mit е́здить / е́хать: приезжа́ть / прие́хать (ankommen, mit Fahrzeug), уезжа́ть / уе́хать (wegfahren), переезжа́ть / перее́хать (umziehen). " +
             "Mit Vorsilbe bilden ходи́ть (imperfektiv) und идти́ → -йти (perfektiv) ein Aspektpaar: приходи́ть / прийти́, уходи́ть / уйти́.</p>" +
             "<p>Bekannte Beispiele: <strong>Проходи́те!</strong> (Kommen Sie durch / herein!), <strong>Он пришёл.</strong> (Er ist angekommen.)</p>"
         }
@@ -77,7 +77,7 @@
         { typ: "mc", wort: "студе́нтка", frage: "Was bedeutet das?", optionen: ["Studentin", "Studium", "Student", "Universität"], richtig: 0, erklaerung: "-ка = weibliche Form." },
         { typ: "mc", wort: "мо́лодость", frage: "Was bedeutet das wahrscheinlich? (молодо́й = jung)", optionen: ["Jugend", "junger Mann", "jünger", "verjüngen"], richtig: 0, erklaerung: "-ость = Eigenschaft." },
         { typ: "mc", wort: "де́тство", frage: "Was bedeutet das wahrscheinlich? (де́ти = Kinder)", optionen: ["Kindheit", "Kinderzimmer", "Kindergarten", "kindlich"], richtig: 0, erklaerung: "-ство = Zustand: Kindheit." },
-        { typ: "mc", wort: "но́вость", frage: "Welches Geschlecht hat das Wort?", optionen: ["weiblich", "männlich", "sächlich"], richtig: 0, erklaerung: "-ость ist immer weiblich: э́та но́вость." },
+        { typ: "mc", wort: "но́вость", frage: "Welches Geschlecht hat das Wort?", optionen: ["weiblich", "männlich", "sächlich"], richtig: 0, erklaerung: "-ость ist fast immer weiblich: э́та но́вость (Ausnahme: гость, der Gast)." },
         { typ: "input", wort: "приглаше́ние", frage: "Was bedeutet das? (приглаша́ть = einladen)", antworten: ["Einladung", "die Einladung"], erklaerung: "-ние = Handlung (-ung)." },
         { typ: "reihenfolge", frage: "Ordne: Verb, Person, weibliche Person.", teile: ["учи́ть", "учи́тель", "учи́тельница"], erklaerung: "Verb → -тель → -ница." },
         { typ: "mc", frage: "Fehler finden: Welche Geschlechtsangabe ist falsch?", optionen: ["ра́дость – sächlich", "мне́ние – sächlich", "чу́вство – sächlich", "но́вость – weiblich"], richtig: 0, erklaerung: "-ость ist weiblich: ра́дость." }
@@ -99,7 +99,7 @@
         },
         {
           typ: "text",
-          html: "<p>Aus vielen Nomen entstehen mit -ный, -ний oder -ский Adjektive. <strong>не-</strong> bildet das Gegenteil wie deutsches „un-“: несча́стный (unglücklich), некраси́вый. " +
+          html: "<p>Aus vielen Nomen entstehen mit -ный, -ний oder -ский Adjektive. <strong>не-</strong> bildet das Gegenteil wie deutsches „un-“: неприя́тный (unangenehm), некраси́вый. " +
             "<strong>без-</strong> heißt „ohne“: беспла́тный (kostenlos). Aus Adjektiven werden mit <strong>-о</strong> Adverbien: бы́стрый → бы́стро.</p>"
         }
       ],
@@ -110,11 +110,11 @@
       ],
       aufgaben: [
         { typ: "mc", wort: "зи́мний", frage: "Was bedeutet das wahrscheinlich?", optionen: ["Winter-, winterlich", "im Winter", "Wintersport", "überwintern"], richtig: 0, erklaerung: "зима́ + -ний." },
-        { typ: "mc", wort: "несча́стный", frage: "Was bedeutet das?", optionen: ["unglücklich", "glücklich", "Glück", "zufällig"], richtig: 0, erklaerung: "не- = un-." },
+        { typ: "mc", wort: "неприя́тный", frage: "Was bedeutet das?", optionen: ["unangenehm", "angenehm", "Freude", "zufällig"], richtig: 0, erklaerung: "не- = un-, прия́тный = angenehm." },
         { typ: "mc", wort: "беспла́тный", frage: "Was bedeutet das?", optionen: ["kostenlos", "teuer", "bezahlt", "billig"], richtig: 0, erklaerung: "без- = ohne, пла́та = Bezahlung." },
         { typ: "mc", satz: "де́тская ___", frage: "Welches Nomen passt am besten zu „Kinder-“?", optionen: ["ко́мната", "рабо́та", "пого́да"], richtig: 0, erklaerung: "де́тская ко́мната = Kinderzimmer." },
         { typ: "input", wort: "некраси́вый", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["unschön", "hässlich", "nicht schön"], erklaerung: "не- + краси́вый." },
-        { typ: "reihenfolge", frage: "Ordne: Nomen, Adjektiv, Gegenteil.", teile: ["сча́стье", "счастли́вый", "несча́стный"], erklaerung: "Glück → glücklich → unglücklich." }
+        { typ: "reihenfolge", frage: "Ordne: Nomen, Adjektiv, Gegenteil.", teile: ["красота́", "краси́вый", "некраси́вый"], erklaerung: "Schönheit → schön → unschön." }
       ]
     },
     {

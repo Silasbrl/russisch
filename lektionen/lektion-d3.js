@@ -98,7 +98,7 @@
         { typ: "mc", frage: "Was sagt man, bevor alle anfangen zu essen?", optionen: ["Прия́тного аппети́та!", "Споко́йной но́чи!", "До свида́ния!"], richtig: 0, erklaerung: "Прия́тного аппети́та! = Guten Appetit!" },
         { typ: "mc", wort: "у́жин", frage: "Was bedeutet das?", optionen: ["Abendessen", "Frühstück", "Mittagessen", "Teller"], richtig: 0, erklaerung: "за́втрак – обе́д – у́жин: Frühstück – Mittag – Abend." },
         { typ: "input", satz: "Я пью то́лько ко́фе.", frage: "Übersetze ins Deutsche.", antworten: ["Ich trinke nur Kaffee"], erklaerung: "то́лько = nur." },
-        { typ: "input", satz: "Ты не ешь?", frage: "Übersetze ins Deutsche.", antworten: ["Isst du nicht", "Isst du nichts"], erklaerung: "есть (essen) → ты ешь." },
+        { typ: "input", satz: "Ты не ешь?", frage: "Übersetze ins Deutsche.", antworten: ["Isst du nicht"], erklaerung: "есть (essen) → ты ешь." },
         { typ: "reihenfolge", frage: "Bilde: „Die Gabel liegt auf dem Tisch.“", teile: ["Ви́лка", "на", "столе́."], erklaerung: "на столе́ (Präpositiv). „liegt“ fällt weg." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я ем мя́су.", "Я ем мя́со.", "Я беру́ лепёшку.", "Я пью ко́фе."], richtig: 0, erklaerung: "мя́со ist sächlich und bleibt im Akkusativ gleich: Я ем мя́со." }
       ]

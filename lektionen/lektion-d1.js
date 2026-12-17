@@ -22,7 +22,7 @@
             ["Tante", "Здра́вствуйте! Вы Макс?", "Guten Tag! Sind Sie Max?"],
             ["Max", "Да. Меня́ зову́т Макс. А как вас зову́т?", "Ja. Ich heiße Max. Und wie heißen Sie?"],
             ["Tante", "Ната́лья Ива́новна. О́чень прия́тно.", "Natalja Iwanowna. Freut mich sehr."],
-            ["Max", "Мне то́же о́чень прия́тно.", "Mich auch, sehr."],
+            ["Max", "Мне то́же о́чень прия́тно.", "Freut mich auch sehr."],
             ["Tante", "Как дела́, Макс?", "Wie geht es, Max?"],
             ["Max", "Спаси́бо, хорошо́. А у вас?", "Danke, gut. Und Ihnen?"],
             ["Tante", "То́же хорошо́, спаси́бо.", "Auch gut, danke."]
@@ -30,7 +30,7 @@
         },
         {
           typ: "text",
-          html: "<p>Achte darauf: Max sagt вы und вас, weil er die Tante nicht kennt. Sie stellt sich mit Vorname und Vatersname vor, so spricht er sie auch an.</p>"
+          html: "<p>Achte darauf: Max sagt вы und вас, weil er die Tante nicht kennt. Sie stellt sich mit Vorname und Vatersname vor, so sollte er sie ansprechen.</p>"
         }
       ],
       merke: [
@@ -44,7 +44,7 @@
         { typ: "mc", satz: "Ната́лья Ива́новна. О́чень прия́тно.", frage: "Was antwortet Max darauf?", optionen: ["Мне то́же о́чень прия́тно.", "Пока́!", "Как тебя́ зову́т?"], richtig: 0, erklaerung: "Auf О́чень прия́тно antwortet man Мне то́же (о́чень прия́тно)." },
         { typ: "mc", frage: "Wie heißt der Vater der Tante?", optionen: ["Ива́н", "Ната́лья", "Макс"], richtig: 0, erklaerung: "Ива́новна = Tochter von Ива́н." },
         { typ: "mc", satz: "Спаси́бо, хорошо́. А у ___?", frage: "Was gehört in die Lücke? Max spricht mit der Tante.", optionen: ["вас", "тебя́"], richtig: 0, erklaerung: "Max siezt die Tante: А у вас?" },
-        { typ: "input", satz: "То́же хорошо́, спаси́бо.", frage: "Übersetze ins Deutsche.", antworten: ["Auch gut, danke", "Ebenfalls gut, danke", "Mir geht es auch gut, danke", "Auch gut danke"], erklaerung: "то́же = auch, хорошо́ = gut, спаси́бо = danke." },
+        { typ: "input", satz: "То́же хорошо́, спаси́бо.", frage: "Übersetze ins Deutsche.", antworten: ["Auch gut, danke", "Ebenfalls gut, danke", "Mir geht es auch gut, danke", "Auch gut danke", "Mir geht's auch gut, danke"], erklaerung: "то́же = auch, хорошо́ = gut, спаси́бо = danke." },
         { typ: "input", satz: "Как вас зову́т?", frage: "Übersetze ins Deutsche.", antworten: ["Wie heißen Sie", "Wie ist Ihr Name"], erklaerung: "вас gehört zu вы: „Wie heißen Sie?“" },
         { typ: "reihenfolge", frage: "Bilde Max' Antwort: „Ja. Ich heiße Max.“", teile: ["Да.", "Меня́", "зову́т", "Макс."], erklaerung: "Да. Меня́ зову́т Макс." },
         { typ: "reihenfolge", frage: "Bring den Anfang des Gesprächs in die richtige Reihenfolge.", teile: ["Здра́вствуйте!", "Здра́вствуйте! Вы Макс?", "Да. Меня́ зову́т Макс."], erklaerung: "Gruß, Gegengruß mit Frage, Antwort." }
@@ -74,7 +74,7 @@
         {
           typ: "text",
           html: "<p>Neu sind kleine Gesprächswörter: <strong>ну</strong> (na, nun), <strong>ла́дно</strong> (na gut, okay), <strong>сего́дня</strong> (heute, das г spricht man wie w: „sewodnja“). " +
-            "<strong>не</strong> heißt „nicht“, <strong>поня́тно</strong> „verstanden, klar“. Beides kommt in den Lektionen zur Verneinung genauer.</p>"
+            "<strong>не</strong> heißt „nicht“, <strong>поня́тно</strong> „verstanden, klar“. не kommt in den Lektionen zur Verneinung genauer.</p>"
         }
       ],
       merke: [
@@ -91,7 +91,7 @@
         { typ: "input", satz: "Хорошо́. А у тебя́?", frage: "Übersetze ins Deutsche.", antworten: ["Gut. Und dir", "Gut. Und bei dir", "Gut, und dir", "Gut und dir", "Gut. Und wie geht es dir"], erklaerung: "у тебя́ gehört zu ты: „Und dir?“" },
         { typ: "input", wort: "ла́дно", frage: "Was bedeutet dieses Wort? (auf Deutsch)", antworten: ["na gut", "okay", "ok", "in Ordnung", "gut"], erklaerung: "ла́дно = na gut, in Ordnung." },
         { typ: "reihenfolge", frage: "Bilde den Satz: „Hallo! Ich bin Dima.“", teile: ["Приве́т!", "Я", "Ди́ма."], erklaerung: "Приве́т! Я Ди́ма. Ohne „bin“." },
-        { typ: "reihenfolge", frage: "Bring den Schluss des Gesprächs in die richtige Reihenfolge.", teile: ["Как дела́?", "Хорошо́. А у тебя́?", "Ну, сего́дня не о́чень."], erklaerung: "Frage, Antwort mit Rückfrage, dann Dimas Antwort." }
+        { typ: "reihenfolge", frage: "Bring diesen Teil des Gesprächs in die richtige Reihenfolge.", teile: ["Как дела́?", "Хорошо́. А у тебя́?", "Ну, сего́дня не о́чень."], erklaerung: "Frage, Antwort mit Rückfrage, dann Dimas Antwort." }
       ]
     }
   ],

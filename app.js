@@ -14,7 +14,8 @@
       .normalize("NFC")
       .toLowerCase()
       .replace(/ё/g, "е")
-      .replace(/[.!?,;:"„“”'’]/g, "")
+      .replace(/[.!?,;:"„“”'’«»()…]/g, "")
+      .replace(/[-‐–—]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -42,7 +43,64 @@
     }
     const gegeben = vergleichsform(eingabe);
     if (!gegeben) return false;
-    return aufgabe.antworten.some(function (a) { return vergleichsform(a) === gegeben; });
+    return aufgabe.antworten.some(function (a) {
+      const soll = vergleichsform(a);
+      return soll === gegeben || (KYR_BUCHSTABE.test(soll) && soll === kyrillischeDoppelgaenger(gegeben));
+    });
+  }
+
+  // Lateinische Buchstaben, die wie kyrillische aussehen (deutsche Tastatur am iPad)
+  const KYR_BUCHSTABE = /[а-яё]/i;
+  const DOPPELGAENGER = { a: "а", e: "е", o: "о", p: "р", c: "с", x: "х", y: "у", k: "к", m: "м", t: "т", h: "н", b: "в" };
+  function kyrillischeDoppelgaenger(s) {
+    return String(s).replace(/[aeopcxykmthb]/g, function (z) { return DOPPELGAENGER[z]; });
+  }
+  // true, wenn die Lösung russisch ist, die Eingabe aber gar keine kyrillischen Buchstaben enthält
+  function falscheTastatur(aufgabe, eingabe) {
+    if (aufgabe.typ !== "input" || !/[a-z]/i.test(eingabe) || KYR_BUCHSTABE.test(eingabe)) return false;
+    return (aufgabe.antworten || []).some(function (a) { return KYR_BUCHSTABE.test(a); });
+  }
+
+  // Weitere richtige Lösungen (ohne die erste und ohne Doppelte nach Vergleichsform), höchstens max
+  function weitereLoesungen(a, max) {
+    const liste = a.typ === "input" ? a.antworten : a.typ === "reihenfolge" ? reihenfolgeLoesungen(a) : [];
+    const gesehen = new Set();
+    return liste.filter(function (x) {
+      const k = vergleichsform(x);
+      if (gesehen.has(k)) return false;
+      gesehen.add(k);
+      return true;
+    }).slice(1, 1 + (max || 3));
+  }
+
+  // Zeichen samt Betonungszeichen als Einheiten, verglichen ohne Betonung und Großschreibung
+  function einheiten(s) {
+    const roh = String(s).normalize("NFD").match(/.[\u0300-\u036f]*/gu) || [];
+    return roh.map(function (r) {
+      return { roh: r.normalize("NFC"), k: r.replace(/[\u0300-\u036f]/g, "").toLowerCase().replace("ё", "е") };
+    });
+  }
+  // Welcher Teil der richtigen Antwort weicht von der Eingabe ab? Liefert {vor, mitte, nach} oder null,
+  // wenn die Antworten zu verschieden sind, um sinnvoll etwas hervorzuheben.
+  function abweichung(gegeben, richtig) {
+    const g = einheiten(kyrillischeDoppelgaenger(String(gegeben).toLowerCase())), r = einheiten(richtig);
+    let p = 0;
+    while (p < g.length && p < r.length && g[p].k === r[p].k) p++;
+    let s = 0;
+    while (s < g.length - p && s < r.length - p && g[g.length - 1 - s].k === r[r.length - 1 - s].k) s++;
+    if (p + s === 0 || p + s < r.length / 3 || p + s >= r.length) return null;
+    const text = function (teil) { return teil.map(function (e) { return e.roh; }).join(""); };
+    return { vor: text(r.slice(0, p)), mitte: text(r.slice(p, r.length - s)), nach: text(r.slice(r.length - s)) };
+  }
+  // Die richtige Antwort, die der Eingabe am nächsten kommt (meiste gleiche Zeichen am Anfang und Ende)
+  function naechsteLoesung(a, gegeben) {
+    let beste = a.antworten[0], wert = -1;
+    a.antworten.forEach(function (x) {
+      const d = abweichung(gegeben, x);
+      const w = d ? d.vor.length + d.nach.length : 0;
+      if (w > wert) { wert = w; beste = x; }
+    });
+    return beste;
   }
 
   function mische(liste, zufall) {
@@ -353,8 +411,9 @@
       return { fehler: "Das ist keine Sicherung dieser App." };
     }
     // meldungen_liste ist null bei alten Sicherungen ohne Meldungen (dann bleiben die vorhandenen stehen)
-    return { stand: migriere(d.stand, null), fehler_liste: Array.isArray(d.fehler) ? d.fehler : [],
-      meldungen_liste: Array.isArray(d.meldungen) ? d.meldungen : null };
+    const nurObjekte = function (l) { return l.filter(function (x) { return x && typeof x === "object"; }); };
+    return { stand: migriere(d.stand, null), fehler_liste: Array.isArray(d.fehler) ? nurObjekte(d.fehler) : [],
+      meldungen_liste: Array.isArray(d.meldungen) ? nurObjekte(d.meldungen) : null };
   }
 
   // ---------- Sicherung zusammenführen (zweites Gerät) ----------
@@ -460,6 +519,7 @@
     rundeEintragen: rundeEintragen, setzeErledigt: setzeErledigt, istErledigt: istErledigt,
     niveau: niveau, sicherung: sicherung, liesSicherung: liesSicherung,
     ankiBlock: ankiBlock, gelernteBloecke: gelernteBloecke, vorTagen: vorTagen,
+    falscheTastatur: falscheTastatur, weitereLoesungen: weitereLoesungen, abweichung: abweichung, naechsteLoesung: naechsteLoesung,
     fuehreStandZusammen: fuehreStandZusammen, fuehreFehlerZusammen: fuehreFehlerZusammen, fuehreMeldungenZusammen: fuehreMeldungenZusammen,
     MELDE_GRUENDE: MELDE_GRUENDE, meldungEintrag: meldungEintrag, meldungenExport: meldungenExport,
     WDH_TAGE: WDH_TAGE, wdhTermin: wdhTermin, wdhTermine: wdhTermine, wdhEintragen: wdhEintragen, bereiteWdhRunde: bereiteWdhRunde
@@ -874,6 +934,14 @@
   }
 
   // ---------- Übung ----------
+  // „Richtig wäre: …“, bei Eingaben mit hervorgehobener Abweichung zur eigenen Antwort
+  function zeigeLoesung(a, gegeben) {
+    if (a.typ !== "input") return el("p", {}, "Richtig wäre: " + richtigeAntwort(a));
+    const loesung = naechsteLoesung(a, gegeben);
+    const d = abweichung(gegeben, loesung);
+    return el("p", {}, "Richtig wäre: ", d ? [d.vor, el("mark", { class: "abweichung" }, d.mitte), d.nach] : loesung);
+  }
+
   function ansichtUebung() {
     const e = zustand.eintrag;
     const r = zustand.runde;
@@ -903,7 +971,8 @@
       rueck.append(
         el("div", { class: "rueck " + (ok ? "gut" : "schlecht"), role: "status" },
           el("strong", {}, ok ? "Richtig." : "Nicht ganz."),
-          ok ? null : el("p", {}, "Richtig wäre: " + richtigeAntwort(a)),
+          ok ? null : zeigeLoesung(a, angezeigt),
+          weitereLoesungen(a, 3).length ? el("p", { class: "klein-text" }, (ok ? "Auch richtig: " : "Ebenfalls richtig: ") + weitereLoesungen(a, 3).join(" · ")) : null,
           a.erklaerung ? el("p", {}, a.erklaerung) : null),
         meldeKnopf("Aufgabe melden", { art: "aufgabe", lektion: String(a.herkunft || a.lektion || (e && e.id) || ""), runde: r.art,
           typ: a.typ, frage: a.frage, wort: a.wort || "", satz: a.satz || "", optionen: a.optionen || null,
@@ -967,8 +1036,15 @@
         spellcheck: "false", enterkeyhint: "done", "aria-label": "Deine Antwort"
       });
       const pruefen = btn("Prüfen", abschicken, "haupt");
+      const tastaturHinweis = el("p", { class: "leise klein-text", role: "status" });
       function abschicken() {
         if (beantwortet || !feld.value.trim()) return;
+        if (falscheTastatur(a, feld.value)) {
+          tastaturHinweis.textContent = "Die Antwort ist russisch. Bitte mit russischer Tastatur schreiben (am iPad: Globus-Taste). Es zählt nicht als Fehler.";
+          feld.focus();
+          return;
+        }
+        tastaturHinweis.textContent = "";
         const ok = beantworte(feld.value, feld.value.trim());
         feld.disabled = true;
         pruefen.disabled = true;
@@ -978,7 +1054,7 @@
       feld.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter") { ev.preventDefault(); abschicken(); }
       });
-      bedienung.push(feld, el("div", { class: "knoepfe" }, pruefen));
+      bedienung.push(feld, tastaturHinweis, el("div", { class: "knoepfe" }, pruefen));
       setTimeout(function () { feld.focus(); }, 0);
     }
 

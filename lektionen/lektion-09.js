@@ -84,7 +84,7 @@
       ],
       aufgaben: [
         { typ: "reihenfolge", frage: "Bilde: „Ich verstehe nicht.“", teile: ["Я", "не", "понима́ю."], erklaerung: "не steht direkt vor dem Verb." },
-        { typ: "reihenfolge", frage: "Bilde: „Papa arbeitet heute nicht.“", teile: ["Па́па", "сего́дня", "не", "рабо́тает."], erklaerung: "не vor рабо́тает, weil das Arbeiten verneint wird." },
+        { typ: "reihenfolge", frage: "Bilde: „Papa arbeitet heute nicht.“", teile: ["Па́па", "сего́дня", "не", "рабо́тает."], erklaerung: "не vor рабо́тает, weil das Arbeiten verneint wird. Auch Сего́дня па́па не рабо́тает. ist möglich." },
         { typ: "input", satz: "Я не зна́ю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß nicht", "Ich weiß es nicht", "Ich weiss nicht", "Ich weiss es nicht", "Keine Ahnung"], erklaerung: "не = nicht." },
         { typ: "input", satz: "Э́то не чай.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist kein Tee", "Das ist nicht Tee", "Das ist nicht der Tee"], erklaerung: "не vor einem Nomen heißt auf Deutsch oft „kein“." },
         { typ: "mc", satz: "Ты понима́ешь? – ___, я не понима́ю.", frage: "Was gehört in die Lücke?", optionen: ["Нет", "Не", "Да"], richtig: 0, erklaerung: "Als Antwort „nein“: нет. не steht dann im Satz." },

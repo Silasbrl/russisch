@@ -142,7 +142,7 @@
             ["Ц ц", "z (wie in „Zahn“)"],
             ["Ч ч", "tsch (wie in „Tschüss“)"],
             ["Ш ш", "sch (wie in „Schule“)"],
-            ["Щ щ", "weiches sch, kommt selten vor"],
+            ["Щ щ", "weiches, langes sch, seltener als ш (ещё, борщ)"],
             ["Э э", "e (wie in „Bett“)"],
             ["Ю ю", "ju"],
             ["Я я", "ja"]
@@ -151,7 +151,8 @@
       ],
       merke: [
         "Ч = tsch, Ш = sch, Ж = stimmhaftes sch, Ц = z, З = stimmhaftes s",
-        "Я = ja, Ю = ju, Е = je, Ё = jo"
+        "Я = ja, Ю = ju, Е = je, Ё = jo",
+        "Das j hörst du nur am Wortanfang und nach Vokalen. Nach einem Konsonanten machen Я, Ю, Е, Ё den Konsonanten weich, ohne j: нет, лёд."
       ],
       links: [{ typ: "lektion", ziel: "2", text: "Vorschau: Lektion 2 (Zahlen und erste Sätze)" }],
       aufgaben: [
@@ -182,7 +183,7 @@
         },
         {
           typ: "input", wort: "ко́фе", frage: "Lies das Wort. Was bedeutet es? (auf Deutsch)",
-          antworten: ["Kaffee"], erklaerung: "ко́фе („kofje“): Ф ist ein F, Е klingt „je“."
+          antworten: ["Kaffee"], erklaerung: "ко́фе (ungefähr „kofe“): Ф ist ein F. Nach einem Konsonanten klingt Е ohne j."
         },
         {
           typ: "mc", wort: "спаси́бо", frage: "Was bedeutet dieses Wort?",
@@ -247,11 +248,11 @@
           html:
             "<p>Jedes russische Wort hat eine betonte Silbe. Im Alltag wird sie nicht aufgeschrieben. " +
             "In Anki und in dieser App steht sie als Zeichen über dem Vokal: ма́ма, вода́.</p>" +
-            "<p>Unbetontes <em>о</em> klingt wie <em>а</em>: вода́ spricht man „wada“, nicht „woda“.</p>" +
+            "<p>Unbetontes <em>о</em> klingt ungefähr wie <em>а</em>: вода́ spricht man „wada“, nicht „woda“.</p>" +
             "<p>Die Betonung lernst du mit jedem Wort in Anki mit, dort hörst du sie auch.</p>"
         }
       ],
-      merke: ["Betonungszeichen gibt es nur im Lernmaterial.", "Unbetontes о klingt wie а."]
+      merke: ["Betonungszeichen gibt es nur im Lernmaterial.", "Unbetontes о klingt ungefähr wie а."]
     }
   },
   festigung: { runde: 12 },

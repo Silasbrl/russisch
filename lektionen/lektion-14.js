@@ -27,7 +27,7 @@
         },
         {
           typ: "text",
-          html: "<p>Die Formen kennst du fast alle aus dem Akkusativ (Lektion 12). Nach у bekommen его́, её und их ein <strong>н</strong> davor: у него́, у неё, у них.</p>" +
+          html: "<p>Die Formen kennst du fast alle aus dem Akkusativ (Lektion 12). Eigentlich ist das der Genitiv, die Formen sind hier aber gleich. Nach у bekommen его́, её und их ein <strong>н</strong> davor: у него́, у неё, у них.</p>" +
             "<p>Was man hat, steht in der <strong>Grundform</strong> (Nominativ): У меня́ есть соба́ка. У нас есть маши́на.</p>"
         }
       ],

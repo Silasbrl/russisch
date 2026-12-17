@@ -69,7 +69,7 @@
             ["Дай соль.", "Gib das Salz.", "knapp, unter Familie ok"],
             ["Дай, пожа́луйста, соль.", "Gib bitte das Salz.", "normal"],
             ["Да́йте, пожа́луйста, соль.", "Geben Sie bitte das Salz.", "höflich"],
-            ["Вы не могли́ бы дать соль?", "Könnten Sie mir das Salz geben?", "sehr höflich"],
+            ["Вы не могли́ бы переда́ть мне соль?", "Könnten Sie mir das Salz reichen?", "sehr höflich"],
             ["Скажи́те, пожа́луйста, …", "Sagen Sie bitte, … (Frage einleiten)", "höflich"]
           ]
         },

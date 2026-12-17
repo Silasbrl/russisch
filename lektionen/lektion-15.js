@@ -25,13 +25,13 @@
         },
         {
           typ: "text",
-          html: "<p>Männlich und sächlich: <strong>-а/-я</strong>. Weiblich: <strong>-ы/-и</strong>. Das ist alles. " +
+          html: "<p>Entscheidend ist die Endung der Grundform. Männlich und sächlich (Konsonant, -й, -о, -е): <strong>-а/-я</strong>. Wörter auf -а/-я (auch männliche wie па́па) und weibliche auf -ь: <strong>-ы/-и</strong>. " +
             "Zwei wichtige Ausnahmen: мать → ма́тери, дочь → до́чери.</p>"
         }
       ],
       merke: [
         "Männlich/sächlich: -а/-я (бра́та, окна́, музе́я).",
-        "Weiblich: -ы/-и (сестры́, кни́ги, Росси́и).",
+        "Auf -а/-я (auch па́па) und weiblich -ь: -ы/-и (сестры́, па́пы, Росси́и).",
         "мать → ма́тери, дочь → до́чери."
       ],
       links: [{ typ: "lektion", ziel: "14", text: "Siehe auch: Lektion 14 · У меня́ нет …" }],
@@ -79,7 +79,7 @@
         { typ: "mc", satz: "дом ___", frage: "„das Haus des Bruders“: Welche Form passt?", optionen: ["бра́та", "брат", "бра́ту", "бра́те"], richtig: 0, erklaerung: "Männlich + а: бра́та." },
         { typ: "mc", satz: "У ___ есть ко́шка.", frage: "„Oma hat eine Katze.“ Welche Form passt?", optionen: ["ба́бушки", "ба́бушка", "ба́бушку", "ба́бушкы"], richtig: 0, erklaerung: "у + Genitiv, nach к steht и: ба́бушки." },
         { typ: "mc", satz: "столи́ца ___", frage: "„die Hauptstadt Russlands“: Welche Form passt?", optionen: ["Росси́и", "Росси́я", "Росси́ю", "Росси́е"], richtig: 0, erklaerung: "-я → -и: Росси́и." },
-        { typ: "input", satz: "Ташке́нт – столи́ца Узбекиста́на.", frage: "Übersetze ins Deutsche.", antworten: ["Taschkent ist die Hauptstadt Usbekistans", "Taschkent ist die Hauptstadt von Usbekistan", "Tashkent ist die Hauptstadt Usbekistans", "Tashkent ist die Hauptstadt von Usbekistan"], erklaerung: "Der Gedankenstrich ersetzt „ist“. Узбекиста́на = Genitiv." },
+        { typ: "input", satz: "Ташке́нт – столи́ца Узбекиста́на.", frage: "Übersetze ins Deutsche.", antworten: ["Taschkent ist die Hauptstadt Usbekistans", "Taschkent ist die Hauptstadt von Usbekistan", "Tashkent ist die Hauptstadt Usbekistans", "Tashkent ist die Hauptstadt von Usbekistan", "Taschkent ist Usbekistans Hauptstadt"], erklaerung: "Der Gedankenstrich ersetzt „ist“. Узбекиста́на = Genitiv." },
         { typ: "input", satz: "У бра́та нет маши́ны.", frage: "Übersetze ins Deutsche.", antworten: ["Der Bruder hat kein Auto", "Mein Bruder hat kein Auto", "Bruder hat kein Auto"], erklaerung: "у бра́та = der Bruder hat, нет маши́ны = kein Auto." },
         { typ: "reihenfolge", frage: "Bilde: „Mama hat eine Schwester.“", teile: ["У", "ма́мы", "есть", "сестра́."], erklaerung: "у + Genitiv: ма́мы." }
       ]

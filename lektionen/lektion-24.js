@@ -39,7 +39,7 @@
         { typ: "mc", satz: "Ма́ма бу́дет ___ .", frage: "„Mama wird kochen.“ Welche Form passt?", optionen: ["гото́вить", "гото́вит", "гото́вила", "гото́влю"], richtig: 0, erklaerung: "Nach бу́ду: Infinitiv." },
         { typ: "mc", satz: "Ты бу́дешь чай?", frage: "Was fragt die Gastgeberin?", optionen: ["Möchtest du Tee?", "Hast du Tee getrunken?", "Kochst du Tee?"], richtig: 0, erklaerung: "Feste Wendung am Tisch." },
         { typ: "input", satz: "Мы бу́дем отдыха́ть.", frage: "Übersetze ins Deutsche.", antworten: ["Wir werden uns erholen", "Wir werden uns ausruhen", "Wir werden Urlaub machen"], erklaerung: "бу́дем + Infinitiv." },
-        { typ: "reihenfolge", frage: "Bilde: „Ich werde auf dich warten.“", teile: ["Я", "бу́ду", "тебя́", "ждать."], erklaerung: "ждать + Akkusativ: тебя́." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich werde auf dich warten.“", teile: ["Я", "бу́ду", "тебя́", "ждать."], erklaerung: "ждать + Akkusativ: тебя́. Auch „Я бу́ду ждать тебя́.“ ist möglich." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz im Futur ist falsch?", optionen: ["Я бу́ду рабо́таю.", "Я бу́ду рабо́тать.", "Мы бу́дем чита́ть.", "Она́ бу́дет спать."], richtig: 0, erklaerung: "Nach бу́ду steht der Infinitiv: рабо́тать." }
       ]
     },

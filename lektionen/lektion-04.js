@@ -43,7 +43,7 @@
         { typ: "mc", frage: "Es ist 8 Uhr morgens. Wie grüßt du die Nachbarin?", optionen: ["До́брое у́тро!", "До́брый ве́чер!", "Споко́йной но́чи!", "Пока́!"], richtig: 0, erklaerung: "у́тро = Morgen, also До́брое у́тро!" },
         { typ: "mc", frage: "Es ist 20 Uhr, du kommst zu Besuch. Welcher Gruß passt?", optionen: ["До́брый ве́чер!", "До́брое у́тро!", "До свида́ния!", "Пока́!"], richtig: 0, erklaerung: "ве́чер = Abend, also До́брый ве́чер!" },
         { typ: "mc", frage: "Du verabschiedest dich von einem Freund. Was ist locker?", optionen: ["Пока́!", "До свида́ния!", "Здра́вствуйте!", "До́брый день!"], richtig: 0, erklaerung: "Пока́! ist locker, До свида́ния! ist höflich." },
-        { typ: "input", satz: "До свида́ния!", frage: "Übersetze ins Deutsche.", antworten: ["Auf Wiedersehen", "Tschüss", "Auf Wiedersehn"], erklaerung: "До свида́ния = Auf Wiedersehen, die höfliche Verabschiedung." },
+        { typ: "input", satz: "До свида́ния!", frage: "Übersetze ins Deutsche.", antworten: ["Auf Wiedersehen", "Auf Wiedersehn"], erklaerung: "До свида́ния = Auf Wiedersehen, die höfliche Verabschiedung." },
         { typ: "input", satz: "Споко́йной но́чи!", frage: "Übersetze ins Deutsche.", antworten: ["Gute Nacht", "Schlaf gut", "Schlaf schön"], erklaerung: "ночь = Nacht. Споко́йной но́чи sagt man vor dem Schlafengehen." },
         { typ: "mc", wort: "здра́вствуйте", frage: "Welcher Buchstabe wird nicht gesprochen?", optionen: ["das erste в", "das д", "das й", "das т"], richtig: 0, erklaerung: "здра́вствуйте spricht man „sdrastwujtje“, das erste в fällt weg." },
         { typ: "reihenfolge", frage: "Bilde den Gruß: „Guten Abend!“", teile: ["До́брый", "ве́чер!"], erklaerung: "До́брый ве́чер! Zuerst „gut“, dann „Abend“, wie im Deutschen." }
@@ -155,7 +155,7 @@
         { typ: "mc", wort: "о́тчество", frage: "Was ist das?", optionen: ["der Vatersname", "der Nachname", "der Spitzname", "die Familie"], richtig: 0, erklaerung: "о́тчество wird aus dem Vornamen des Vaters gebildet." },
         { typ: "mc", satz: "Ива́н Петро́вич", frage: "Wie heißt Ivans Vater?", optionen: ["Пётр", "Ива́н", "Пе́тя Ива́нов"], richtig: 0, erklaerung: "Петро́вич = Sohn von Пётр." },
         { typ: "mc", frage: "Die Tochter von Ива́н heißt Мари́я. Wie lautet ihr Vatersname?", optionen: ["Ива́новна", "Ива́нович", "Ива́нова"], richtig: 0, erklaerung: "Töchter bekommen -овна: Мари́я Ива́новна." },
-        { typ: "input", satz: "Как дела́?", frage: "Übersetze ins Deutsche.", antworten: ["Wie geht's", "Wie geht es dir", "Wie geht es", "Wie geht es Ihnen", "Wie läuft's"], erklaerung: "Как дела́? ist die übliche Frage nach dem Befinden." },
+        { typ: "input", satz: "Как дела́?", frage: "Übersetze ins Deutsche.", antworten: ["Wie geht's", "Wie geht es dir", "Wie geht es", "Wie geht es Ihnen", "Wie läuft's", "Wie geht's dir", "Wie geht es euch", "Wie geht's euch"], erklaerung: "Как дела́? ist die übliche Frage nach dem Befinden." },
         { typ: "mc", satz: "Как дела́?", frage: "Welche Antwort passt?", optionen: ["Хорошо́, спаси́бо.", "Меня́ зову́т Ди́ма.", "Здра́вствуйте!"], richtig: 0, erklaerung: "Хорошо́, спаси́бо = Gut, danke." },
         { typ: "mc", satz: "Хорошо́, спаси́бо. А у вас?", frage: "Was bedeutet „А у вас?“", optionen: ["Und Ihnen?", "Und dir?", "Wie heißen Sie?"], richtig: 0, erklaerung: "вас gehört zu вы, also höflich „Und Ihnen?“." },
         { typ: "input", wort: "о́чень хорошо́", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["sehr gut"], erklaerung: "о́чень = sehr, хорошо́ = gut." },
@@ -170,8 +170,9 @@
         {
           typ: "text",
           html: "<p>In vielen russischsprachigen Familien, auch aus Zentralasien, ist Respekt vor Älteren sehr wichtig. " +
-            "Gegenüber Großeltern, Tanten und Onkeln, die man gut kennt, ist ты üblich. Lernst du aber zum Beispiel die Eltern oder älteren Verwandten deiner Partnerin oder deines Partners kennen, " +
+            "Gegenüber Großeltern, Tanten und Onkeln, die man gut kennt, ist ты oft üblich. Lernst du aber zum Beispiel die Eltern oder älteren Verwandten deiner Partnerin oder deines Partners kennen, " +
             "beginnt man meist mit вы und Vorname + Vatersname. Oft bieten sie selbst ты oder eine vertraute Anrede an.</p>" +
+            "<p>In vielen Familien, gerade in Usbekistan, sagt man zu Eltern und Großeltern auch вы. Hör hin, wie es deine Familie macht.</p>" +
             "<p>Junge Leute in deinem Alter duzt man fast immer sofort, auch beim ersten Treffen.</p>"
         },
         {
@@ -179,7 +180,7 @@
           kopf: ["Situation", "Anrede", "Gruß"],
           zeilen: [
             ["ältere Verwandte, erstes Treffen", "вы + Vorname und Vatersname", "Здра́вствуйте!"],
-            ["Großeltern, Eltern, enge Familie", "ты", "Приве́т! oder Здра́вствуй!"],
+            ["Großeltern, Eltern, enge Familie", "oft ты, in vielen Familien auch вы", "Приве́т! oder Здра́вствуй(те)!"],
             ["Cousins, Gleichaltrige", "ты", "Приве́т!"]
           ]
         }

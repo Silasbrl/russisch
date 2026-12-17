@@ -75,7 +75,7 @@
       merke: [
         "е́хать (е́ду, е́дешь): jetzt, eine Richtung, mit Fahrzeug.",
         "е́здить (е́зжу, е́здишь): regelmäßig, hin und zurück.",
-        "In andere Städte: immer е́хать / е́здить."
+        "In andere Städte: fast immer е́хать / е́здить (mit dem Flugzeug: лете́ть)."
       ],
       aufgaben: [
         { typ: "mc", satz: "Ле́том мы ___ в Ташке́нт.", frage: "„Im Sommer fahren wir nach Taschkent.“ (diese eine Reise) Was passt?", optionen: ["е́дем", "идём"], richtig: 0, erklaerung: "Fahrzeug: е́хать." },

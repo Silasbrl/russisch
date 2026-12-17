@@ -1,13 +1,13 @@
 // Dialog 4: Einkaufen. Titel, Ziel, Niveau und Block stehen in index.js.
 // Nur Grammatik aus Lektion 1 bis 17 (vor allem Mengen aus Lektion 16). Wörter: Block 1 bis 21
 // (neu aus Block 21: цена́, сто́ить, плати́ть, до́рого, дешёвый, продаве́ц, база́р, су́мка, паке́т, огуре́ц, помидо́р, виногра́д, арбу́з, ды́ня, неуже́ли).
-// Als feste Wendungen eingeführt: Что вы хоти́те?, Вот, пожа́луйста, рубль/рубля́/рубле́й, Всё, Ско́лько с меня́?
+// Als feste Wendungen eingeführt: Что вы хоти́те?, Вот, пожа́луйста, ты́сяча/ты́сячи/ты́сяч (Preise in Sum), Всё, Ско́лько с меня́?
 // Personen, Namen und Preise sind erfunden.
 (window.LEKTIONEN = window.LEKTIONEN || []).push({
   id: "D4",
   einleitung:
     "<p>Auf dem Markt (база́р) kommst du mit dem Genitiv aus Lektion 16 weit: ein Kilo Tomaten, zwei Melonen, eine Tüte. " +
-    "In diesem Dialog kaufst du ein, fragst nach dem Preis und handelst ein bisschen. Die Preise sind erfunden und klein gehalten, größere Zahlen kommen in Lektion 18.</p>",
+    "In diesem Dialog kaufst du ein, fragst nach dem Preis und handelst ein bisschen. Bezahlt wird in Sum (сум), der Währung Usbekistans. Die Preise sind erfunden, große Zahlen kommen in Lektion 18.</p>",
   abschnitte: [
     {
       titel: "Auf dem Basar",
@@ -24,9 +24,9 @@
             ["Max", "Килогра́мм помидо́ров, пожа́луйста.", "Ein Kilo Tomaten, bitte."],
             ["Verkäufer", "Вот, пожа́луйста. Ещё что́-нибудь?", "Bitte schön. Sonst noch etwas?"],
             ["Max", "Да, две ды́ни. Ско́лько сто́ит арбу́з?", "Ja, zwei Melonen. Was kostet die Wassermelone?"],
-            ["Verkäufer", "Пятна́дцать рубле́й.", "Fünfzehn Rubel."],
+            ["Verkäufer", "Пятна́дцать ты́сяч.", "Fünfzehntausend (Sum)."],
             ["Lena", "Неуже́ли? Э́то до́рого!", "Wirklich? Das ist teuer!"],
-            ["Verkäufer", "Ну хорошо́, двена́дцать.", "Na gut, zwölf."],
+            ["Verkäufer", "Ну хорошо́, двена́дцать.", "Na gut, zwölftausend."],
             ["Max", "Хорошо́, беру́. Ско́лько с меня́?", "Gut, ich nehme sie. Was bekommen Sie von mir?"]
           ]
         },
@@ -34,7 +34,8 @@
           typ: "text",
           html: "<p><strong>Ско́лько с меня́?</strong> ist die übliche Frage beim Bezahlen (wörtlich „Wie viel von mir?“). " +
             "<strong>Ещё что́-нибудь?</strong> = Sonst noch etwas? Die Antwort, wenn man fertig ist: <strong>Всё, спаси́бо.</strong> (Das ist alles, danke.)</p>" +
-            "<p>рубль zählt wie in Lektion 16: оди́н рубль, два рубля́, пять рубле́й.</p>"
+            "<p>In Usbekistan zahlt man in Sum (сум). Die Preise gehen schnell in die Tausende, darum nennt man meist nur die Tausender: пятна́дцать ты́сяч = 15 000 Sum. " +
+            "ты́сяча (tausend) zählt wie in Lektion 16: одна́ ты́сяча, две ты́сячи, пять ты́сяч.</p>"
         }
       ],
       merke: [
@@ -47,7 +48,7 @@
         { typ: "mc", satz: "Килогра́мм ___ , пожа́луйста.", frage: "„Ein Kilo Tomaten, bitte.“ Welche Form passt?", optionen: ["помидо́ров", "помидо́ры", "помидо́р", "помидо́ра"], richtig: 0, erklaerung: "Mengenwort + Genitiv Mehrzahl: помидо́ров." },
         { typ: "mc", satz: "Две ___ .", frage: "„Zwei Melonen.“ Welche Form passt?", optionen: ["ды́ни", "ды́ня", "дынь", "ды́ню"], richtig: 0, erklaerung: "2–4: Genitiv Einzahl, -я → -и." },
         { typ: "mc", satz: "Ско́лько сто́ит арбу́з?", frage: "Was fragt Max?", optionen: ["Was kostet die Wassermelone?", "Wie viele Melonen gibt es?", "Ist die Melone frisch?"], richtig: 0, erklaerung: "сто́ить = kosten." },
-        { typ: "mc", satz: "Пятна́дцать ___ .", frage: "„Fünfzehn Rubel.“ Welche Form passt?", optionen: ["рубле́й", "рубля́", "рубль"], richtig: 0, erklaerung: "5–20: Genitiv Mehrzahl: рубле́й." },
+        { typ: "mc", satz: "Пятна́дцать ___ .", frage: "„Fünfzehntausend.“ Welche Form passt?", optionen: ["ты́сяч", "ты́сячи", "ты́сяча"], richtig: 0, erklaerung: "5–20: Genitiv Mehrzahl, -а fällt weg: ты́сяч." },
         { typ: "mc", frage: "Du bist fertig mit dem Einkauf. Was sagst du?", optionen: ["Всё, спаси́бо.", "Ещё что́-нибудь?", "Э́то до́рого!"], richtig: 0, erklaerung: "Всё = Das ist alles." },
         { typ: "mc", satz: "Неуже́ли? Э́то до́рого!", frage: "Was meint Lena?", optionen: ["Wirklich? Das ist teuer!", "Toll, das ist billig!", "Wo ist das?"], richtig: 0, erklaerung: "неуже́ли = wirklich?, до́рого = teuer." },
         { typ: "input", satz: "Ско́лько с меня́?", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["Was bekommen Sie", "Was bekommen Sie von mir", "Wie viel macht das", "Was macht das", "Wie viel schulde ich", "Was kostet das"], erklaerung: "Feste Wendung beim Bezahlen." },
@@ -90,7 +91,7 @@
         { typ: "input", satz: "Э́то до́рого.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist teuer", "Das ist zu teuer", "Es ist teuer"], erklaerung: "до́рого = teuer." },
         { typ: "input", satz: "Мо́жно паке́т?", frage: "Übersetze ins Deutsche.", antworten: ["Kann ich eine Tüte haben", "Darf ich eine Tüte haben", "Eine Tüte bitte", "Kann ich eine Tüte bekommen", "Haben Sie eine Tüte"], erklaerung: "Мо́жно …? = Kann ich … haben?" },
         { typ: "reihenfolge", frage: "Bilde: „Das ist alles, danke.“", teile: ["Всё,", "спаси́бо."], erklaerung: "Всё = alles." },
-        { typ: "mc", frage: "Fehler finden: Was ist falsch?", optionen: ["пять рубля́", "два рубля́", "пять рубле́й", "оди́н рубль"], richtig: 0, erklaerung: "Ab 5: Genitiv Mehrzahl, пять рубле́й." }
+        { typ: "mc", frage: "Fehler finden: Was ist falsch?", optionen: ["пять ты́сячи", "две ты́сячи", "пять ты́сяч", "одна́ ты́сяча"], richtig: 0, erklaerung: "Ab 5: Genitiv Mehrzahl, пять ты́сяч." }
       ]
     }
   ],
