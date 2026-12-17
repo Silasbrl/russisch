@@ -48,9 +48,9 @@ window.LEHRPLAN = {
     { id: "29", modul: "m2", niveau: "A2", block: 36, titel: "Adjektive II, Komparativ", ziel: "Du vergleichst Dinge und Menschen." },
     { id: "30", modul: "m2", niveau: "A2", block: 37, titel: "Reflexive Verben, Pronomen", ziel: "Du benutzt Verben auf -ся und Pronomen in allen Fällen." },
     { id: "31", modul: "m2", niveau: "A2", block: 38, titel: "Zahlen mit Fällen", ziel: "Du verbindest Zahlen richtig mit Nomen." },
-    { id: "32", modul: "m2", niveau: "A2", block: 39, status: "geplant", titel: "Präpositionen im Überblick", ziel: "Du wählst die richtige Präposition und den passenden Fall." },
-    { id: "D8", modul: "m2", niveau: "A2", block: 40, status: "geplant", titel: "Arzt, Apotheke, Smalltalk", ziel: "Du beschreibst Beschwerden und plauderst über Hobbys." },
-    { id: "33", modul: "m2", niveau: "A2", block: 41, status: "geplant", titel: "Nebensätze (что, когда́, потому́ что, е́сли)", ziel: "Du bildest Nebensätze mit что, когда́, потому́ что und е́сли." },
+    { id: "32", modul: "m2", niveau: "A2", block: 39, titel: "Präpositionen im Überblick", ziel: "Du wählst die richtige Präposition und den passenden Fall." },
+    { id: "D8", modul: "m2", niveau: "A2", block: 40, titel: "Arzt, Apotheke, Smalltalk", ziel: "Du beschreibst Beschwerden und plauderst über Hobbys." },
+    { id: "33", modul: "m2", niveau: "A2", block: 41, titel: "Nebensätze (что, когда́, потому́ что, е́сли)", ziel: "Du bildest Nebensätze mit что, когда́, потому́ что und е́сли." },
     { id: "34", modul: "m2", niveau: "A2", block: 42, status: "geplant", titel: "Wortbildung", ziel: "Du erkennst häufige Vorsilben und Endungen." },
     { id: "35", modul: "m2", niveau: "A2", block: 43, status: "geplant", titel: "A2-Wiederholung", ziel: "Du festigst den Stoff von Modul 2." }
   ],

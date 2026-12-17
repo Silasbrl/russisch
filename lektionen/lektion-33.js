@@ -1,0 +1,185 @@
+// Lektion 33: Nebensätze (что, когда́, потому́ что, е́сли). Titel, Ziel, Niveau und Block stehen in index.js.
+// Wörter: Block 41 (хотя́, оши́бка, про́шлый, вы́глядеть, тру́дно, потеря́ть, продава́ть …) und früher.
+// Neu eingeführt: что = dass, indirekte Fragen mit где/кто/куда́, Zukunft nach когда́/е́сли, хотя́, е́сли бы (nur Detailseite).
+(window.LEKTIONEN = window.LEKTIONEN || []).push({
+  id: "33",
+  einleitung:
+    "<p>Mit Nebensätzen kannst du erzählen, begründen und Bedingungen stellen: „Ich weiß, <em>dass</em> …“, „<em>Wenn</em> das Wetter gut ist, …“. " +
+    "Gute Nachricht: Im Russischen bleibt die <strong>Wortstellung</strong> im Nebensatz ganz normal, das Verb wandert nicht ans Ende wie im Deutschen. " +
+    "Wichtig ist nur das <strong>Komma</strong>, das immer vor dem Bindewort steht.</p>",
+  abschnitte: [
+    {
+      titel: "что = dass, und indirekte Fragen",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["Я зна́ю, что он до́ма.", "Ich weiß, dass er zu Hause ist."],
+            ["Ма́ма сказа́ла, что придёт по́здно.", "Mama hat gesagt, dass sie spät kommt."],
+            ["Я ду́маю, что э́то пра́вда.", "Ich glaube, dass das stimmt."],
+            ["Я не зна́ю, где он живёт.", "Ich weiß nicht, wo er wohnt."],
+            ["Скажи́, кто э́то.", "Sag, wer das ist."]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p><strong>что</strong> (ohne Betonung) heißt „dass“. Fragewörter (где, кто, куда́, когда́, почему́) leiten indirekte Fragen ein. " +
+            "Die Wortstellung bleibt wie im Hauptsatz: … что он <em>до́ма</em>, nicht „dass er zu Hause ist“ mit Verb am Ende.</p>"
+        }
+      ],
+      merke: [
+        "что = dass, immer mit Komma davor.",
+        "Я не зна́ю, где … = Ich weiß nicht, wo …",
+        "Wortstellung im Nebensatz wie im Hauptsatz."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Я зна́ю, ___ ты прав.", frage: "„Ich weiß, dass du recht hast.“ Was passt?", optionen: ["что", "е́сли", "когда́", "потому́ что"], richtig: 0, erklaerung: "dass = что." },
+        { typ: "mc", satz: "Я не зна́ю, ___ он живёт.", frage: "„Ich weiß nicht, wo er wohnt.“ Was passt?", optionen: ["где", "куда́", "что"], richtig: 0, erklaerung: "wo = где." },
+        { typ: "mc", satz: "Скажи́, ___ ты идёшь.", frage: "„Sag, wohin du gehst.“ Was passt?", optionen: ["куда́", "где", "что"], richtig: 0, erklaerung: "wohin = куда́." },
+        { typ: "mc", frage: "Wie übersetzt man „Ich glaube, dass er morgen kommt.“?", optionen: ["Я ду́маю, что он за́втра придёт.", "Я ду́маю, что он за́втра придёт быть.", "Я ду́маю он что за́втра придёт."], richtig: 0, erklaerung: "Komma, что, normale Wortstellung." },
+        { typ: "input", satz: "Он сказа́л, что у него́ нет вре́мени.", frage: "Übersetze ins Deutsche.", antworten: ["Er hat gesagt, dass er keine Zeit hat", "Er sagte, dass er keine Zeit hat", "Er hat gesagt, er hat keine Zeit", "Er sagte, er hat keine Zeit", "Er sagte, dass er keine Zeit habe"], erklaerung: "что = dass." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich weiß, dass Mama zu Hause ist.“", teile: ["Я", "зна́ю,", "что", "ма́ма", "до́ма."], erklaerung: "Komma vor что." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz mit что hat einen Fehler?", optionen: ["Я зна́ю что он до́ма.", "Я зна́ю, что он до́ма.", "Я ду́маю, что э́то пра́вда.", "Он сказа́л, что придёт."], richtig: 0, erklaerung: "Vor что steht immer ein Komma." }
+      ]
+    },
+    {
+      titel: "когда́: als, wenn",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["Когда́ я был в Ташке́нте, бы́ло жа́рко.", "Als ich in Taschkent war, war es heiß."],
+            ["Когда́ я прихожу́ домо́й, я пью чай.", "Wenn (immer wenn) ich nach Hause komme, trinke ich Tee."],
+            ["Когда́ я бу́ду в Москве́, я тебе́ позвоню́.", "Wenn ich in Moskau bin, rufe ich dich an."],
+            ["Когда́ ты придёшь?", "Wann kommst du? (Frage)"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>когда́ deckt „als“, „wenn“ und „wann“ ab. Ein wichtiger Unterschied zum Deutschen: Geht es um die <strong>Zukunft</strong>, " +
+            "steht auch im когда́-Satz die <strong>Zukunftsform</strong>: Когда́ я <em>бу́ду</em> в Москве́ … (wörtlich „wenn ich sein werde“).</p>"
+        }
+      ],
+      merke: [
+        "когда́ = als, wenn, wann.",
+        "Zukunft auch im Nebensatz: Когда́ я бу́ду в Москве́, …"
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Когда́ я ___ в Москве́, я тебе́ позвоню́.", frage: "„Wenn ich in Moskau bin, rufe ich dich an.“ Was passt?", optionen: ["бу́ду", "есть", "был", "бу́дет"], richtig: 0, erklaerung: "Zukunft auch im когда́-Satz: бу́ду." },
+        { typ: "mc", satz: "Когда́ я ___ ма́ленький, мы жи́ли в дере́вне.", frage: "„Als ich klein war, wohnten wir im Dorf.“ Was passt?", optionen: ["был", "бу́ду", "есть"], richtig: 0, erklaerung: "Vergangenheit: был." },
+        { typ: "mc", satz: "Когда́ ты ___ домо́й, позвони́ мне.", frage: "„Wenn du nach Hause kommst, ruf mich an.“ Was passt?", optionen: ["придёшь", "приходи́л", "пришёл"], richtig: 0, erklaerung: "Zukunft (perfektiv): придёшь." },
+        { typ: "input", satz: "Когда́ я прихожу́ домо́й, я пью чай.", frage: "Übersetze ins Deutsche.", antworten: ["Wenn ich nach Hause komme, trinke ich Tee", "Immer wenn ich nach Hause komme, trinke ich Tee", "Wenn ich heimkomme, trinke ich Tee"], erklaerung: "Wiederholung: прихожу́ (imperfektiv)." },
+        { typ: "reihenfolge", frage: "Bilde: „Als ich in Taschkent war, war es heiß.“", teile: ["Когда́", "я", "был", "в", "Ташке́нте,", "бы́ло", "жа́рко."], erklaerung: "когда́ = als." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz über die Zukunft ist falsch?", optionen: ["Когда́ я в Москве́, я тебе́ позвоню́.", "Когда́ я бу́ду в Москве́, я тебе́ позвоню́.", "Когда́ ты придёшь, позвони́.", "Когда́ ты придёшь?"], richtig: 0, erklaerung: "Für die Zukunft: Когда́ я бу́ду в Москве́ …" }
+      ]
+    },
+    {
+      titel: "Gründe: потому́ что, поэ́тому, хотя́",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Bindewort", "Bedeutung", "Beispiel"],
+          zeilen: [
+            ["потому́ что", "weil", "Я до́ма, потому́ что я боле́ю."],
+            ["поэ́тому", "deshalb", "Я боле́ю, поэ́тому я до́ма."],
+            ["так как", "da (am Satzanfang)", "Так как бы́ло хо́лодно, мы бы́ли до́ма."],
+            ["хотя́", "obwohl", "Хотя́ бы́ло хо́лодно, мы гуля́ли."]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>потому́ что und поэ́тому kennst du aus Lektion 10. Neu ist <strong>хотя́</strong> (obwohl). Bei так как steht der Grund meist vorn. " +
+            "Auf die Frage Почему́? antwortet man kurz mit Потому́ что …</p>"
+        }
+      ],
+      merke: [
+        "потому́ что = weil, поэ́тому = deshalb.",
+        "хотя́ = obwohl."
+      ],
+      links: [{ typ: "lektion", ziel: "10", text: "Siehe auch: Lektion 10 · Sätze verbinden" }],
+      aufgaben: [
+        { typ: "mc", satz: "Я не иду́ на рабо́ту, ___ я боле́ю.", frage: "„… weil ich krank bin.“ Was passt?", optionen: ["потому́ что", "поэ́тому", "хотя́"], richtig: 0, erklaerung: "weil = потому́ что." },
+        { typ: "mc", satz: "Я боле́ю, ___ я не иду́ на рабо́ту.", frage: "„Ich bin krank, deshalb gehe ich nicht zur Arbeit.“ Was passt?", optionen: ["поэ́тому", "потому́ что", "хотя́"], richtig: 0, erklaerung: "deshalb = поэ́тому." },
+        { typ: "mc", satz: "___ бы́ло хо́лодно, мы гуля́ли в па́рке.", frage: "„Obwohl es kalt war, sind wir im Park spazieren gegangen.“ Was passt?", optionen: ["Хотя́", "Потому́ что", "Поэ́тому"], richtig: 0, erklaerung: "obwohl = хотя́." },
+        { typ: "input", satz: "Хотя́ э́то тру́дно, я учу́ ру́сский.", frage: "Übersetze ins Deutsche.", antworten: ["Obwohl es schwer ist, lerne ich Russisch", "Obwohl das schwer ist, lerne ich Russisch", "Obwohl es schwierig ist, lerne ich Russisch", "Obwohl das schwierig ist, lerne ich Russisch"], erklaerung: "хотя́ = obwohl, тру́дно = schwer." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich lerne Russisch, weil meine Familie Russisch spricht.“", teile: ["Я", "учу́", "ру́сский,", "потому́ что", "моя́", "семья́", "говори́т", "по-ру́сски."], erklaerung: "Komma vor потому́ что." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz mit Grund oder Folge passt inhaltlich nicht?", optionen: ["Я боле́ю, потому́ что я до́ма.", "Я до́ма, потому́ что я боле́ю.", "Я боле́ю, поэ́тому я до́ма.", "Хотя́ я боле́ю, я рабо́таю."], richtig: 0, erklaerung: "Der Grund (боле́ю) gehört hinter потому́ что: Я до́ма, потому́ что я боле́ю." }
+      ]
+    },
+    {
+      titel: "е́сли: wenn, falls",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["Е́сли хо́чешь, приходи́.", "Wenn du willst, komm vorbei."],
+            ["Е́сли бу́дет хоро́шая пого́да, мы пое́дем на да́чу.", "Wenn das Wetter gut ist, fahren wir zur Datscha."],
+            ["Е́сли у тебя́ бу́дет вре́мя, позвони́.", "Wenn du Zeit hast, ruf an."],
+            ["Что ты бу́дешь де́лать, е́сли он не придёт?", "Was machst du, falls er nicht kommt?"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p><strong>е́сли</strong> = wenn / falls (Bedingung). Wie bei когда́ gilt: Geht es um die Zukunft, steht auch im е́сли-Satz die <strong>Zukunftsform</strong>. " +
+            "Unterscheide: когда́ = wenn (sicher, zeitlich), е́сли = wenn (vielleicht, Bedingung).</p>"
+        }
+      ],
+      merke: [
+        "е́сли = wenn, falls (Bedingung).",
+        "Zukunft im е́сли-Satz: Е́сли бу́дет хоро́шая пого́да, …",
+        "когда́ = sicher, е́сли = vielleicht."
+      ],
+      links: [{ typ: "detail", ziel: "esli", text: "Ausführlich erklärt: е́сли бы (wenn … wäre)" }],
+      aufgaben: [
+        { typ: "mc", satz: "___ хо́чешь, мы мо́жем пойти́ в кино́.", frage: "„Wenn du willst, können wir ins Kino gehen.“ Was passt?", optionen: ["Е́сли", "Что", "Потому́ что"], richtig: 0, erklaerung: "Bedingung: е́сли." },
+        { typ: "mc", satz: "Е́сли за́втра ___ дождь, мы бу́дем до́ма.", frage: "„Wenn es morgen regnet, bleiben wir zu Hause.“ Was passt?", optionen: ["бу́дет", "есть", "был"], richtig: 0, erklaerung: "Zukunft: бу́дет." },
+        { typ: "mc", frage: "„Wenn ich im Sommer in Taschkent bin (sicher geplant), besuche ich Oma.“ Welches Bindewort passt besser?", optionen: ["когда́", "е́сли", "хотя́"], richtig: 0, erklaerung: "Sicher geplant: когда́." },
+        { typ: "mc", frage: "„Falls du Zeit hast, ruf an.“ Welches Bindewort passt?", optionen: ["е́сли", "когда́", "потому́ что"], richtig: 0, erklaerung: "Bedingung, unsicher: е́сли." },
+        { typ: "input", satz: "Е́сли у тебя́ бу́дет вре́мя, позвони́ мне.", frage: "Übersetze ins Deutsche.", antworten: ["Wenn du Zeit hast, ruf mich an", "Falls du Zeit hast, ruf mich an", "Wenn du Zeit haben wirst, ruf mich an"], erklaerung: "Zukunft im Nebensatz, im Deutschen Gegenwart." },
+        { typ: "reihenfolge", frage: "Bilde: „Wenn du willst, komm vorbei.“", teile: ["Е́сли", "хо́чешь,", "приходи́."], erklaerung: "Komma nach dem е́сли-Satz." },
+        { typ: "mc", frage: "Fehler finden: Welcher е́сли-Satz über morgen ist falsch?", optionen: ["Е́сли за́втра есть дождь, мы бу́дем до́ма.", "Е́сли за́втра бу́дет дождь, мы бу́дем до́ма.", "Е́сли хо́чешь, приходи́.", "Е́сли у тебя́ бу́дет вре́мя, позвони́."], richtig: 0, erklaerung: "Zukunft im е́сли-Satz: бу́дет дождь." }
+      ]
+    }
+  ],
+  details: {
+    esli: {
+      titel: "е́сли бы: wenn … wäre",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Für etwas Unwirkliches (wenn ich Zeit hätte …) nimmt man <strong>е́сли бы</strong> + Vergangenheit, und im Hauptsatz auch <strong>бы</strong> + Vergangenheit:</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["Е́сли бы у меня́ бы́ло вре́мя, я бы пое́хал в Ташке́нт.", "Wenn ich Zeit hätte, würde ich nach Taschkent fahren."],
+            ["Е́сли бы я знал, я бы сказа́л.", "Wenn ich es gewusst hätte, hätte ich es gesagt."],
+            ["Я бы хоте́л чай.", "Ich hätte gern Tee."]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Die Form ist immer dieselbe, egal ob Gegenwart oder Vergangenheit gemeint ist. Das kommt ausführlich auf Stufe B1.</p>"
+        }
+      ],
+      merke: ["е́сли бы + Vergangenheit, … бы + Vergangenheit = wenn … wäre, würde …"]
+    }
+  },
+  festigung: {
+    runde: 12,
+    aufgaben: [
+      { typ: "mc", frage: "Welcher Satz ist richtig?", optionen: ["Я ду́маю, что е́сли бу́дет тепло́, мы пое́дем на да́чу.", "Я ду́маю что е́сли есть тепло́ мы пое́дем на да́чу.", "Я ду́маю, потому́ что бу́дет тепло́, хотя́ мы пое́дем."], richtig: 0, erklaerung: "что = dass, е́сли + Zukunft, Kommas." },
+      { typ: "input", satz: "Я не зна́ю, когда́ он придёт.", frage: "Übersetze ins Deutsche.", antworten: ["Ich weiß nicht, wann er kommt", "Ich weiß nicht, wann er kommen wird"], erklaerung: "Indirekte Frage mit когда́." }
+    ]
+  },
+  wiederholung: [
+    { lektion: "D8", typ: "mc", satz: "У меня́ ___ голова́.", frage: "„Ich habe Kopfschmerzen.“ Was passt?", optionen: ["боли́т", "боля́т", "боле́ю", "бо́лен"], richtig: 0, erklaerung: "Ein Körperteil: боли́т." },
+    { lektion: "32", typ: "mc", satz: "Мы е́дем в Ташке́нт ___ две неде́ли.", frage: "„Wir fahren für zwei Wochen nach Taschkent.“ Was passt?", optionen: ["на", "че́рез", "в"], richtig: 0, erklaerung: "Dauer des Aufenthalts: на." },
+    { lektion: "26", typ: "mc", satz: "Когда́ я ___ , ма́ма гото́вила.", frage: "„Während ich las, kochte Mama.“ Welche Form passt?", optionen: ["чита́л", "прочита́л"], richtig: 0, erklaerung: "Gleichzeitig: imperfektiv." },
+    { lektion: "24", typ: "mc", satz: "За́втра ___ тепло́.", frage: "„Morgen wird es warm.“ Was passt?", optionen: ["бу́дет", "бы́ло", "бу́ду", "есть"], richtig: 0, erklaerung: "„es wird“: бу́дет." }
+  ]
+});
