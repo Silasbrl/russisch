@@ -58,7 +58,7 @@ window.LEHRPLAN = {
   addons: [
     { id: "schreiben", titel: "Schreiben mit Apple Pencil", ziel: "Buchstaben in Druck- und Schreibschrift nachziehen.", auftrag: "prompts/addon-pencil.md" },
     { id: "wiederholung", titel: "Wiederholung nach Wochen", ziel: "Alte Lektionen kommen nach einigen Wochen als kurze Runde zurück.", auftrag: "prompts/addon-wiederholung.md" },
-    { id: "melden", status: "geplant", titel: "Aufgabe melden", ziel: "Fehlerhafte Aufgaben markieren und exportieren.", auftrag: "prompts/addon-melden.md" },
+    { id: "melden", titel: "Aufgabe melden", ziel: "Fehlerhafte Aufgaben markieren und exportieren.", auftrag: "prompts/addon-melden.md" },
     { id: "tts", status: "geplant", titel: "Zusatzkarten mit Computerstimme", ziel: "Eigene Anki-Karten mit Audio für fehlende Wörter.", auftrag: "prompts/addon-tts-zusatzkarten.md" },
     { id: "decks", status: "geplant", titel: "Alphabet- und Verben-Deck", ziel: "Zusätzliche Anki-Decks einbinden.", auftrag: "prompts/addon-decks.md" },
     { id: "sync", status: "geplant", titel: "Geräte-Synchronisierung", ziel: "Fortschritt zwischen Geräten abgleichen.", auftrag: "prompts/addon-sync.md" }

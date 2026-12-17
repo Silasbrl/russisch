@@ -343,8 +343,8 @@
   }
 
   // Sicherung: alles in einer Datei. Prüft beim Einlesen grob die Form.
-  function sicherung(stand, fehler, jetzt) {
-    return { app: "russisch-arbeitsheft", version: 2, exportiert: (jetzt || new Date()).toISOString(), stand: stand, fehler: fehler || [] };
+  function sicherung(stand, fehler, jetzt, meldungen) {
+    return { app: "russisch-arbeitsheft", version: 2, exportiert: (jetzt || new Date()).toISOString(), stand: stand, fehler: fehler || [], meldungen: meldungen || [] };
   }
   function liesSicherung(text) {
     let d;
@@ -352,7 +352,19 @@
     if (!d || d.app !== "russisch-arbeitsheft" || !d.stand || typeof d.stand.lektionen !== "object" || !Array.isArray(d.stand.tage)) {
       return { fehler: "Das ist keine Sicherung dieser App." };
     }
-    return { stand: migriere(d.stand, null), fehler_liste: Array.isArray(d.fehler) ? d.fehler : [] };
+    // meldungen_liste ist null bei alten Sicherungen ohne Meldungen (dann bleiben die vorhandenen stehen)
+    return { stand: migriere(d.stand, null), fehler_liste: Array.isArray(d.fehler) ? d.fehler : [],
+      meldungen_liste: Array.isArray(d.meldungen) ? d.meldungen : null };
+  }
+
+  // ---------- Meldungen („Aufgabe vermutlich falsch“), Format siehe design/meldungen.md ----------
+  const MELDE_GRUENDE = ["Lösung ist falsch", "Meine Antwort sollte auch gelten", "Erklärung unklar oder falsch",
+    "Russisch fehlerhaft (Betonung, Form)", "Sonstiges"];
+  function meldungEintrag(daten, grund, kommentar, jetzt) {
+    return Object.assign({ zeit: (jetzt || new Date()).toISOString() }, daten, { grund: grund, kommentar: kommentar || "" });
+  }
+  function meldungenExport(meldungen, jetzt) {
+    return { app: "russisch-arbeitsheft", art: "meldungen", version: 1, exportiert: (jetzt || new Date()).toISOString(), meldungen: meldungen || [] };
   }
 
   // ---------- Anki-Stand (app/daten/anki_stand.json, vom PC geschrieben) ----------
@@ -389,6 +401,7 @@
     rundeEintragen: rundeEintragen, setzeErledigt: setzeErledigt, istErledigt: istErledigt,
     niveau: niveau, sicherung: sicherung, liesSicherung: liesSicherung,
     ankiBlock: ankiBlock, gelernteBloecke: gelernteBloecke, vorTagen: vorTagen,
+    MELDE_GRUENDE: MELDE_GRUENDE, meldungEintrag: meldungEintrag, meldungenExport: meldungenExport,
     WDH_TAGE: WDH_TAGE, wdhTermin: wdhTermin, wdhTermine: wdhTermine, wdhEintragen: wdhEintragen, bereiteWdhRunde: bereiteWdhRunde
   };
   root.RusLogik = logik;
@@ -403,6 +416,7 @@
   const SCHLUESSEL_FORTSCHRITT = "rus.fortschritt"; // alt (bis 4c), wird nur noch gelesen
   const SCHLUESSEL_STAND = "rus.stand";
   const SCHLUESSEL_FEHLER = "rus.fehler";
+  const SCHLUESSEL_MELDUNGEN = "rus.meldungen";
 
   // Der Browserspeicher kann leer sein oder Fehler werfen (privates Fenster,
   // gelöschte Websitedaten). Die App muss trotzdem laufen.
@@ -703,6 +717,36 @@
   }
 
   // ---------- Lektion ----------
+  // Kleiner Knopf „Melden“, der darunter eine Auswahl mit Grund und Kommentar öffnet
+  function meldeKnopf(text, daten) {
+    const platz = el("div", { class: "melden" });
+    function formular() {
+      let grund = null;
+      const speichernKnopf = btn("Meldung speichern", function () {
+        const liste = laden(SCHLUESSEL_MELDUNGEN, []);
+        liste.push(meldungEintrag(daten, grund, kommentar.value.trim()));
+        speichern(SCHLUESSEL_MELDUNGEN, liste.slice(-300));
+        platz.replaceChildren(el("p", { class: "leise klein-text", role: "status" }, "Gemeldet, danke. Du findest die Meldung unter „Mehr“."));
+      }, "klein haupt-klein", true);
+      const gruende = el("div", { class: "melden-gruende", role: "group", "aria-label": "Grund" }, MELDE_GRUENDE.map(function (g) {
+        return el("button", { class: "melden-grund", "aria-pressed": "false", onclick: function (ev) {
+          grund = g;
+          Array.prototype.forEach.call(gruende.children, function (k) { k.setAttribute("aria-pressed", String(k === ev.currentTarget)); });
+          speichernKnopf.disabled = false;
+        } }, g);
+      }));
+      const kommentar = el("textarea", { class: "melden-text", rows: "2", placeholder: "Kommentar (optional), z. B. was richtig wäre" });
+      platz.replaceChildren(
+        el("p", { class: "klein-text", style: "margin:8px 0 6px" }, el("b", {}, "Was stimmt hier vermutlich nicht?")),
+        gruende, kommentar,
+        el("div", { class: "melden-knoepfe" }, speichernKnopf,
+          el("button", { class: "melden-link", onclick: function () { platz.replaceChildren(start); } }, "Abbrechen")));
+    }
+    const start = el("button", { class: "melden-link", onclick: formular }, text);
+    platz.append(start);
+    return platz;
+  }
+
   function ansichtLektion() {
     const e = zustand.eintrag;
     const l = e.inhalt;
@@ -722,6 +766,7 @@
           zeigeBloecke(ab.erklaerung),
           zeigeMerke(ab.merke),
           zeigeLinks(ab.links, l),
+          meldeKnopf("Erklärung melden", { art: "erklaerung", lektion: e.id, abschnitt: i + 1, titel: ab.titel }),
           n ? btn("Aufgaben zu diesem Abschnitt (" + n + ")", function () { starteRunde("abschnitt", i); }, "haupt") : null);
       }),
       (festigung || wiederholung) ? el("section", { class: "abschnitt" },
@@ -800,6 +845,9 @@
           el("strong", {}, ok ? "Richtig." : "Nicht ganz."),
           ok ? null : el("p", {}, "Richtig wäre: " + richtigeAntwort(a)),
           a.erklaerung ? el("p", {}, a.erklaerung) : null),
+        meldeKnopf("Aufgabe melden", { art: "aufgabe", lektion: String(a.herkunft || a.lektion || (e && e.id) || ""), runde: r.art,
+          typ: a.typ, frage: a.frage, wort: a.wort || "", satz: a.satz || "", optionen: a.optionen || null,
+          erwartet: richtigeAntwort(a), gegeben: String(angezeigt), richtig: ok }),
         el("div", { class: "knoepfe" }, weiter));
       setTimeout(function () { weiter.focus(); }, 60);
       return ok;
@@ -1123,6 +1171,39 @@
   }
 
   // ---------- Mehr ----------
+  // Karte „Gemeldete Aufgaben“ unter „Mehr“
+  function karteMeldungen() {
+    const liste = laden(SCHLUESSEL_MELDUNGEN, []);
+    const box = el("p", { class: "leise klein-text", role: "status" });
+    const platz = el("div");
+    const melde = function (text) { box.textContent = text; };
+    const json = function () { return JSON.stringify(meldungenExport(laden(SCHLUESSEL_MELDUNGEN, [])), null, 2); };
+    const name = function (id) { const x = eintraege.find(function (e) { return e.id === id; }); return x ? anzeigeName(x) : "Lektion " + id; };
+    function kopieren() {
+      const text = json();
+      const textfeld = function () { platz.replaceChildren(el("p", { class: "leise klein-text" }, "Text lang antippen, alles auswählen und kopieren:"), el("textarea", { readonly: "readonly", rows: "8" }, text)); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { melde("In die Zwischenablage kopiert."); }, textfeld);
+      else textfeld();
+    }
+    return el("div", { class: "karte" },
+      el("h3", {}, "Gemeldete Aufgaben"),
+      el("p", { class: "leise" }, liste.length
+        ? liste.length + (liste.length === 1 ? " Meldung" : " Meldungen") + ". Am PC die Datei melden.json in den Ordner meldungen/ legen und Claude sagen: „Lies die Meldungen.“ Claude schlägt dann Korrekturen vor."
+        : "Noch nichts gemeldet. Nach jeder Antwort und unter jeder Erklärung gibt es „Melden“, wenn dir etwas falsch vorkommt."),
+      liste.length ? el("ul", { class: "melde-liste" }, liste.slice(-3).reverse().map(function (m) {
+        return el("li", {}, el("b", {}, name(m.lektion) + ": "), (m.art === "erklaerung" ? "Erklärung „" + m.titel + "“" : (m.wort || m.satz ? (m.wort || m.satz) + " · " : "") + m.frage) + " – " + m.grund);
+      })) : null,
+      el("div", { class: "knoepfe" },
+        btn("Als Datei speichern", function () { bieteDatei("melden.json", json(), melde, platz); }, "haupt", !liste.length),
+        btn("Kopieren", kopieren, "", !liste.length)),
+      box, platz,
+      liste.length ? el("div", { class: "knoepfe" }, btn("Meldungen leeren", function () {
+        if (!window.confirm("Alle " + liste.length + " Meldungen löschen? Erst leeren, wenn sie am PC angekommen sind.")) return;
+        speichern(SCHLUESSEL_MELDUNGEN, []);
+        zeichne(false);
+      }, "klein")) : null);
+  }
+
   function ansichtMehr() {
     const stand = ladeStand();
     const k = stand.blockGelernt || 0;
@@ -1135,7 +1216,7 @@
       speichereStand(s); zustand.meldung = ""; zeichne(false);
     }
     function exportieren() {
-      const text = JSON.stringify(sicherung(ladeStand(), laden(SCHLUESSEL_FEHLER, [])), null, 2);
+      const text = JSON.stringify(sicherung(ladeStand(), laden(SCHLUESSEL_FEHLER, []), new Date(), laden(SCHLUESSEL_MELDUNGEN, [])), null, 2);
       bieteDatei("russisch-sicherung-" + heute() + ".json", text, melde, platz);
     }
     const dateiFeld = el("input", { type: "file", accept: ".json,application/json", hidden: "hidden", onchange: function () {
@@ -1151,6 +1232,7 @@
             d.stand.tage.length + " Übungstage, " + d.fehler_liste.length + " Fehlereinträge in der Datei).")) return;
         speichereStand(d.stand);
         speichern(SCHLUESSEL_FEHLER, d.fehler_liste);
+        if (d.meldungen_liste) speichern(SCHLUESSEL_MELDUNGEN, d.meldungen_liste);
         gehe("mehr", { meldung: "Sicherung eingespielt." });
       };
       leser.onerror = function () { melde("Die Datei ließ sich nicht lesen."); };
@@ -1173,6 +1255,7 @@
           btn("Fortschritt sichern", exportieren, "haupt"),
           btn("Sicherung einspielen", function () { dateiFeld.click(); })),
         dateiFeld, meldungBox, platz),
+      karteMeldungen(),
       el("div", { class: "karte" },
         zeile("Darstellung", el("span", { class: "leise" }, "automatisch hell/dunkel")))
     ];
