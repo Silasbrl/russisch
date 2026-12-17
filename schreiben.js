@@ -31,6 +31,8 @@
   const RUNDE = 10;
   const MASSSTAB = 0.5;     // Auflösung der Prüfmasken im Verhältnis zur Fläche
   const WARTEN = 800;       // ms nach dem Absetzen bis zur stillen Prüfung
+  // Spielraum der Prüfung (Anteil der Schriftgröße) und Schwellen; zum Nachstellen hier ändern
+  const EINSTELLUNG = { toleranz: 0.05, gut: [0.65, 0.65], fast: [0.4, 0.45] };
   const zustand = { modus: "start", stufe: 0, index: 0, ohneVorlage: false, runde: null };
 
   // Kleine eigene Linien-Icons für die Schreibleiste
@@ -60,8 +62,8 @@
   function schluessel(stufe, t) { return stufe.id + ":" + t; }
 
   function bewerte(ueberdeckung, genauigkeit) {
-    if (ueberdeckung >= 0.7 && genauigkeit >= 0.7) return "gut";
-    if (ueberdeckung >= 0.45 && genauigkeit >= 0.5) return "fast";
+    if (ueberdeckung >= EINSTELLUNG.gut[0] && genauigkeit >= EINSTELLUNG.gut[1]) return "gut";
+    if (ueberdeckung >= EINSTELLUNG.fast[0] && genauigkeit >= EINSTELLUNG.fast[1]) return "fast";
     return "nochmal";
   }
 
@@ -238,10 +240,12 @@
     }
     function messen() {
       const V = vorlageVorbereiten(), U = nutzerPunkte(), T = V.skelett;
-      const tol = Math.max(2.5, mass.groesse * 0.04 * MASSSTAB), tol2 = tol * tol;
+      const tol = Math.max(2.5, mass.groesse * EINSTELLUNG.toleranz * MASSSTAB), tol2 = tol * tol;
+      // Umriss ohne die äußersten 2 % der Punkte, damit einzelne Ausreißer nicht stören
       const umriss = function (pts) {
-        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-        pts.forEach(function (q) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; });
+        const xs = pts.map(function (q) { return q[0]; }).sort(function (a, b) { return a - b; });
+        const ys = pts.map(function (q) { return q[1]; }).sort(function (a, b) { return a - b; });
+        const r = Math.floor(pts.length * 0.02), x0 = xs[r], x1 = xs[pts.length - 1 - r], y0 = ys[r], y1 = ys[pts.length - 1 - r];
         return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
       };
       const tu = umriss(T), uu = umriss(U);
@@ -340,7 +344,11 @@
     }
     flaeche.addEventListener("pointerdown", function (e) {
       if (fertig) return;
-      if (e.pointerType === "pen") stiftGesehen = true;
+      if (e.pointerType === "pen" && !stiftGesehen) {
+        stiftGesehen = true;
+        // Striche, die vorher Handballen oder Finger hinterlassen haben, verwerfen
+        for (let i = striche.length - 1; i >= 0; i--) if (striche[i].typ === "touch") striche.splice(i, 1);
+      }
       // Mit Pencil zählt nur der Stift, der Handballen auf dem Glas wird übergangen.
       if (stiftGesehen && e.pointerType === "touch") return;
       if (aktiv !== null) return;
@@ -348,7 +356,7 @@
       clearTimeout(uhr);
       aktiv = e.pointerId;
       try { flaeche.setPointerCapture(e.pointerId); } catch (x) { /* egal */ }
-      striche.push({ punkte: [punkt(e)] });
+      striche.push({ punkte: [punkt(e)], typ: e.pointerType });
       verstecke();
       allesZeichnen();
     });
@@ -542,5 +550,5 @@
     return ansichtStart(h);
   }
 
-  root.RusSchreiben = { ansicht: ansicht, bewerte: bewerte, STUFEN: STUFEN, vorlageText: vorlageText };
+  root.RusSchreiben = { ansicht: ansicht, bewerte: bewerte, einstellung: EINSTELLUNG, STUFEN: STUFEN, vorlageText: vorlageText };
 })(typeof window !== "undefined" ? window : globalThis);
