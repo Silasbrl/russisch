@@ -48,7 +48,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; } /* kein Doppeltipp-Zoom, Zwei-Finger-Zoom bleibt */
 body {
   margin: 0;
   background: var(--bg);
@@ -249,3 +249,21 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, monospace; color: var(--tex
 .schreib-wahl button.fast { border-color: var(--streak); }
 .schreib-wahl button[aria-pressed="true"] { outline: 3px solid var(--akzent); outline-offset: 1px; }
 @media (max-width: 520px) { .schreib-knoepfe { grid-template-columns: 1fr 1fr; } }
+
+/* Übersicht: aufklappbare Module und kompakte Wortblock-Karte */
+.modul-kopf { display: grid; grid-template-columns: 1fr 90px 24px; align-items: center; gap: 12px; width: 100%; margin: 18px 0 10px; padding: 12px 14px;
+  border: 1px solid var(--rand); border-radius: var(--radius); background: var(--karte); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.modul-kopf .modul-titel { display: grid; }
+.modul-kopf small { color: var(--leise); font-size: 14px; }
+.modul-kopf .balken { margin-top: 0; height: 8px; }
+.modul-kopf .pfeil { color: var(--leise); transition: transform .15s; }
+.modul-kopf[aria-expanded="true"] .pfeil { transform: rotate(90deg); }
+.block-karte summary { list-style: none; cursor: pointer; display: grid; }
+.block-karte summary::-webkit-details-marker { display: none; }
+.block-karte summary .balken { height: 8px; }
+.block-karte[open] summary { margin-bottom: 6px; }
+.schreib-start { grid-template-columns: 2fr 1fr; }
+.schreib-marke { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--rand); border-radius: 8px; font-size: 20px; color: var(--leise); }
+.schreib-wahl.kursiv .schreib-marke { font-family: "Bad Script", cursive; font-size: 22px; }
+.schreib-marke.gut { background: var(--gut-bg); border-color: var(--gut); color: var(--gut); }
+@media (max-width: 520px) { .schreib-start { grid-template-columns: 1fr; } nav button { font-size: 11px; } }

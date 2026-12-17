@@ -2,7 +2,7 @@
 // ohne Verbindung aus dem Cache. Die Kerndateien werden schon beim Installieren
 // gespeichert, damit die App auch nach dem allerersten Besuch offline startet.
 // Neue Lektionsdatei? Hier in KERN eintragen und CACHE hochzählen.
-const CACHE = "russisch-v25";
+const CACHE = "russisch-v26";
 const KERN = [
   "./",
   "index.html",

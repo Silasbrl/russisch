@@ -409,6 +409,7 @@
     haken: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     pfeil: '<path d="M9 5l7 7-7 7"/>',
     zurueck: '<path d="M15 5l-7 7 7 7"/>',
+    schreiben: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>',
     schloss: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
   function icon(name, groesse) {
@@ -419,16 +420,17 @@
 
   const lehrplan = root.LEHRPLAN || { lektionen: [], module: [] };
   const eintraege = verbindeLehrplan(lehrplan, root.LEKTIONEN);
-  const zustand = { ansicht: "lernen", eintrag: null, detail: null, runde: null, meldung: "", anki: null };
+  const zustand = { ansicht: "lernen", eintrag: null, detail: null, runde: null, meldung: "", anki: null, offeneModule: null };
 
   // Welcher Reiter leuchtet bei welcher Ansicht
   const REITER = [
     { id: "lernen", text: "Lernen" },
+    { id: "schreiben", text: "Schreiben" },
     { id: "wiederholen", text: "Wiederholen" },
     { id: "fortschritt", text: "Fortschritt" },
     { id: "mehr", text: "Mehr" }
   ];
-  const REITER_VON = { lernen: "lernen", geplant: "lernen", lektion: "lernen", detail: "lernen", uebung: "lernen", ergebnis: "lernen", wiederholen: "wiederholen", fortschritt: "fortschritt", mehr: "mehr", schreiben: "mehr" };
+  const REITER_VON = { lernen: "lernen", geplant: "lernen", lektion: "lernen", detail: "lernen", uebung: "lernen", ergebnis: "lernen", wiederholen: "wiederholen", fortschritt: "fortschritt", mehr: "mehr", schreiben: "schreiben" };
 
   function zeichneNav() {
     const nav = document.getElementById("nav");
@@ -545,22 +547,37 @@
         : el("div", { class: "karte" },
           el("h3", {}, "Alle fertigen Lektionen sind erledigt"),
           el("p", { class: "leise" }, "Neue Lektionen kommen nach und nach. Bis dahin: Fehler wiederholen oder Wörter in Anki lernen.")),
-      info.woerter ? el("div", { class: "karte" },
-        el("h3", {}, "Wortblock " + blockJetzt + " · " + blockTitel(blockJetzt)),
+      info.woerter ? el("details", { class: "karte block-karte" },
+        el("summary", {},
+          el("span", { class: "zeile-oben", style: "margin-top:0" },
+            el("b", {}, "Wortblock " + blockJetzt + " · " + blockTitel(blockJetzt)),
+            el("span", { class: "leise" }, ab ? ab.gelernt + " von " + ab.gesamt : info.woerter + " Wörter")),
+          ab ? el("span", { class: "balken" }, el("i", { style: "width:" + Math.round(100 * ab.gelernt / ab.gesamt) + "%" })) : null),
         el("p", { class: "leise" }, info.woerter + " Wörter, z. B. " + info.beispiele.slice(0, 3).join(", ") +
           ". In Anki steht er im Deck „" + blockName(blockJetzt) + "“. Ab etwa 80 % gilt er als gelernt" + (zustand.anki ? "." : ", dann hake ihn hier ab.")),
         ab ? el("div", {},
           el("div", { class: "zeile-oben" }, el("span", {}, "In Anki: " + ab.gelernt + " von " + ab.gesamt + " gelernt"), el("span", { class: "leise" }, ab.gesehen + " gesehen")),
-          el("div", { class: "balken" }, el("i", { style: "width:" + Math.round(100 * ab.gelernt / ab.gesamt) + "%" })),
           el("p", { class: "leise klein-text" }, ankiStandText() + " · Stand am PC mit tools/anki_stand.py aktualisieren")) : null,
         btn("Block " + blockJetzt + " ist gelernt", function () {
           const s = ladeStand(); s.blockGelernt = blockJetzt; speichereStand(s); zeichne(false);
         })) : null,
       (lehrplan.module || []).map(function (m) {
+        const imModul = eintraege.filter(function (e) { return e.modul === m.id; });
+        const erl = imModul.filter(function (e) { return istErledigt(stand, e.id); }).length;
+        // Zuerst ist nur das Modul mit der nächsten Lektion offen
+        if (!zustand.offeneModule) zustand.offeneModule = [naechste ? naechste.modul : m.id];
+        const offen = zustand.offeneModule.indexOf(m.id) >= 0;
         return [
-          el("div", { class: "modul" }, m.titel),
-          el("div", { class: "liste" },
-            eintraege.filter(function (e) { return e.modul === m.id; }).map(function (e) {
+          el("button", { class: "modul-kopf", "aria-expanded": String(offen), onclick: function () {
+            const o = zustand.offeneModule;
+            if (offen) o.splice(o.indexOf(m.id), 1); else o.push(m.id);
+            zeichne(false);
+          } },
+            el("span", { class: "modul-titel" }, el("b", {}, m.titel), el("small", {}, erl + " von " + imModul.length + " erledigt")),
+            el("span", { class: "balken" }, el("i", { style: "width:" + Math.round(100 * erl / Math.max(1, imModul.length)) + "%" })),
+            el("span", { class: "pfeil" }, icon("pfeil", 20))),
+          offen ? el("div", { class: "liste" },
+            imModul.map(function (e) {
               const geplant = e.status === "geplant";
               const erledigt = istErledigt(stand, e.id);
               const l = stand.lektionen[e.id] || {};
@@ -571,7 +588,7 @@
                 el("span", { class: "nr" }, erledigt ? icon("haken", 22) : e.id),
                 el("span", { class: "t" }, el("b", {}, e.titel), el("small", {}, zeile)),
                 el("span", { class: "pfeil" }, icon("pfeil", 20)));
-            }))
+            })) : null
         ];
       })
     ];
@@ -1065,16 +1082,16 @@
           btn("Sicherung einspielen", function () { dateiFeld.click(); })),
         dateiFeld, meldungBox, platz),
       el("div", { class: "karte" },
-        zeile("Schreiben mit Apple Pencil", btn("Öffnen", function () { gehe("schreiben"); }, "klein", !root.RusSchreiben)),
         zeile("Darstellung", el("span", { class: "leise" }, "automatisch hell/dunkel")))
     ];
   }
 
   // ---------- Schreiben (Add-on in schreiben.js) ----------
   function ansichtSchreiben() {
-    if (!root.RusSchreiben) return [zurueckKnopf("Mehr", "mehr"), el("p", {}, "Die Schreibseite ließ sich nicht laden.")];
-    return root.RusSchreiben.ansicht({ el: el, btn: btn, icon: icon, zurueckKnopf: zurueckKnopf,
-      ladeStand: ladeStand, speichereStand: speichereStand, neuZeichnen: function () { zeichne(false); } });
+    if (!root.RusSchreiben) return [el("h1", {}, "Schreiben"), el("p", {}, "Die Schreibseite ließ sich nicht laden.")];
+    return root.RusSchreiben.ansicht({ el: el, btn: btn, icon: icon, ladeStand: ladeStand, speichereStand: speichereStand,
+      neuZeichnen: function (nachOben) { zeichne(!!nachOben); },
+      tagEintragen: function () { speichereStand(rundeEintragen(ladeStand(), null, "schreiben", 0, 0, new Date())); } });
   }
 
   const ansichten = {
