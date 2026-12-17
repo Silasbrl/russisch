@@ -60,6 +60,6 @@ window.LEHRPLAN = {
     { id: "wiederholung", titel: "Wiederholung nach Wochen", ziel: "Alte Lektionen kommen nach einigen Wochen als kurze Runde zurück.", auftrag: "prompts/addon-wiederholung.md" },
     { id: "melden", titel: "Aufgabe melden", ziel: "Fehlerhafte Aufgaben markieren und exportieren.", auftrag: "prompts/addon-melden.md" },
     { id: "tts", status: "geplant", titel: "Zusatzkarten mit Computerstimme", ziel: "Eigene Anki-Karten mit Audio für fehlende Wörter.", auftrag: "prompts/addon-tts-zusatzkarten.md" },
-    { id: "sync", status: "geplant", titel: "Geräte-Synchronisierung", ziel: "Fortschritt zwischen Geräten abgleichen.", auftrag: "prompts/addon-sync.md" }
+    { id: "sync", titel: "Geräte-Synchronisierung", ziel: "Fortschritt zwischen Geräten abgleichen.", auftrag: "prompts/addon-sync.md" }
   ]
 };

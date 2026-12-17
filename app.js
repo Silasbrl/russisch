@@ -357,6 +357,65 @@
       meldungen_liste: Array.isArray(d.meldungen) ? d.meldungen : null };
   }
 
+  // ---------- Sicherung zusammenführen (zweites Gerät) ----------
+  // Nichts geht verloren: erledigt bleibt erledigt, Bestwerte und Zähler nehmen das Maximum,
+  // Übungstage und Listen werden vereinigt. Ein auf einem Gerät zurückgenommenes „erledigt“
+  // kommt dabei vom anderen Gerät zurück (lässt sich danach wieder zurücknehmen).
+  function spaeter(a, b) { return !a ? b : !b ? a : (a > b ? a : b); }
+  function frueher(a, b) { return !a ? b : !b ? a : (a < b ? a : b); }
+  function fuehreLektionZusammen(a, b) {
+    if (!a) return Object.assign({}, b);
+    if (!b) return Object.assign({}, a);
+    const l = Object.assign({}, a, b);
+    l.erledigt = frueher(a.erledigt, b.erledigt) || null;
+    if (a.erledigt && b.erledigt && a.erledigt !== b.erledigt) {
+      // Die Auffrischungen zählen ab dem früheren Abhaken; die weiter fortgeschrittene Stufe gewinnt.
+      l.wdh = Math.max(a.wdh || 0, b.wdh || 0);
+    } else if (a.wdh != null || b.wdh != null) l.wdh = Math.max(a.wdh || 0, b.wdh || 0);
+    const qa = a.beste != null && a.von ? a.beste / a.von : -1, qb = b.beste != null && b.von ? b.beste / b.von : -1;
+    if (qa >= 0 || qb >= 0) { const x = qa >= qb ? a : b; l.beste = x.beste; l.von = x.von; }
+    l.zuletzt = spaeter(a.zuletzt, b.zuletzt);
+    l.wdhZuletzt = spaeter(a.wdhZuletzt, b.wdhZuletzt);
+    Object.keys(l).forEach(function (k) { if (l[k] === undefined) delete l[k]; });
+    return l;
+  }
+  function fuehreStandZusammen(hier, dort) {
+    const a = migriere(hier, null), b = migriere(dort, null);
+    const s = Object.assign({}, b, a);
+    s.lektionen = {};
+    Object.keys(Object.assign({}, a.lektionen, b.lektionen)).forEach(function (id) {
+      s.lektionen[id] = fuehreLektionZusammen(a.lektionen[id], b.lektionen[id]);
+    });
+    s.tage = Array.from(new Set(a.tage.concat(b.tage))).sort().slice(-800);
+    s.laengste = Math.max(a.laengste || 0, b.laengste || 0, s.tage.length ? streak(s.tage, s.tage[s.tage.length - 1]).laengste : 0);
+    s.blockGelernt = Math.max(a.blockGelernt || 0, b.blockGelernt || 0);
+    if (a.schreiben || b.schreiben) {
+      s.schreiben = {};
+      const sa = a.schreiben || {}, sb = b.schreiben || {};
+      Object.keys(Object.assign({}, sa, sb)).forEach(function (k) {
+        const x = sa[k] || {}, y = sb[k] || {};
+        s.schreiben[k] = { beste: x.beste === "gut" || y.beste === "gut" ? "gut" : (x.beste || y.beste), zuletzt: spaeter(x.zuletzt, y.zuletzt) };
+      });
+    }
+    return s;
+  }
+  // Listen ohne Doppelte vereinigen, nach Zeit sortiert. Fehler: „behoben“ gilt, wenn es auf einem Gerät behoben ist.
+  function fuehreListenZusammen(a, b, schluessel) {
+    const karte = new Map();
+    (a || []).concat(b || []).forEach(function (x) {
+      const k = schluessel(x);
+      const alt = karte.get(k);
+      karte.set(k, alt ? Object.assign({}, alt, x, (alt.behoben || x.behoben) ? { behoben: true } : {}) : x);
+    });
+    return Array.from(karte.values()).sort(function (x, y) { return (x.zeit || "") < (y.zeit || "") ? -1 : (x.zeit || "") > (y.zeit || "") ? 1 : 0; });
+  }
+  function fuehreFehlerZusammen(a, b) {
+    return fuehreListenZusammen(a, b, function (f) { return fehlerSchluessel(f) + "|" + (f.zeit || "") + "|" + (f.gegeben || ""); }).slice(-500);
+  }
+  function fuehreMeldungenZusammen(a, b) {
+    return fuehreListenZusammen(a, b, function (m) { return (m.zeit || "") + "|" + m.lektion + "|" + (m.frage || m.titel || ""); }).slice(-300);
+  }
+
   // ---------- Meldungen („Aufgabe vermutlich falsch“), Format siehe design/meldungen.md ----------
   const MELDE_GRUENDE = ["Lösung ist falsch", "Meine Antwort sollte auch gelten", "Erklärung unklar oder falsch",
     "Russisch fehlerhaft (Betonung, Form)", "Sonstiges"];
@@ -401,6 +460,7 @@
     rundeEintragen: rundeEintragen, setzeErledigt: setzeErledigt, istErledigt: istErledigt,
     niveau: niveau, sicherung: sicherung, liesSicherung: liesSicherung,
     ankiBlock: ankiBlock, gelernteBloecke: gelernteBloecke, vorTagen: vorTagen,
+    fuehreStandZusammen: fuehreStandZusammen, fuehreFehlerZusammen: fuehreFehlerZusammen, fuehreMeldungenZusammen: fuehreMeldungenZusammen,
     MELDE_GRUENDE: MELDE_GRUENDE, meldungEintrag: meldungEintrag, meldungenExport: meldungenExport,
     WDH_TAGE: WDH_TAGE, wdhTermin: wdhTermin, wdhTermine: wdhTermine, wdhEintragen: wdhEintragen, bereiteWdhRunde: bereiteWdhRunde
   };
@@ -1217,7 +1277,44 @@
     }
     function exportieren() {
       const text = JSON.stringify(sicherung(ladeStand(), laden(SCHLUESSEL_FEHLER, []), new Date(), laden(SCHLUESSEL_MELDUNGEN, [])), null, 2);
-      bieteDatei("russisch-sicherung-" + heute() + ".json", text, melde, platz);
+      const name = "russisch-sicherung-" + heute() + ".json";
+      // iPad/iPhone: Teilen-Menü (iCloud Drive, AirDrop); sonst Download
+      let datei = null;
+      try { datei = new File([text], name, { type: "application/json" }); } catch (e) { datei = null; }
+      // Nur auf Touch-Geräten (iPad, iPhone); am PC bleibt es beim Download
+      if (datei && navigator.maxTouchPoints > 1 && navigator.canShare && navigator.share && navigator.canShare({ files: [datei] })) {
+        navigator.share({ files: [datei], title: "Russisch-Sicherung" }).then(function () {
+          melde("Sicherung geteilt. Auf dem anderen Gerät: „Sicherung einspielen“, dann „Zusammenführen“.");
+        }, function (e) {
+          if (e && e.name === "AbortError") melde("Teilen abgebrochen.");
+          else bieteDatei(name, text, melde, platz);
+        });
+      } else bieteDatei(name, text, melde, platz);
+    }
+    // Nach dem Lesen der Datei: Wahl zwischen Zusammenführen (Standard) und Ersetzen
+    function zahlWort(n, eins, mehr) { return n + " " + (n === 1 ? eins : mehr); }
+    function einspielenWahl(d) {
+      const erl = Object.keys(d.stand.lektionen).filter(function (id) { return d.stand.lektionen[id].erledigt; }).length;
+      const fertig = function (text) { gehe("mehr", { meldung: text }); };
+      platz.replaceChildren(el("div", { class: "einspielen-wahl" },
+        el("p", {}, el("b", {}, "Sicherung gelesen: "), zahlWort(erl, "Lektion", "Lektionen") + " erledigt, " + zahlWort(d.stand.tage.length, "Übungstag", "Übungstage") + ", " +
+          zahlWort(d.fehler_liste.length, "Fehlereintrag", "Fehlereinträge") + (d.meldungen_liste ? ", " + zahlWort(d.meldungen_liste.length, "Meldung", "Meldungen") : "") + "."),
+        el("div", { class: "knoepfe" },
+          btn("Zusammenführen", function () {
+            speichereStand(fuehreStandZusammen(ladeStand(), d.stand));
+            speichern(SCHLUESSEL_FEHLER, fuehreFehlerZusammen(laden(SCHLUESSEL_FEHLER, []), d.fehler_liste));
+            if (d.meldungen_liste) speichern(SCHLUESSEL_MELDUNGEN, fuehreMeldungenZusammen(laden(SCHLUESSEL_MELDUNGEN, []), d.meldungen_liste));
+            fertig("Zusammengeführt. Der Stand beider Geräte ist jetzt hier.");
+          }, "haupt"),
+          btn("Ersetzen", function () {
+            if (!window.confirm("Den jetzigen Stand auf diesem Gerät komplett durch die Sicherung ersetzen?")) return;
+            speichereStand(d.stand);
+            speichern(SCHLUESSEL_FEHLER, d.fehler_liste);
+            if (d.meldungen_liste) speichern(SCHLUESSEL_MELDUNGEN, d.meldungen_liste);
+            fertig("Sicherung eingespielt, der vorige Stand ist ersetzt.");
+          }),
+          btn("Abbrechen", function () { platz.replaceChildren(); }, "klein")),
+        el("p", { class: "leise klein-text" }, "Zusammenführen behält alles von beiden Geräten: erledigte Lektionen, Bestwerte, Übungstage, Fehler und Meldungen. Ersetzen übernimmt nur die Datei.")));
     }
     const dateiFeld = el("input", { type: "file", accept: ".json,application/json", hidden: "hidden", onchange: function () {
       const datei = dateiFeld.files && dateiFeld.files[0];
@@ -1227,13 +1324,8 @@
         const d = liesSicherung(String(leser.result));
         dateiFeld.value = "";
         if (d.fehler) { melde(d.fehler); return; }
-        const erl = Object.keys(d.stand.lektionen).filter(function (id) { return d.stand.lektionen[id].erledigt; }).length;
-        if (!window.confirm("Sicherung einspielen? Sie ersetzt den jetzigen Stand (" + erl + " Lektionen erledigt, " +
-            d.stand.tage.length + " Übungstage, " + d.fehler_liste.length + " Fehlereinträge in der Datei).")) return;
-        speichereStand(d.stand);
-        speichern(SCHLUESSEL_FEHLER, d.fehler_liste);
-        if (d.meldungen_liste) speichern(SCHLUESSEL_MELDUNGEN, d.meldungen_liste);
-        gehe("mehr", { meldung: "Sicherung eingespielt." });
+        melde("");
+        einspielenWahl(d);
       };
       leser.onerror = function () { melde("Die Datei ließ sich nicht lesen."); };
       leser.readAsText(datei);
@@ -1251,6 +1343,7 @@
       el("div", { class: "karte" },
         el("h3", {}, "Sicherung"),
         el("p", { class: "leise" }, "Der Browser kann gespeicherte Daten löschen. Sichere ab und zu erledigte Lektionen, Streak, Wortblöcke und Fehler als Datei."),
+        el("p", { class: "leise klein-text" }, "Zweites Gerät: hier sichern (iCloud Drive oder AirDrop), dort „Sicherung einspielen“ und „Zusammenführen“ wählen. So geht auf keinem Gerät etwas verloren."),
         el("div", { class: "knoepfe" },
           btn("Fortschritt sichern", exportieren, "haupt"),
           btn("Sicherung einspielen", function () { dateiFeld.click(); })),

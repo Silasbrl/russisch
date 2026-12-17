@@ -290,4 +290,5 @@ textarea.melden-text { margin-top: 8px; font: 15px/1.4 var(--font); }
 .melden-knoepfe { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
 .melde-liste { margin: 8px 0 0; padding-left: 18px; font-size: 15px; }
 .melde-liste li { margin: 4px 0; }
-
+.einspielen-wahl { margin-top: 12px; padding: 12px; border: 1px solid var(--rand); border-radius: var(--radius-klein); }
+.einspielen-wahl p { margin: 0 0 8px; }
