@@ -106,6 +106,33 @@
         { typ: "frei", frage: "Was darf man bei euch zu Hause nicht, und was ist unmöglich? 2 Sätze mit нельзя́.", muster: ["У нас до́ма нельзя́ кури́ть. А окно́ на ку́хне нельзя́ откры́ть, оно́ слома́лось."], pruefliste: ["нельзя́ + imperfektiv = verboten", "нельзя́ + perfektiv = unmöglich"], erklaerung: "Der Aspekt entscheidet über die Bedeutung von нельзя́." },
         { typ: "frei", frage: "Erzähl: Gestern war Besuch da (ist wieder weg), heute ist Oma gekommen (sie ist noch da).", muster: ["Вчера́ к нам приезжа́ли го́сти, а сего́дня прие́хала ба́бушка."], pruefliste: ["wieder weg: imperfektiv", "noch da: perfektiv"], erklaerung: "приезжа́ли = waren da, прие́хала = ist jetzt da." }
       ]
+    },
+    {
+      titel: "Lesetext: Besuch aus Samarkand",
+      erklaerung: [
+        {
+          typ: "lesetext",
+          titel: "Дя́дя из Самарка́нда",
+          saetze: [
+            ["В суббо́ту к нам приезжа́л дя́дя из Самарка́нда.", "Am Samstag war der Onkel aus Samarkand bei uns zu Besuch."],
+            ["Ма́ма сказа́ла мне: «Не забу́дь купи́ть хлеб!»", "Mama sagte mir: „Vergiss nicht, Brot zu kaufen!“"],
+            ["А па́пе она́ сказа́ла: «Не покупа́й вино́, у нас есть».", "Und zu Papa sagte sie: „Kauf keinen Wein, wir haben welchen.“"],
+            ["Дя́дя привёз нам фру́кты и большо́й пода́рок.", "Der Onkel hat uns Obst und ein großes Geschenk mitgebracht."],
+            ["Пода́рок нельзя́ бы́ло откры́ть: ко́робка была́ закле́ена.", "Das Geschenk ließ sich nicht öffnen: der Karton war zugeklebt."],
+            ["Мы весь ве́чер разгова́ривали и смея́лись.", "Wir haben uns den ganzen Abend unterhalten und gelacht."],
+            ["В воскресе́нье дя́дя уе́хал, но обеща́л ско́ро прие́хать сно́ва.", "Am Sonntag ist der Onkel abgereist, hat aber versprochen, bald wiederzukommen."]
+          ],
+          woerter: {"приезжа́л": "war zu Besuch (ist wieder weg)", "привёз": "hat mitgebracht (mit dem Auto)", "ко́робка": "Karton, Schachtel", "закле́ена": "zugeklebt", "разгова́ривали": "haben uns unterhalten", "смея́лись": "haben gelacht", "сно́ва": "wieder"}
+        }
+      ],
+      merke: ["приезжа́л = war da, ist wieder weg; Не забу́дь = Warnung; Не покупа́й = Rat; нельзя́ откры́ть = unmöglich."],
+      aufgaben: [
+        { typ: "mc", frage: "Ist der Onkel noch zu Besuch?", optionen: ["Nein, er ist wieder abgereist.", "Ja, er ist noch da."], richtig: 0, erklaerung: "приезжа́л (imperfektiv): war da, ist wieder weg." },
+        { typ: "mc", frage: "Warum steht im Text Не покупа́й, aber Не забу́дь?", optionen: ["Rat oder Verbot imperfektiv, Warnung perfektiv", "Beides ist Zukunft", "Mama spricht mit zwei Personen"], richtig: 0, erklaerung: "не + imperfektiv = tu das nicht, не + perfektiv = pass auf, dass nicht." },
+        { typ: "input", satz: "Пода́рок нельзя́ бы́ло ___ .", frage: "Ergänze aus dem Text.", antworten: ["откры́ть"], erklaerung: "нельзя́ + perfektiv = unmöglich." },
+        { typ: "input", frage: "Was hat der Onkel mitgebracht? (deutsch)", antworten: ["Obst und ein großes Geschenk", "Obst und ein Geschenk", "Früchte und ein großes Geschenk", "Früchte und ein Geschenk"], erklaerung: "фру́кты и большо́й пода́рок." },
+        { typ: "input", satz: "Мы весь ве́чер разгова́ривали.", frage: "Übersetze ins Deutsche.", antworten: ["Wir haben uns den ganzen Abend unterhalten", "Wir haben den ganzen Abend geredet", "Wir unterhielten uns den ganzen Abend", "Wir redeten den ganzen Abend"], erklaerung: "Dauer: imperfektiv." }
+      ]
     }
   ],
   details: {},

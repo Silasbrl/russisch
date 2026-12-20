@@ -122,6 +122,33 @@
         { typ: "frei", frage: "Wovor hast du Angst, und auf wen bist du stolz? Schreib 2 Sätze.", muster: ["Я бою́сь соба́к. Я горжу́сь свое́й семьёй.", "Я бою́сь темноты́, но горжу́сь свои́м сы́ном."], pruefliste: ["боя́ться + Genitiv", "горди́ться + Instrumental"], erklaerung: "боя́ться + Genitiv, горди́ться + Instrumental." },
         { typ: "frei", frage: "Gratuliere deiner Tante zum Geburtstag, wünsch ihr Gesundheit und Glück und danke ihr für das Essen.", muster: ["Тётя, с днём рожде́ния! Жела́ю тебе́ здоро́вья и сча́стья. Спаси́бо за у́жин!", "Тётя, с днём рожде́ния! Жела́ю вам здоро́вья и сча́стья. Спаси́бо за обе́д!"], pruefliste: ["жела́ть + Genitiv", "спаси́бо за + Akkusativ"], erklaerung: "Was man wünscht, steht im Genitiv." }
       ]
+    },
+    {
+      titel: "Lesetext: Anruf bei Oma",
+      erklaerung: [
+        {
+          typ: "lesetext",
+          titel: "Звоно́к ба́бушке",
+          saetze: [
+            ["Ка́ждое воскресе́нье я звоню́ ба́бушке в Ташке́нт.", "Jeden Sonntag rufe ich Oma in Taschkent an."],
+            ["Она́ всегда́ ждёт мой звоно́к.", "Sie wartet immer auf meinen Anruf."],
+            ["Ба́бушка спра́шивает, чем я занима́юсь и интересу́юсь ли я ещё му́зыкой.", "Oma fragt, was ich mache und ob ich mich noch für Musik interessiere."],
+            ["Я расска́зываю, что помога́ю па́пе в магази́не.", "Ich erzähle, dass ich Papa im Laden helfe."],
+            ["Ба́бушка говори́т, что горди́тся мной.", "Oma sagt, dass sie stolz auf mich ist."],
+            ["Пото́м она́ сове́тует мне бо́льше отдыха́ть и не боя́ться тру́дностей.", "Dann rät sie mir, mich mehr auszuruhen und keine Angst vor Schwierigkeiten zu haben."],
+            ["В конце́ я благодарю́ её за всё и жела́ю ей здоро́вья.", "Am Ende danke ich ihr für alles und wünsche ihr Gesundheit."]
+          ],
+          woerter: {"звоно́к": "Anruf", "спра́шивает": "fragt", "мной": "mich, mir (Instrumental von я)", "отдыха́ть": "sich ausruhen", "тру́дностей": "Schwierigkeiten (Genitiv Mehrzahl)", "конце́": "Ende (в конце́ = am Ende)"}
+        }
+      ],
+      merke: ["звони́ть, помога́ть, сове́товать + Dativ; горди́ться, интересова́ться + Instrumental; боя́ться, жела́ть + Genitiv."],
+      aufgaben: [
+        { typ: "mc", frage: "Wann ruft der Enkel Oma an?", optionen: ["Jeden Sonntag", "Jeden Abend", "Einmal im Monat"], richtig: 0, erklaerung: "Ка́ждое воскресе́нье = jeden Sonntag." },
+        { typ: "input", frage: "Wem hilft der Enkel? (deutsch)", antworten: ["Papa", "dem Papa", "seinem Papa", "Vater", "dem Vater", "seinem Vater"], erklaerung: "помога́ю па́пе: помога́ть + Dativ." },
+        { typ: "input", satz: "Ба́бушка горди́тся ___ .", frage: "Ergänze aus dem Text.", antworten: ["мной"], erklaerung: "горди́ться + Instrumental: мной." },
+        { typ: "input", satz: "Она́ сове́тует мне бо́льше отдыха́ть.", frage: "Übersetze ins Deutsche.", antworten: ["Sie rät mir, mich mehr auszuruhen", "Sie rät mir, mehr auszuruhen", "Sie rät mir, mich mehr zu erholen", "Sie rät mir, mehr zu ruhen"], erklaerung: "сове́товать + Dativ: мне." },
+        { typ: "mc", frage: "Welcher Fall steht im Text nach боя́ться?", optionen: ["Genitiv: тру́дностей", "Dativ: тру́дностям", "Akkusativ: тру́дности"], richtig: 0, erklaerung: "боя́ться + Genitiv." }
+      ]
     }
   ],
   details: {},

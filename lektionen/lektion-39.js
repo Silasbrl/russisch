@@ -119,6 +119,33 @@
         { typ: "frei", frage: "Was sagt man über das Wetter morgen? Beginne mit Говоря́т, что …", muster: ["Говоря́т, что за́втра бу́дет хо́лодно и пойдёт снег."], pruefliste: ["Говоря́т = man sagt", "Zukunft: бу́дет, пойдёт"], erklaerung: "3. Person Mehrzahl ohne Subjekt = man." },
         { typ: "frei", frage: "Beschreib ein Gebäude in deiner Stadt: Wann wurde es gebaut, wann öffnet es?", muster: ["Э́тот дом постро́ен в 1980 году́. Магази́н в нём открыва́ется в во́семь."], pruefliste: ["Kurzform постро́ен / постро́ена", "Vorgang: -ся"], erklaerung: "Ergebnis: Kurzform, Vorgang: -ся." }
       ]
+    },
+    {
+      titel: "Lesetext: Die neue Wohnung",
+      erklaerung: [
+        {
+          typ: "lesetext",
+          titel: "Но́вая кварти́ра",
+          saetze: [
+            ["Говоря́т, что в на́шем райо́не постро́или но́вый дом.", "Man sagt, dass in unserem Viertel ein neues Haus gebaut wurde."],
+            ["Дом постро́ен в про́шлом году́, кварти́ры уже́ про́даны.", "Das Haus wurde letztes Jahr gebaut, die Wohnungen sind schon verkauft."],
+            ["Мои́м роди́телям повезло́: они́ купи́ли кварти́ру на тре́тьем этаже́.", "Meine Eltern hatten Glück: Sie haben eine Wohnung im dritten Stock gekauft."],
+            ["Ма́ме ка́жется, что кварти́ра немно́го ма́ленькая.", "Mama findet, dass die Wohnung etwas klein ist."],
+            ["Но магази́н откры́т до десяти́, а апте́ка ря́дом.", "Aber der Laden hat bis zehn offen, und die Apotheke ist nebenan."],
+            ["Пе́рвую ночь па́пе не спало́сь: всё бы́ло но́вое.", "In der ersten Nacht konnte Papa nicht schlafen: Alles war neu."],
+            ["Тепе́рь им не хвата́ет то́лько одного́ – госте́й!", "Jetzt fehlt ihnen nur noch eins: Gäste!"]
+          ],
+          woerter: {"райо́не": "Viertel, Stadtteil (Präpositiv)", "постро́или": "(man) hat gebaut", "про́даны": "verkauft (Kurzform Mehrzahl)", "этаже́": "Stock, Etage (Präpositiv)", "ря́дом": "nebenan, in der Nähe", "спало́сь": "(es) schlief sich (не спало́сь = konnte nicht schlafen)", "госте́й": "Gäste (Genitiv Mehrzahl)"}
+        }
+      ],
+      merke: ["Говоря́т / постро́или = man; Dativ + повезло́, ка́жется, не спало́сь, не хвата́ет; Kurzform: постро́ен, про́даны, откры́т."],
+      aufgaben: [
+        { typ: "mc", frage: "In welchem Stock liegt die Wohnung?", optionen: ["im dritten", "im ersten", "im zehnten"], richtig: 0, erklaerung: "на тре́тьем этаже́." },
+        { typ: "input", satz: "Мои́м роди́телям ___ .", frage: "„Meine Eltern hatten Glück.“ Ergänze aus dem Text.", antworten: ["повезло́"], erklaerung: "Dativ + повезло́." },
+        { typ: "input", frage: "Was fehlt den Eltern jetzt noch? (deutsch)", antworten: ["Gäste", "nur Gäste", "Besuch"], erklaerung: "не хвата́ет госте́й: не хвата́ет + Genitiv." },
+        { typ: "input", satz: "Пе́рвую ночь па́пе не спало́сь.", frage: "Übersetze ins Deutsche.", antworten: ["In der ersten Nacht konnte Papa nicht schlafen", "Die erste Nacht konnte Papa nicht schlafen", "In der ersten Nacht konnte Papa nicht einschlafen"], erklaerung: "Dativ + не спало́сь." },
+        { typ: "raster", frage: "Welche Kurzform steht im Text?", kopf: ["Nomen", "Kurzform"], zeilen: [["дом", ["постро́ен"]], ["кварти́ры", ["про́даны"]], ["магази́н", ["откры́т"]]], erklaerung: "Kurzform richtet sich nach dem Nomen: -, -а, -о, -ы." }
+      ]
     }
   ],
   details: {},

@@ -118,6 +118,33 @@
         { typ: "frei", frage: "Bitte deinen Bruder, dir das Buch zurückzugeben und deine Nummer aufzuschreiben.", muster: ["Отда́й мне, пожа́луйста, кни́гу и запиши́ мой но́мер."], pruefliste: ["Imperativ: отда́й, запиши́"], erklaerung: "от- = zurück, за- = auf-." },
         { typ: "frei", frage: "Erzähl vom Umzug deiner Familie: wann, wohin, wie war es? 2 bis 3 Sätze.", muster: ["В про́шлом году́ мы перее́хали в но́вую кварти́ру. Снача́ла бы́ло тру́дно, но тепе́рь нам нра́вится."], pruefliste: ["перее́хать в + Akkusativ", "в про́шлом году́"], erklaerung: "пере- = um-: перее́хать." }
       ]
+    },
+    {
+      titel: "Lesetext: Ein chaotischer Montag",
+      erklaerung: [
+        {
+          typ: "lesetext",
+          titel: "Тру́дный понеде́льник",
+          saetze: [
+            ["В понеде́льник я проспа́л.", "Am Montag habe ich verschlafen."],
+            ["Я бы́стро оде́лся, вы́шел из до́ма и опозда́л на авто́бус.", "Ich habe mich schnell angezogen, bin aus dem Haus gegangen und habe den Bus verpasst."],
+            ["На рабо́те я до́лго переде́лывал отчёт.", "Bei der Arbeit habe ich lange den Bericht überarbeitet."],
+            ["Ве́чером позвони́ла сестра́, но я не успе́л отве́тить.", "Abends hat meine Schwester angerufen, aber ich bin nicht rechtzeitig rangegangen."],
+            ["Я ей перезвони́л, и она́ сказа́ла, что они́ переезжа́ют.", "Ich habe sie zurückgerufen, und sie hat gesagt, dass sie umziehen."],
+            ["Я записа́л но́вый а́дрес и обеща́л помо́чь.", "Ich habe die neue Adresse aufgeschrieben und versprochen zu helfen."],
+            ["По́здно но́чью я наконе́ц засну́л.", "Spät in der Nacht bin ich endlich eingeschlafen."]
+          ],
+          woerter: {"оде́лся": "habe mich angezogen", "опозда́л": "bin zu spät gekommen (опозда́ть на авто́бус = den Bus verpassen)", "переде́лывал": "habe überarbeitet", "отчёт": "Bericht", "успе́л": "habe es rechtzeitig geschafft", "обеща́л": "habe versprochen", "наконе́ц": "endlich"}
+        }
+      ],
+      merke: ["про- = verpassen, пере- = noch einmal / zurück / um-, за- = auf- / Beginn."],
+      aufgaben: [
+        { typ: "mc", frage: "Warum begann der Montag schlecht?", optionen: ["Er hat verschlafen.", "Er war krank.", "Der Bus fiel aus."], richtig: 0, erklaerung: "В понеде́льник я проспа́л." },
+        { typ: "input", frage: "Was macht die Familie der Schwester? (deutsch)", antworten: ["Sie ziehen um", "umziehen", "Sie zieht um", "Umzug"], erklaerung: "они́ переезжа́ют = sie ziehen um." },
+        { typ: "input", satz: "Я ей ___ .", frage: "„Ich habe sie zurückgerufen.“ Ergänze aus dem Text.", antworten: ["перезвони́л"], erklaerung: "пере- = zurück-: перезвони́ть." },
+        { typ: "raster", frage: "Welche Vorsilbe steckt im Verb?", kopf: ["Verb", "Vorsilbe"], zeilen: [["проспа́л", ["про", "про-"]], ["записа́л", ["за", "за-"]], ["перезвони́л", ["пере", "пере-"]]], erklaerung: "про- = verpassen, за- = auf-, пере- = zurück-." },
+        { typ: "input", satz: "По́здно но́чью я наконе́ц засну́л.", frage: "Übersetze ins Deutsche.", antworten: ["Spät in der Nacht bin ich endlich eingeschlafen", "Spät nachts bin ich endlich eingeschlafen", "Spät in der Nacht schlief ich endlich ein"], erklaerung: "за- = Beginn: засну́ть = einschlafen." }
+      ]
     }
   ],
   details: {},
