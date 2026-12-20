@@ -31,7 +31,12 @@
         { typ: "input", satz: "Не меша́й ___ !", frage: "„Stör Papa nicht!“ Setze па́па ein.", antworten: ["па́пе"], erklaerung: "меша́ть + Dativ: па́пе." },
         { typ: "input", satz: "Ребёнок бои́тся ___ .", frage: "„Das Kind hat Angst vor der Dunkelheit.“ Setze темнота́ ein.", antworten: ["темноты́"], erklaerung: "боя́ться + Genitiv: темноты́." },
         { typ: "mc", frage: "„Ich glaube dir.“", optionen: ["Я ве́рю тебе́.", "Я ве́рю тебя́.", "Я ве́рю с тобо́й."], richtig: 0, erklaerung: "ве́рить + Dativ: тебе́." },
-        { typ: "luecken", frage: "„Ich helfe dem Bruder und wünsche ihm Glück.“", text: "Я помога́ю {1} и жела́ю ему́ {2}.", luecken: [["бра́ту"], ["сча́стья"]], erklaerung: "помога́ть + Dativ, жела́ть + Genitiv." }
+        { typ: "luecken", frage: "„Ich helfe dem Bruder und wünsche ihm Glück.“", text: "Я помога́ю {1} и жела́ю ему́ {2}.", luecken: [["бра́ту"], ["сча́стья"]], erklaerung: "помога́ть + Dativ, жела́ть + Genitiv." },
+        { typ: "input", satz: "Врач сове́тует ___ мно́го пить.", frage: "„Der Arzt rät dem Vater, viel zu trinken.“ Setze оте́ц ein.", antworten: ["отцу́"], erklaerung: "сове́товать + Dativ; оте́ц → отцу́ (das е fällt weg)." },
+        { typ: "input", satz: "Я не ве́рю ___ .", frage: "„Ich glaube ihm nicht.“", antworten: ["ему́"], erklaerung: "ве́рить + Dativ: ему́." },
+        { typ: "input", satz: "Мы жела́ем вам ___ !", frage: "„Wir wünschen euch Gesundheit!“ Setze здоро́вье ein.", antworten: ["здоро́вья"], erklaerung: "жела́ть + Genitiv: здоро́вья." },
+        { typ: "input", frage: "„Ich helfe meiner Schwester.“ Schreib es auf Russisch.", antworten: ["Я помога́ю сестре́", "Я помога́ю мое́й сестре́", "Помога́ю сестре́"], erklaerung: "помога́ть + Dativ: сестре́." },
+        { typ: "reihenfolge", frage: "Bilde: „Das Kind hat Angst vor dem Hund.“", teile: ["Ребёнок", "бои́тся", "соба́ки."], erklaerung: "боя́ться + Genitiv: соба́ки." }
       ]
     },
     {
@@ -59,7 +64,12 @@
         { typ: "input", satz: "Моя́ сестра́ ста́ла ___ .", frage: "„Meine Schwester ist Lehrerin geworden.“ Setze учи́тельница ein.", antworten: ["учи́тельницей"], erklaerung: "стать + Instrumental: учи́тельницей." },
         { typ: "input", satz: "Ба́бушка горди́тся ___ .", frage: "„Oma ist stolz auf den Enkel.“ Setze внук ein.", antworten: ["вну́ком"], erklaerung: "горди́ться + Instrumental: вну́ком." },
         { typ: "mc", frage: "„Ich treibe Sport.“", optionen: ["Я занима́юсь спо́ртом.", "Я занима́юсь спорт.", "Я де́лаю спо́ртом."], richtig: 0, erklaerung: "занима́ться + Instrumental." },
-        { typ: "input", satz: "Ты уме́ешь по́льзоваться ___ ?", frage: "„Kannst du den Computer benutzen?“ Setze компью́тер ein.", antworten: ["компью́тером"], erklaerung: "по́льзоваться + Instrumental." }
+        { typ: "input", satz: "Ты уме́ешь по́льзоваться ___ ?", frage: "„Kannst du den Computer benutzen?“ Setze компью́тер ein.", antworten: ["компью́тером"], erklaerung: "по́льзоваться + Instrumental." },
+        { typ: "input", satz: "Де́душка боле́ет ___ .", frage: "„Opa hat Grippe.“ Setze грипп ein.", antworten: ["гри́ппом"], erklaerung: "боле́ть + Instrumental." },
+        { typ: "input", satz: "Я горжу́сь ___ .", frage: "„Ich bin stolz auf dich.“", antworten: ["тобо́й"], erklaerung: "горди́ться + Instrumental: тобо́й." },
+        { typ: "input", satz: "Чем ты занима́ешься?", frage: "Übersetze ins Deutsche.", antworten: ["Was machst du", "Womit beschäftigst du dich", "Was machst du beruflich", "Was treibst du"], erklaerung: "Чем = Instrumental von что. Gefragt wird nach Beruf oder Hobby." },
+        { typ: "input", satz: "Он хо́чет стать ___ .", frage: "„Er will Fahrer werden.“ Setze води́тель ein.", antworten: ["води́телем"], erklaerung: "стать + Instrumental: води́телем." },
+        { typ: "luecken", frage: "„Meine Tochter interessiert sich für Kunst und treibt Sport.“", text: "Моя́ дочь интересу́ется {1} и занима́ется {2}.", luecken: [["иску́сством"], ["спо́ртом"]], erklaerung: "Beide Verben + Instrumental." }
       ]
     },
     {
@@ -90,16 +100,27 @@
         { typ: "input", satz: "Мы гото́вимся ___ сва́дьбе.", frage: "„Wir bereiten uns auf die Hochzeit vor.“ Ergänze die Präposition.", antworten: ["к"], erklaerung: "гото́виться к + Dativ." },
         { typ: "input", satz: "Спаси́бо ___ по́мощь!", frage: "„Danke für die Hilfe!“ Ergänze die Präposition.", antworten: ["за"], erklaerung: "за + Akkusativ: за по́мощь." },
         { typ: "mc", wort: "ждать", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я жду на авто́бус.", "Я жду авто́бус.", "Я смотрю́ на ма́му."], richtig: 0, erklaerung: "ждать hat keine Präposition: Я жду авто́бус." },
-        { typ: "luecken", frage: "„Sei nicht böse auf mich, ich antworte auf deine Frage.“", text: "Не серди́сь {1} меня́, я отвеча́ю {2} твой вопро́с.", luecken: [["на"], ["на"]], erklaerung: "серди́ться на, отвеча́ть на + Akkusativ." }
+        { typ: "luecken", frage: "„Sei nicht böse auf mich, ich antworte auf deine Frage.“", text: "Не серди́сь {1} меня́, я отвеча́ю {2} твой вопро́с.", luecken: [["на"], ["на"]], erklaerung: "серди́ться на, отвеча́ть на + Akkusativ." },
+        { typ: "input", satz: "Мы ждём ___ .", frage: "„Wir warten auf den Zug.“ Setze по́езд ein.", antworten: ["по́езд"], erklaerung: "ждать + Akkusativ; unbelebt männlich bleibt по́езд gleich." },
+        { typ: "input", satz: "Посмотри́ ___ ребёнка!", frage: "„Sieh dir das Kind an!“ Ergänze die Präposition.", antworten: ["на"], erklaerung: "смотре́ть на + Akkusativ." },
+        { typ: "input", satz: "Я ника́к не могу́ привы́кнуть ___ хо́лоду.", frage: "„Ich kann mich einfach nicht an die Kälte gewöhnen.“ Ergänze die Präposition.", antworten: ["к"], erklaerung: "привыка́ть / привы́кнуть к + Dativ." },
+        { typ: "input", frage: "„Danke für das Geschenk!“ Schreib es auf Russisch.", antworten: ["Спаси́бо за пода́рок"], erklaerung: "за + Akkusativ." },
+        { typ: "mc", wort: "наде́яться", frage: "„Ich hoffe auf dich.“", optionen: ["Я наде́юсь на тебя́.", "Я наде́юсь тебя́.", "Я наде́юсь к тебе́."], richtig: 0, erklaerung: "наде́яться на + Akkusativ." }
       ]
     }
   ],
   details: {},
   festigung: {
-    runde: 12,
+    runde: 15,
     aufgaben: [
       { typ: "raster", frage: "Welcher Fall folgt?", kopf: ["Verb", "Fall"], zeilen: [["помога́ть", ["Dativ"]], ["боя́ться", ["Genitiv"]], ["занима́ться", ["Instrumental"]], ["ждать", ["Akkusativ"]]], erklaerung: "Verben immer mit ihrem Fall lernen." },
-      { typ: "input", satz: "Я звоню́ ___ и благодарю́ её за пода́рок.", frage: "„Ich rufe Mama an und danke ihr für das Geschenk.“ Setze ма́ма ein.", antworten: ["ма́ме"], erklaerung: "звони́ть + Dativ." }
+      { typ: "input", satz: "Я звоню́ ___ и благодарю́ её за пода́рок.", frage: "„Ich rufe Mama an und danke ihr für das Geschenk.“ Setze ма́ма ein.", antworten: ["ма́ме"], erklaerung: "звони́ть + Dativ." },
+      { typ: "input", satz: "Сосе́д помога́ет ___ .", frage: "„Der Nachbar hilft der Oma.“ Setze ба́бушка ein.", antworten: ["ба́бушке"], erklaerung: "помога́ть + Dativ." },
+      { typ: "mc", wort: "звони́ть", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я звоню́ ма́му.", "Я звоню́ ма́ме.", "Я горжу́сь сы́ном."], richtig: 0, erklaerung: "звони́ть + Dativ: ма́ме." },
+      { typ: "input", frage: "„Ich warte auf dich.“ Schreib es auf Russisch.", antworten: ["Я жду тебя́", "Жду тебя́", "Я тебя́ жду"], erklaerung: "ждать + Akkusativ, ohne Präposition." },
+      { typ: "luecken", frage: "„Der Sohn ist Arzt geworden, Mama ist stolz auf ihn.“", text: "Сын стал {1}, ма́ма {2} им.", luecken: [["врачо́м"], ["горди́тся"]], erklaerung: "стать und горди́ться + Instrumental." },
+      { typ: "input", satz: "Не меша́й мне, я гото́влюсь ___ экза́мену.", frage: "Ergänze die Präposition.", antworten: ["к"], erklaerung: "гото́виться к + Dativ." },
+      { typ: "reihenfolge", frage: "Bilde: „Ich rufe die Eltern jeden Tag an.“", teile: ["Я", "звоню́", "роди́телям", "ка́ждый", "день."], erklaerung: "звони́ть + Dativ: роди́телям." }
     ]
   },
   wiederholung: [

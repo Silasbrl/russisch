@@ -26,7 +26,11 @@
         { typ: "mc", frage: "„Vergiss den Schlüssel nicht!“ (Warnung)", optionen: ["Не забу́дь ключ!", "Не забыва́й ключ!"], richtig: 0, erklaerung: "Warnung: не + perfektiv." },
         { typ: "mc", frage: "„Kauf kein Brot, wir haben welches.“", optionen: ["Не покупа́й хлеб, у нас есть.", "Не купи́ хлеб, у нас есть."], richtig: 0, erklaerung: "Rat, es nicht zu tun: не + imperfektiv." },
         { typ: "input", satz: "Не на́до ___ , я уже́ всё сде́лал.", frage: "„Du musst nicht helfen, ich habe schon alles gemacht.“ (помога́ть / помо́чь)", antworten: ["помога́ть"], erklaerung: "не на́до + imperfektiv." },
-        { typ: "input", satz: "Осторо́жно, не ___ !", frage: "„Vorsicht, fall nicht hin!“ (упа́сть)", antworten: ["упади́"], erklaerung: "Warnung: perfektiv упади́." }
+        { typ: "input", satz: "Осторо́жно, не ___ !", frage: "„Vorsicht, fall nicht hin!“ (упа́сть)", antworten: ["упади́"], erklaerung: "Warnung: perfektiv упади́." },
+        { typ: "input", satz: "Не ___ окно́, мне хо́лодно!", frage: "„Mach das Fenster nicht auf, mir ist kalt!“ (открыва́ть / откры́ть)", antworten: ["открыва́й"], erklaerung: "Verbot: не + imperfektiv." },
+        { typ: "input", satz: "Смотри́, не ___ !", frage: "„Pass auf, komm nicht zu spät!“ (опозда́ть)", antworten: ["опозда́й"], erklaerung: "Warnung: не + perfektiv." },
+        { typ: "mc", frage: "„Du musst nicht kochen, wir gehen ins Restaurant.“", optionen: ["Не на́до гото́вить, мы идём в рестора́н.", "Не на́до пригото́вить, мы идём в рестора́н."], richtig: 0, erklaerung: "не на́до + imperfektiv." },
+        { typ: "input", satz: "Не забу́дь позвони́ть ба́бушке!", frage: "Übersetze ins Deutsche.", antworten: ["Vergiss nicht, Oma anzurufen", "Vergiss nicht, die Oma anzurufen", "Vergiss nicht Oma anzurufen"], erklaerung: "Warnung mit perfektivem забу́дь." }
       ]
     },
     {
@@ -49,7 +53,11 @@
       aufgaben: [
         { typ: "mc", frage: "„Hier darf man nicht parken.“", optionen: ["Здесь нельзя́ ста́вить маши́ну.", "Здесь нельзя́ поста́вить маши́ну."], richtig: 0, erklaerung: "Verbot: imperfektiv. поста́вить hieße „es ist kein Platz“." },
         { typ: "input", satz: "Дверь нельзя́ откры́ть.", frage: "Übersetze ins Deutsche.", antworten: ["Die Tür lässt sich nicht öffnen", "Man kann die Tür nicht öffnen", "Die Tür kann man nicht öffnen", "Die Tür geht nicht auf"], erklaerung: "perfektiv: unmöglich." },
-        { typ: "input", satz: "Ба́бушке нельзя́ ___ сла́дкое.", frage: "„Oma darf nichts Süßes essen.“ (есть / съесть)", antworten: ["есть"], erklaerung: "Verbot: imperfektiv есть." }
+        { typ: "input", satz: "Ба́бушке нельзя́ ___ сла́дкое.", frage: "„Oma darf nichts Süßes essen.“ (есть / съесть)", antworten: ["есть"], erklaerung: "Verbot: imperfektiv есть." },
+        { typ: "input", satz: "Э́ту зада́чу нельзя́ ___ .", frage: "„Diese Aufgabe kann man nicht lösen (unmöglich).“ (реша́ть / реши́ть)", antworten: ["реши́ть"], erklaerung: "Unmöglich: perfektiv." },
+        { typ: "input", satz: "В музе́е нельзя́ ___ .", frage: "„Im Museum darf man nicht fotografieren.“ (фотографи́ровать / сфотографи́ровать)", antworten: ["фотографи́ровать"], erklaerung: "Verbot: imperfektiv." },
+        { typ: "mc", frage: "Здесь нельзя́ пройти́. Was heißt das?", optionen: ["Hier kommt man nicht durch.", "Hier darf man nicht gehen."], richtig: 0, erklaerung: "perfektiv пройти́: unmöglich." },
+        { typ: "input", frage: "„Man darf nicht lügen.“ (врать) Schreib es auf Russisch.", antworten: ["Нельзя́ врать"], erklaerung: "Verbot: нельзя́ + imperfektiv." }
       ]
     },
     {
@@ -77,15 +85,25 @@
         { typ: "mc", frage: "Der Onkel war gestern zu Besuch und ist wieder gefahren. Was sagst du?", optionen: ["Вчера́ к нам приезжа́л дя́дя.", "Вчера́ к нам прие́хал дя́дя."], richtig: 0, erklaerung: "Er ist wieder weg: imperfektiv приезжа́л." },
         { typ: "mc", frage: "Im Zimmer ist es kalt, das Fenster steht offen. Du fragst:", optionen: ["Кто откры́л окно́?", "Кто открыва́л окно́?"], richtig: 0, erklaerung: "Das Fenster ist noch offen: perfektiv." },
         { typ: "input", satz: "Я брал твою́ кни́гу.", frage: "Übersetze ins Deutsche (du hast sie zurückgegeben).", antworten: ["Ich hatte dein Buch", "Ich habe mir dein Buch geliehen", "Ich hatte mir dein Buch geliehen", "Ich habe dein Buch genommen"], erklaerung: "imperfektiv: Ergebnis rückgängig, das Buch ist zurück." },
-        { typ: "input", satz: "Смотри́, к нам ___ ба́бушка!", frage: "„Schau, Oma ist (zu uns) gekommen!“ (sie ist jetzt da)", antworten: ["пришла́"], erklaerung: "Sie ist jetzt hier: perfektiv пришла́." }
+        { typ: "input", satz: "Смотри́, к нам ___ ба́бушка!", frage: "„Schau, Oma ist (zu uns) gekommen!“ (sie ist jetzt da)", antworten: ["пришла́"], erklaerung: "Sie ist jetzt hier: perfektiv пришла́." },
+        { typ: "mc", frage: "Die Schwester ist gerade angekommen und sitzt im Wohnzimmer.", optionen: ["Сестра́ прие́хала.", "Сестра́ приезжа́ла."], richtig: 0, erklaerung: "Sie ist noch da: perfektiv." },
+        { typ: "input", satz: "Ле́том к нам ___ тётя, но уже́ уе́хала.", frage: "„Im Sommer war die Tante bei uns, ist aber schon abgereist.“ (приезжа́ть / прие́хать)", antworten: ["приезжа́ла"], erklaerung: "Sie ist wieder weg: imperfektiv." },
+        { typ: "input", satz: "Кто-то ___ окно́? Сейча́с оно́ закры́то, но в ко́мнате хо́лодно.", frage: "„Hat jemand das Fenster aufgemacht? Jetzt ist es zu, aber …“ (открыва́ть / откры́ть)", antworten: ["открыва́л"], erklaerung: "Das Fenster ist wieder zu: imperfektiv." },
+        { typ: "input", satz: "Ты взял мои́ ключи́?", frage: "Übersetze ins Deutsche (die Schlüssel sind noch weg).", antworten: ["Hast du meine Schlüssel genommen", "Hast du meine Schlüssel mitgenommen"], erklaerung: "perfektiv: Ergebnis besteht." }
       ]
     }
   ],
   details: {},
   festigung: {
-    runde: 12,
+    runde: 15,
     aufgaben: [
-      { typ: "luecken", frage: "„Ruf ihn nicht an! Und vergiss das Brot nicht!“", text: "Не {1} ему́! И не {2} хлеб!", luecken: [["звони́"], ["забу́дь"]], erklaerung: "Verbot: imperfektiv, Warnung: perfektiv." }
+      { typ: "luecken", frage: "„Ruf ihn nicht an! Und vergiss das Brot nicht!“", text: "Не {1} ему́! И не {2} хлеб!", luecken: [["звони́"], ["забу́дь"]], erklaerung: "Verbot: imperfektiv, Warnung: perfektiv." },
+      { typ: "luecken", frage: "„Hier darf man nicht parken, und diese Tür lässt sich nicht öffnen.“", text: "Здесь нельзя́ {1} маши́ну, а э́ту дверь нельзя́ {2}.", luecken: [["ста́вить"], ["откры́ть"]], erklaerung: "Verbot: imperfektiv, unmöglich: perfektiv." },
+      { typ: "input", satz: "Не на́до ___ хлеб, я уже́ купи́л.", frage: "„Du musst kein Brot kaufen, ich habe schon welches gekauft.“ (покупа́ть / купи́ть)", antworten: ["покупа́ть"], erklaerung: "не на́до + imperfektiv." },
+      { typ: "mc", frage: "Warnung: „Verlier das Geld nicht!“", optionen: ["Не потеря́й де́ньги!", "Не теря́й де́ньги!"], richtig: 0, erklaerung: "Warnung: не + perfektiv." },
+      { typ: "input", satz: "Ко мне ___ друг, но он уже́ ушёл.", frage: "„Ein Freund war bei mir, ist aber schon gegangen.“ (приходи́ть / прийти́)", antworten: ["приходи́л"], erklaerung: "Wieder weg: imperfektiv." },
+      { typ: "input", satz: "Не ___ ! Э́то секре́т.", frage: "„Erzähl es nicht! Das ist ein Geheimnis.“ (расска́зывать / рассказа́ть)", antworten: ["расска́зывай"], erklaerung: "Verbot: imperfektiv." },
+      { typ: "raster", frage: "Welcher Aspekt nach нельзя́?", kopf: ["Bedeutung", "Aspekt"], zeilen: [["darf man nicht", ["imperfektiv"]], ["geht nicht, unmöglich", ["perfektiv"]]], erklaerung: "нельзя́ + imperfektiv = Verbot, + perfektiv = unmöglich." }
     ]
   },
   wiederholung: [

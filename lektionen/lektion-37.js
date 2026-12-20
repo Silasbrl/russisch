@@ -29,7 +29,11 @@
         { typ: "input", satz: "___ мой телефо́н!", frage: "„Schreib meine Telefonnummer auf!“ (ты)", antworten: ["Запиши́"], erklaerung: "за- = auf-, notieren: записа́ть." },
         { typ: "mc", frage: "„Er hat den Brief zu Ende geschrieben.“", optionen: ["Он дописа́л письмо́.", "Он подписа́л письмо́.", "Он описа́л письмо́."], richtig: 0, erklaerung: "до- = bis zum Ende." },
         { typ: "input", satz: "Опиши́ свою́ семью́.", frage: "Übersetze ins Deutsche.", antworten: ["Beschreibe deine Familie", "Beschreib deine Familie"], erklaerung: "о- + писа́ть = beschreiben." },
-        { typ: "raster", frage: "Welche Vorsilbe passt?", kopf: ["Deutsch", "Verb"], zeilen: [["abschreiben", ["переписа́ть"]], ["unterschreiben", ["подписа́ть"]], ["beschreiben", ["описа́ть"]]], erklaerung: "пере- = neu / ab-, под- = unter, о- = be-." }
+        { typ: "raster", frage: "Welche Vorsilbe passt?", kopf: ["Deutsch", "Verb"], zeilen: [["abschreiben", ["переписа́ть"]], ["unterschreiben", ["подписа́ть"]], ["beschreiben", ["описа́ть"]]], erklaerung: "пере- = neu / ab-, под- = unter, о- = be-." },
+        { typ: "input", satz: "Я ___ письмо́ и пошла́ на по́чту.", frage: "„Ich habe den Brief zu Ende geschrieben und bin zur Post gegangen.“ (Frau)", antworten: ["дописа́ла"], erklaerung: "до- = zu Ende: дописа́ла." },
+        { typ: "input", satz: "Перепиши́ упражне́ние.", frage: "Übersetze ins Deutsche.", antworten: ["Schreib die Übung ab", "Schreibe die Übung ab", "Schreib die Übung neu", "Schreib die Übung noch einmal", "Schreibe die Übung noch einmal"], erklaerung: "пере- = noch einmal, ab-." },
+        { typ: "input", satz: "Где на́до ___ ?", frage: "„Wo muss man unterschreiben?“", antworten: ["подписа́ть"], erklaerung: "под- = unter: подписа́ть." },
+        { typ: "mc", wort: "описа́ть", frage: "Was bedeutet das Verb?", optionen: ["beschreiben", "unterschreiben", "aufschreiben"], richtig: 0, erklaerung: "о- + писа́ть = beschreiben." }
       ]
     },
     {
@@ -57,7 +61,13 @@
         { typ: "input", satz: "Мы ___ в но́вую кварти́ру.", frage: "„Wir sind in eine neue Wohnung umgezogen.“", antworten: ["перее́хали"], erklaerung: "пере- = um-: перее́хать." },
         { typ: "mc", frage: "„Das Kind ist krank geworden.“", optionen: ["Ребёнок заболе́л.", "Ребёнок переболе́л.", "Ребёнок боле́л."], richtig: 0, erklaerung: "за- = Beginn: заболе́ть = krank werden. боле́л = war krank." },
         { typ: "input", satz: "___ , пожа́луйста, свою́ ко́мнату!", frage: "„Räum bitte dein Zimmer auf!“ (ты, убра́ть)", antworten: ["Убери́"], erklaerung: "убра́ть → Imperativ убери́." },
-        { typ: "input", satz: "Отда́й мне кни́гу!", frage: "Übersetze ins Deutsche.", antworten: ["Gib mir das Buch zurück", "Gib mir das Buch wieder"], erklaerung: "от- = zurück: отда́ть." }
+        { typ: "input", satz: "Отда́й мне кни́гу!", frage: "Übersetze ins Deutsche.", antworten: ["Gib mir das Buch zurück", "Gib mir das Buch wieder"], erklaerung: "от- = zurück: отда́ть." },
+        { typ: "input", satz: "Я тебе́ ___ ве́чером.", frage: "„Ich rufe dich abends zurück.“ (перезвони́ть)", antworten: ["перезвоню́"], erklaerung: "пере- = zurück-: перезвоню́." },
+        { typ: "input", satz: "Ребёнок бы́стро ___ .", frage: "„Das Kind ist schnell eingeschlafen.“ (засну́ть)", antworten: ["засну́л"], erklaerung: "за- = Beginn: засну́ть." },
+        { typ: "input", satz: "Мы ___ до до́ма за час.", frage: "„Wir sind in einer Stunde zu Hause angekommen.“ (дое́хать)", antworten: ["дое́хали"], erklaerung: "до- = bis hin: дое́хать до." },
+        { typ: "input", satz: "Он пропусти́л уро́к.", frage: "Übersetze ins Deutsche.", antworten: ["Er hat die Stunde verpasst", "Er hat den Unterricht verpasst", "Er hat die Stunde versäumt", "Er hat den Unterricht versäumt"], erklaerung: "про- = vorbei, verpassen." },
+        { typ: "input", satz: "Мы хорошо́ ___ на мо́ре.", frage: "„Wir haben uns am Meer gut erholt.“ (отдохну́ть)", antworten: ["отдохну́ли"], erklaerung: "от- + дохну́ть: sich erholen." },
+        { typ: "raster", frage: "Was bedeutet das Verb?", kopf: ["Verb", "Deutsch"], zeilen: [["перезвони́ть", ["zurückrufen"]], ["засну́ть", ["einschlafen"]], ["отдохну́ть", ["sich erholen", "erholen", "sich ausruhen", "ausruhen"]]], erklaerung: "пере- = zurück, за- = Beginn, от- = ab." }
       ]
     },
     {
@@ -87,15 +97,25 @@
         { typ: "mc", wort: "записа́ть", frage: "Welcher Aspekt?", optionen: ["perfektiv", "imperfektiv"], richtig: 0, erklaerung: "Vorsilbe + einfaches Verb = perfektiv." },
         { typ: "input", frage: "Bilde das imperfektive Gegenstück zu переписа́ть.", antworten: ["перепи́сывать"], erklaerung: "-ыва-: перепи́сывать." },
         { typ: "input", satz: "Я всегда́ ___ слова́ в тетра́дь.", frage: "„Ich schreibe die Wörter immer ins Heft.“ (immer: imperfektiv, записывать)", antworten: ["запи́сываю"], erklaerung: "Wiederholung: imperfektiv, я запи́сываю." },
-        { typ: "input", satz: "Я ___ кни́гу и пошёл спать.", frage: "„Ich habe das Buch zu Ende gelesen und bin schlafen gegangen.“", antworten: ["дочита́л"], erklaerung: "Ergebnis, nacheinander: perfektiv дочита́л." }
+        { typ: "input", satz: "Я ___ кни́гу и пошёл спать.", frage: "„Ich habe das Buch zu Ende gelesen und bin schlafen gegangen.“", antworten: ["дочита́л"], erklaerung: "Ergebnis, nacheinander: perfektiv дочита́л." },
+        { typ: "input", frage: "Bilde das imperfektive Gegenstück zu отда́ть.", antworten: ["отдава́ть"], erklaerung: "-ва-: отдава́ть." },
+        { typ: "input", frage: "Bilde das imperfektive Gegenstück zu записа́ть.", antworten: ["запи́сывать"], erklaerung: "-ыва-: запи́сывать." },
+        { typ: "mc", wort: "переде́лывать", frage: "Welcher Aspekt?", optionen: ["imperfektiv", "perfektiv"], richtig: 0, erklaerung: "-ыва- zeigt das imperfektive Gegenstück zu переде́лать." },
+        { typ: "input", satz: "Ка́ждую зи́му он ___ .", frage: "„Jeden Winter wird er krank.“ (заболева́ть / заболе́ть)", antworten: ["заболева́ет"], erklaerung: "Wiederholung: imperfektiv заболева́ет." }
       ]
     }
   ],
   details: {},
   festigung: {
-    runde: 12,
+    runde: 15,
     aufgaben: [
-      { typ: "luecken", frage: "„Ich rufe dich zurück, schreib meine Nummer auf.“", text: "Я тебе́ {1}, {2} мой но́мер.", luecken: [["перезвоню́"], ["запиши́"]], erklaerung: "пере- = zurück-, за- = auf-." }
+      { typ: "luecken", frage: "„Ich rufe dich zurück, schreib meine Nummer auf.“", text: "Я тебе́ {1}, {2} мой но́мер.", luecken: [["перезвоню́"], ["запиши́"]], erklaerung: "пере- = zurück-, за- = auf-." },
+      { typ: "luecken", frage: "„Räum das Zimmer auf und ruh dich dann aus.“", text: "{1} ко́мнату, пото́м {2}.", luecken: [["Убери́"], ["отдохни́"]], erklaerung: "убра́ть → убери́, отдохну́ть → отдохни́." },
+      { typ: "input", satz: "Я вчера́ ___ и не пошёл на рабо́ту.", frage: "„Ich bin gestern krank geworden und nicht zur Arbeit gegangen.“", antworten: ["заболе́л"], erklaerung: "за- = Beginn: заболе́л." },
+      { typ: "input", frage: "„Schreib die Adresse auf!“ (ты) Schreib es auf Russisch.", antworten: ["Запиши́ а́дрес"], erklaerung: "записа́ть → запиши́." },
+      { typ: "raster", frage: "Ordne zu.", kopf: ["Deutsch", "Russisch (perfektiv)"], zeilen: [["umziehen", ["перее́хать"]], ["verschlafen", ["проспа́ть"]], ["unterschreiben", ["подписа́ть"]], ["zurückgeben", ["отда́ть"]]], erklaerung: "пере-, про-, под-, от-." },
+      { typ: "mc", wort: "проспа́ть", frage: "„Er hat verschlafen.“", optionen: ["Он проспа́л.", "Он заспа́л.", "Он переспа́л."], richtig: 0, erklaerung: "проспа́ть = verschlafen. переспа́ть bedeutet etwas anderes." },
+      { typ: "reihenfolge", frage: "Bilde: „Gib mir bitte das Geld zurück.“", teile: ["Отда́й", "мне,", "пожа́луйста,", "де́ньги."], erklaerung: "от- = zurück: отда́ть." }
     ]
   },
   wiederholung: [
