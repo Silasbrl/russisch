@@ -112,7 +112,9 @@
         { typ: "input", satz: "За встре́чу!", frage: "Übersetze ins Deutsche.", antworten: ["Auf unser Wiedersehen", "Auf das Wiedersehen", "Auf unser Treffen", "Auf das Treffen", "Auf die Begegnung", "Auf unsere Begegnung"], erklaerung: "встре́ча = Treffen, Wiedersehen. За + Akkusativ." },
         { typ: "luecken", frage: "„Danke für das Geschenk!“ und „Auf eure Gesundheit!“", text: "Спаси́бо за {1}! – За {2} здоро́вье!", luecken: [["пода́рок"], ["ва́ше"]], erklaerung: "за пода́рок (Akkusativ = Nominativ), ва́ше здоро́вье (sächlich)." },
         { typ: "mc", frage: "Du trinkst keinen Alkohol. Was sagst du höflich?", optionen: ["Я не пью. Мо́жно сок?", "Я не ем. Мо́жно сок?", "Нет, не хочу́ тост."], richtig: 0, erklaerung: "Я не пью = Ich trinke nicht (Alkohol)." },
-        { typ: "reihenfolge", frage: "Bilde: „Auf eure Gesundheit!“", teile: ["За", "ва́ше", "здоро́вье!"], erklaerung: "За + Akkusativ, здоро́вье ist sächlich: ва́ше." }
+        { typ: "reihenfolge", frage: "Bilde: „Auf eure Gesundheit!“", teile: ["За", "ва́ше", "здоро́вье!"], erklaerung: "За + Akkusativ, здоро́вье ist sächlich: ва́ше." },
+        { typ: "frei", frage: "Gratuliere deinem Onkel zum Geburtstag und wünsch ihm etwas.", muster: ["Дя́дя, с днём рожде́ния! Жела́ю тебе́ здоро́вья и сча́стья!"], pruefliste: ["С днём рожде́ния!", "Жела́ю + Genitiv"], erklaerung: "Was man wünscht, steht im Genitiv." },
+        { typ: "frei", frage: "Sprich einen kurzen Trinkspruch auf die Familie.", muster: ["За семью́!", "Дава́йте вы́пьем за на́шу семью́!"], pruefliste: ["за + Akkusativ"], erklaerung: "Trinkspruch: за + Akkusativ." }
       ]
     }
   ],

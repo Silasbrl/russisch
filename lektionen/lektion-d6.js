@@ -86,7 +86,9 @@
         { typ: "mc", satz: "Мо́жет быть.", frage: "Was bedeutet das?", optionen: ["Vielleicht.", "Er kann.", "Es geht nicht."], richtig: 0, erklaerung: "Feste Wendung: vielleicht." },
         { typ: "input", satz: "Я тебе́ позвоню́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich rufe dich an", "Ich werde dich anrufen", "Ich ruf dich an"], erklaerung: "позвони́ть + Dativ." },
         { typ: "reihenfolge", frage: "Bilde: „Entschuldigung, am Samstag kann ich nicht.“", teile: ["Извини́те,", "в", "суббо́ту", "я", "не", "могу́."], erklaerung: "в + Akkusativ beim Wochentag." },
-        { typ: "mc", frage: "Fehler finden: Welcher Satz am Telefon ist falsch?", optionen: ["Я вас позвоню́.", "Я вам позвоню́.", "Я тебе́ позвоню́.", "Я ма́ме позвоню́."], richtig: 0, erklaerung: "позвони́ть + Dativ: вам." }
+        { typ: "mc", frage: "Fehler finden: Welcher Satz am Telefon ist falsch?", optionen: ["Я вас позвоню́.", "Я вам позвоню́.", "Я тебе́ позвоню́.", "Я ма́ме позвоню́."], richtig: 0, erklaerung: "позвони́ть + Dativ: вам." },
+        { typ: "frei", frage: "Schlag deinem Cousin vor, am Samstag ins Kino zu gehen.", muster: ["Дава́й пойдём в кино́ в суббо́ту!", "Пойдём в суббо́ту в кино́?"], pruefliste: ["Дава́й … / Пойдём …", "в суббо́ту"], erklaerung: "Vorschlag mit дава́й oder пойдём." },
+        { typ: "frei", frage: "Sag ab und schlag einen anderen Tag vor.", muster: ["Извини́, в суббо́ту я не могу́. Мо́жет быть, в воскресе́нье?"], pruefliste: ["Извини́", "не могу́"], erklaerung: "Absagen: entschuldigen, Grund oder Alternative." }
       ]
     }
   ],

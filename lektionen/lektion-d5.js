@@ -91,7 +91,9 @@
         { typ: "input", satz: "Как вку́сно!", frage: "Übersetze ins Deutsche.", antworten: ["Wie lecker", "Wie köstlich", "Wie gut das schmeckt", "Lecker", "Das ist lecker", "Wie lecker das ist"], erklaerung: "вку́сно = lecker." },
         { typ: "input", satz: "Приходи́те ещё!", frage: "Übersetze ins Deutsche.", antworten: ["Kommt wieder", "Kommen Sie wieder", "Kommt noch mal", "Kommt mal wieder", "Kommen Sie noch mal"], erklaerung: "Feste Wendung beim Abschied." },
         { typ: "reihenfolge", frage: "Bilde: „Na, wir müssen los. Danke für alles!“", teile: ["Ну,", "нам", "пора́.", "Спаси́бо", "за", "всё!"], erklaerung: "нам пора́ (Dativ), спаси́бо за всё." },
-        { typ: "mc", frage: "Fehler finden: Welche Wendung ist falsch?", optionen: ["С день рожде́ния!", "С днём рожде́ния!", "Э́то вам.", "Мне пора́."], richtig: 0, erklaerung: "с + Instrumental: с днём." }
+        { typ: "mc", frage: "Fehler finden: Welche Wendung ist falsch?", optionen: ["С день рожде́ния!", "С днём рожде́ния!", "Э́то вам.", "Мне пора́."], richtig: 0, erklaerung: "с + Instrumental: с днём." },
+        { typ: "frei", frage: "Du kommst zu Besuch und überreichst ein Geschenk. Was sagst du?", muster: ["Здра́вствуйте! Э́то вам пода́рок.", "Здра́вствуйте! Э́то вам."], pruefliste: ["вам = für Sie / euch"], erklaerung: "Э́то вам. = Das ist für Sie." },
+        { typ: "frei", frage: "Verabschiede dich nach dem Abend und bedanke dich.", muster: ["Спаси́бо за ве́чер! Всё бы́ло о́чень вку́сно. До свида́ния!", "Спаси́бо за приглаше́ние! До свида́ния!"], pruefliste: ["спаси́бо за + Akkusativ", "До свида́ния"], erklaerung: "Dank mit за + Akkusativ." }
       ]
     }
   ],

@@ -91,6 +91,21 @@
         { typ: "input", satz: "Кто-то ___ окно́? Сейча́с оно́ закры́то, но в ко́мнате хо́лодно.", frage: "„Hat jemand das Fenster aufgemacht? Jetzt ist es zu, aber …“ (открыва́ть / откры́ть)", antworten: ["открыва́л"], erklaerung: "Das Fenster ist wieder zu: imperfektiv." },
         { typ: "input", satz: "Ты взял мои́ ключи́?", frage: "Übersetze ins Deutsche (die Schlüssel sind noch weg).", antworten: ["Hast du meine Schlüssel genommen", "Hast du meine Schlüssel mitgenommen"], erklaerung: "perfektiv: Ergebnis besteht." }
       ]
+    },
+    {
+      titel: "Frei schreiben",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Hier schreibst du eigene Sätze. Die App kann sie nicht prüfen: Vergleiche mit der Musterantwort und entscheide selbst, ob deine Antwort passt. Andere Wörter sind erlaubt, solange Fälle und Formen stimmen.</p>"
+        }
+      ],
+      aufgaben: [
+        { typ: "frei", frage: "Dein kleiner Cousin will allein auf die Straße. Verbiete es und warne ihn. 2 Sätze.", muster: ["Не выходи́ на у́лицу оди́н! Осторо́жно, не упади́!"], pruefliste: ["Verbot: не + imperfektiv", "Warnung: не + perfektiv"], erklaerung: "Verbot imperfektiv, Warnung perfektiv." },
+        { typ: "frei", frage: "Erinnere deinen Vater an zwei Dinge: die Schlüssel und das Brot.", muster: ["Па́па, не забу́дь ключи́! И не забу́дь купи́ть хлеб."], pruefliste: ["Warnung: не забу́дь (perfektiv)"], erklaerung: "не забу́дь ist eine Warnung, also perfektiv." },
+        { typ: "frei", frage: "Was darf man bei euch zu Hause nicht, und was ist unmöglich? 2 Sätze mit нельзя́.", muster: ["У нас до́ма нельзя́ кури́ть. А окно́ на ку́хне нельзя́ откры́ть, оно́ слома́лось."], pruefliste: ["нельзя́ + imperfektiv = verboten", "нельзя́ + perfektiv = unmöglich"], erklaerung: "Der Aspekt entscheidet über die Bedeutung von нельзя́." },
+        { typ: "frei", frage: "Erzähl: Gestern war Besuch da (ist wieder weg), heute ist Oma gekommen (sie ist noch da).", muster: ["Вчера́ к нам приезжа́ли го́сти, а сего́дня прие́хала ба́бушка."], pruefliste: ["wieder weg: imperfektiv", "noch da: perfektiv"], erklaerung: "приезжа́ли = waren da, прие́хала = ist jetzt da." }
+      ]
     }
   ],
   details: {},

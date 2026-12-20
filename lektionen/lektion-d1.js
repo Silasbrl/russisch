@@ -91,7 +91,9 @@
         { typ: "input", satz: "Хорошо́. А у тебя́?", frage: "Übersetze ins Deutsche.", antworten: ["Gut. Und dir", "Gut. Und bei dir", "Gut, und dir", "Gut und dir", "Gut. Und wie geht es dir"], erklaerung: "у тебя́ gehört zu ты: „Und dir?“" },
         { typ: "input", wort: "ла́дно", frage: "Was bedeutet dieses Wort? (auf Deutsch)", antworten: ["na gut", "okay", "ok", "in Ordnung", "gut"], erklaerung: "ла́дно = na gut, in Ordnung." },
         { typ: "reihenfolge", frage: "Bilde den Satz: „Hallo! Ich bin Dima.“", teile: ["Приве́т!", "Я", "Ди́ма."], erklaerung: "Приве́т! Я Ди́ма. Ohne „bin“." },
-        { typ: "reihenfolge", frage: "Bring diesen Teil des Gesprächs in die richtige Reihenfolge.", teile: ["Как дела́?", "Хорошо́. А у тебя́?", "Ну, сего́дня не о́чень."], erklaerung: "Frage, Antwort mit Rückfrage, dann Dimas Antwort." }
+        { typ: "reihenfolge", frage: "Bring diesen Teil des Gesprächs in die richtige Reihenfolge.", teile: ["Как дела́?", "Хорошо́. А у тебя́?", "Ну, сего́дня не о́чень."], erklaerung: "Frage, Antwort mit Rückfrage, dann Dimas Antwort." },
+        { typ: "frei", frage: "Stell dich einer älteren Verwandten höflich vor: Gruß, Name, „sehr erfreut“.", muster: ["Здра́вствуйте! Меня́ зову́т Макс. О́чень прия́тно!"], pruefliste: ["Здра́вствуйте (höflich)", "Меня́ зову́т …"], erklaerung: "Zu Älteren immer Здра́вствуйте." },
+        { typ: "frei", frage: "Begrüß deinen Cousin locker und frag, wie es ihm geht.", muster: ["Приве́т! Как дела́?", "Приве́т, Ди́ма! Как ты?"], pruefliste: ["Приве́т (locker)", "Как дела́?"], erklaerung: "Unter Gleichaltrigen: Приве́т." }
       ]
     }
   ],

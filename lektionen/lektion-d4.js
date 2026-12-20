@@ -91,7 +91,9 @@
         { typ: "input", satz: "Э́то до́рого.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist teuer", "Das ist zu teuer", "Es ist teuer"], erklaerung: "до́рого = teuer." },
         { typ: "input", satz: "Мо́жно паке́т?", frage: "Übersetze ins Deutsche.", antworten: ["Kann ich eine Tüte haben", "Darf ich eine Tüte haben", "Eine Tüte bitte", "Kann ich eine Tüte bekommen", "Haben Sie eine Tüte"], erklaerung: "Мо́жно …? = Kann ich … haben?" },
         { typ: "reihenfolge", frage: "Bilde: „Das ist alles, danke.“", teile: ["Всё,", "спаси́бо."], erklaerung: "Всё = alles." },
-        { typ: "mc", frage: "Fehler finden: Was ist falsch?", optionen: ["пять ты́сячи", "две ты́сячи", "пять ты́сяч", "одна́ ты́сяча"], richtig: 0, erklaerung: "Ab 5: Genitiv Mehrzahl, пять ты́сяч." }
+        { typ: "mc", frage: "Fehler finden: Was ist falsch?", optionen: ["пять ты́сячи", "две ты́сячи", "пять ты́сяч", "одна́ ты́сяча"], richtig: 0, erklaerung: "Ab 5: Genitiv Mehrzahl, пять ты́сяч." },
+        { typ: "frei", frage: "Frag auf dem Basar nach dem Preis der Äpfel und sag, dass es zu teuer ist.", muster: ["Ско́лько сто́ят я́блоки? Э́то сли́шком до́рого."], pruefliste: ["Ско́лько сто́ят? (Mehrzahl)", "до́рого"], erklaerung: "сто́ит für eins, сто́ят für mehrere." },
+        { typ: "frei", frage: "Kauf ein Kilo Tomaten und frag, ob du mit Karte zahlen kannst.", muster: ["Килогра́мм помидо́ров, пожа́луйста. Мо́жно карто́й?", "Да́йте, пожа́луйста, килогра́мм помидо́ров. Мо́жно заплати́ть карто́й?"], pruefliste: ["Menge + Genitiv Mehrzahl", "Мо́жно …?"], erklaerung: "Nach Mengenangaben steht der Genitiv." }
       ]
     }
   ],

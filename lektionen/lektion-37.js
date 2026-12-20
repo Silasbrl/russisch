@@ -103,6 +103,21 @@
         { typ: "mc", wort: "переде́лывать", frage: "Welcher Aspekt?", optionen: ["imperfektiv", "perfektiv"], richtig: 0, erklaerung: "-ыва- zeigt das imperfektive Gegenstück zu переде́лать." },
         { typ: "input", satz: "Ка́ждую зи́му он ___ .", frage: "„Jeden Winter wird er krank.“ (заболева́ть / заболе́ть)", antworten: ["заболева́ет"], erklaerung: "Wiederholung: imperfektiv заболева́ет." }
       ]
+    },
+    {
+      titel: "Frei schreiben",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Hier schreibst du eigene Sätze. Die App kann sie nicht prüfen: Vergleiche mit der Musterantwort und entscheide selbst, ob deine Antwort passt. Andere Wörter sind erlaubt, solange Fälle und Formen stimmen.</p>"
+        }
+      ],
+      aufgaben: [
+        { typ: "frei", frage: "Deine Cousine hat gerade keine Zeit. Was sagt sie dir am Telefon? (zurückrufen)", muster: ["Извини́, я сейча́с не могу́. Я тебе́ перезвоню́ ве́чером."], pruefliste: ["перезвони́ть: perfektive Zukunft перезвоню́"], erklaerung: "пере- = zurück-: перезвони́ть." },
+        { typ: "frei", frage: "Erzähl von heute Morgen: verschlafen, schnell aufgeräumt, neue Wörter aufgeschrieben. 2 bis 3 Sätze.", muster: ["Сего́дня я проспа́л. Пото́м я бы́стро убра́л ко́мнату и записа́л но́вые слова́.", "Сего́дня я проспала́. Пото́м я бы́стро убрала́ ко́мнату и записа́ла но́вые слова́."], pruefliste: ["проспа́ть, убра́ть, записа́ть: perfektiv", "Mann -л, Frau -ла"], erklaerung: "Einmalige, abgeschlossene Handlungen nacheinander: perfektiv." },
+        { typ: "frei", frage: "Bitte deinen Bruder, dir das Buch zurückzugeben und deine Nummer aufzuschreiben.", muster: ["Отда́й мне, пожа́луйста, кни́гу и запиши́ мой но́мер."], pruefliste: ["Imperativ: отда́й, запиши́"], erklaerung: "от- = zurück, за- = auf-." },
+        { typ: "frei", frage: "Erzähl vom Umzug deiner Familie: wann, wohin, wie war es? 2 bis 3 Sätze.", muster: ["В про́шлом году́ мы перее́хали в но́вую кварти́ру. Снача́ла бы́ло тру́дно, но тепе́рь нам нра́вится."], pruefliste: ["перее́хать в + Akkusativ", "в про́шлом году́"], erklaerung: "пере- = um-: перее́хать." }
+      ]
     }
   ],
   details: {},

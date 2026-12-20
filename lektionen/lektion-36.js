@@ -107,6 +107,21 @@
         { typ: "input", frage: "„Danke für das Geschenk!“ Schreib es auf Russisch.", antworten: ["Спаси́бо за пода́рок"], erklaerung: "за + Akkusativ." },
         { typ: "mc", wort: "наде́яться", frage: "„Ich hoffe auf dich.“", optionen: ["Я наде́юсь на тебя́.", "Я наде́юсь тебя́.", "Я наде́юсь к тебе́."], richtig: 0, erklaerung: "наде́яться на + Akkusativ." }
       ]
+    },
+    {
+      titel: "Frei schreiben",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Hier schreibst du eigene Sätze. Die App kann sie nicht prüfen: Vergleiche mit der Musterantwort und entscheide selbst, ob deine Antwort passt. Andere Wörter sind erlaubt, solange Fälle und Formen stimmen.</p>"
+        }
+      ],
+      aufgaben: [
+        { typ: "frei", frage: "Wem hilfst du in der Familie, und wen rufst du oft an? Schreib 2 Sätze.", muster: ["Я помога́ю ма́ме на ку́хне. Я ча́сто звоню́ ба́бушке.", "Я помога́ю па́пе в саду́. Ка́ждый день я звоню́ бра́ту."], pruefliste: ["помога́ть + Dativ", "звони́ть + Dativ"], erklaerung: "Beide Verben verlangen den Dativ." },
+        { typ: "frei", frage: "Wofür interessierst du dich, und welchen Sport treibst du? Schreib 2 Sätze.", muster: ["Я интересу́юсь исто́рией. Я занима́юсь пла́ванием.", "Я интересу́юсь му́зыкой, а спо́ртом я не занима́юсь."], pruefliste: ["интересова́ться + Instrumental", "занима́ться + Instrumental"], erklaerung: "Beide Verben verlangen den Instrumental." },
+        { typ: "frei", frage: "Wovor hast du Angst, und auf wen bist du stolz? Schreib 2 Sätze.", muster: ["Я бою́сь соба́к. Я горжу́сь свое́й семьёй.", "Я бою́сь темноты́, но горжу́сь свои́м сы́ном."], pruefliste: ["боя́ться + Genitiv", "горди́ться + Instrumental"], erklaerung: "боя́ться + Genitiv, горди́ться + Instrumental." },
+        { typ: "frei", frage: "Gratuliere deiner Tante zum Geburtstag, wünsch ihr Gesundheit und Glück und danke ihr für das Essen.", muster: ["Тётя, с днём рожде́ния! Жела́ю тебе́ здоро́вья и сча́стья. Спаси́бо за у́жин!", "Тётя, с днём рожде́ния! Жела́ю вам здоро́вья и сча́стья. Спаси́бо за обе́д!"], pruefliste: ["жела́ть + Genitiv", "спаси́бо за + Akkusativ"], erklaerung: "Was man wünscht, steht im Genitiv." }
+      ]
     }
   ],
   details: {},

@@ -142,6 +142,21 @@
         { typ: "input", satz: "Он сказа́л, что рабо́тает.", frage: "Übersetze ins Deutsche.", antworten: ["Er sagte, dass er arbeitet", "Er sagte, er arbeite", "Er sagte, er arbeitet", "Er hat gesagt, dass er arbeitet", "Er hat gesagt, er arbeitet", "Er sagte, dass er arbeite"], erklaerung: "Russisch Gegenwart, deutsch oft Konjunktiv." },
         { typ: "luecken", frage: "Mama fragte: „Ты пое́л?“ Dann sagte sie: „Позвони́ ба́бушке!“", text: "Ма́ма спроси́ла, пое́л {1} я, и сказа́ла, {2} я позвони́л ба́бушке.", luecken: [["ли"], ["что́бы"]], erklaerung: "Frage: ли, Aufforderung: что́бы." }
       ]
+    },
+    {
+      titel: "Frei schreiben",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Hier schreibst du eigene Sätze. Die App kann sie nicht prüfen: Vergleiche mit der Musterantwort und entscheide selbst, ob deine Antwort passt. Andere Wörter sind erlaubt, solange Fälle und Formen stimmen.</p>"
+        }
+      ],
+      aufgaben: [
+        { typ: "frei", frage: "Ist Russisch schwer? Sag deine Meinung und begründe mit во-пе́рвых, во-вторы́х.", muster: ["По-мо́ему, ру́сский язы́к тру́дный. Во-пе́рвых, в нём шесть падеже́й, во-вторы́х, есть аспе́кты. Зато́ он о́чень краси́вый."], pruefliste: ["по-мо́ему / я счита́ю", "во-пе́рвых, во-вторы́х", "зато́"], erklaerung: "Meinung, Gründe, Ausgleich: so klingt eine B1-Antwort." },
+        { typ: "frei", frage: "Erzähl in 3 bis 4 Sätzen von deinem Wochenende.", muster: ["В суббо́ту я был у ба́бушки. Мы вме́сте гото́вили плов. В воскресе́нье я отдыха́л до́ма. В о́бщем, выходны́е бы́ли хоро́шие.", "В суббо́ту я была́ у ба́бушки. Мы вме́сте гото́вили плов. В воскресе́нье я отдыха́ла до́ма. В о́бщем, выходны́е бы́ли хоро́шие."], pruefliste: ["Vergangenheit -л / -ла", "в суббо́ту, в воскресе́нье", "в о́бщем zum Schluss"], erklaerung: "Wochentage mit в + Akkusativ." },
+        { typ: "frei", frage: "Mama sagte am Telefon: „Я пригото́вила плов. Приходи́те в шесть!“ Erzähl es deinem Bruder.", muster: ["Ма́ма сказа́ла, что пригото́вила плов, и что́бы мы пришли́ в шесть."], pruefliste: ["Zeit bleibt: пригото́вила", "Aufforderung: что́бы + -л-Form"], erklaerung: "Indirekte Rede: Zeit bleibt, Aufforderung mit что́бы." },
+        { typ: "frei", frage: "Wohnung A ist klein, aber billig. Wohnung B ist groß, aber teuer. Welche nimmst du? Begründe.", muster: ["С одно́й стороны́, кварти́ра Б больша́я, с друго́й стороны́, она́ дорога́я. Я счита́ю, что кварти́ра А лу́чше: она́ ма́ленькая, зато́ дешёвая."], pruefliste: ["с одно́й стороны́ … с друго́й стороны́", "зато́"], erklaerung: "Abwägen und entscheiden." }
+      ]
     }
   ],
   details: {},

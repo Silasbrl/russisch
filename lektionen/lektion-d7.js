@@ -84,7 +84,9 @@
         { typ: "mc", satz: "Куда́ е́дем?", frage: "Was fragt der Taxifahrer?", optionen: ["Wohin fahren wir?", "Woher kommen Sie?", "Wie viel zahlen Sie?"], richtig: 0, erklaerung: "куда́ = wohin, е́дем = wir fahren." },
         { typ: "input", satz: "У меня́ самолёт че́рез два часа́.", frage: "Übersetze ins Deutsche.", antworten: ["Mein Flug geht in zwei Stunden", "Ich habe in zwei Stunden einen Flug", "Mein Flugzeug geht in zwei Stunden", "Mein Flieger geht in zwei Stunden", "Ich habe in zwei Stunden ein Flugzeug"], erklaerung: "че́рез два часа́ = in zwei Stunden." },
         { typ: "reihenfolge", frage: "Bilde: „Zum Bahnhof, bitte.“", teile: ["На", "вокза́л,", "пожа́луйста."], erklaerung: "Wohin? на + Akkusativ: на вокза́л." },
-        { typ: "mc", frage: "Fehler finden: Welcher Satz über Verkehrsmittel ist falsch?", optionen: ["Я е́ду на авто́бус.", "Я е́ду на авто́бусе.", "Я е́ду на такси́.", "Я е́ду на по́езде."], richtig: 0, erklaerung: "Mit dem Bus: на + Präpositiv, на авто́бусе." }
+        { typ: "mc", frage: "Fehler finden: Welcher Satz über Verkehrsmittel ist falsch?", optionen: ["Я е́ду на авто́бус.", "Я е́ду на авто́бусе.", "Я е́ду на такси́.", "Я е́ду на по́езде."], richtig: 0, erklaerung: "Mit dem Bus: на + Präpositiv, на авто́бусе." },
+        { typ: "frei", frage: "Frag einen Passanten höflich nach dem Weg zur Apotheke.", muster: ["Извини́те, где апте́ка?", "Извини́те, как пройти́ к апте́ке?"], pruefliste: ["Извини́те (höflich)"], erklaerung: "Fremde spricht man mit Извини́те an." },
+        { typ: "frei", frage: "Sag dem Taxifahrer, wohin du willst, und frag nach dem Preis.", muster: ["Мне на вокза́л, пожа́луйста. Ско́лько э́то бу́дет сто́ить?", "На вокза́л, пожа́луйста. Ско́лько сто́ит?"], pruefliste: ["на + Akkusativ = wohin"], erklaerung: "Ziel mit на / в + Akkusativ." }
       ]
     }
   ],

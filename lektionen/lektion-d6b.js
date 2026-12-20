@@ -183,7 +183,9 @@
         { typ: "mc", frage: "Wohin lädt Oma ein?", optionen: ["zum Plov", "ins Kino", "zum Basar"], richtig: 0, erklaerung: "ба́бушка зовёт на плов = Oma lädt zum Plov ein." },
         { typ: "input", satz: "Ты щас где?", frage: "Übersetze ins Deutsche.", antworten: ["Wo bist du gerade", "Wo bist du jetzt", "Wo bist du"], erklaerung: "щас = сейча́с." },
         { typ: "input", frage: "Um wie viel Uhr ist das Essen? (Zahl)", antworten: ["6", "sechs", "18", "18 Uhr", "6 Uhr", "um sechs", "um 6"], erklaerung: "в шесть = um sechs." },
-        { typ: "mc", frage: "Was bedeutet „А чё?“ hier?", optionen: ["Wieso? Was ist los?", "Was ist das?", "Und du?"], richtig: 0, erklaerung: "А чё? fragt locker nach dem Grund." }
+        { typ: "mc", frage: "Was bedeutet „А чё?“ hier?", optionen: ["Wieso? Was ist los?", "Was ist das?", "Und du?"], richtig: 0, erklaerung: "А чё? fragt locker nach dem Grund." },
+        { typ: "frei", frage: "Ein Cousin ruft an und erzählt eine Neuigkeit. Reagiere locker: Gruß, „Echt jetzt?“, Abschied.", muster: ["Здоро́во! … Да ла́дно! Пра́вда? … Ну ла́дно, пока́!"], pruefliste: ["Да ла́дно! / Пра́вда?", "Ну ла́дно, пока́!"], erklaerung: "Nur unter Gleichaltrigen so locker." },
+        { typ: "frei", frage: "Du hast gerade keine Zeit. Sag locker „Gleich!“ und dass du später anrufst.", muster: ["Щас! Слу́шай, я тебе́ пото́м позвоню́."], pruefliste: ["щас = gleich", "пото́м позвоню́"], erklaerung: "щас ist die gesprochene Form von сейча́с." }
       ]
     }
   ],

@@ -119,7 +119,9 @@
         { typ: "input", satz: "Мы игра́ем в ___ .", frage: "„Wir spielen Schach.“ (ша́хматы)", antworten: ["ша́хматы"], erklaerung: "в + Akkusativ, Sache in der Mehrzahl bleibt gleich." },
         { typ: "input", frage: "„Spielst du Gitarre?“ (ты) Schreib es auf Russisch.", antworten: ["Ты игра́ешь на гита́ре"], erklaerung: "на + Präpositiv: на гита́ре." },
         { typ: "input", satz: "Мой брат игра́ет в те́ннис.", frage: "Übersetze ins Deutsche.", antworten: ["Mein Bruder spielt Tennis"], erklaerung: "Sport: в + Akkusativ." },
-        { typ: "luecken", frage: "„Sie spielt Klavier und Tennis.“", text: "Она́ игра́ет {1} пиани́но и {2} те́ннис.", luecken: [["на"], ["в"]], erklaerung: "Instrument: на, Sport: в." }
+        { typ: "luecken", frage: "„Sie spielt Klavier und Tennis.“", text: "Она́ игра́ет {1} пиани́но и {2} те́ннис.", luecken: [["на"], ["в"]], erklaerung: "Instrument: на, Sport: в." },
+        { typ: "frei", frage: "Erzähl dem Arzt, was dir wehtut.", muster: ["У меня́ боли́т голова́ и го́рло.", "У меня́ боли́т живо́т."], pruefliste: ["У меня́ боли́т …"], erklaerung: "У меня́ боли́т + Nominativ." },
+        { typ: "frei", frage: "Erzähl von deinen Hobbys: ein Spiel und ein Instrument.", muster: ["Я игра́ю в футбо́л и на гита́ре."], pruefliste: ["игра́ть в + Spiel", "игра́ть на + Instrument"], erklaerung: "в für Spiele, на für Instrumente." }
       ]
     }
   ],

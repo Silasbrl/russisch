@@ -160,7 +160,9 @@
         { typ: "luecken", frage: "„Dima, reich mir bitte das Brot.“ – „Hier. Und probier den Plov!“ Ergänze die Aufforderungen (ты).", text: "Ди́ма, {1}, пожа́луйста, хлеб. – Вот. И {2} плов!", luecken: [["переда́й", "дай"], ["попро́буй"]], erklaerung: "Dima wird geduzt, also ohne -те: переда́й (oder дай), попро́буй." },
         { typ: "reihenfolge", frage: "Bilde: „Reichen Sie bitte den Salat.“", teile: ["Переда́йте,", "пожа́луйста,", "сала́т."], erklaerung: "Переда́йте, пожа́луйста, сала́т. сала́т bleibt im Akkusativ gleich." },
         { typ: "mc", satz: "Я ел плов.", frage: "Was bedeutet das?", optionen: ["Ich habe Plov gegessen.", "Ich esse Plov.", "Ich will Plov essen."], richtig: 0, erklaerung: "-л zeigt die Vergangenheit: ел = (ich) aß, habe gegessen." },
-        { typ: "mc", satz: "Ле́на: „Я ___ сала́т.“", frage: "Lena (eine Frau) sagt: „Ich habe Salat gegessen.“ Welche Form passt?", optionen: ["е́ла", "ел", "е́ли"], richtig: 0, erklaerung: "Frauen sagen е́ла (-ла), Männer ел." }
+        { typ: "mc", satz: "Ле́на: „Я ___ сала́т.“", frage: "Lena (eine Frau) sagt: „Ich habe Salat gegessen.“ Welche Form passt?", optionen: ["е́ла", "ел", "е́ли"], richtig: 0, erklaerung: "Frauen sagen е́ла (-ла), Männer ел." },
+        { typ: "frei", frage: "Du bist zu Gast. Bitte um Brot und lobe das Essen.", muster: ["Да́йте, пожа́луйста, хлеб. О́чень вку́сно!", "Переда́йте, пожа́луйста, хлеб. Всё о́чень вку́сно!"], pruefliste: ["пожа́луйста", "О́чень вку́сно!"], erklaerung: "Bitte am Tisch: Imperativ + пожа́луйста." },
+        { typ: "frei", frage: "Die Gastgeberin bietet dir noch Plov an, aber du bist satt. Lehn höflich ab.", muster: ["Спаси́бо, я уже́ сыт. Всё бы́ло о́чень вку́сно!", "Спаси́бо, я уже́ сыта́. Всё бы́ло о́чень вку́сно!"], pruefliste: ["сыт (Mann) / сыта́ (Frau)", "Спаси́бо"], erklaerung: "Ablehnen immer mit Dank und Lob." }
       ]
     }
   ],

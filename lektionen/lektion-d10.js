@@ -145,7 +145,9 @@
         { typ: "input", satz: "Ты же зна́ешь!", frage: "Übersetze ins Deutsche.", antworten: ["Du weißt es doch", "Du weißt doch", "Du weißt das doch", "Das weißt du doch"], erklaerung: "же = doch (betont)." },
         { typ: "input", satz: "___ па́па зна́ет.", frage: "„Sogar Papa weiß es.“ Ergänze.", antworten: ["Да́же"], erklaerung: "да́же = sogar." },
         { typ: "mc", frage: "„Heute ist doch Samstag (also haben wir Zeit).“", optionen: ["Ведь сего́дня суббо́та.", "Да́же сего́дня суббо́та.", "Сего́дня не суббо́та."], richtig: 0, erklaerung: "ведь begründet: doch, ja." },
-        { typ: "input", satz: "Где же ключ?", frage: "Übersetze ins Deutsche.", antworten: ["Wo ist denn der Schlüssel", "Wo ist bloß der Schlüssel", "Wo ist nur der Schlüssel", "Wo ist der Schlüssel denn"], erklaerung: "Где же …? = Wo ist denn …?" }
+        { typ: "input", satz: "Где же ключ?", frage: "Übersetze ins Deutsche.", antworten: ["Wo ist denn der Schlüssel", "Wo ist bloß der Schlüssel", "Wo ist nur der Schlüssel", "Wo ist der Schlüssel denn"], erklaerung: "Где же …? = Wo ist denn …?" },
+        { typ: "frei", frage: "Erzähl deiner Oma im Videoanruf, wie es dir geht und dass du sie vermisst.", muster: ["Ба́бушка, приве́т! У меня́ всё хорошо́. Я о́чень скуча́ю по тебе́."], pruefliste: ["У меня́ всё хорошо́", "скуча́ть по + Dativ"], erklaerung: "vermissen = скуча́ть по + Dativ." },
+        { typ: "frei", frage: "Erzähl in 2 Sätzen, wie es früher war, als du klein warst.", muster: ["Когда́ я был ма́леньким, мы жи́ли в Ташке́нте. Ка́ждое ле́то мы е́здили к ба́бушке.", "Когда́ я была́ ма́ленькой, мы жи́ли в Ташке́нте. Ка́ждое ле́то мы е́здили к ба́бушке."], pruefliste: ["когда́ я был ма́леньким (Instrumental)", "Gewohnheit: imperfektiv"], erklaerung: "Gewohnheiten in der Vergangenheit: imperfektiv." }
       ]
     }
   ],

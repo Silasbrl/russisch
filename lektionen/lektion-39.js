@@ -104,6 +104,21 @@
         { typ: "input", satz: "Дверь ___ .", frage: "„Die Tür ist geschlossen.“ (закры́т)", antworten: ["закры́та"], erklaerung: "дверь ist weiblich: закры́та." },
         { typ: "input", satz: "Э́тот дом постро́ен де́душкой.", frage: "Übersetze ins Deutsche.", antworten: ["Dieses Haus wurde von Opa gebaut", "Dieses Haus ist von Opa gebaut", "Das Haus wurde von Opa gebaut", "Dieses Haus hat Opa gebaut", "Das Haus hat Opa gebaut"], erklaerung: "Instrumental = von wem." }
       ]
+    },
+    {
+      titel: "Frei schreiben",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Hier schreibst du eigene Sätze. Die App kann sie nicht prüfen: Vergleiche mit der Musterantwort und entscheide selbst, ob deine Antwort passt. Andere Wörter sind erlaubt, solange Fälle und Formen stimmen.</p>"
+        }
+      ],
+      aufgaben: [
+        { typ: "frei", frage: "Schreib 2 Sätze mit мне: Wozu hast du Lust, und was fehlt dir?", muster: ["Мне хо́чется отдохну́ть. Мне не хвата́ет вре́мени.", "Мне хо́чется пое́хать в Ташке́нт. Мне не хвата́ет де́нег."], pruefliste: ["Dativ + хо́чется", "не хвата́ет + Genitiv"], erklaerung: "Die Person steht im Dativ." },
+        { typ: "frei", frage: "Erzähl, wann du Glück hattest. 1 bis 2 Sätze.", muster: ["Вчера́ мне повезло́: я нашёл де́ньги на у́лице.", "Вчера́ мне повезло́: я нашла́ де́ньги на у́лице."], pruefliste: ["мне повезло́ (sächlich)"], erklaerung: "повезло́ bleibt immer sächlich." },
+        { typ: "frei", frage: "Was sagt man über das Wetter morgen? Beginne mit Говоря́т, что …", muster: ["Говоря́т, что за́втра бу́дет хо́лодно и пойдёт снег."], pruefliste: ["Говоря́т = man sagt", "Zukunft: бу́дет, пойдёт"], erklaerung: "3. Person Mehrzahl ohne Subjekt = man." },
+        { typ: "frei", frage: "Beschreib ein Gebäude in deiner Stadt: Wann wurde es gebaut, wann öffnet es?", muster: ["Э́тот дом постро́ен в 1980 году́. Магази́н в нём открыва́ется в во́семь."], pruefliste: ["Kurzform постро́ен / постро́ена", "Vorgang: -ся"], erklaerung: "Ergebnis: Kurzform, Vorgang: -ся." }
+      ]
     }
   ],
   details: {},

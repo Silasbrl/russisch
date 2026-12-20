@@ -34,7 +34,9 @@
 
   // mc: eingabe ist der Index der gewählten Option. input: Text.
   // reihenfolge: Liste der Teile in der gewählten Reihenfolge.
+  // frei: eingabe ist die Selbstbewertung nach dem Vergleich mit der Musterantwort (true = passt).
   function pruefe(aufgabe, eingabe) {
+    if (aufgabe.typ === "frei") return eingabe === true;
     if (aufgabe.typ === "mc") return Number(eingabe) === aufgabe.richtig;
     if (aufgabe.typ === "luecken" || aufgabe.typ === "raster") {
       const felder = felderVon(aufgabe);
@@ -203,6 +205,7 @@
 
   function richtigeAntwort(a) {
     if (a.typ === "mc") return a.optionen[a.richtig];
+    if (a.typ === "frei") return a.muster[0];
     if (a.typ === "reihenfolge") return reihenfolgeLoesungen(a)[0];
     if (a.typ === "luecken" || a.typ === "raster") return felderText(a, felderVon(a).map(function (f) { return f[0]; }));
     return a.antworten[0];
@@ -1133,7 +1136,7 @@
       rueck.append(
         el("div", { class: "rueck " + (ok ? "gut" : "schlecht"), role: "status" },
           el("strong", {}, ok ? "Richtig." : "Nicht ganz."),
-          ok ? null : zeigeLoesung(a, Array.isArray(eingabe) ? eingabe : angezeigt),
+          ok || a.typ === "frei" ? null : zeigeLoesung(a, Array.isArray(eingabe) ? eingabe : angezeigt),
           weitereLoesungen(a, 3).length ? el("p", { class: "klein-text" }, (ok ? "Auch richtig: " : "Ebenfalls richtig: ") + weitereLoesungen(a, 3).join(" · ")) : null,
           a.erklaerung ? el("p", {}, a.erklaerung) : null),
         meldeKnopf("Aufgabe melden", { art: "aufgabe", lektion: String(a.herkunft || a.lektion || (e && e.id) || ""), runde: r.art,
@@ -1198,6 +1201,32 @@
       });
       bedienung.push(flaeche, hinweis, el("div", { class: "knoepfe" }, pruefen));
       setTimeout(function () { if (felder[0]) felder[0].focus(); }, 0);
+    } else if (a.typ === "frei") {
+      // Freie Antwort: kann nicht automatisch geprüft werden, also Musterantwort zeigen und selbst bewerten
+      const feld = el("textarea", { class: "melden-text", rows: "4", autocapitalize: "sentences", autocorrect: "off",
+        spellcheck: "false", "aria-label": "Deine Antwort" });
+      const hinweis = el("p", { class: "leise klein-text", role: "status" });
+      const vergleich = el("div");
+      const zeigen = btn("Mit Musterantwort vergleichen", function () {
+        if (!feld.value.trim()) { hinweis.textContent = "Schreib zuerst deine eigene Antwort."; feld.focus(); return; }
+        hinweis.textContent = "";
+        feld.disabled = true;
+        zeigen.disabled = true;
+        const knoepfe = el("div", { class: "knoepfe" });
+        function bewerte(ok) {
+          Array.prototype.forEach.call(knoepfe.children, function (k) { k.disabled = true; });
+          beantworte(ok, feld.value.trim());
+        }
+        knoepfe.append(btn("Noch nicht", function () { bewerte(false); }), btn("Passt", function () { bewerte(true); }, "haupt"));
+        vergleich.append(
+          el("div", { class: "merke" }, el("strong", {}, a.muster.length > 1 ? "Musterantworten" : "Musterantwort"),
+            a.muster.map(function (m) { return el("p", { style: "margin:4px 0" }, m); }),
+            a.pruefliste ? el("p", { class: "klein-text", style: "margin:8px 0 0" }, "Achte auf: " + a.pruefliste.join(" · ")) : null),
+          el("p", { class: "leise klein-text" }, "Deine Antwort muss nicht gleich sein. Passen Inhalt und Grammatik?"),
+          knoepfe);
+      }, "haupt");
+      bedienung.push(feld, hinweis, el("div", { class: "knoepfe" }, zeigen), vergleich);
+      setTimeout(function () { feld.focus(); }, 0);
     } else if (a.typ === "reihenfolge") {
       const trenner = a.trenner == null ? " " : a.trenner;
       const gewaehlt = [];

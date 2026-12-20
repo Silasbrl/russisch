@@ -131,7 +131,9 @@
         { typ: "input", frage: "Du rufst deine Mutter, ganz vertraut. Wie klingt das?", antworten: ["Мам"], erklaerung: "ма́ма → Мам!" },
         { typ: "raster", frage: "Bilde die Rufform.", kopf: ["Grundform", "Rufform"], zeilen: [["па́па", ["Пап"]], ["Ле́на", ["Лен"]], ["Са́ша", ["Саш"]], ["Ди́ма", ["Дим"]]], erklaerung: "Das -а am Ende fällt weg." },
         { typ: "mc", frage: "Wen ruft man NICHT mit der kurzen Form?", optionen: ["eine fremde ältere Frau", "die eigene Mutter", "den Cousin Sascha"], richtig: 0, erklaerung: "Die Rufform ist vertraut, nur für Familie und Freunde." },
-        { typ: "input", satz: "Пап, ты до́ма?", frage: "Übersetze ins Deutsche.", antworten: ["Papa, bist du zu Hause", "Papa, bist du zuhause", "Papa, bist du daheim", "Papa, bist du da"], erklaerung: "Пап = Rufform von па́па." }
+        { typ: "input", satz: "Пап, ты до́ма?", frage: "Übersetze ins Deutsche.", antworten: ["Papa, bist du zu Hause", "Papa, bist du zuhause", "Papa, bist du daheim", "Papa, bist du da"], erklaerung: "Пап = Rufform von па́па." },
+        { typ: "frei", frage: "Beschreib deine Familie in 3 Sätzen: Wer ist wer, wer macht was?", muster: ["Э́то моя́ семья́. Мой па́па рабо́тает, а ма́ма гото́вит. Мой брат у́чится."], pruefliste: ["мой / моя́", "а = und (Gegenüberstellung)"], erklaerung: "мой vor männlichen, моя́ vor weiblichen Wörtern." },
+        { typ: "frei", frage: "Ruf deine Mutter aus dem Nebenzimmer und frag, was sie gerade macht.", muster: ["Мам! Что ты де́лаешь?"], pruefliste: ["Rufform Мам!", "Что ты де́лаешь?"], erklaerung: "In der Familie ruft man Мам! und Пап!" }
       ]
     }
   ],
