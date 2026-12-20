@@ -102,6 +102,37 @@
         { typ: "reihenfolge", frage: "Bilde: „Ich arbeite manchmal zu Hause.“", teile: ["Я", "иногда́", "рабо́таю", "до́ма."], alternativ: [["Иногда́", "я", "рабо́таю", "до́ма."]], erklaerung: "иногда́ steht vor dem Verb, до́ма am Ende. Auch Иногда́ я рабо́таю до́ма. ist möglich." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Моя́ оте́ц рабо́тает.", "Мой оте́ц рабо́тает.", "Моя́ сестра́ звони́т.", "Мои́ роди́тели до́ма."], richtig: 0, erklaerung: "оте́ц ist männlich: мой оте́ц." }
       ]
+    },
+    {
+      titel: "Мам! Пап! Rufen in der Familie",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Ruft man in der Familie jemanden, fällt bei ма́ма, па́па und Namen auf -а/-я oft das Endungs-а weg. Das ist die vertraute Rufform, nur unter Familie und Freunden. " +
+            "Ältere außerhalb der Familie sprichst du mit Vorname und Vatersname an.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Grundform", "Rufform", "Beispiel"],
+          zeilen: [
+            ["ма́ма", "Мам!", "Мам, где хлеб?"],
+            ["па́па", "Пап!", "Пап, ты до́ма?"],
+            ["Са́ша", "Саш!", "Саш, ты где?"],
+            ["Ле́на", "Лен!", "Лен, пока́!"],
+            ["ба́бушка", "bleibt meist", "Ба́бушка, ты спишь?"]
+          ]
+        }
+      ],
+      merke: [
+        "ма́ма → Мам!, па́па → Пап!, Са́ша → Саш!: vertraute Rufform.",
+        "Nur in der Familie und unter Freunden."
+      ],
+      aufgaben: [
+        { typ: "input", frage: "Du rufst deine Mutter, ganz vertraut. Wie klingt das?", antworten: ["Мам"], erklaerung: "ма́ма → Мам!" },
+        { typ: "raster", frage: "Bilde die Rufform.", kopf: ["Grundform", "Rufform"], zeilen: [["па́па", ["Пап"]], ["Ле́на", ["Лен"]], ["Са́ша", ["Саш"]], ["Ди́ма", ["Дим"]]], erklaerung: "Das -а am Ende fällt weg." },
+        { typ: "mc", frage: "Wen ruft man NICHT mit der kurzen Form?", optionen: ["eine fremde ältere Frau", "die eigene Mutter", "den Cousin Sascha"], richtig: 0, erklaerung: "Die Rufform ist vertraut, nur für Familie und Freunde." },
+        { typ: "input", satz: "Пап, ты до́ма?", frage: "Übersetze ins Deutsche.", antworten: ["Papa, bist du zu Hause", "Papa, bist du zuhause", "Papa, bist du daheim", "Papa, bist du da"], erklaerung: "Пап = Rufform von па́па." }
+      ]
     }
   ],
   festigung: {

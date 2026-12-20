@@ -161,6 +161,45 @@
         { typ: "input", wort: "о́чень хорошо́", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["sehr gut"], erklaerung: "о́чень = sehr, хорошо́ = gut." },
         { typ: "reihenfolge", frage: "Bring den Mini-Dialog in die richtige Reihenfolge.", teile: ["Приве́т! Как дела́?", "Хорошо́, спаси́бо. А у тебя́?", "То́же хорошо́."], erklaerung: "Frage, Antwort mit Rückfrage, dann то́же (auch): „Auch gut.“" }
       ]
+    },
+    {
+      titel: "Wenn man etwas nicht versteht",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Diese Sätze brauchst du beim Lernen in der Familie ständig. Lern sie als feste Wendungen.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["Я не понима́ю.", "Ich verstehe nicht."],
+            ["Я не по́нял. / Я не поняла́.", "Ich habe nicht verstanden. (Mann / Frau)"],
+            ["Повтори́те, пожа́луйста.", "Wiederholen Sie bitte."],
+            ["Говори́те ме́дленнее, пожа́луйста.", "Sprechen Sie bitte langsamer."],
+            ["Как бу́дет по-ру́сски „Kuchen“?", "Wie heißt „Kuchen“ auf Russisch?"],
+            ["Что э́то зна́чит?", "Was bedeutet das?"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Zu jemandem, den du duzt, ohne -те: <strong>Повтори́, пожа́луйста. Говори́ ме́дленнее.</strong> " +
+            "по́нял / поняла́ ist Vergangenheit, die kommt in Lektion 19.</p>"
+        }
+      ],
+      merke: [
+        "Как бу́дет по-ру́сски …? = Wie heißt … auf Russisch?",
+        "Что э́то зна́чит? = Was bedeutet das?",
+        "Повтори́те (ты: Повтори́), пожа́луйста. Говори́те ме́дленнее."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Как бу́дет по-ру́сски „Brot“?", frage: "Übersetze ins Deutsche.", antworten: ["Wie heißt Brot auf Russisch", "Was heißt Brot auf Russisch", "Wie sagt man Brot auf Russisch", "Was heißt Brot auf Russisch?"], erklaerung: "Как бу́дет по-ру́сски …? = Wie heißt … auf Russisch?" },
+        { typ: "mc", frage: "Deine Tante spricht zu schnell. Was sagst du (ты)?", optionen: ["Говори́ ме́дленнее, пожа́луйста.", "Как бу́дет по-ру́сски?", "Что э́то?"], richtig: 0, erklaerung: "ме́дленнее = langsamer, bei ты ohne -те." },
+        { typ: "input", frage: "„Wiederholen Sie bitte.“ Schreib es auf Russisch.", antworten: ["Повтори́те, пожа́луйста", "Пожа́луйста, повтори́те"], erklaerung: "Повтори́те = wiederholen Sie (вы)." },
+        { typ: "mc", frage: "Eine Frau sagt: „Ich habe nicht verstanden.“", optionen: ["Я не поняла́.", "Я не по́нял.", "Я не понима́ет."], richtig: 0, erklaerung: "Frau: поняла́, Mann: по́нял." },
+        { typ: "input", frage: "„Was bedeutet das?“ Schreib es auf Russisch.", antworten: ["Что э́то зна́чит", "Что зна́чит э́то"], erklaerung: "зна́чит = bedeutet." },
+        { typ: "reihenfolge", frage: "Bilde: „Wie heißt das auf Russisch?“", teile: ["Как", "э́то", "бу́дет", "по-ру́сски?"], alternativ: [["Как", "бу́дет", "э́то", "по-ру́сски?"]], erklaerung: "Как э́то бу́дет по-ру́сски? Wörtlich: Wie wird das auf Russisch sein?" }
+      ]
     }
   ],
   details: {

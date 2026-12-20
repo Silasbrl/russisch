@@ -172,6 +172,79 @@
         { typ: "input", wort: "в декабре́", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["im Dezember"], erklaerung: "в + Präpositiv = im …" },
         { typ: "reihenfolge", frage: "Bilde: „Im Januar war es kalt.“", teile: ["В", "январе́", "бы́ло", "хо́лодно."], erklaerung: "в январе́ = im Januar, бы́ло хо́лодно = es war kalt." }
       ]
+    },
+    {
+      titel: "Vor drei Tagen, letztes Jahr: Zeitangaben",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>„vor“ (zeitlich) heißt <strong>наза́д</strong> und steht <strong>hinter</strong> der Zeitangabe. Bei „dieses / letztes / nächstes …“ hängt die Präposition vom Wort ab, das muss man mitlernen.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Deutsch", "Russisch"],
+          zeilen: [
+            ["vor drei Tagen", "три дня наза́д"],
+            ["vor einer Woche", "неде́лю наза́д"],
+            ["vor einem Jahr", "год наза́д"],
+            ["vor zwei Jahren", "два го́да наза́д"]
+          ]
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Wort", "Präposition + Fall", "Beispiele"],
+          zeilen: [
+            ["год, ме́сяц", "в + Präpositiv", "в э́том году́, в про́шлом году́, в сле́дующем ме́сяце"],
+            ["неде́ля", "<b>на</b> + Präpositiv", "на э́той неде́ле, на про́шлой неде́ле, на сле́дующей неде́ле"],
+            ["Wochentag", "в + Akkusativ", "в э́ту суббо́ту, в про́шлую суббо́ту"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>про́шлый = letzter, vergangener; сле́дующий = nächster. год hat hier die Sonderform <strong>году́</strong> (wie в саду́).</p>"
+        }
+      ],
+      merke: [
+        "vor … = … наза́д: три дня наза́д, год наза́д.",
+        "в э́том / про́шлом году́, в про́шлом ме́сяце (в + Präpositiv).",
+        "на про́шлой неде́ле (на!), в про́шлую суббо́ту (в + Akkusativ)."
+      ],
+      aufgaben: [
+        { typ: "input", frage: "„vor einer Woche“ auf Russisch", antworten: ["неде́лю наза́д"], erklaerung: "наза́д steht hinter der Zeitangabe." },
+        { typ: "input", satz: "Мы бы́ли в Ташке́нте ___ году́.", frage: "„Wir waren letztes Jahr in Taschkent.“ Ergänze (zwei Wörter).", antworten: ["в про́шлом"], erklaerung: "в + Präpositiv: в про́шлом году́." },
+        { typ: "mc", frage: "„letzte Woche“: Was ist richtig?", optionen: ["на про́шлой неде́ле", "в про́шлой неде́ле", "в про́шлую неде́лю"], richtig: 0, erklaerung: "Bei неде́ля steht на: на про́шлой неде́ле." },
+        { typ: "input", satz: "Ба́бушка звони́ла три дня наза́д.", frage: "Übersetze ins Deutsche.", antworten: ["Oma hat vor drei Tagen angerufen", "Die Oma hat vor drei Tagen angerufen", "Großmutter hat vor drei Tagen angerufen", "Oma rief vor drei Tagen an"], erklaerung: "три дня наза́д = vor drei Tagen." },
+        { typ: "input", satz: "Он был здесь ___ суббо́ту.", frage: "„Er war letzten Samstag hier.“ Ergänze (zwei Wörter).", antworten: ["в про́шлую"], erklaerung: "Wochentag: в + Akkusativ, про́шлая → в про́шлую." }
+      ]
+    },
+    {
+      titel: "Кто звони́л?: кто und что im Satz",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Nach <strong>кто</strong> steht das Verb immer <strong>männlich und in der Einzahl</strong>, auch wenn eine Frau oder mehrere gemeint sind. Nach <strong>что</strong> steht es sächlich.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Frage", "Antwort", "Achtung"],
+          zeilen: [
+            ["Кто звони́л?", "Ма́ма.", "nicht звони́ла"],
+            ["Кто пришёл?", "Сёстры.", "nicht пришли́"],
+            ["Кто зна́ет?", "Все зна́ют.", "Gegenwart: Einzahl"],
+            ["Что случи́лось?", "Ничего́.", "что: sächlich (-ло)"]
+          ]
+        }
+      ],
+      merke: [
+        "кто + männlich, Einzahl: Кто звони́л? – Ма́ма.",
+        "что + sächlich: Что случи́лось? (Was ist passiert?)"
+      ],
+      aufgaben: [
+        { typ: "mc", frage: "Du weißt noch nicht, dass Mama angerufen hat. „Wer hat angerufen?“", optionen: ["Кто звони́л?", "Кто звони́ла?", "Кто звони́ли?"], richtig: 0, erklaerung: "Nach кто immer männlich: звони́л." },
+        { typ: "input", satz: "Что ___ ?", frage: "„Was ist passiert?“ Setze случи́ться im Präteritum ein.", antworten: ["случи́лось"], erklaerung: "что + sächlich: случи́лось." },
+        { typ: "input", satz: "Кто э́то сказа́л?", frage: "Übersetze ins Deutsche.", antworten: ["Wer hat das gesagt", "Wer sagte das"], erklaerung: "сказа́л: männlich nach кто." },
+        { typ: "input", satz: "Кто ___ ?", frage: "„Wer weiß das?“ Setze знать ein (Gegenwart).", antworten: ["зна́ет"], erklaerung: "кто + Einzahl: зна́ет." }
+      ]
     }
   ],
   details: {},

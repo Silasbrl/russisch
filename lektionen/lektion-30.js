@@ -157,6 +157,93 @@
         { typ: "input", satz: "Я люблю́ свою́ семью́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich liebe meine Familie"], erklaerung: "свою́ = meine (eigene)." },
         { typ: "mc", frage: "Welcher Satz sagt, dass er die Frau eines anderen liebt?", optionen: ["Он лю́бит его́ жену́.", "Он лю́бит свою́ жену́.", "Я люблю́ свою́ жену́.", "Я люблю́ мою́ жену́."], richtig: 0, erklaerung: "его́ bezieht sich auf einen anderen Mann." }
       ]
+    },
+    {
+      titel: "сам (selbst) und друг дру́га (einander)",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p><strong>сам</strong> = selbst, ohne Hilfe. Nicht verwechseln mit са́мый (der …ste, Lektion 29). " +
+            "<strong>друг дру́га</strong> = einander. Die Präposition steht in der Mitte, das zweite друг bekommt den Fall.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Form", "Beispiel", "Deutsch"],
+          zeilen: [
+            ["сам (m)", "Я сам сде́лаю.", "Ich mach das selbst."],
+            ["сама́ (f)", "Ма́ма сама́ пекла́ торт.", "Mama hat die Torte selbst gebacken."],
+            ["са́ми (Mz)", "Де́ти са́ми гото́вят.", "Die Kinder kochen selbst."]
+          ]
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch", "Fall"],
+          zeilen: [
+            ["Они́ лю́бят друг дру́га.", "Sie lieben einander.", "Akkusativ"],
+            ["Мы помога́ем друг дру́гу.", "Wir helfen einander.", "Dativ"],
+            ["Они́ говоря́т друг с дру́гом.", "Sie sprechen miteinander.", "Instrumental"],
+            ["Они́ ду́мают друг о дру́ге.", "Sie denken aneinander.", "Präpositiv"]
+          ]
+        }
+      ],
+      merke: [
+        "сам / сама́ / са́ми = selbst: Я сам. Ма́ма сама́ гото́вит.",
+        "друг дру́га = einander: Они́ лю́бят друг дру́га. Мы помога́ем друг дру́гу.",
+        "Präposition in die Mitte: друг о дру́ге, друг с дру́гом."
+      ],
+      aufgaben: [
+        { typ: "mc", frage: "Eine Frau sagt: „Ich mache das selbst.“", optionen: ["Я сама́ сде́лаю.", "Я сам сде́лаю.", "Я са́мая сде́лаю."], richtig: 0, erklaerung: "Frau: сама́. са́мая heißt „die …ste“." },
+        { typ: "input", satz: "Они́ лю́бят ___ .", frage: "„Sie lieben einander.“", antworten: ["друг дру́га"], erklaerung: "lieben + Akkusativ: друг дру́га." },
+        { typ: "input", satz: "Мы помога́ем ___ .", frage: "„Wir helfen einander.“ (помога́ть + Dativ)", antworten: ["друг дру́гу"], erklaerung: "Dativ: друг дру́гу." },
+        { typ: "input", satz: "Они́ ча́сто говоря́т друг с дру́гом.", frage: "Übersetze ins Deutsche.", antworten: ["Sie sprechen oft miteinander", "Sie reden oft miteinander"], erklaerung: "друг с дру́гом = miteinander." },
+        { typ: "input", satz: "Де́ти ___ гото́вят обе́д.", frage: "„Die Kinder kochen das Mittagessen selbst.“", antworten: ["са́ми"], erklaerung: "Mehrzahl: са́ми." }
+      ]
+    },
+    {
+      titel: "Lernen und Lachen: -ся anders als im Deutschen",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Manche Verben haben im Russischen -ся, im Deutschen aber kein „sich“, und umgekehrt. Besonders wichtig ist „lernen“: Dafür hat das Russische drei Verben.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Verb", "Bedeutung", "Beispiel"],
+          zeilen: [
+            ["учи́ть + Akkusativ", "etwas lernen (Wörter, Text); jemandem etwas beibringen", "Я учу́ слова́. Ма́ма у́чит меня́ гото́вить."],
+            ["учи́ться", "zur Schule / Uni gehen; lernen, wie man etwas tut", "Я учу́сь в университе́те. Я учу́сь гото́вить."],
+            ["изуча́ть + Akkusativ", "gründlich lernen, studieren (ein Fach)", "Я изуча́ю ру́сский язы́к."]
+          ]
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Russisch mit -ся", "Deutsch ohne „sich“"],
+          zeilen: [
+            ["смея́ться (смею́сь, смеёшься)", "lachen"],
+            ["боя́ться + Genitiv (бою́сь, бои́шься)", "Angst haben vor"],
+            ["улыба́ться", "lächeln"],
+            ["наде́яться (наде́юсь, наде́ешься)", "hoffen"],
+            ["остава́ться (остаю́сь, остаёшься)", "bleiben"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Umgekehrt: sich erinnern = <strong>по́мнить</strong> (ohne -ся), sich fühlen = <strong>чу́вствовать себя́</strong>: Я чу́вствую себя́ хорошо́.</p>"
+        }
+      ],
+      merke: [
+        "учи́ть слова́ (etwas lernen), учи́ться в шко́ле (zur Schule gehen), изуча́ть ру́сский (studieren).",
+        "Mit -ся, ohne „sich“: смея́ться (lachen), боя́ться (Angst haben), наде́яться (hoffen), остава́ться (bleiben).",
+        "Ohne -ся, mit „sich“: по́мнить (sich erinnern), чу́вствовать себя́ (sich fühlen)."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Мой брат ___ в шко́ле.", frage: "„Mein Bruder geht zur Schule.“", optionen: ["у́чится", "у́чит", "изуча́ет"], richtig: 0, erklaerung: "zur Schule gehen = учи́ться в шко́ле." },
+        { typ: "input", satz: "Я ___ но́вые слова́.", frage: "„Ich lerne neue Wörter.“ Setze учи́ть ein.", antworten: ["учу́"], erklaerung: "Wörter lernen: учи́ть + Akkusativ." },
+        { typ: "input", satz: "Почему́ ты смеёшься?", frage: "Übersetze ins Deutsche.", antworten: ["Warum lachst du", "Wieso lachst du"], erklaerung: "смея́ться = lachen (mit -ся)." },
+        { typ: "input", satz: "Я ___ соба́к.", frage: "„Ich habe Angst vor Hunden.“ Setze боя́ться ein.", antworten: ["бою́сь"], erklaerung: "боя́ться + Genitiv: бою́сь соба́к." },
+        { typ: "input", satz: "Я наде́юсь, что всё хорошо́.", frage: "Übersetze ins Deutsche.", antworten: ["Ich hoffe, dass alles gut ist", "Ich hoffe, alles ist gut", "Ich hoffe, dass alles in Ordnung ist", "Ich hoffe, alles ist in Ordnung"], erklaerung: "наде́яться = hoffen." },
+        { typ: "input", frage: "„Ich fühle mich gut.“ Schreib es auf Russisch.", antworten: ["Я чу́вствую себя́ хорошо́", "Я хорошо́ себя́ чу́вствую", "Я себя́ хорошо́ чу́вствую"], erklaerung: "sich fühlen = чу́вствовать себя́." }
+      ]
     }
   ],
   details: {},

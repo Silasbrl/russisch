@@ -147,6 +147,108 @@
         { typ: "input", satz: "У нас дво́е дете́й.", frage: "Übersetze ins Deutsche.", antworten: ["Wir haben zwei Kinder"], erklaerung: "дво́е + Genitiv Mehrzahl." },
         { typ: "reihenfolge", frage: "Bilde: „Das kostet fünftausend Sum.“", teile: ["Э́то", "сто́ит", "пять", "ты́сяч", "сумо́в."], erklaerung: "Ab 5: Genitiv Mehrzahl, ты́сяч." }
       ]
+    },
+    {
+      titel: "Halb drei, Viertel vor drei: Uhrzeit im Alltag",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Im Alltag sagt man die Uhrzeit oft anders als „два часа́ три́дцать мину́т“. Wie beim deutschen „halb drei“ zählt man auf die <strong>nächste Stunde</strong> hin, mit der Ordnungszahl im Genitiv.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Uhr", "Russisch", "wörtlich"],
+          zeilen: [
+            ["2:30", "полови́на тре́тьего", "Hälfte der dritten"],
+            ["2:15", "че́тверть тре́тьего", "Viertel der dritten"],
+            ["2:10", "де́сять мину́т тре́тьего", "zehn Minuten der dritten"],
+            ["2:45", "без че́тверти три", "ohne Viertel drei"],
+            ["2:55", "без пяти́ три", "ohne fünf drei"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>um halb drei = <strong>в полови́не тре́тьего</strong>, um Viertel vor drei = без че́тверти три (ohne в). " +
+            "Die Tageszeit steht im Genitiv dahinter: в семь часо́в <strong>ве́чера</strong> (19 Uhr), в три часа́ <strong>дня</strong> (15 Uhr), в шесть часо́в <strong>утра́</strong>.</p>"
+        }
+      ],
+      merke: [
+        "halb drei = полови́на тре́тьего (Ordnungszahl der nächsten Stunde im Genitiv).",
+        "Viertel vor drei = без че́тверти три, fünf vor drei = без пяти́ три.",
+        "um halb drei = в полови́не тре́тьего; в семь часо́в ве́чера = um 19 Uhr."
+      ],
+      aufgaben: [
+        { typ: "input", frage: "Wie sagt man 4:30 im Alltag? (halb fünf)", antworten: ["полови́на пя́того"], erklaerung: "Hälfte der fünften: полови́на пя́того." },
+        { typ: "input", frage: "Wie sagt man 5:45 im Alltag? (Viertel vor sechs)", antworten: ["без че́тверти шесть"], erklaerung: "без че́тверти + volle Stunde." },
+        { typ: "mc", frage: "„um acht Uhr abends“", optionen: ["в во́семь часо́в ве́чера", "в во́семь часо́в ве́чер", "во́семь часо́в ве́чером"], richtig: 0, erklaerung: "Tageszeit im Genitiv: ве́чера." },
+        { typ: "input", satz: "Сейча́с че́тверть второ́го.", frage: "Übersetze ins Deutsche.", antworten: ["Es ist Viertel nach eins", "Jetzt ist es Viertel nach eins", "Es ist viertel zwei", "Es ist jetzt Viertel nach eins"], erklaerung: "че́тверть второ́го = Viertel der zweiten Stunde = 1:15." },
+        { typ: "input", satz: "Встре́тимся в ___ тре́тьего.", frage: "„Treffen wir uns um halb drei.“ Ergänze.", antworten: ["полови́не"], erklaerung: "um halb … = в полови́не …" }
+      ]
+    },
+    {
+      titel: "Jahreszahlen: в … году́",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Bei Jahreszahlen ist nur die <strong>letzte Zahl</strong> eine Ordnungszahl, alles davor bleibt unverändert. „im Jahr …“ = в + Präpositiv: в … году́.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Jahr", "im Jahr …"],
+          zeilen: [
+            ["2026", "в две ты́сячи два́дцать <b>шесто́м</b> году́"],
+            ["2000", "в двухты́сячном году́"],
+            ["1990", "в ты́сяча девятьсо́т <b>девяно́стом</b> году́"],
+            ["1985", "в ты́сяча девятьсо́т во́семьдесят <b>пя́том</b> году́"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Я роди́лся в ты́сяча девятьсо́т девяно́стом году́. (Ich bin 1990 geboren, Frau: родила́сь.) Frage: <strong>В како́м году́?</strong> " +
+            "Mit Datum steht das Jahr im Genitiv: пе́рвого ма́я две ты́сячи два́дцать шесто́го го́да.</p>"
+        }
+      ],
+      merke: [
+        "Nur die letzte Zahl ist Ordnungszahl: в две ты́сячи два́дцать шесто́м году́.",
+        "В како́м году́? = In welchem Jahr?",
+        "Я роди́лся / родила́сь в … году́."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Я роди́лся в ты́сяча девятьсо́т ___ году́.", frage: "„Ich bin 1990 geboren.“ Ergänze die letzte Zahl.", antworten: ["девяно́стом"], erklaerung: "Ordnungszahl im Präpositiv: девяно́стом." },
+        { typ: "input", frage: "„In welchem Jahr?“ Schreib es auf Russisch.", antworten: ["В како́м году́"], erklaerung: "в + Präpositiv: в како́м году́." },
+        { typ: "mc", frage: "„im Jahr 2026“", optionen: ["в две ты́сячи два́дцать шесто́м году́", "в две ты́сячи два́дцать шесть году́", "в два́дцать шесто́й год"], richtig: 0, erklaerung: "Nur шесть wird zur Ordnungszahl: шесто́м." },
+        { typ: "input", satz: "Она́ родила́сь в две ты́сячи пя́том году́.", frage: "Übersetze ins Deutsche.", antworten: ["Sie ist 2005 geboren", "Sie wurde 2005 geboren", "Sie ist im Jahr 2005 geboren", "Sie wurde im Jahr 2005 geboren"], erklaerung: "две ты́сячи пя́том = 2005." }
+      ]
+    },
+    {
+      titel: "о́ба, полтора́, полчаса́",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch", "Danach"],
+          zeilen: [
+            ["о́ба (m, n) / о́бе (f)", "beide", "wie два: о́ба бра́та, о́бе сестры́"],
+            ["полтора́ (m, n) / полторы́ (f)", "anderthalb", "Genitiv Einzahl: полтора́ часа́, полторы́ неде́ли"],
+            ["полчаса́, полго́да", "eine halbe Stunde, ein halbes Jahr", "ein Wort"],
+            ["полови́на", "die Hälfte", "+ Genitiv: полови́на то́рта"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Мы о́ба из Герма́нии. (Wir sind beide aus Deutschland.) Я ждал полчаса́. (Ich habe eine halbe Stunde gewartet.)</p>"
+        }
+      ],
+      merke: [
+        "о́ба бра́та, о́бе сестры́ (wie два / две).",
+        "полтора́ часа́, полторы́ неде́ли = anderthalb …",
+        "полчаса́ = eine halbe Stunde, полови́на + Genitiv = die Hälfte."
+      ],
+      aufgaben: [
+        { typ: "mc", frage: "„beide Schwestern“", optionen: ["о́бе сестры́", "о́ба сестры́", "о́бе сестёр"], richtig: 0, erklaerung: "weiblich: о́бе, danach Genitiv Einzahl wie bei две." },
+        { typ: "input", frage: "„eine halbe Stunde“ auf Russisch", antworten: ["полчаса́"], erklaerung: "пол- + час im Genitiv: полчаса́." },
+        { typ: "input", satz: "Я ждал ___ часа́.", frage: "„Ich habe anderthalb Stunden gewartet.“ Ergänze.", antworten: ["полтора́"], erklaerung: "час ist männlich: полтора́ часа́." },
+        { typ: "input", satz: "У меня́ два бра́та, о́ба живу́т в Ташке́нте.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe zwei Brüder, beide wohnen in Taschkent", "Ich habe zwei Brüder, beide leben in Taschkent"], erklaerung: "о́ба = beide (männlich)." }
+      ]
     }
   ],
   details: {},

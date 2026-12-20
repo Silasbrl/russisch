@@ -139,6 +139,46 @@
         { typ: "input", satz: "Кто тебе́ сказа́л?", frage: "Übersetze ins Deutsche.", antworten: ["Wer hat es dir gesagt", "Wer hat dir das gesagt", "Wer sagte es dir", "Wer hat dir gesagt"], erklaerung: "сказа́ть: einmal, perfektiv." },
         { typ: "reihenfolge", frage: "Bilde: „Hast du schon Brot gekauft?“", teile: ["Ты", "уже́", "купи́л", "хлеб?"], erklaerung: "Ergebnis: perfektiv." }
       ]
+    },
+    {
+      titel: "кто́-то oder кто́-нибудь?",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p><strong>-то</strong> = ein bestimmtes, aber unbekanntes: Es hat wirklich jemand angerufen, ich weiß nur nicht wer. " +
+            "<strong>-нибудь</strong> = irgendein, egal welches, oder ob überhaupt: in Fragen, Bitten und in der Zukunft.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "-то (bestimmt)", "-нибудь (irgendein)"],
+          zeilen: [
+            ["кто", "кто́-то = jemand", "кто́-нибудь = irgendwer"],
+            ["что", "что́-то = etwas", "что́-нибудь = irgendetwas"],
+            ["где", "где́-то = irgendwo", "где́-нибудь = irgendwo (egal wo)"],
+            ["когда́", "когда́-то = früher einmal", "когда́-нибудь = jemals, irgendwann"]
+          ]
+        },
+        {
+          typ: "tabelle",
+          kopf: ["-то", "-нибудь"],
+          zeilen: [
+            ["Кто́-то звони́л. (Jemand hat angerufen.)", "Кто́-нибудь звони́л? (Hat irgendwer angerufen?)"],
+            ["Я что́-то слы́шал. (Ich habe etwas gehört.)", "Купи́ что́-нибудь. (Kauf irgendwas.)"]
+          ]
+        }
+      ],
+      merke: [
+        "-то: bestimmt, aber unbekannt (meist Aussage): Кто́-то звони́л.",
+        "-нибудь: egal wer, ob überhaupt (Frage, Bitte, Zukunft): Кто́-нибудь звони́л?",
+        "когда́-то = früher einmal, когда́-нибудь = jemals."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "___ звони́л, но я не зна́ю кто.", frage: "Was passt?", optionen: ["Кто́-то", "Кто́-нибудь"], richtig: 0, erklaerung: "Jemand hat wirklich angerufen: кто́-то." },
+        { typ: "mc", satz: "___ звони́л?", frage: "„Hat irgendwer angerufen?“", optionen: ["Кто́-нибудь", "Кто́-то"], richtig: 0, erklaerung: "Frage, ob überhaupt jemand: кто́-нибудь." },
+        { typ: "input", satz: "Купи́ ___ на обе́д.", frage: "„Kauf irgendwas zum Mittagessen.“ Ergänze.", antworten: ["что́-нибудь"], erklaerung: "Bitte, egal was: что́-нибудь." },
+        { typ: "input", satz: "Я что́-то слы́шал.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe etwas gehört", "Ich hörte etwas"], erklaerung: "что́-то = etwas (Bestimmtes)." },
+        { typ: "input", satz: "Он ___ жил в Ташке́нте.", frage: "„Er hat früher einmal in Taschkent gelebt.“ Ergänze.", antworten: ["когда́-то"], erklaerung: "когда́-то = früher einmal." }
+      ]
     }
   ],
   details: {},

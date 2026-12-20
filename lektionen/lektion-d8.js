@@ -89,6 +89,38 @@
         { typ: "reihenfolge", frage: "Bring das Gespräch in die richtige Reihenfolge.", teile: ["Что ты лю́бишь де́лать в свобо́дное вре́мя?", "Я люблю́ футбо́л.", "А я бо́льше люблю́ кино́."], erklaerung: "Frage, Antwort, Gegenposition mit а." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz über Hobbys ist falsch?", optionen: ["Я игра́ю футбо́лом.", "Я игра́ю в футбо́л.", "Я занима́юсь спо́ртом.", "Я люблю́ кино́."], richtig: 0, erklaerung: "Spiele: игра́ть в + Akkusativ." }
       ]
+    },
+    {
+      titel: "игра́ть в oder на?",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Im Deutschen heißt beides „spielen“, im Russischen nicht: Bei Spielen und Sport steht <strong>в + Akkusativ</strong>, bei Instrumenten <strong>на + Präpositiv</strong>.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "Präposition", "Beispiele"],
+          zeilen: [
+            ["Spiel, Sport", "в + Akkusativ", "игра́ть в футбо́л, в те́ннис, в ша́хматы, в ка́рты"],
+            ["Instrument", "на + Präpositiv", "игра́ть на гита́ре, на пиани́но"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Ты игра́ешь на гита́ре? – Да, немно́го. Мой брат игра́ет в футбо́л. пиани́но ändert sich nicht.</p>"
+        }
+      ],
+      merke: [
+        "Spiel, Sport: игра́ть в + Akkusativ: в футбо́л, в ша́хматы.",
+        "Instrument: игра́ть на + Präpositiv: на гита́ре, на пиани́но."
+      ],
+      aufgaben: [
+        { typ: "mc", satz: "Он игра́ет ___ гита́ре.", frage: "Was passt?", optionen: ["на", "в", "с"], richtig: 0, erklaerung: "Instrument: на + Präpositiv." },
+        { typ: "input", satz: "Мы игра́ем в ___ .", frage: "„Wir spielen Schach.“ (ша́хматы)", antworten: ["ша́хматы"], erklaerung: "в + Akkusativ, Sache in der Mehrzahl bleibt gleich." },
+        { typ: "input", frage: "„Spielst du Gitarre?“ (ты) Schreib es auf Russisch.", antworten: ["Ты игра́ешь на гита́ре"], erklaerung: "на + Präpositiv: на гита́ре." },
+        { typ: "input", satz: "Мой брат игра́ет в те́ннис.", frage: "Übersetze ins Deutsche.", antworten: ["Mein Bruder spielt Tennis"], erklaerung: "Sport: в + Akkusativ." },
+        { typ: "luecken", frage: "„Sie spielt Klavier und Tennis.“", text: "Она́ игра́ет {1} пиани́но и {2} те́ннис.", luecken: [["на"], ["в"]], erklaerung: "Instrument: на, Sport: в." }
+      ]
     }
   ],
   festigung: {

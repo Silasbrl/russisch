@@ -308,6 +308,48 @@
           antworten: ["Freund"], erklaerung: "друг = Freund, gesprochen „druk“."
         }
       ]
+    },
+    {
+      titel: "Hart und weich: брат oder брать?",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Viele russische Konsonanten gibt es zweimal: <strong>hart</strong> und <strong>weich</strong>. Weich spricht man mit der Zunge Richtung Gaumen, als käme ein ganz kurzes j mit. " +
+            "Das gibt es im Deutschen nicht, und es verändert die Bedeutung.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["hart", "weich"],
+          zeilen: [
+            ["брат (Bruder)", "брать (nehmen)"],
+            ["ест (er isst)", "есть (essen)"],
+            ["у́гол (Ecke)", "у́голь (Kohle)"]
+          ]
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Was macht den Konsonanten davor weich?", "Beispiel"],
+          zeilen: [
+            ["ь", "брать, день"],
+            ["е, ё, ю, я, и", "нет, лёд, тётя"],
+            ["а, о, у, ы, э lassen ihn hart", "брат, дом, сын"],
+            ["ж, ш, ц sind immer hart", "жить klingt wie „schyt“"],
+            ["ч, щ, й sind immer weich", "чай, ещё"]
+          ]
+        }
+      ],
+      merke: [
+        "Weich = Zunge zum Gaumen, wie ein kurzes j: брать.",
+        "Weich machen: ь und е, ё, ю, я, и danach.",
+        "ж, ш, ц immer hart, ч, щ, й immer weich."
+      ],
+      aufgaben: [
+        { typ: "mc", wort: "брать", frage: "Ist das т am Ende hart oder weich?", optionen: ["weich", "hart"], richtig: 0, erklaerung: "ь macht das т weich. брать = nehmen, брат = Bruder." },
+        { typ: "input", wort: "нет", frage: "Ist das н hart oder weich? (Schreib: hart oder weich)", antworten: ["weich"], erklaerung: "е macht den Konsonanten davor weich." },
+        { typ: "input", wort: "дом", frage: "Ist das д hart oder weich? (Schreib: hart oder weich)", antworten: ["hart"], erklaerung: "о lässt den Konsonanten hart." },
+        { typ: "raster", frage: "Hart oder weich am Wortende?", kopf: ["Wort", "Ende"], zeilen: [["брат", ["hart"]], ["брать", ["weich"]], ["ест", ["hart"]], ["есть", ["weich"]]], erklaerung: "Nur ь macht das т am Ende weich." },
+        { typ: "mc", frage: "Welcher Buchstabe ist immer hart, egal was folgt?", optionen: ["ш", "ч", "щ", "й"], richtig: 0, erklaerung: "ж, ш, ц sind immer hart, ч, щ, й immer weich." }
+      ]
     }
   ],
   details: {

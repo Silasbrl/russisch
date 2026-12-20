@@ -175,6 +175,91 @@
         { typ: "input", satz: "Он бо́лен.", frage: "Übersetze ins Deutsche.", antworten: ["Er ist krank"], erklaerung: "бо́лен = krank (Mann)." },
         { typ: "mc", frage: "Fehler finden: Welche Kurzform ist falsch?", optionen: ["Она́ бо́лен.", "Она́ больна́.", "Он бо́лен.", "Они́ больны́."], richtig: 0, erklaerung: "Für eine Frau: Она́ больна́." }
       ]
+    },
+    {
+      titel: "э́тот, э́та, э́то, э́ти (dieser) und тот (jener)",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p><strong>э́тот</strong> zeigt auf etwas: dieser, diese, dieses. Wie ein Adjektiv richtet es sich nach dem Nomen. " +
+            "Achtung, leicht zu verwechseln mit <strong>Э́то … = Das ist …</strong> aus Lektion 2.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "dieser (nah)", "jener (weiter weg)", "Beispiel"],
+          zeilen: [
+            ["männlich", "э́тот", "тот", "э́тот дом"],
+            ["weiblich", "э́та", "та", "э́та кни́га"],
+            ["sächlich", "э́то", "то", "э́то окно́"],
+            ["Mehrzahl", "э́ти", "те", "э́ти де́ти"]
+          ]
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Satz", "Bedeutung", "Warum?"],
+          zeilen: [
+            ["<b>Э́то</b> мой дом.", "Das ist mein Haus.", "„das ist“: immer э́то"],
+            ["<b>Э́тот</b> дом мой.", "Dieses Haus ist meins.", "richtet sich nach дом"],
+            ["<b>Э́то</b> мои́ де́ти.", "Das sind meine Kinder.", "„das sind“: auch э́то"],
+            ["<b>Э́ти</b> де́ти мои́.", "Diese Kinder sind meine.", "richtet sich nach де́ти"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Bei sächlichen Wörtern sehen beide gleich aus: Э́то окно́. (Das ist ein Fenster.) – Э́то окно́ большо́е. (Dieses Fenster ist groß.) " +
+            "Im Akkusativ wird э́та zu <strong>э́ту</strong>, та zu <strong>ту</strong>: Я хочу́ э́ту кни́гу. Gegenüberstellen: Не э́тот, а тот. (Nicht dieser, sondern jener.)</p>"
+        }
+      ],
+      merke: [
+        "э́тот (m), э́та (f), э́то (n), э́ти (Mz) = dieser; тот, та, то, те = jener.",
+        "Э́то мой дом. = Das ist … (immer э́то). Э́тот дом мой. = Dieses Haus …",
+        "Akkusativ weiblich: э́ту, ту. Я хочу́ э́ту кни́гу."
+      ],
+      links: [
+        { typ: "lektion", ziel: "29", text: "Alle Fälle von э́тот: Lektion 29" }
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Setze die passende Form von э́тот ein.", kopf: ["Nomen", "dieser"], zeilen: [["дом", ["э́тот"]], ["кни́га", ["э́та"]], ["окно́", ["э́то"]], ["де́ти", ["э́ти"]]], erklaerung: "э́тот richtet sich nach dem Geschlecht des Nomens." },
+        { typ: "mc", frage: "„Das ist meine Schwester.“ Was passt?", optionen: ["Э́то моя́ сестра́.", "Э́ти моя́ сестра́.", "Э́тот моя́ сестра́."], richtig: 0, erklaerung: "„Das ist …“ heißt immer Э́то …, egal welches Geschlecht." },
+        { typ: "input", satz: "___ маши́на но́вая.", frage: "„Dieses Auto ist neu.“ Ergänze.", antworten: ["Э́та"], erklaerung: "маши́на ist weiblich: э́та." },
+        { typ: "input", satz: "Э́тот дом большо́й.", frage: "Übersetze ins Deutsche.", antworten: ["Dieses Haus ist groß"], erklaerung: "Э́тот дом = dieses Haus. „Das ist ein großes Haus“ wäre Э́то большо́й дом." },
+        { typ: "input", satz: "Я хочу́ ___ кни́гу.", frage: "„Ich will dieses Buch.“ Ergänze.", antworten: ["э́ту"], erklaerung: "Akkusativ weiblich: э́та → э́ту, wie кни́га → кни́гу." },
+        { typ: "luecken", frage: "„Nicht diese Tasche, sondern jene.“ (су́мка = Tasche)", text: "Не {1} су́мка, а {2}.", luecken: [["э́та"], ["та"]], erklaerung: "су́мка ist weiblich: э́та, та." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Э́тот кни́га интере́сная.", "Э́та кни́га интере́сная.", "Э́то интере́сная кни́га."], richtig: 0, erklaerung: "кни́га ist weiblich: э́та кни́га. Э́то интере́сная кни́га = Das ist ein interessantes Buch (auch richtig)." }
+      ]
+    },
+    {
+      titel: "Zustand: откры́т, закры́т, гото́в",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Wie рад und за́нят gibt es kurze Formen, die einen <strong>Zustand</strong> beschreiben. Sie sind im Alltag sehr häufig.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "männlich", "weiblich", "sächlich", "Mehrzahl"],
+          zeilen: [
+            ["offen", "откры́т", "откры́та", "откры́то", "откры́ты"],
+            ["geschlossen", "закры́т", "закры́та", "закры́то", "закры́ты"],
+            ["fertig, bereit", "гото́в", "гото́ва", "гото́во", "гото́вы"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Магази́н закры́т. (Der Laden ist zu.) Шко́ла откры́та. Окно́ откры́то. Обе́д гото́в! (Das Essen ist fertig!) Всё гото́во. (Alles ist fertig.) Я гото́ва. (Frau: Ich bin bereit.)</p>"
+        }
+      ],
+      merke: [
+        "откры́т / закры́т / гото́в + -а, -о, -ы, je nach Nomen.",
+        "Магази́н закры́т. Обе́д гото́в! Всё гото́во."
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Setze закры́т in der richtigen Form ein.", kopf: ["Satz", "закры́т"], zeilen: [["Магази́н …", ["закры́т"]], ["Шко́ла …", ["закры́та"]], ["Окно́ …", ["закры́то"]], ["Магази́ны …", ["закры́ты"]]], erklaerung: "Wie bei рад: -а weiblich, -о sächlich, -ы Mehrzahl." },
+        { typ: "input", frage: "„Das Essen ist fertig!“ (обе́д = Mittagessen) Schreib es auf Russisch.", antworten: ["Обе́д гото́в"], erklaerung: "обе́д ist männlich: гото́в." },
+        { typ: "input", satz: "Магази́н откры́т?", frage: "Übersetze ins Deutsche.", antworten: ["Ist der Laden offen", "Hat der Laden offen", "Ist das Geschäft offen", "Ist der Laden geöffnet", "Ist das Geschäft geöffnet", "Ist der Laden auf"], erklaerung: "откры́т = offen, geöffnet." },
+        { typ: "mc", frage: "Eine Frau sagt: „Ich bin fertig.“", optionen: ["Я гото́ва.", "Я гото́в.", "Я гото́во."], richtig: 0, erklaerung: "Frau: гото́ва." },
+        { typ: "input", satz: "Всё ___ .", frage: "„Alles ist fertig.“ Setze гото́в in der richtigen Form ein.", antworten: ["гото́во"], erklaerung: "всё ist sächlich: гото́во." }
+      ]
     }
   ],
   details: {

@@ -155,6 +155,44 @@
         { typ: "input", satz: "Он мой лу́чший друг.", frage: "Übersetze ins Deutsche.", antworten: ["Er ist mein bester Freund"], erklaerung: "лу́чший = der beste." },
         { typ: "reihenfolge", frage: "Bilde: „Das ist das schönste Zimmer.“", teile: ["Э́то", "са́мая", "краси́вая", "ко́мната."], erklaerung: "ко́мната ist weiblich: са́мая краси́вая." }
       ]
+    },
+    {
+      titel: "мой, э́тот, весь in allen Fällen",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>мой, твой, наш, ваш, э́тот und весь gehen in den Fällen fast wie Adjektive. Die Endung -его / -ого spricht man „-wo“: моего́ = „majewo“.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Fall", "männlich / sächlich", "weiblich", "Mehrzahl"],
+          zeilen: [
+            ["Nominativ", "мой, э́тот, весь", "моя́, э́та, вся", "мои́, э́ти, все"],
+            ["Genitiv", "мо<b>его́</b>, э́т<b>ого</b>, вс<b>его́</b>", "мо<b>е́й</b>, э́т<b>ой</b>, вс<b>ей</b>", "мо<b>и́х</b>, э́т<b>их</b>, вс<b>ех</b>"],
+            ["Dativ", "мо<b>ему́</b>, э́т<b>ому</b>, вс<b>ему́</b>", "мое́й, э́той, всей", "мо<b>и́м</b>, э́т<b>им</b>, вс<b>ем</b>"],
+            ["Akkusativ", "Sache wie Nominativ, Person wie Genitiv", "мо<b>ю́</b>, э́т<b>у</b>, вс<b>ю</b>", "Sache wie Nominativ, Person wie Genitiv"],
+            ["Instrumental", "мо<b>и́м</b>, э́т<b>им</b>, вс<b>ем</b>", "мое́й, э́той, всей", "мо<b>и́ми</b>, э́т<b>ими</b>, вс<b>е́ми</b>"],
+            ["Präpositiv", "о мо<b>ём</b>, об э́т<b>ом</b>, обо вс<b>ём</b>", "мое́й, э́той, всей", "мо<b>и́х</b>, э́т<b>их</b>, вс<b>ех</b>"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>твой geht wie мой (твоего́, твое́й …), наш und ваш mit betontem Stamm: на́шего, на́шему, на́шим, о на́шем; на́шей; на́ших.</p>"
+        }
+      ],
+      merke: [
+        "männlich: моего́, моему́, мои́м, о моём (э́того, э́тому, э́тим, об э́том).",
+        "weiblich: überall мое́й / э́той / всей, nur Akkusativ мою́ / э́ту / всю.",
+        "Mehrzahl: мои́х, мои́м, мои́ми (э́тих, всех, все́ми)."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Я звоню́ ___ бра́ту.", frage: "„Ich rufe meinen Bruder an.“ Setze мой ein.", antworten: ["моему́"], erklaerung: "звони́ть + Dativ: моему́ бра́ту." },
+        { typ: "input", satz: "Мы говори́ли с ___ ма́мой.", frage: "„Wir haben mit meiner Mama gesprochen.“ Setze мой ein.", antworten: ["мое́й"], erklaerung: "с + Instrumental, weiblich: мое́й." },
+        { typ: "input", satz: "Он живёт в ___ до́ме.", frage: "„Er wohnt in diesem Haus.“ Setze э́тот ein.", antworten: ["э́том"], erklaerung: "в + Präpositiv: в э́том до́ме." },
+        { typ: "input", satz: "У ___ бра́та есть маши́на.", frage: "„Mein Bruder hat ein Auto.“ Setze мой ein.", antworten: ["моего́"], erklaerung: "у + Genitiv: моего́ бра́та." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я рабо́таю с мой брат.", "Я рабо́таю с мои́м бра́том.", "Я рабо́таю с мое́й сестро́й."], richtig: 0, wort: "мои́м", erklaerung: "с + Instrumental: с мои́м бра́том." },
+        { typ: "input", satz: "Я ду́маю о ___ друзья́х.", frage: "„Ich denke an alle Freunde.“ Setze весь ein.", antworten: ["всех"], erklaerung: "о + Präpositiv Mehrzahl: о всех." }
+      ]
     }
   ],
   details: {

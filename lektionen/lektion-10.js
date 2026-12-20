@@ -141,6 +141,43 @@
         { typ: "input", satz: "Я ещё рабо́таю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich arbeite noch", "Ich arbeite immer noch"], erklaerung: "ещё = noch." },
         { typ: "reihenfolge", frage: "Bilde: „Ich lese nur.“", teile: ["Я", "то́лько", "чита́ю."], erklaerung: "то́лько steht vor dem Verb, auf das es sich bezieht." }
       ]
+    },
+    {
+      titel: "то́же, та́кже, ещё не, уже́ не",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p><strong>то́же</strong> = auch (wie jemand anderes): Я то́же. (Ich auch.) Я то́же рабо́таю. " +
+            "<strong>та́кже</strong> = außerdem, ebenfalls, eher schriftlich: Я говорю́ по-ру́сски, а та́кже по-неме́цки. Im Gespräch nimmst du fast immer то́же.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Deutsch", "Russisch", "Achtung"],
+          zeilen: [
+            ["noch nicht", "<b>ещё не</b>: Он ещё не спит.", ""],
+            ["nicht mehr", "<b>уже́ не</b>: Я уже́ не рабо́таю.", "wörtlich „schon nicht“"],
+            ["Noch nicht. (kurze Antwort)", "Ещё нет.", ""],
+            ["Nicht mehr. (kurze Antwort)", "Уже́ нет.", ""]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Statt уже́ не hört man auch <strong>бо́льше не</strong>: Я бо́льше не рабо́таю. Beides heißt „nicht mehr“.</p>"
+        }
+      ],
+      merke: [
+        "то́же = auch (Я то́же. = Ich auch.), та́кже = außerdem, eher schriftlich.",
+        "ещё не = noch nicht, уже́ не = nicht mehr.",
+        "Kurz: Ещё нет. = Noch nicht. Уже́ нет. = Nicht mehr."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Я уже́ не рабо́таю.", frage: "Übersetze ins Deutsche.", antworten: ["Ich arbeite nicht mehr", "Ich arbeite schon nicht mehr"], erklaerung: "уже́ не = nicht mehr." },
+        { typ: "input", satz: "Он ___ не спит.", frage: "„Er schläft noch nicht.“ Ergänze.", antworten: ["ещё"], erklaerung: "ещё не = noch nicht." },
+        { typ: "input", frage: "„Ich auch.“ Schreib es auf Russisch.", antworten: ["Я то́же", "И я", "И я то́же"], erklaerung: "Я то́же. (auch И я.)" },
+        { typ: "mc", frage: "„Sie wohnt nicht mehr hier.“ Was passt?", optionen: ["Она́ здесь уже́ не живёт.", "Она́ здесь ещё не живёт.", "Она́ здесь то́же не живёт."], richtig: 0, erklaerung: "nicht mehr = уже́ не. ещё не wäre „noch nicht“." },
+        { typ: "luecken", frage: "„Papa arbeitet noch, Mama arbeitet nicht mehr.“", text: "Па́па {1} рабо́тает, а ма́ма {2} не рабо́тает.", luecken: [["ещё"], ["уже́", "бо́льше"]], erklaerung: "ещё = noch, уже́ не = nicht mehr." },
+        { typ: "input", satz: "Ты спишь? – Ещё нет.", frage: "Was bedeutet die Antwort?", antworten: ["Noch nicht", "Nein, noch nicht"], erklaerung: "Ещё нет. = Noch nicht." }
+      ]
     }
   ],
   details: {

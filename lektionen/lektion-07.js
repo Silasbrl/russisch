@@ -166,6 +166,45 @@
         { typ: "reihenfolge", frage: "Bring den Mini-Dialog in die richtige Reihenfolge.", teile: ["Что ты де́лаешь?", "Я чита́ю. А ты?", "Я отдыха́ю."], erklaerung: "Frage, Antwort mit Rückfrage, Antwort." },
         { typ: "input", satz: "Ма́ма слу́шает, а па́па ___ .", frage: "„Mama hört zu, und Papa denkt nach.“ Schreib die passende Form von ду́мать.", antworten: ["ду́мает"], erklaerung: "па́па = он → Endung -ет: ду́мает." }
       ]
+    },
+    {
+      titel: "Verben auf -овать: рисова́ть → рису́ю",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Verben auf <strong>-овать</strong> (und -евать) haben ein eigenes Muster: In der Gegenwart wird <strong>-ова-</strong> zu <strong>-у-</strong>, danach kommen die normalen Endungen.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "рисова́ть (malen)", "сове́товать (raten)"],
+          zeilen: [
+            ["я", "рис<b>у́</b>ю", "сове́т<b>у</b>ю"],
+            ["ты", "рис<b>у́</b>ешь", "сове́т<b>у</b>ешь"],
+            ["он / она́", "рис<b>у́</b>ет", "сове́т<b>у</b>ет"],
+            ["мы", "рис<b>у́</b>ем", "сове́т<b>у</b>ем"],
+            ["вы", "рис<b>у́</b>ете", "сове́т<b>у</b>ете"],
+            ["они́", "рис<b>у́</b>ют", "сове́т<b>у</b>ют"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Ebenso: <strong>танцева́ть → танцу́ю</strong> (tanzen), <strong>путеше́ствовать → путеше́ствую</strong> (reisen). " +
+            "Achtung: Verben auf <strong>-авать</strong> sind eine andere Gruppe: дава́ть → даю́, встава́ть → встаю́.</p>"
+        }
+      ],
+      merke: [
+        "-овать / -евать: -ова- wird zu -у-: рисова́ть → рису́ю, рису́ешь … рису́ют.",
+        "танцева́ть → танцу́ю, путеше́ствовать → путеше́ствую.",
+        "-авать ist anders: дава́ть → даю́."
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Konjugiere танцева́ть (tanzen).", kopf: ["Person", "Form"], zeilen: [["я", ["танцу́ю"]], ["ты", ["танцу́ешь"]], ["он", ["танцу́ет"]], ["они́", ["танцу́ют"]]], erklaerung: "-ева- wird zu -у-: танцу́ю." },
+        { typ: "input", satz: "Ты ___ ?", frage: "„Malst du?“ Setze рисова́ть ein.", antworten: ["рису́ешь"], erklaerung: "рисова́ть → рису́ешь." },
+        { typ: "input", satz: "Мы ча́сто ___ .", frage: "„Wir reisen oft.“ Setze путеше́ствовать ein.", antworten: ["путеше́ствуем"], erklaerung: "-ова- → -у-: путеше́ствуем." },
+        { typ: "mc", wort: "рисова́ть", frage: "Fehler finden: Welche Form ist falsch?", optionen: ["я рисова́ю", "я рису́ю", "они́ рису́ют"], richtig: 0, erklaerung: "-ова- verschwindet in der Gegenwart: рису́ю." },
+        { typ: "input", satz: "Что ты сове́туешь?", frage: "Übersetze ins Deutsche.", antworten: ["Was rätst du", "Was empfiehlst du", "Was rätst du mir", "Was schlägst du vor"], erklaerung: "сове́товать = raten, empfehlen." },
+        { typ: "input", satz: "Она́ хорошо́ танцу́ет.", frage: "Übersetze ins Deutsche.", antworten: ["Sie tanzt gut"], erklaerung: "танцева́ть → она́ танцу́ет." }
+      ]
     }
   ],
   details: {

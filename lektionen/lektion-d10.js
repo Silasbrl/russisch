@@ -111,6 +111,42 @@
         { typ: "input", frage: "Schreib als Frau: „Als ich klein war“ (vier Wörter).", antworten: ["Когда́ я была́ ма́ленькой"], erklaerung: "Frau: была́ ма́ленькой (Instrumental)." },
         { typ: "reihenfolge", frage: "Bilde: „Damals war alles anders.“", teile: ["Тогда́", "всё", "бы́ло", "по-друго́му."], erklaerung: "всё бы́ло (sächlich), по-друго́му = anders." }
       ]
+    },
+    {
+      titel: "же, ведь, да́же: kleine Wörter mit Wirkung",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>In Gesprächen, besonders in der Familie, hört man ständig kleine Wörter, die den Satz färben. Oft passt im Deutschen „doch“ oder „ja“.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Wort", "Wirkung", "Beispiel"],
+          zeilen: [
+            ["же", "betont, oft „doch“, steht nach dem betonten Wort", "Ты же зна́ешь! (Du weißt es doch!) Где же он? (Wo ist er denn?)"],
+            ["ведь", "„doch, ja“ als Begründung, meist am Satzanfang", "Ведь сего́дня суббо́та. (Heute ist doch Samstag.)"],
+            ["да́же", "sogar", "Да́же ба́бушка смея́лась. (Sogar Oma hat gelacht.)"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>же ist unbetont. Mit dem „doch“ als Antwort auf eine verneinte Frage hat es nichts zu tun, dafür siehe Lektion 9.</p>"
+        }
+      ],
+      merke: [
+        "же = doch (betont): Ты же зна́ешь!",
+        "ведь = doch, ja (Begründung): Ведь сего́дня суббо́та.",
+        "да́же = sogar: Да́же ба́бушка зна́ет."
+      ],
+      links: [
+        { typ: "lektion", ziel: "9", text: "„Doch!“ als Antwort: Lektion 9" }
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Ты же зна́ешь!", frage: "Übersetze ins Deutsche.", antworten: ["Du weißt es doch", "Du weißt doch", "Du weißt das doch", "Das weißt du doch"], erklaerung: "же = doch (betont)." },
+        { typ: "input", satz: "___ па́па зна́ет.", frage: "„Sogar Papa weiß es.“ Ergänze.", antworten: ["Да́же"], erklaerung: "да́же = sogar." },
+        { typ: "mc", frage: "„Heute ist doch Samstag (also haben wir Zeit).“", optionen: ["Ведь сего́дня суббо́та.", "Да́же сего́дня суббо́та.", "Сего́дня не суббо́та."], richtig: 0, erklaerung: "ведь begründet: doch, ja." },
+        { typ: "input", satz: "Где же ключ?", frage: "Übersetze ins Deutsche.", antworten: ["Wo ist denn der Schlüssel", "Wo ist bloß der Schlüssel", "Wo ist nur der Schlüssel", "Wo ist der Schlüssel denn"], erklaerung: "Где же …? = Wo ist denn …?" }
+      ]
     }
   ],
   festigung: {

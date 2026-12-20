@@ -172,6 +172,41 @@
         { typ: "input", satz: "Мы говори́м о ма́ме.", frage: "Übersetze ins Deutsche.", antworten: ["Wir sprechen über Mama", "Wir reden über Mama", "Wir sprechen von Mama", "Wir reden von Mama", "Wir sprechen über die Mama", "Wir reden über die Mama"], erklaerung: "о + Präpositiv = über." },
         { typ: "reihenfolge", frage: "Bilde: „Oma erzählt von Taschkent.“", teile: ["Ба́бушка", "расска́зывает", "о", "Ташке́нте."], erklaerung: "о Ташке́нте (Konsonant т, kein Vokal, also о)." }
       ]
+    },
+    {
+      titel: "Wörter, die sich nie ändern: в кафе́, в метро́",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Einige Fremdwörter auf -о, -е, -и, -у bekommen <strong>nie eine Endung</strong>, in keinem Fall: кафе́, кино́, метро́, такси́, ра́дио, меню́, ко́фе.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Wort", "Geschlecht", "Beispiel"],
+          zeilen: [
+            ["кафе́", "sächlich", "в кафе́ (im Café)"],
+            ["кино́", "sächlich", "в кино́ (im Kino)"],
+            ["метро́", "sächlich", "в метро́ (in der U-Bahn)"],
+            ["такси́", "sächlich", "в такси́ (im Taxi)"],
+            ["ко́фе", "<b>männlich</b>", "Э́то мой ко́фе."]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>ко́фе ist männlich, obwohl es auf -е endet: <strong>мой ко́фе</strong>. Im Alltag hört man auch sächlich, richtig ist männlich.</p>"
+        }
+      ],
+      merke: [
+        "кафе́, кино́, метро́, такси́, ко́фе ändern sich nie: в кафе́, в кино́.",
+        "ко́фе ist männlich: мой ко́фе."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Мы в ___ .", frage: "„Wir sind im Kino.“ Setze кино́ ein.", antworten: ["кино́"], erklaerung: "кино́ ändert sich nicht: в кино́." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я в кафе́е.", "Я в кафе́.", "Он в метро́."], richtig: 0, erklaerung: "кафе́ bekommt keine Endung: в кафе́." },
+        { typ: "input", satz: "Где ты? – В такси́.", frage: "Übersetze ins Deutsche.", antworten: ["Wo bist du? Im Taxi", "Wo bist du? – Im Taxi"], erklaerung: "такси́ bleibt gleich." },
+        { typ: "input", frage: "„Das ist mein Kaffee.“ Schreib es auf Russisch.", antworten: ["Э́то мой ко́фе"], erklaerung: "ко́фе ist männlich: мой." },
+        { typ: "luecken", frage: "„Ich arbeite im Café, und mein Bruder im Kino.“", text: "Я рабо́таю в {1}, а мой брат в {2}.", luecken: [["кафе́"], ["кино́"]], erklaerung: "Beide Wörter bleiben unverändert." }
+      ]
     }
   ],
   details: {

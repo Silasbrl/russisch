@@ -157,6 +157,39 @@
         { typ: "input", satz: "Дава́й поду́маем.", frage: "Übersetze ins Deutsche.", antworten: ["Lass uns nachdenken", "Lass uns überlegen", "Denken wir nach", "Überlegen wir"], erklaerung: "Дава́й + perfektive мы-Form." },
         { typ: "reihenfolge", frage: "Bilde: „Lass uns Tee trinken!“", teile: ["Дава́й", "пить", "чай!"], erklaerung: "Дава́й + Infinitiv." }
       ]
+    },
+    {
+      titel: "спра́шивать oder проси́ть?",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Wie im Deutschen gibt es zwei Verben: <strong>fragen</strong> und <strong>bitten</strong>. Anders ist der Satzbau: Die Person steht im Akkusativ, „um“ gibt es nicht. Wer jemanden bittet, etwas zu tun, hängt den Infinitiv an.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "fragen", "bitten"],
+          zeilen: [
+            ["Verbpaar", "спра́шивать / спроси́ть", "проси́ть / попроси́ть"],
+            ["Formen", "спрошу́, спро́сишь", "прошу́, про́сишь"],
+            ["Beispiel", "Спроси́ ма́му, где ключ. (Frag Mama, wo der Schlüssel ist.)", "Попроси́ ма́му помо́чь. (Bitte Mama zu helfen.)"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Statt Akkusativ geht beim Fragen auch у + Genitiv: Спроси́ у ма́мы. <strong>Я прошу́ вас …</strong> = Ich bitte Sie …</p>"
+        }
+      ],
+      merke: [
+        "спра́шивать / спроси́ть = fragen, проси́ть / попроси́ть = bitten.",
+        "Person im Akkusativ: Спроси́ ма́му. Попроси́ бра́та помо́чь.",
+        "Auch: Спроси́ у ма́мы."
+      ],
+      aufgaben: [
+        { typ: "mc", frage: "„Bitte den Bruder, Brot zu kaufen.“", optionen: ["Попроси́ бра́та купи́ть хлеб.", "Спроси́ бра́та купи́ть хлеб.", "Попроси́ бра́ту купи́ть хлеб."], richtig: 0, erklaerung: "bitten = попроси́ть, Person im Akkusativ: бра́та." },
+        { typ: "input", satz: "___ па́пу, где он.", frage: "„Frag Papa, wo er ist.“ (Imperativ, ты)", antworten: ["Спроси́"], erklaerung: "fragen = спроси́ть, Imperativ: спроси́." },
+        { typ: "input", satz: "Я прошу́ вас помо́чь.", frage: "Übersetze ins Deutsche.", antworten: ["Ich bitte Sie zu helfen", "Ich bitte euch zu helfen", "Ich bitte Sie um Hilfe", "Ich bitte euch um Hilfe"], erklaerung: "проси́ть + Infinitiv = bitten, etwas zu tun." },
+        { typ: "input", satz: "Она́ ча́сто ___ меня́ о рабо́те.", frage: "„Sie fragt mich oft nach der Arbeit.“ Setze спра́шивать ein.", antworten: ["спра́шивает"], erklaerung: "спра́шивать → она́ спра́шивает." }
+      ]
     }
   ],
   details: {

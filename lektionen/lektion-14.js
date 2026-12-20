@@ -156,6 +156,68 @@
         { typ: "input", satz: "У меня́ есть тётя и дя́дя.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe eine Tante und einen Onkel"], erklaerung: "тётя = Tante, дя́дя = Onkel." },
         { typ: "input", satz: "У ба́бушки есть внук.", frage: "Übersetze ins Deutsche.", antworten: ["Oma hat einen Enkel", "Die Oma hat einen Enkel", "Großmutter hat einen Enkel", "Die Großmutter hat einen Enkel"], erklaerung: "у + Genitiv eines Nomens: у ба́бушки = Oma hat. Genauer in Lektion 15." }
       ]
+    },
+    {
+      titel: "ни … ни: weder … noch",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Bei „weder … noch“ steht vor jedem Teil <strong>ни</strong>, und das Verb bekommt trotzdem <strong>не</strong>, wie bei никто́ не. Nach нет steht der Genitiv.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["У меня́ нет <b>ни</b> бра́та, <b>ни</b> сестры́.", "Ich habe weder Bruder noch Schwester."],
+            ["<b>Ни</b> ма́ма, <b>ни</b> па́па <b>не</b> зна́ют.", "Weder Mama noch Papa wissen es."],
+            ["Я <b>не</b> зна́ю <b>ни</b> его́, <b>ни</b> её.", "Ich kenne weder ihn noch sie."]
+          ]
+        }
+      ],
+      merke: [
+        "ни … ни … und не beim Verb: Ни ма́ма, ни па́па не зна́ют.",
+        "Nach нет Genitiv: нет ни бра́та, ни сестры́."
+      ],
+      aufgaben: [
+        { typ: "luecken", frage: "„Ich habe weder Zeit noch Geld.“", text: "У меня́ нет {1} вре́мени, {2} де́нег.", luecken: [["ни"], ["ни"]], erklaerung: "Vor jedem Teil ни." },
+        { typ: "input", satz: "Ни ма́ма, ни па́па не зна́ют.", frage: "Übersetze ins Deutsche.", antworten: ["Weder Mama noch Papa wissen es", "Weder Mama noch Papa weiß es", "Weder Mama noch Papa wissen das", "Weder Mama noch Papa weiß das", "Weder Mama noch Papa wissen Bescheid"], erklaerung: "ни … ни = weder … noch, dazu не beim Verb." },
+        { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Ни брат, ни сестра́ зна́ют.", "Ни брат, ни сестра́ не зна́ют.", "У меня́ нет ни бра́та, ни сестры́."], richtig: 0, erklaerung: "Beim Verb fehlt не: Ни брат, ни сестра́ не зна́ют." },
+        { typ: "input", frage: "„Ich habe weder einen Bruder noch eine Schwester.“ Schreib es auf Russisch.", antworten: ["У меня́ нет ни бра́та, ни сестры́"], erklaerung: "нет + Genitiv: бра́та, сестры́." },
+        { typ: "reihenfolge", frage: "Bilde: „Ich kenne weder ihn noch sie.“", teile: ["Я", "не", "зна́ю", "ни", "его́,", "ни", "её."], erklaerung: "не beim Verb, ни vor jedem Teil." }
+      ]
+    },
+    {
+      titel: "Heiraten: жени́ться und вы́йти за́муж",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Beim Heiraten unterscheidet das Russische zwischen Mann und Frau. Der Mann heiratet „auf“ der Frau (на + Präpositiv), die Frau geht „hinter“ den Mann (за + Akkusativ).</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["", "Mann", "Frau", "beide"],
+          zeilen: [
+            ["verheiratet sein", "Он жена́т.", "Она́ за́мужем.", "Они́ жена́ты."],
+            ["hat geheiratet", "Он жени́лся на Ло́ле.", "Она́ вы́шла за́муж за Руста́ма.", "Они́ пожени́лись."]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Die Vergangenheit kommt in Lektion 19, lern die Sätze hier als feste Wendungen: Мой брат жени́лся. Моя́ сестра́ вы́шла за́муж. Fragen: Ты жена́т? (an einen Mann) Ты за́мужем? (an eine Frau)</p>"
+        }
+      ],
+      merke: [
+        "Mann: жена́т, жени́лся на + Präpositiv.",
+        "Frau: за́мужем, вы́шла за́муж за + Akkusativ.",
+        "Beide: Они́ жена́ты. Они́ пожени́лись."
+      ],
+      aufgaben: [
+        { typ: "mc", frage: "„Meine Schwester hat geheiratet.“", optionen: ["Моя́ сестра́ вы́шла за́муж.", "Моя́ сестра́ жени́лась.", "Моя́ сестра́ жена́т."], richtig: 0, erklaerung: "Frau: вы́шла за́муж." },
+        { typ: "input", satz: "Он жени́лся на ___ .", frage: "„Er hat Lola geheiratet.“ Setze Ло́ла ein.", antworten: ["Ло́ле"], erklaerung: "на + Präpositiv: Ло́ле." },
+        { typ: "input", satz: "Она́ вы́шла за́муж за ___ .", frage: "„Sie hat Rustam geheiratet.“ Setze Руста́м ein.", antworten: ["Руста́ма"], erklaerung: "за + Akkusativ, männliche Person: Руста́ма." },
+        { typ: "input", frage: "Du fragst eine Frau (ты): „Bist du verheiratet?“", antworten: ["Ты за́мужем"], erklaerung: "Frau: за́мужем, Mann: жена́т." },
+        { typ: "input", satz: "Они́ пожени́лись.", frage: "Übersetze ins Deutsche.", antworten: ["Sie haben geheiratet", "Sie heirateten"], erklaerung: "пожени́ться = heiraten (beide)." }
+      ]
     }
   ],
   details: {

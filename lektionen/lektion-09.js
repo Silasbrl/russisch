@@ -195,6 +195,40 @@
         { typ: "luecken", frage: "„Ist Mama zu Hause?“ – „Ja, sie ist zu Hause.“ Ergänze die kurze Antwort.", text: "Ма́ма до́ма? – {1}, {2}.", luecken: [["Да"], ["до́ма"]], erklaerung: "Kurz antworten: das erfragte Wort wiederholen, Да, до́ма." },
         { typ: "mc", frage: "Ein Satz ohne Fragewort, die Stimme fällt am Ende. Was ist das?", optionen: ["eine Aussage", "eine Ja-Nein-Frage", "eine Frage mit Fragewort"], richtig: 0, erklaerung: "Fällt die Stimme ohne Fragewort, ist es eine Aussage. Bei der Ja-Nein-Frage steigt sie auf dem erfragten Wort." }
       ]
+    },
+    {
+      titel: "„Doch!“: Antworten auf verneinte Fragen",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Im Deutschen widerspricht man einer verneinten Frage mit „doch“. Ein eigenes Wort dafür hat das Russische nicht, und да oder нет allein ist danach oft unklar. " +
+            "Am sichersten antwortest du mit dem <strong>Verb</strong> oder dem wichtigen Wort.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Frage", "„Doch!“", "„Nein, … nicht.“"],
+          zeilen: [
+            ["Ты не зна́ешь?", "Зна́ю! / Нет, зна́ю!", "Нет, не зна́ю."],
+            ["Ты не понима́ешь?", "Понима́ю!", "Нет, не понима́ю."],
+            ["Ма́ма не до́ма?", "До́ма! / Нет, до́ма!", "Нет, не до́ма."]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p><strong>Нет, зна́ю!</strong> heißt hier: Nein, das stimmt nicht, ich weiß es. So antworten Russen oft.</p>"
+        }
+      ],
+      merke: [
+        "Kein Wort für „doch“: mit dem Verb antworten. Ты не зна́ешь? – Зна́ю!",
+        "Нет, зна́ю! = Doch, ich weiß es. Нет, не зна́ю. = Nein, ich weiß es nicht."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Ты не понима́ешь?", frage: "Antworte: „Doch, ich verstehe!“", antworten: ["Понима́ю", "Нет, понима́ю", "Я понима́ю", "Нет, я понима́ю"], erklaerung: "Mit dem Verb antworten: Понима́ю!" },
+        { typ: "input", satz: "Ты не рабо́таешь?", frage: "Antworte: „Nein, ich arbeite nicht.“", antworten: ["Нет, не рабо́таю", "Нет, я не рабо́таю", "Не рабо́таю"], erklaerung: "Verneinung bestätigen: Нет, не рабо́таю." },
+        { typ: "mc", satz: "Па́па не до́ма?", frage: "Papa ist doch zu Hause. Was antwortest du am klarsten?", optionen: ["До́ма!", "Да.", "Нет."], richtig: 0, erklaerung: "да oder нет allein ist unklar. Das wichtige Wort wiederholen: До́ма!" },
+        { typ: "input", satz: "Ты не зна́ешь? – Нет, зна́ю!", frage: "Was bedeutet die Antwort auf Deutsch?", antworten: ["Doch, ich weiß es", "Doch, weiß ich", "Doch, ich weiß", "Doch"], erklaerung: "Нет, зна́ю! = Doch, ich weiß es." },
+        { typ: "reihenfolge", frage: "Antworte auf „Ма́ма не до́ма?“: „Doch, Mama ist zu Hause!“", teile: ["Нет,", "ма́ма", "до́ма!"], erklaerung: "Нет widerspricht der Frage, до́ма ist die Antwort." }
+      ]
     }
   ],
   details: {

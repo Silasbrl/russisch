@@ -181,6 +181,40 @@
         { typ: "mc", satz: "___ э́то кни́га?", frage: "„Wessen Buch ist das?“ Was passt?", optionen: ["Чья", "Чей", "Чьё", "Чьи"], richtig: 0, erklaerung: "кни́га ist weiblich: Чья." },
         { typ: "input", satz: "Э́то друг, кото́рый живёт в Ташке́нте.", frage: "Übersetze ins Deutsche.", antworten: ["Das ist ein Freund, der in Taschkent wohnt", "Das ist der Freund, der in Taschkent wohnt", "Das ist ein Freund, der in Taschkent lebt", "Das ist der Freund, der in Taschkent lebt", "Das ist mein Freund, der in Taschkent wohnt", "Das ist mein Freund, der in Taschkent lebt"], erklaerung: "кото́рый = der (Relativpronomen), Nominativ männlich." }
       ]
+    },
+    {
+      titel: "что́бы: damit, um zu",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p><strong>что́бы</strong> drückt ein Ziel aus. Wichtig ist, ob es um dieselbe Person geht oder um eine andere.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Fall", "Bau", "Beispiel"],
+          zeilen: [
+            ["dieselbe Person", "что́бы + Infinitiv", "Я позвони́л, что́бы сказа́ть спаси́бо. (Ich habe angerufen, um danke zu sagen.)"],
+            ["andere Person", "что́бы + <b>-л-Form</b>", "Ма́ма хо́чет, что́бы я позвони́л. (Mama will, dass ich anrufe.)"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Achtung: Nach что́бы steht bei einer anderen Person immer die Vergangenheitsform, auch wenn es um jetzt oder morgen geht: " +
+            "<strong>Я хочу́, что́бы ты пришла́.</strong> (Ich will, dass du kommst.) Nicht: что ты придёшь.</p>"
+        }
+      ],
+      merke: [
+        "Dieselbe Person: что́бы + Infinitiv: Я звоню́, что́бы сказа́ть …",
+        "Andere Person: что́бы + -л-Form: Я хочу́, что́бы ты пришёл.",
+        "Komma vor что́бы."
+      ],
+      aufgaben: [
+        { typ: "mc", frage: "„Mama will, dass ich anrufe.“", optionen: ["Ма́ма хо́чет, что́бы я позвони́л.", "Ма́ма хо́чет, что я позвоню́.", "Ма́ма хо́чет, что́бы я позвоню́."], richtig: 0, erklaerung: "Andere Person: что́бы + -л-Form." },
+        { typ: "input", satz: "Я хочу́, что́бы ты ___ .", frage: "„Ich will, dass du kommst.“ (zu einem Mann, прийти́)", antworten: ["пришёл"], erklaerung: "что́бы + -л-Form: пришёл." },
+        { typ: "input", satz: "Он рабо́тает, что́бы ___ де́ньги.", frage: "„Er arbeitet, um Geld zu verdienen.“ (зараба́тывать / зарабо́тать = verdienen)", antworten: ["зараба́тывать", "зарабо́тать"], erklaerung: "Dieselbe Person: что́бы + Infinitiv." },
+        { typ: "input", satz: "Я учу́ ру́сский, что́бы говори́ть с ба́бушкой.", frage: "Übersetze ins Deutsche.", antworten: ["Ich lerne Russisch, um mit Oma zu sprechen", "Ich lerne Russisch, um mit Oma zu reden", "Ich lerne Russisch, um mit der Oma zu sprechen", "Ich lerne Russisch, um mit meiner Oma zu sprechen", "Ich lerne Russisch, um mit Großmutter zu sprechen", "Ich lerne Russisch, um mit meiner Großmutter zu sprechen", "Ich lerne Russisch, damit ich mit Oma sprechen kann"], erklaerung: "что́бы + Infinitiv = um … zu." },
+        { typ: "reihenfolge", frage: "Bilde: „Papa will, dass wir kommen.“", teile: ["Па́па", "хо́чет,", "что́бы", "мы", "пришли́."], erklaerung: "Andere Person: что́бы + -л-Form (пришли́)." }
+      ]
     }
   ],
   details: {

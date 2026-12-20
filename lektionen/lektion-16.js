@@ -171,6 +171,45 @@
         { typ: "input", satz: "Ско́лько у тебя́ бра́тьев?", frage: "Übersetze ins Deutsche.", antworten: ["Wie viele Brüder hast du"], erklaerung: "ско́лько + Genitiv Mehrzahl." },
         { typ: "reihenfolge", frage: "Bilde: „Geben Sie mir bitte eine Flasche Milch.“", teile: ["Да́йте,", "пожа́луйста,", "буты́лку", "молока́."], erklaerung: "буты́лку (Akkusativ), молока́ (Genitiv)." }
       ]
+    },
+    {
+      titel: "весь, вся, всё, все: ganz, alles, alle",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Ein Wort mit vier Formen. Am häufigsten verwechselt werden <strong>всё</strong> (alles) und <strong>все</strong> (alle). In Texten fehlen die Punkte auf ё oft, dann zeigt das Verb, was gemeint ist.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Form", "Bedeutung", "Beispiel"],
+          zeilen: [
+            ["весь (m)", "ganz", "весь день (den ganzen Tag)"],
+            ["вся (f)", "ganz", "вся семья́ (die ganze Familie)"],
+            ["всё (n)", "alles, ganz", "Всё хорошо́. (Alles ist gut.)"],
+            ["все (Mz)", "alle", "Все до́ма. (Alle sind zu Hause.)"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>всё mit Verb in der Einzahl: Всё я́сно. все mit Verb in der Mehrzahl: Все зна́ют. Im Akkusativ wird вся zu <strong>всю</strong>: всю неде́лю (die ganze Woche).</p>"
+        }
+      ],
+      merke: [
+        "весь день, вся семья́, всё (alles), все (alle).",
+        "Всё хорошо́. = Alles ist gut. Все до́ма. = Alle sind zu Hause.",
+        "Akkusativ weiblich: всю неде́лю."
+      ],
+      links: [
+        { typ: "lektion", ziel: "29", text: "весь in allen Fällen: Lektion 29" }
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Setze die passende Form von весь ein.", kopf: ["Nomen", "ganz / alle"], zeilen: [["день", ["весь"]], ["семья́", ["вся"]], ["у́тро", ["всё"]], ["де́ти", ["все"]]], erklaerung: "весь richtet sich nach dem Nomen wie ein Adjektiv." },
+        { typ: "mc", satz: "___ до́ма?", frage: "„Sind alle zu Hause?“", optionen: ["Все", "Всё", "Весь"], richtig: 0, erklaerung: "alle = все. всё = alles." },
+        { typ: "input", satz: "Всё хорошо́.", frage: "Übersetze ins Deutsche.", antworten: ["Alles ist gut", "Alles gut", "Alles in Ordnung", "Alles ist in Ordnung"], erklaerung: "всё = alles." },
+        { typ: "input", satz: "Я рабо́таю ___ день.", frage: "„Ich arbeite den ganzen Tag.“ Ergänze.", antworten: ["весь"], erklaerung: "день ist männlich: весь день." },
+        { typ: "input", satz: "Она́ до́ма ___ неде́лю.", frage: "„Sie ist die ganze Woche zu Hause.“ Ergänze.", antworten: ["всю"], erklaerung: "Akkusativ weiblich: всю неде́лю." },
+        { typ: "input", frage: "„Alle wissen es.“ Schreib es auf Russisch.", antworten: ["Все зна́ют", "Все э́то зна́ют"], erklaerung: "alle = все, Verb in der Mehrzahl." }
+      ]
     }
   ],
   details: {

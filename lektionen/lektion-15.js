@@ -155,6 +155,43 @@
         { typ: "reihenfolge", frage: "Bilde: „Oma ist nicht zu Hause.“", teile: ["Ба́бушки", "нет", "до́ма."], erklaerung: "ба́бушка → ба́бушки (Genitiv)." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit нет ist falsch?", optionen: ["Ма́ма нет до́ма.", "Ма́мы нет до́ма.", "У меня́ нет ключа́.", "Здесь нет ры́бы."], richtig: 0, erklaerung: "Nach нет steht der Genitiv: Ма́мы нет до́ма." }
       ]
+    },
+    {
+      titel: "Nationalitäten: не́мец, узбе́чка",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Die Sprachen kennst du schon (по-ру́сски). Für Personen gibt es eigene Wörter, verschieden für Mann und Frau. Sie werden <strong>kleingeschrieben</strong>. " +
+            "ру́сский ist ein Adjektiv und hat Adjektivendungen.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Land", "Mann", "Frau", "Mehrzahl", "Sprache"],
+          zeilen: [
+            ["Герма́ния", "не́мец", "не́мка", "не́мцы", "по-неме́цки"],
+            ["Узбекиста́н", "узбе́к", "узбе́чка", "узбе́ки", "по-узбе́кски"],
+            ["Росси́я", "ру́сский", "ру́сская", "ру́сские", "по-ру́сски"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Я не́мец. Я из Герма́нии. Моя́ ба́бушка узбе́чка, она́ из Ташке́нта. " +
+            "In Usbekistan sprechen viele Russisch, auch wenn sie keine Russen sind: Она́ узбе́чка, но говори́т по-ру́сски.</p>"
+        }
+      ],
+      merke: [
+        "не́мец / не́мка, узбе́к / узбе́чка, ру́сский / ру́сская (Adjektiv). Kleinschreibung.",
+        "Я не́мец (Frau: не́мка). Я из Герма́нии.",
+        "Mehrzahl: не́мцы (е fällt weg), узбе́ки, ру́сские."
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Bilde die weibliche Form.", kopf: ["Mann", "Frau"], zeilen: [["не́мец", ["не́мка"]], ["узбе́к", ["узбе́чка"]], ["ру́сский", ["ру́сская"]]], erklaerung: "ру́сская hat die Adjektivendung -ая." },
+        { typ: "input", frage: "Ein Mann aus Deutschland sagt: „Ich bin Deutscher.“", antworten: ["Я не́мец"], erklaerung: "Mann: не́мец, Frau: не́мка." },
+        { typ: "input", satz: "Моя́ ба́бушка узбе́чка.", frage: "Übersetze ins Deutsche.", antworten: ["Meine Oma ist Usbekin", "Meine Großmutter ist Usbekin", "Meine Oma ist eine Usbekin", "Meine Großmutter ist eine Usbekin"], erklaerung: "узбе́чка = Usbekin." },
+        { typ: "mc", wort: "не́мка", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Она́ не́мец.", "Она́ не́мка.", "Он не́мец."], richtig: 0, erklaerung: "Eine Frau ist не́мка." },
+        { typ: "input", satz: "Они́ ___ .", frage: "„Sie sind Deutsche.“ (Mehrzahl von не́мец)", antworten: ["не́мцы"], erklaerung: "Das е fällt weg: не́мцы." },
+        { typ: "luecken", frage: "Eine Frau sagt: „Ich bin Deutsche, aus Deutschland.“", text: "Я {1}, из {2}.", luecken: [["не́мка"], ["Герма́нии"]], erklaerung: "из + Genitiv: Герма́нии." }
+      ]
     }
   ],
   details: {
