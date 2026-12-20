@@ -912,8 +912,10 @@
     const glossar = {};
     Object.keys(b.woerter || {}).forEach(function (w) { glossar[vergleichsform(w)] = b.woerter[w]; });
     return el("div", { class: "lesetext" },
-      b.titel ? el("h3", {}, b.titel) : null,
-      el("p", { class: "leise klein-text" }, "Unterstrichene Wörter antippen für die Bedeutung, „DE“ zeigt die Übersetzung des Satzes."),
+      // Längere Texte: ein Block je Absatz (b.absatz, gleicher titel), Titel und Hinweis nur bei Absatz 1
+      b.titel && (b.absatz || 1) === 1 ? el("h3", {}, b.titel) : null,
+      (b.absatz || 1) === 1 ? el("p", { class: "leise klein-text" }, "Unterstrichene Wörter antippen für die Bedeutung, „DE“ zeigt die Übersetzung des Satzes.") : null,
+      b.absatz ? el("h4", { class: "leise", style: "margin:12px 0 4px" }, "Absatz " + b.absatz) : null,
       (b.saetze || []).map(function (s) {
         const de = el("p", { class: "lese-de", hidden: "" }, s[1]);
         const woerter = s[0].split(/([А-Яа-яЁё\u0301-]+)/).map(function (teil, i) {
