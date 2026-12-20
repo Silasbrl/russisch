@@ -1,0 +1,110 @@
+// Lektion 36 (Modul 3, B1): Verben und ihre Fälle. Ergänzung ohne Wortblock, Titel und Ziel in index.js.
+(window.LEKTIONEN = window.LEKTIONEN || []).push({
+  id: "36",
+  einleitung:
+    "<p>Ab B1 entscheidet oft das Verb, welcher Fall folgt, und das passt selten zum Deutschen. Diese Lektion ist vor allem Übung: Lern die Verben immer mit ihrem Fall.</p>",
+  abschnitte: [
+    {
+      titel: "Verben mit Dativ und Genitiv",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Verb", "Fall", "Beispiel"],
+          zeilen: [
+            ["помога́ть (helfen)", "Dativ", "Я помога́ю <b>ма́ме</b>."],
+            ["звони́ть (anrufen)", "Dativ", "Я звоню́ <b>бра́ту</b>. (nicht „den Bruder“)"],
+            ["ве́рить (glauben)", "Dativ", "Я ве́рю <b>тебе́</b>."],
+            ["меша́ть (stören)", "Dativ", "Не меша́й <b>па́пе</b>!"],
+            ["сове́товать (raten)", "Dativ", "Врач сове́тует <b>мне</b> отдыха́ть."],
+            ["боя́ться (Angst haben vor)", "Genitiv", "Я бою́сь <b>соба́к</b>."],
+            ["жела́ть (wünschen)", "Genitiv (was)", "Жела́ю тебе́ <b>сча́стья</b>."],
+            ["избега́ть (vermeiden)", "Genitiv", "Он избега́ет <b>разгово́ров</b>."]
+          ]
+        }
+      ],
+      merke: [
+        "Dativ: помога́ть, звони́ть, ве́рить, меша́ть, сове́товать.",
+        "Genitiv: боя́ться, жела́ть (was), избега́ть."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Я ча́сто звоню́ ___ .", frage: "„Ich rufe oft meine Oma an.“ Setze ба́бушка ein.", antworten: ["ба́бушке"], erklaerung: "звони́ть + Dativ: ба́бушке." },
+        { typ: "input", satz: "Не меша́й ___ !", frage: "„Stör Papa nicht!“ Setze па́па ein.", antworten: ["па́пе"], erklaerung: "меша́ть + Dativ: па́пе." },
+        { typ: "input", satz: "Ребёнок бои́тся ___ .", frage: "„Das Kind hat Angst vor der Dunkelheit.“ Setze темнота́ ein.", antworten: ["темноты́"], erklaerung: "боя́ться + Genitiv: темноты́." },
+        { typ: "mc", frage: "„Ich glaube dir.“", optionen: ["Я ве́рю тебе́.", "Я ве́рю тебя́.", "Я ве́рю с тобо́й."], richtig: 0, erklaerung: "ве́рить + Dativ: тебе́." },
+        { typ: "luecken", frage: "„Ich helfe dem Bruder und wünsche ihm Glück.“", text: "Я помога́ю {1} и жела́ю ему́ {2}.", luecken: [["бра́ту"], ["сча́стья"]], erklaerung: "помога́ть + Dativ, жела́ть + Genitiv." }
+      ]
+    },
+    {
+      titel: "Verben mit Instrumental",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Verb", "Beispiel", "Deutsch"],
+          zeilen: [
+            ["занима́ться", "занима́ться <b>спо́ртом</b>", "Sport treiben"],
+            ["интересова́ться", "интересова́ться <b>исто́рией</b>", "sich für Geschichte interessieren"],
+            ["стать / быть (Vergangenheit, Zukunft)", "Он стал <b>врачо́м</b>.", "Er ist Arzt geworden."],
+            ["по́льзоваться", "по́льзоваться <b>телефо́ном</b>", "das Telefon benutzen"],
+            ["горди́ться", "Я горжу́сь <b>тобо́й</b>.", "Ich bin stolz auf dich."],
+            ["боле́ть", "боле́ть <b>гри́ппом</b>", "Grippe haben"]
+          ]
+        }
+      ],
+      merke: [
+        "Instrumental: занима́ться, интересова́ться, стать, по́льзоваться, горди́ться, боле́ть.",
+        "Я горжу́сь тобо́й. = Ich bin stolz auf dich."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Он интересу́ется ___ .", frage: "„Er interessiert sich für Musik.“ Setze му́зыка ein.", antworten: ["му́зыкой"], erklaerung: "интересова́ться + Instrumental: му́зыкой." },
+        { typ: "input", satz: "Моя́ сестра́ ста́ла ___ .", frage: "„Meine Schwester ist Lehrerin geworden.“ Setze учи́тельница ein.", antworten: ["учи́тельницей"], erklaerung: "стать + Instrumental: учи́тельницей." },
+        { typ: "input", satz: "Ба́бушка горди́тся ___ .", frage: "„Oma ist stolz auf den Enkel.“ Setze внук ein.", antworten: ["вну́ком"], erklaerung: "горди́ться + Instrumental: вну́ком." },
+        { typ: "mc", frage: "„Ich treibe Sport.“", optionen: ["Я занима́юсь спо́ртом.", "Я занима́юсь спорт.", "Я де́лаю спо́ртом."], richtig: 0, erklaerung: "занима́ться + Instrumental." },
+        { typ: "input", satz: "Ты уме́ешь по́льзоваться ___ ?", frage: "„Kannst du den Computer benutzen?“ Setze компью́тер ein.", antworten: ["компью́тером"], erklaerung: "по́льзоваться + Instrumental." }
+      ]
+    },
+    {
+      titel: "Mit Präposition, aber anders als im Deutschen",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch", "Achtung"],
+          zeilen: [
+            ["ждать + Akkusativ", "warten auf", "ohne Präposition: Я жду <b>бра́та</b>."],
+            ["смотре́ть на + Akkusativ", "jemanden ansehen", "Посмотри́ <b>на ма́му</b>! (aber смотре́ть фильм)"],
+            ["отвеча́ть на + Akkusativ", "antworten auf", "отвеча́ть <b>на вопро́с</b>"],
+            ["наде́яться на + Akkusativ", "hoffen auf", "Я наде́юсь <b>на тебя́</b>."],
+            ["серди́ться на + Akkusativ", "böse sein auf", "Не серди́сь <b>на меня́</b>!"],
+            ["благодари́ть за + Akkusativ", "danken für", "благодари́ть ма́му <b>за пода́рок</b>"],
+            ["гото́виться к + Dativ", "sich vorbereiten auf", "гото́виться <b>к пра́зднику</b>"],
+            ["привыка́ть к + Dativ", "sich gewöhnen an", "Я привыка́ю <b>к жа́ре</b>."]
+          ]
+        }
+      ],
+      merke: [
+        "ждать + Akkusativ ohne „auf“: Я жду бра́та.",
+        "на + Akkusativ: смотре́ть на, отвеча́ть на, наде́яться на, серди́ться на.",
+        "к + Dativ: гото́виться к, привыка́ть к. за + Akkusativ: благодари́ть за."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Я жду ___ .", frage: "„Ich warte auf die Schwester.“ Setze сестра́ ein.", antworten: ["сестру́"], erklaerung: "ждать + Akkusativ, ohne Präposition." },
+        { typ: "input", satz: "Мы гото́вимся ___ сва́дьбе.", frage: "„Wir bereiten uns auf die Hochzeit vor.“ Ergänze die Präposition.", antworten: ["к"], erklaerung: "гото́виться к + Dativ." },
+        { typ: "input", satz: "Спаси́бо ___ по́мощь!", frage: "„Danke für die Hilfe!“ Ergänze die Präposition.", antworten: ["за"], erklaerung: "за + Akkusativ: за по́мощь." },
+        { typ: "mc", wort: "ждать", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я жду на авто́бус.", "Я жду авто́бус.", "Я смотрю́ на ма́му."], richtig: 0, erklaerung: "ждать hat keine Präposition: Я жду авто́бус." },
+        { typ: "luecken", frage: "„Sei nicht böse auf mich, ich antworte auf deine Frage.“", text: "Не серди́сь {1} меня́, я отвеча́ю {2} твой вопро́с.", luecken: [["на"], ["на"]], erklaerung: "серди́ться на, отвеча́ть на + Akkusativ." }
+      ]
+    }
+  ],
+  details: {},
+  festigung: {
+    runde: 12,
+    aufgaben: [
+      { typ: "raster", frage: "Welcher Fall folgt?", kopf: ["Verb", "Fall"], zeilen: [["помога́ть", ["Dativ"]], ["боя́ться", ["Genitiv"]], ["занима́ться", ["Instrumental"]], ["ждать", ["Akkusativ"]]], erklaerung: "Verben immer mit ihrem Fall lernen." },
+      { typ: "input", satz: "Я звоню́ ___ и благодарю́ её за пода́рок.", frage: "„Ich rufe Mama an und danke ihr für das Geschenk.“ Setze ма́ма ein.", antworten: ["ма́ме"], erklaerung: "звони́ть + Dativ." }
+    ]
+  },
+  wiederholung: [
+    { lektion: "20", typ: "input", satz: "Мне ___ э́тот фильм.", frage: "„Mir gefällt dieser Film.“", antworten: ["нра́вится"], erklaerung: "нра́виться: Wer mag, steht im Dativ." },
+    { lektion: "21", typ: "input", satz: "Он рабо́тает ___ .", frage: "„Er arbeitet als Arzt.“ Setze врач ein.", antworten: ["врачо́м"], erklaerung: "рабо́тать + Instrumental." },
+    { lektion: "29", typ: "input", satz: "Я звоню́ ___ бра́ту.", frage: "„Ich rufe meinen Bruder an.“ Setze мой ein.", antworten: ["моему́"], erklaerung: "Dativ: моему́." }
+  ]
+});

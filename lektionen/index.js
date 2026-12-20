@@ -7,7 +7,8 @@ window.LEHRPLAN = {
   module: [
     { id: "m0", titel: "Modul 0: Vor A1" },
     { id: "m1", titel: "Modul 1: A1" },
-    { id: "m2", titel: "Modul 2: A2" }
+    { id: "m2", titel: "Modul 2: A2" },
+    { id: "m3", titel: "Modul 3: B1" }
   ],
   lektionen: [
     { id: "1", modul: "m0", niveau: "Vor A1", block: 1, titel: "Alphabet und Lesen", ziel: "Du liest kyrillische Wörter und weißt, wie die Buchstaben klingen." },
@@ -57,7 +58,12 @@ window.LEHRPLAN = {
     { id: "33", modul: "m2", niveau: "A2", block: 41, titel: "Nebensätze (что, когда́, потому́ что, е́сли)", ziel: "Du bildest Nebensätze mit что, когда́, потому́ что und е́сли." },
     { id: "D10", modul: "m2", niveau: "A2", ergaenzung: true, titel: "Von früher erzählen", ziel: "Du telefonierst per Video, sprichst über Gefühle und erzählst von früher." },
     { id: "34", modul: "m2", niveau: "A2", block: 42, titel: "Wortbildung", ziel: "Du erkennst häufige Vorsilben und Endungen." },
-    { id: "35", modul: "m2", niveau: "A2", block: 43, titel: "A2-Wiederholung", ziel: "Du festigst den Stoff von Modul 2." }
+    { id: "35", modul: "m2", niveau: "A2", block: 43, titel: "A2-Wiederholung", ziel: "Du festigst den Stoff von Modul 2." },
+    { id: "36", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Verben und ihre Fälle", ziel: "Du benutzt häufige Verben mit dem richtigen Fall (звони́ть + Dativ, горди́ться + Instrumental, ждать + Akkusativ)." },
+    { id: "37", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Vorsilben verändern Verben", ziel: "Du verstehst und bildest Verben mit Vorsilben (записа́ть, перезвони́ть, проспа́ть)." },
+    { id: "38", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Aspekte sicher anwenden", ziel: "Du wählst den Aspekt bei Verneinung, нельзя́ und „war da, ist wieder weg“." },
+    { id: "39", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Sätze ohne „ich“: unpersönlich und Passiv", ziel: "Du verstehst und bildest Мне не спи́тся, Говоря́т, что … und Дом постро́ен." },
+    { id: "40", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Meinung sagen und erzählen", ziel: "Du sagst deine Meinung und verbindest Sätze zu einer kleinen Erzählung." }
   ],
   // Add-ons: nur vorbereitet, Aufträge in prompts/ (nur auf ausdrücklichen Befehl bauen)
   addons: [
