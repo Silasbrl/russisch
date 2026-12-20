@@ -63,7 +63,8 @@ window.LEHRPLAN = {
     { id: "37", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Vorsilben verändern Verben", ziel: "Du verstehst und bildest Verben mit Vorsilben (записа́ть, перезвони́ть, проспа́ть)." },
     { id: "38", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Aspekte sicher anwenden", ziel: "Du wählst den Aspekt bei Verneinung, нельзя́ und „war da, ist wieder weg“." },
     { id: "39", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Sätze ohne „ich“: unpersönlich und Passiv", ziel: "Du verstehst und bildest Мне не спи́тся, Говоря́т, что … und Дом постро́ен." },
-    { id: "40", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Meinung sagen und erzählen", ziel: "Du sagst deine Meinung, verbindest Sätze zu einer kleinen Erzählung und gibst wieder, was jemand gesagt hat." }
+    { id: "40", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Meinung sagen und erzählen", ziel: "Du sagst deine Meinung, verbindest Sätze zu einer kleinen Erzählung und gibst wieder, was jemand gesagt hat." },
+    { id: "41", modul: "m3", niveau: "B1", ergaenzung: true, titel: "B1-Wiederholung", ziel: "Du festigst den Stoff von Modul 3 und schreibst eigene kleine Texte." }
   ],
   // Add-ons: nur vorbereitet, Aufträge in prompts/ (nur auf ausdrücklichen Befehl bauen)
   addons: [
