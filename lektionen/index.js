@@ -39,6 +39,7 @@ window.LEHRPLAN = {
     { id: "22", modul: "m1", niveau: "A1", block: 27, titel: "Modalwörter (хоте́ть, мочь, ну́жно)", ziel: "Du sagst, was du willst, kannst und musst." },
     { id: "23", modul: "m1", niveau: "A1", block: 28, titel: "A1-Wiederholung", ziel: "Du festigst den Stoff von Modul 1." },
     { id: "D6", modul: "m1", niveau: "A1", block: 29, titel: "Verabreden und Telefonieren", ziel: "Du verabredest dich am Telefon mit Tag und Uhrzeit." },
+    { id: "D6b", modul: "m1", niveau: "A1", ergaenzung: true, titel: "So reden wir wirklich", ziel: "Du verstehst Kurzformen, Gesprächswörter, Reaktionen und Anreden, wie man sie in der Familie hört." },
     { id: "24", modul: "m2", niveau: "A2", block: 30, titel: "Futur", ziel: "Du sprichst über Pläne und die Zukunft." },
     { id: "25", modul: "m2", niveau: "A2", block: 31, titel: "Aspekte I", ziel: "Du verstehst den Unterschied zwischen imperfektiv und perfektiv." },
     { id: "26", modul: "m2", niveau: "A2", block: 32, titel: "Aspekte II", ziel: "Du wählst den passenden Aspekt in Vergangenheit und Zukunft." },
@@ -63,7 +64,7 @@ window.LEHRPLAN = {
     { id: "schreiben", titel: "Schreiben mit Apple Pencil", ziel: "Buchstaben in Druck- und Schreibschrift nachziehen.", auftrag: "prompts/addon-pencil.md" },
     { id: "wiederholung", titel: "Wiederholung nach Wochen", ziel: "Alte Lektionen kommen nach einigen Wochen als kurze Runde zurück.", auftrag: "prompts/addon-wiederholung.md" },
     { id: "melden", titel: "Aufgabe melden", ziel: "Fehlerhafte Aufgaben markieren und exportieren.", auftrag: "prompts/addon-melden.md" },
-    { id: "tts", status: "geplant", titel: "Zusatzkarten mit Computerstimme", ziel: "Eigene Anki-Karten mit Audio für fehlende Wörter.", auftrag: "prompts/addon-tts-zusatzkarten.md" },
+    { id: "tts", titel: "Zusatzkarten mit Computerstimme", ziel: "Eigene Anki-Karten mit Audio für fehlende Wörter.", auftrag: "prompts/addon-tts-zusatzkarten.md" },
     { id: "sync", titel: "Geräte-Synchronisierung", ziel: "Fortschritt zwischen Geräten abgleichen.", auftrag: "prompts/addon-sync.md" }
   ]
 };
