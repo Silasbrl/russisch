@@ -10,7 +10,8 @@ window.LEHRPLAN = {
     { id: "m2", titel: "Modul 2: A2" },
     { id: "m3", titel: "Modul 3: B1" },
     { id: "m4", titel: "Modul 4: B2" },
-    { id: "m5", titel: "Modul 5: C1" }
+    { id: "m5", titel: "Modul 5: C1" },
+    { id: "m6", titel: "Modul 6: C2" }
   ],
   lektionen: [
     { id: "1", modul: "m0", niveau: "Vor A1", block: 1, titel: "Alphabet und Lesen", ziel: "Du liest kyrillische Wörter und weißt, wie die Buchstaben klingen." },
@@ -80,7 +81,11 @@ window.LEHRPLAN = {
     { id: "52", modul: "m5", niveau: "C1", ergaenzung: true, titel: "Textarbeit: Kommentar", ziel: "Du erkennst These, Gegenargumente und Argumente eines Meinungstexts." },
     { id: "53", modul: "m5", niveau: "C1", ergaenzung: true, titel: "Textarbeit: Erzählung", ziel: "Du analysierst Handlung, Rückblende, Erzähler und Symbole einer Erzählung." },
     { id: "54", modul: "m5", niveau: "C1", ergaenzung: true, titel: "Textarbeit: Sachtext Geschichte", ziel: "Du verstehst einen Sachtext im Nominalstil über die Seidenstraße." },
-    { id: "55", modul: "m5", niveau: "C1", ergaenzung: true, titel: "Textarbeit: Forumsdiskussion", ziel: "Du ordnest Positionen einer Diskussion zu und schreibst einen eigenen Beitrag." }
+    { id: "55", modul: "m5", niveau: "C1", ergaenzung: true, titel: "Textarbeit: Forumsdiskussion", ziel: "Du ordnest Positionen einer Diskussion zu und schreibst einen eigenen Beitrag." },
+    { id: "56", modul: "m6", niveau: "C2", ergaenzung: true, titel: "Stilebenen", ziel: "Du erkennst offiziellen, neutralen und umgangssprachlichen Stil und wechselst selbst zwischen ihnen." },
+    { id: "57", modul: "m6", niveau: "C2", ergaenzung: true, titel: "Redewendungen", ziel: "Du verstehst und benutzt Redewendungen wie пе́рвый блин ко́мом oder я́блоку не́где упа́сть." },
+    { id: "58", modul: "m6", niveau: "C2", ergaenzung: true, titel: "Ironie im Feuilleton", ziel: "Du erkennst Ironie, Tonwechsel und Pointe in einem humorvollen Text." },
+    { id: "59", modul: "m6", niveau: "C2", ergaenzung: true, titel: "Festrede und Rhetorik", ziel: "Du erkennst rhetorische Mittel und schreibst selbst einen Trinkspruch." }
   ],
   // Add-ons: nur vorbereitet, Aufträge in prompts/ (nur auf ausdrücklichen Befehl bauen)
   addons: [
