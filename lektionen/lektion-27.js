@@ -190,6 +190,37 @@
         { typ: "input", satz: "Я прошу́ вас помо́чь.", frage: "Übersetze ins Deutsche.", antworten: ["Ich bitte Sie zu helfen", "Ich bitte euch zu helfen", "Ich bitte Sie um Hilfe", "Ich bitte euch um Hilfe"], erklaerung: "проси́ть + Infinitiv = bitten, etwas zu tun." },
         { typ: "input", satz: "Она́ ча́сто ___ меня́ о рабо́те.", frage: "„Sie fragt mich oft nach der Arbeit.“ Setze спра́шивать ein.", antworten: ["спра́шивает"], erklaerung: "спра́шивать → она́ спра́шивает." }
       ]
+    },
+    {
+      titel: "Пусть он позвони́т: soll er doch",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Für eine Aufforderung an eine dritte Person nimmt man <strong>пусть</strong> + Verb in der Gegenwart oder der vollendeten Zukunft. Deutsch: „Er soll …“ oder „Lass ihn …“. " +
+            "Für „lass uns“ (wir) bleibt дава́й.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["Пусть он позвони́т.", "Er soll anrufen. / Lass ihn anrufen."],
+            ["Пусть ма́ма отдыха́ет.", "Mama soll sich ausruhen."],
+            ["Пусть де́ти игра́ют.", "Lass die Kinder spielen."],
+            ["Пусть всё бу́дет хорошо́!", "Möge alles gut werden! (Wunsch, Trinkspruch)"]
+          ]
+        }
+      ],
+      merke: [
+        "пусть + Verb (er, sie, sie Mz) = er soll …, lass ihn …: Пусть он позвони́т.",
+        "Пусть всё бу́дет хорошо́! = Möge alles gut werden!",
+        "Lass uns … = Дава́й(те) …"
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Пусть он позвони́т.", frage: "Übersetze ins Deutsche.", antworten: ["Er soll anrufen", "Lass ihn anrufen", "Soll er anrufen", "Er soll mich anrufen"], erklaerung: "пусть = er soll, lass ihn." },
+        { typ: "input", frage: "„Mama soll sich ausruhen.“ (отдыха́ть) Schreib es auf Russisch.", antworten: ["Пусть ма́ма отдыха́ет"], erklaerung: "пусть + Gegenwartsform." },
+        { typ: "mc", frage: "Welcher Satz heißt „Er soll gehen.“?", optionen: ["Пусть он идёт.", "Дава́й пойдём.", "Иди́!"], richtig: 0, erklaerung: "Dritte Person: пусть. Дава́й пойдём = Lass uns gehen. Иди́! = Geh!" },
+        { typ: "input", satz: "Пусть всё бу́дет хорошо́!", frage: "Übersetze ins Deutsche.", antworten: ["Möge alles gut werden", "Möge alles gut sein", "Alles soll gut werden", "Hoffentlich wird alles gut", "Möge alles gut gehen"], erklaerung: "Ein häufiger Wunsch, auch als Trinkspruch." }
+      ]
     }
   ],
   details: {

@@ -146,6 +146,39 @@
         { typ: "input", satz: "Ле́том здесь осо́бенно краси́во.", frage: "Übersetze ins Deutsche.", antworten: ["Im Sommer ist es hier besonders schön", "Hier ist es im Sommer besonders schön"], erklaerung: "осо́бенно = besonders." },
         { typ: "reihenfolge", frage: "Bilde: „Am Samstag um acht Uhr.“", teile: ["В", "суббо́ту", "в", "во́семь", "часо́в."], erklaerung: "в + Wochentag, в + Uhrzeit." }
       ]
+    },
+    {
+      titel: "Кого́? Кому́? О чём?: Fragewörter in allen Fällen",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>кто und что haben in jedem Fall eine eigene Form. Oft passt das deutsche Fragewort nicht: „Wen rufst du an?“ heißt <strong>Кому́</strong> ты звони́шь? (Dativ). кого́ und чего́ spricht man „kawo“ und „tschiwo“.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Fall", "кто", "что", "Beispiel"],
+          zeilen: [
+            ["Nominativ", "кто", "что", "Кто звони́л? Что э́то?"],
+            ["Genitiv", "кого́", "чего́", "У кого́ есть маши́на?"],
+            ["Dativ", "кому́", "чему́", "Кому́ ты звони́шь?"],
+            ["Akkusativ", "кого́", "что", "Кого́ ты ждёшь? Что ты де́лаешь?"],
+            ["Instrumental", "кем", "чем", "С кем ты живёшь? Кем он рабо́тает?"],
+            ["Präpositiv", "о ком", "о чём", "О ком / о чём ты ду́маешь?"]
+          ]
+        }
+      ],
+      merke: [
+        "кто: кого́, кому́, кого́, кем, о ком.",
+        "что: чего́, чему́, что, чем, о чём.",
+        "Das Verb bestimmt den Fall: Кому́ ты звони́шь? (Dativ, nicht „wen“)."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "___ ты звони́шь?", frage: "„Wen rufst du an?“ (звони́ть + Dativ)", antworten: ["Кому́"], erklaerung: "звони́ть + Dativ: кому́, auch wenn es im Deutschen „wen“ heißt." },
+        { typ: "input", satz: "С ___ ты живёшь?", frage: "„Mit wem wohnst du?“", antworten: ["кем"], erklaerung: "с + Instrumental: с кем." },
+        { typ: "input", satz: "О ___ вы говори́те?", frage: "„Worüber sprecht ihr?“", antworten: ["чём"], erklaerung: "о + Präpositiv: о чём." },
+        { typ: "mc", satz: "___ ты ждёшь?", frage: "„Auf wen wartest du?“", optionen: ["Кого́", "Кому́", "Кем"], richtig: 0, erklaerung: "ждать + Akkusativ: кого́." },
+        { typ: "input", satz: "У кого́ есть маши́на?", frage: "Übersetze ins Deutsche.", antworten: ["Wer hat ein Auto", "Wer hat einen Wagen"], erklaerung: "у + Genitiv: у кого́ = wer hat." }
+      ]
     }
   ],
   details: {},

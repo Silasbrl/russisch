@@ -350,6 +350,40 @@
         { typ: "raster", frage: "Hart oder weich am Wortende?", kopf: ["Wort", "Ende"], zeilen: [["брат", ["hart"]], ["брать", ["weich"]], ["ест", ["hart"]], ["есть", ["weich"]]], erklaerung: "Nur ь macht das т am Ende weich." },
         { typ: "mc", frage: "Welcher Buchstabe ist immer hart, egal was folgt?", optionen: ["ш", "ч", "щ", "й"], richtig: 0, erklaerung: "ж, ш, ц sind immer hart, ч, щ, й immer weich." }
       ]
+    },
+    {
+      titel: "Unbetontes е und я klingen wie i",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Unbetontes о klingt wie a. Genauso klingen <strong>unbetontes е und я</strong> wie ein kurzes <strong>i</strong>. Die Schreibung bleibt gleich.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Wort", "klingt etwa wie", "Bedeutung"],
+          zeilen: [
+            ["сестра́", "„sistra“", "Schwester"],
+            ["язы́к", "„jisyk“", "Sprache, Zunge"],
+            ["сего́дня", "„siwodnja“", "heute"],
+            ["тепе́рь", "„tipjer“", "jetzt"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Betont bleiben е und я deutlich: <strong>нет</strong> (njet), <strong>мя́со</strong> (mjasa). Deshalb lohnt es sich, die Betonung immer mitzulernen.</p>"
+        }
+      ],
+      merke: [
+        "Unbetontes е und я klingen wie i: сестра́ = „sistra“, язы́к = „jisyk“.",
+        "Betont bleiben sie: нет, мя́со."
+      ],
+      aufgaben: [
+        { typ: "mc", wort: "сестра́", frage: "Wie klingt das е?", optionen: ["wie i", "wie je", "wie a"], richtig: 0, erklaerung: "Die Betonung liegt auf а, das е ist unbetont und klingt wie i." },
+        { typ: "mc", wort: "нет", frage: "Wie klingt das е hier?", optionen: ["deutlich wie e (betont)", "wie i"], richtig: 0, erklaerung: "нет hat nur eine Silbe, das е ist betont." },
+        { typ: "input", wort: "язы́к", frage: "Wie klingt die erste Silbe? (Schreib: ja oder ji)", antworten: ["ji"], erklaerung: "Unbetontes я klingt wie ji: „jisyk“." },
+        { typ: "input", wort: "мя́со", frage: "Ist das я betont? (Schreib: ja oder nein)", antworten: ["ja"], erklaerung: "Der Akzent steht auf я, also klingt es deutlich: „mjasa“." },
+        { typ: "input", wort: "сего́дня", frage: "Wie klingt das е in der ersten Silbe? (Schreib: i oder je)", antworten: ["i"], erklaerung: "Unbetont: „siwodnja“." }
+      ]
     }
   ],
   details: {

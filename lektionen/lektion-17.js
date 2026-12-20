@@ -154,6 +154,41 @@
         { typ: "input", satz: "Кака́я у вас пого́да?", frage: "Übersetze ins Deutsche.", antworten: ["Wie ist bei euch das Wetter", "Wie ist das Wetter bei euch", "Wie ist bei Ihnen das Wetter", "Wie ist das Wetter bei Ihnen"], erklaerung: "у вас = bei euch / bei Ihnen." },
         { typ: "reihenfolge", frage: "Bring das Telefonat in die richtige Reihenfolge.", teile: ["Ле́на, кака́я у вас пого́да?", "Хо́лодно, идёт дождь. А в Ташке́нте?", "У нас тепло́, нет дождя́."], erklaerung: "Frage, Antwort mit Rückfrage, Antwort." }
       ]
+    },
+    {
+      titel: "Nicht da gewesen, wird nicht da sein: не́ было, не бу́дет + Genitiv",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>нет + Genitiv kennst du. In der Vergangenheit wird нет zu <strong>не́ было</strong>, in der Zukunft zu <strong>не бу́дет</strong>. Der Genitiv bleibt, und das Verb bleibt immer gleich (sächlich, Einzahl), egal wer fehlt.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Zeit", "Russisch", "Deutsch"],
+          zeilen: [
+            ["Gegenwart", "Ма́мы <b>нет</b> до́ма.", "Mama ist nicht zu Hause."],
+            ["Vergangenheit", "Ма́мы <b>не́ было</b> до́ма.", "Mama war nicht zu Hause."],
+            ["Zukunft", "Ма́мы <b>не бу́дет</b> до́ма.", "Mama wird nicht zu Hause sein."],
+            ["Wetter", "Вчера́ не́ было дождя́. За́втра не бу́дет дождя́.", "Gestern / morgen kein Regen."]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Auch nach manchen verneinten Verben steht der Genitiv, vor allem bei „gar kein“: <strong>Я не име́ю поня́тия.</strong> (Ich habe keine Ahnung.) Bei konkreten Dingen ist im Gespräch der Akkusativ normal: Я не ви́дел э́тот фильм.</p>"
+        }
+      ],
+      merke: [
+        "нет → не́ было → не бу́дет, immer mit Genitiv.",
+        "Ма́мы не́ было до́ма. За́втра не бу́дет дождя́.",
+        "Я не име́ю поня́тия. = Ich habe keine Ahnung."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Вчера́ ма́мы ___ до́ма.", frage: "„Gestern war Mama nicht zu Hause.“ Ergänze (zwei Wörter).", antworten: ["не́ было"], erklaerung: "Vergangenheit von нет: не́ было." },
+        { typ: "input", satz: "За́втра не бу́дет ___ .", frage: "„Morgen gibt es keinen Regen.“ Setze дождь ein.", antworten: ["дождя́"], erklaerung: "не бу́дет + Genitiv: дождя́." },
+        { typ: "mc", wort: "не́ было", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Вчера́ ма́ма не́ было до́ма.", "Вчера́ ма́мы не́ было до́ма.", "Вчера́ ма́ма не была́ до́ма."], richtig: 0, erklaerung: "Nach не́ было steht Genitiv: ма́мы. Der dritte Satz ist auch richtig (Mama war nicht zu Hause, mit Nominativ)." },
+        { typ: "input", satz: "У нас не́ было вре́мени.", frage: "Übersetze ins Deutsche.", antworten: ["Wir hatten keine Zeit"], erklaerung: "не́ было + Genitiv: вре́мени." },
+        { typ: "input", satz: "Я не име́ю поня́тия.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe keine Ahnung"], erklaerung: "feste Wendung mit Genitiv." }
+      ]
     }
   ],
   details: {

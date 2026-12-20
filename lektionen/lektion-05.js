@@ -165,6 +165,41 @@
         { typ: "input", satz: "Э́то ___ .", frage: "„Das sind Autos.“ Ergänze die Form von маши́на.", antworten: ["маши́ны"], erklaerung: "Mehrzahl von маши́на: маши́ны." },
         { typ: "mc", satz: "Вот о́кна.", frage: "Was bedeutet das?", optionen: ["Hier sind die Fenster.", "Hier ist ein Fenster.", "Die Fenster sind dort."], richtig: 0, erklaerung: "вот = hier (ist/sind), о́кна = Fenster (Mehrzahl)." }
       ]
+    },
+    {
+      titel: "Mehrzahl auf -ья: бра́тья, сту́лья",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Einige männliche Wörter bilden die Mehrzahl mit <strong>-ья</strong>. Es sind wenige, aber sehr häufige, darunter Familienwörter.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Einzahl", "Mehrzahl", "Bedeutung"],
+          zeilen: [
+            ["брат", "бра́т<b>ья</b>", "Brüder"],
+            ["стул", "сту́л<b>ья</b>", "Stühle"],
+            ["лист", "ли́ст<b>ья</b>", "Blätter (am Baum)"],
+            ["сын", "сынов<b>ья́</b>", "Söhne"],
+            ["муж", "муж<b>ья́</b>", "Ehemänner"],
+            ["друг", "друз<b>ья́</b>", "Freunde (г wird з)"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Diese Wörter haben auch im Genitiv Mehrzahl eigene Formen (бра́тьев, друзе́й), das kommt in Lektion 16.</p>"
+        }
+      ],
+      merke: [
+        "брат → бра́тья, стул → сту́лья, сын → сыновья́, муж → мужья́, друг → друзья́.",
+        "Diese Formen einzeln mitlernen."
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Bilde die Mehrzahl.", kopf: ["Einzahl", "Mehrzahl"], zeilen: [["брат", ["бра́тья"]], ["стул", ["сту́лья"]], ["сын", ["сыновья́"]], ["друг", ["друзья́"]]], erklaerung: "Mehrzahl mit -ья, bei сын mit -овья́, bei друг mit з." },
+        { typ: "input", satz: "Э́то ___ .", frage: "„Das sind Brüder.“ Ergänze.", antworten: ["бра́тья"], erklaerung: "брат → бра́тья." },
+        { typ: "mc", wort: "бра́тья", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Э́то бра́ты.", "Э́то бра́тья.", "Э́то друзья́."], richtig: 0, erklaerung: "брат hat die Mehrzahl бра́тья." },
+        { typ: "input", satz: "Где сту́лья?", frage: "Übersetze ins Deutsche.", antworten: ["Wo sind die Stühle"], erklaerung: "стул → сту́лья." }
+      ]
     }
   ],
   details: {

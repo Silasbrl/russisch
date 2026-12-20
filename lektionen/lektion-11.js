@@ -207,6 +207,39 @@
         { typ: "input", frage: "„Das ist mein Kaffee.“ Schreib es auf Russisch.", antworten: ["Э́то мой ко́фе"], erklaerung: "ко́фе ist männlich: мой." },
         { typ: "luecken", frage: "„Ich arbeite im Café, und mein Bruder im Kino.“", text: "Я рабо́таю в {1}, а мой брат в {2}.", luecken: [["кафе́"], ["кино́"]], erklaerung: "Beide Wörter bleiben unverändert." }
       ]
+    },
+    {
+      titel: "в саду́, в лесу́: Präpositiv auf -у́",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Einige kurze männliche Wörter haben nach <strong>в</strong> und <strong>на</strong> (wo?) die Endung <strong>-у́</strong> statt -е. Sie ist immer betont. Nach <strong>о</strong> steht die normale Endung -е.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Wort", "wo?", "nach о"],
+          zeilen: [
+            ["сад (Garten)", "в сад<b>у́</b>", "о са́де"],
+            ["лес (Wald)", "в лес<b>у́</b>", "о ле́се"],
+            ["пол (Fußboden)", "на пол<b>у́</b>", "о по́ле"],
+            ["шкаф (Schrank)", "в шкаф<b>у́</b>", "о шка́фе"],
+            ["аэропо́рт (Flughafen)", "в аэропорт<b>у́</b>", "об аэропо́рте"],
+            ["год (Jahr)", "в год<b>у́</b>", "о го́де"]
+          ]
+        }
+      ],
+      merke: [
+        "Einige kurze männliche Wörter: в / на + -у́ (betont): в саду́, в лесу́, на полу́, в шкафу́, в аэропорту́.",
+        "Nach о normal: о са́де, о ле́се.",
+        "Diese Wörter einzeln mitlernen."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Де́ти игра́ют в ___ .", frage: "„Die Kinder spielen im Garten.“ Setze сад ein.", antworten: ["саду́"], erklaerung: "сад hat nach в die Endung -у́: в саду́." },
+        { typ: "input", satz: "Ключ на ___ .", frage: "„Der Schlüssel ist auf dem Boden.“ Setze пол ein.", antworten: ["полу́"], erklaerung: "на полу́, betont auf -у́." },
+        { typ: "input", satz: "Мы ждём в ___ .", frage: "„Wir warten am Flughafen.“ Setze аэропо́рт ein.", antworten: ["аэропорту́"], erklaerung: "в аэропорту́: Endung -у́." },
+        { typ: "mc", wort: "лес", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Мы гуля́ем в ле́се.", "Мы гуля́ем в лесу́.", "Мы говори́м о ле́се."], richtig: 0, erklaerung: "wo? в лесу́. Nur nach о heißt es о ле́се." },
+        { typ: "input", satz: "Он ду́мает о ___ .", frage: "„Er denkt an den Garten.“ Setze сад ein (nach о).", antworten: ["са́де"], erklaerung: "Nach о die normale Endung: о са́де." }
+      ]
     }
   ],
   details: {

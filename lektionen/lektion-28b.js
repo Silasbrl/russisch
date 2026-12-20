@@ -113,6 +113,39 @@
         { typ: "mc", satz: "Мы прие́хали ___ Москвы́.", frage: "„Wir sind aus Moskau angekommen.“ Was passt?", optionen: ["из", "с", "от"], richtig: 0, erklaerung: "в Москву́ → из Москвы́." },
         { typ: "input", satz: "Когда́ па́па придёт с рабо́ты?", frage: "Übersetze ins Deutsche.", antworten: ["Wann kommt Papa von der Arbeit", "Wann kommt Papa von der Arbeit nach Hause", "Wann kommt Papa von der Arbeit zurück", "Wann wird Papa von der Arbeit kommen"], erklaerung: "придёт = kommt (Zukunft), с рабо́ты = von der Arbeit." }
       ]
+    },
+    {
+      titel: "Tragen, bringen, fahren: нести́, вести́, везти́",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Wie идти́ / ходи́ть gibt es Bewegungsverben mit „etwas oder jemanden dabei“, wieder als Paar: eine Richtung jetzt gegen regelmäßig / hin und zurück.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["eine Richtung, jetzt", "regelmäßig", "Bedeutung"],
+          zeilen: [
+            ["нести́ (несу́, несёшь; нёс, несла́)", "носи́ть (ношу́, но́сишь)", "tragen (zu Fuß)"],
+            ["вести́ (веду́, ведёшь; вёл, вела́)", "води́ть (вожу́, во́дишь)", "führen, bringen (jemanden zu Fuß)"],
+            ["везти́ (везу́, везёшь; вёз, везла́)", "вози́ть (вожу́, во́зишь)", "fahren, bringen (mit dem Fahrzeug)"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Я несу́ су́мку. Ма́ма ведёт сы́на в шко́лу. Па́па везёт нас в аэропо́рт. Mit при- heißt es „mitbringen“: <strong>Принеси́ хлеб!</strong> (Bring Brot mit!) <strong>Я привёз пода́рки.</strong> (Ich habe Geschenke mitgebracht, mit dem Fahrzeug.)</p>"
+        }
+      ],
+      merke: [
+        "нести́ / носи́ть = tragen, вести́ / води́ть = führen (Person), везти́ / вози́ть = fahren (Fahrzeug).",
+        "Принеси́ хлеб! = Bring Brot mit! Я привёз пода́рки. = Ich habe Geschenke mitgebracht."
+      ],
+      aufgaben: [
+        { typ: "mc", frage: "„Papa fährt uns (gerade) zum Flughafen.“", optionen: ["Па́па везёт нас в аэропо́рт.", "Па́па ведёт нас в аэропо́рт.", "Па́па несёт нас в аэропо́рт."], richtig: 0, erklaerung: "Mit dem Auto: везти́." },
+        { typ: "input", satz: "Я ___ су́мку.", frage: "„Ich trage (gerade) die Tasche.“ Setze нести́ ein.", antworten: ["несу́"], erklaerung: "нести́ → я несу́." },
+        { typ: "input", satz: "Ма́ма ___ сы́на в шко́лу.", frage: "„Mama bringt den Sohn (gerade, zu Fuß) zur Schule.“ Setze вести́ ein.", antworten: ["ведёт"], erklaerung: "Person zu Fuß: вести́ → ведёт." },
+        { typ: "input", frage: "„Bring Brot mit!“ (ты, принести́) Schreib es auf Russisch.", antworten: ["Принеси́ хлеб"], erklaerung: "принести́ → Imperativ принеси́." },
+        { typ: "input", satz: "Я привёз пода́рки из Ташке́нта.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe Geschenke aus Taschkent mitgebracht", "Ich brachte Geschenke aus Taschkent mit"], erklaerung: "привезти́ = mitbringen (mit dem Fahrzeug)." }
+      ]
     }
   ],
   festigung: {

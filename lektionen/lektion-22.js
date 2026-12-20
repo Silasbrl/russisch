@@ -152,6 +152,42 @@
         { typ: "reihenfolge", frage: "Bilde: „Mama darf keinen Zucker essen.“", teile: ["Ма́ме", "нельзя́", "есть", "са́хар."], erklaerung: "Dativ + нельзя́ + Infinitiv." },
         { typ: "mc", frage: "Fehler finden: Welcher Satz mit нельзя́ ist falsch?", optionen: ["Ты нельзя́ пить.", "Тебе́ нельзя́ пить.", "Здесь нельзя́ спать.", "Ему́ нельзя́ рабо́тать."], richtig: 0, erklaerung: "нельзя́ + Dativ: тебе́." }
       ]
+    },
+    {
+      titel: "Мне не́чего де́лать: nichts zu tun, niemand da",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p><strong>не́чего, не́кого, не́где, не́когда</strong> + Infinitiv heißt: Es gibt nichts / niemanden / keinen Ort / keine Zeit, um etwas zu tun. Wer betroffen ist, steht im <strong>Dativ</strong>. Die Betonung liegt immer auf <strong>не́</strong>.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch"],
+          zeilen: [
+            ["Мне не́чего де́лать.", "Ich habe nichts zu tun."],
+            ["Ему́ не́кому звони́ть.", "Er hat niemanden, den er anrufen kann."],
+            ["Нам не́где жить.", "Wir haben keinen Ort zum Wohnen."],
+            ["Мне не́когда.", "Ich habe keine Zeit."],
+            ["Ба́бушке не́ с кем говори́ть.", "Oma hat niemanden zum Reden. (Präposition in der Mitte)"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Nicht verwechseln: <strong>Я ничего́ не де́лаю.</strong> (Ich tue nichts.) – <strong>Мне не́чего де́лать.</strong> (Ich habe nichts zu tun.) Bei не́чего gibt es kein zweites не.</p>"
+        }
+      ],
+      merke: [
+        "Dativ + не́чего / не́кого / не́где / не́когда + Infinitiv: Мне не́чего де́лать.",
+        "Мне не́когда. = Ich habe keine Zeit.",
+        "Я ничего́ не де́лаю (ich tue nichts) – Мне не́чего де́лать (ich habe nichts zu tun)."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Мне ___ де́лать.", frage: "„Ich habe nichts zu tun.“ Ergänze.", antworten: ["не́чего"], erklaerung: "не́чего + Infinitiv, Person im Dativ." },
+        { typ: "mc", frage: "„Ich habe keine Zeit.“ (kurz)", optionen: ["Мне не́когда.", "Я не́когда.", "Мне никогда́."], richtig: 0, erklaerung: "Мне не́когда. никогда́ heißt „nie“." },
+        { typ: "input", satz: "Ему́ не́кому звони́ть.", frage: "Übersetze ins Deutsche.", antworten: ["Er hat niemanden, den er anrufen kann", "Er hat niemanden zum Anrufen", "Er kann niemanden anrufen", "Es gibt niemanden, den er anrufen kann"], erklaerung: "не́кому (Dativ, weil звони́ть + Dativ)." },
+        { typ: "input", satz: "Ба́бушке не́ с кем говори́ть.", frage: "Übersetze ins Deutsche.", antworten: ["Oma hat niemanden zum Reden", "Oma hat niemanden, mit dem sie reden kann", "Oma hat niemanden, mit dem sie sprechen kann", "Oma hat niemanden zum Sprechen", "Großmutter hat niemanden zum Reden"], erklaerung: "не́ с кем = mit niemandem." },
+        { typ: "mc", wort: "не́чего", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я не́чего не де́лаю.", "Мне не́чего де́лать.", "Я ничего́ не де́лаю."], richtig: 0, erklaerung: "Entweder Я ничего́ не де́лаю oder Мне не́чего де́лать." }
+      ]
     }
   ],
   details: {

@@ -215,6 +215,78 @@
         { typ: "input", satz: "Я учу́ ру́сский, что́бы говори́ть с ба́бушкой.", frage: "Übersetze ins Deutsche.", antworten: ["Ich lerne Russisch, um mit Oma zu sprechen", "Ich lerne Russisch, um mit Oma zu reden", "Ich lerne Russisch, um mit der Oma zu sprechen", "Ich lerne Russisch, um mit meiner Oma zu sprechen", "Ich lerne Russisch, um mit Großmutter zu sprechen", "Ich lerne Russisch, um mit meiner Großmutter zu sprechen", "Ich lerne Russisch, damit ich mit Oma sprechen kann"], erklaerung: "что́бы + Infinitiv = um … zu." },
         { typ: "reihenfolge", frage: "Bilde: „Papa will, dass wir kommen.“", teile: ["Па́па", "хо́чет,", "что́бы", "мы", "пришли́."], erklaerung: "Andere Person: что́бы + -л-Form (пришли́)." }
       ]
+    },
+    {
+      titel: "бы: würde, hätte, wäre",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Für „würde, hätte, wäre“ nimmt man <strong>бы + -л-Form</strong>. Die Form ist für Gegenwart und Vergangenheit gleich: Я бы пошёл heißt „Ich würde gehen“ und „Ich wäre gegangen“.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Russisch", "Deutsch", "Wofür"],
+          zeilen: [
+            ["Я бы хоте́л(а) чай.", "Ich hätte gern Tee.", "höflich wünschen"],
+            ["Е́сли бы у меня́ бы́ло вре́мя, я бы пое́хал в Ташке́нт.", "Wenn ich Zeit hätte, würde ich nach Taschkent fahren.", "unwirkliche Bedingung: бы in beiden Teilen"],
+            ["На твоём ме́сте я бы позвони́л ма́ме.", "An deiner Stelle würde ich Mama anrufen.", "Rat geben"],
+            ["Вы не могли́ бы помо́чь?", "Könnten Sie helfen?", "höflich bitten"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>бы steht meist nach dem ersten Wort oder nach dem Verb: Я бы пошёл oder Я пошёл бы. Vergleich: <strong>Е́сли бу́дет вре́мя, …</strong> (wenn ich Zeit habe, wirklich möglich) – <strong>Е́сли бы бы́ло вре́мя, …</strong> (wenn ich Zeit hätte, ist aber nicht so).</p>"
+        }
+      ],
+      merke: [
+        "бы + -л-Form = würde / hätte / wäre: Я бы пошёл.",
+        "Е́сли бы …, я бы … = Wenn …, würde ich …",
+        "Я бы хоте́л(а) … = Ich hätte gern …"
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Е́сли бы у меня́ бы́ло вре́мя, я бы ___ .", frage: "„… würde ich kommen.“ (прийти́, Mann)", antworten: ["пришёл"], erklaerung: "бы + -л-Form: пришёл." },
+        { typ: "mc", frage: "Eine Frau sagt höflich: „Ich hätte gern Tee.“", optionen: ["Я бы хоте́ла чай.", "Я хоте́ла чай.", "Я бу́ду хоте́ть чай."], richtig: 0, erklaerung: "Höflicher Wunsch: бы + хоте́ла." },
+        { typ: "input", satz: "На твоём ме́сте я бы позвони́л ма́ме.", frage: "Übersetze ins Deutsche.", antworten: ["An deiner Stelle würde ich Mama anrufen", "An deiner Stelle hätte ich Mama angerufen", "An deiner Stelle würde ich die Mama anrufen", "An deiner Stelle würde ich Mutter anrufen"], erklaerung: "на твоём ме́сте = an deiner Stelle." },
+        { typ: "input", frage: "„Ich würde gehen.“ (Mann, пойти́) Schreib es auf Russisch.", antworten: ["Я бы пошёл", "Я пошёл бы"], erklaerung: "бы + -л-Form." },
+        { typ: "luecken", frage: "„Wenn ich Zeit hätte, würde ich lesen.“", text: "Е́сли {1} у меня́ бы́ло вре́мя, я {2} чита́л.", luecken: [["бы"], ["бы"]], erklaerung: "Unwirklich: бы in beiden Satzteilen." }
+      ]
+    },
+    {
+      titel: "кото́рый in allen Fällen",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>кото́рый geht wie ein Adjektiv. <strong>Geschlecht und Zahl</strong> kommen vom Bezugswort, der <strong>Fall</strong> von seiner Rolle im Nebensatz.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Fall", "Beispiel", "Deutsch"],
+          zeilen: [
+            ["Nominativ", "друг, кото́рый живёт в Москве́", "der Freund, der in Moskau lebt"],
+            ["Genitiv", "друг, у кото́рого есть соба́ка", "der Freund, der einen Hund hat"],
+            ["Dativ", "друг, кото́рому я звоню́", "der Freund, den ich anrufe"],
+            ["Akkusativ", "друг, кото́рого я жду / дом, кото́рый я купи́л", "der Freund, auf den ich warte / das Haus, das ich gekauft habe"],
+            ["Instrumental", "друг, с кото́рым я рабо́таю", "der Freund, mit dem ich arbeite"],
+            ["Präpositiv", "дом, в кото́ром я живу́", "das Haus, in dem ich wohne"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Weiblich: кото́рой in allen Fällen außer Nominativ und Akkusativ (кото́рую): подру́га, с кото́рой я рабо́таю. Mehrzahl: кото́рых, кото́рым, кото́рыми: лю́ди, с кото́рыми я живу́.</p>"
+        }
+      ],
+      merke: [
+        "Geschlecht und Zahl vom Bezugswort, Fall aus dem Nebensatz.",
+        "дом, в кото́ром я живу́; друг, с кото́рым я рабо́таю.",
+        "weiblich: кото́рой (Akkusativ кото́рую), Mehrzahl: кото́рых, кото́рым, кото́рыми."
+      ],
+      aufgaben: [
+        { typ: "input", satz: "Э́то дом, в ___ я живу́.", frage: "„Das ist das Haus, in dem ich wohne.“ Ergänze.", antworten: ["кото́ром"], erklaerung: "дом männlich, в + Präpositiv: кото́ром." },
+        { typ: "input", satz: "Э́то друг, с ___ я рабо́таю.", frage: "„Das ist der Freund, mit dem ich arbeite.“ Ergänze.", antworten: ["кото́рым"], erklaerung: "с + Instrumental: кото́рым." },
+        { typ: "input", satz: "Э́то подру́га, ___ я ча́сто звоню́.", frage: "„Das ist die Freundin, die ich oft anrufe.“ (звони́ть + Dativ)", antworten: ["кото́рой"], erklaerung: "weiblich, Dativ: кото́рой." },
+        { typ: "mc", frage: "„der Freund, der einen Hund hat“", optionen: ["друг, у кото́рого есть соба́ка", "друг, кото́рый есть соба́ка", "друг, у кото́рый есть соба́ка"], richtig: 0, erklaerung: "у + Genitiv: у кото́рого." },
+        { typ: "input", satz: "Лю́ди, с ___ я живу́, о́чень до́брые.", frage: "„Die Leute, mit denen ich wohne, sind sehr nett.“ Ergänze.", antworten: ["кото́рыми"], erklaerung: "Mehrzahl, Instrumental: кото́рыми." }
+      ]
     }
   ],
   details: {

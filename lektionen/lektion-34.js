@@ -159,6 +159,42 @@
         { typ: "mc", frage: "Du sprichst mit dem älteren Chef deiner Tante, Дми́трий Петро́вич. Wie redest du ihn an?", optionen: ["Дми́трий Петро́вич", "Ди́ма", "Ди́мочка"], richtig: 0, erklaerung: "Ältere und Fremde: Vorname + Vatersname." },
         { typ: "input", wort: "сыно́к", frage: "Was bedeutet das? (auf Deutsch)", antworten: ["Söhnchen", "Sohn", "mein Sohn", "kleiner Sohn", "Junge"], erklaerung: "сын + -ок, liebevoll." }
       ]
+    },
+    {
+      titel: "Partizipien erkennen: чита́ющий, прочи́танный, чита́я",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Partizipien hörst du im Gespräch selten, in Texten, Nachrichten und Büchern aber oft. Selbst bilden musst du sie vorerst nicht, du solltest sie aber <strong>erkennen</strong>. Im Gespräch sagt man stattdessen einen Satz mit кото́рый.</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Art", "Erkennungszeichen", "Beispiel", "Bedeutung"],
+          zeilen: [
+            ["aktiv, Gegenwart", "-щий", "чита́ющий ма́льчик", "der Junge, der liest"],
+            ["aktiv, Vergangenheit", "-вший / -ший", "прочита́вший ма́льчик", "der Junge, der gelesen hat"],
+            ["passiv, Vergangenheit", "-нный / -тый", "прочи́танная кни́га, закры́тое окно́", "das gelesene Buch, das geschlossene Fenster"],
+            ["Adverbialpartizip, unvollendet", "-я / -а", "чита́я", "lesend, beim Lesen"],
+            ["Adverbialpartizip, vollendet", "-в", "прочита́в", "nachdem (er) gelesen hatte"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Die Kurzform kennst du schon: Магази́н закры́т (Lektion 13). Partizipien haben Adjektivendungen und richten sich nach dem Nomen: прочи́танн<b>ая</b> кни́га, прочи́танн<b>ое</b> письмо́.</p>"
+        }
+      ],
+      merke: [
+        "-щий = der …t (gerade): чита́ющий = der liest.",
+        "-нный / -тый = ge…t: прочи́танный = gelesen, закры́тый = geschlossen.",
+        "-я = beim …, -в = nachdem: чита́я, прочита́в."
+      ],
+      aufgaben: [
+        { typ: "mc", wort: "чита́ющий", frage: "Was bedeutet das?", optionen: ["der liest, lesend", "gelesen", "nachdem er gelesen hatte"], richtig: 0, erklaerung: "-щий = aktiv, Gegenwart: der liest." },
+        { typ: "mc", wort: "прочи́танная кни́га", frage: "Was bedeutet das?", optionen: ["das gelesene Buch", "das lesende Buch", "ein Buch lesen"], richtig: 0, erklaerung: "-нный = passiv: gelesen." },
+        { typ: "input", satz: "Он сиди́т, чита́я газе́ту.", frage: "Übersetze ins Deutsche.", antworten: ["Er sitzt und liest die Zeitung", "Er sitzt und liest Zeitung", "Er sitzt da und liest die Zeitung", "Er sitzt und liest eine Zeitung", "Er sitzt, die Zeitung lesend"], erklaerung: "чита́я = lesend, beim Lesen." },
+        { typ: "input", satz: "Прочита́в письмо́, она́ позвони́ла.", frage: "Übersetze ins Deutsche.", antworten: ["Nachdem sie den Brief gelesen hatte, rief sie an", "Nachdem sie den Brief gelesen hatte, hat sie angerufen", "Nachdem sie den Brief gelesen hat, hat sie angerufen", "Als sie den Brief gelesen hatte, rief sie an"], erklaerung: "прочита́в = nachdem sie gelesen hatte." },
+        { typ: "input", satz: "ма́льчик, ___ кни́гу", frage: "Sag es ohne Partizip: „der Junge, der ein Buch liest“ (statt чита́ющий)", antworten: ["кото́рый чита́ет"], erklaerung: "чита́ющий ма́льчик = ма́льчик, кото́рый чита́ет." }
+      ]
     }
   ],
   details: {},

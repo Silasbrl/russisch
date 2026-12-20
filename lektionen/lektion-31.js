@@ -249,6 +249,42 @@
         { typ: "input", satz: "Я ждал ___ часа́.", frage: "„Ich habe anderthalb Stunden gewartet.“ Ergänze.", antworten: ["полтора́"], erklaerung: "час ist männlich: полтора́ часа́." },
         { typ: "input", satz: "У меня́ два бра́та, о́ба живу́т в Ташке́нте.", frage: "Übersetze ins Deutsche.", antworten: ["Ich habe zwei Brüder, beide wohnen in Taschkent", "Ich habe zwei Brüder, beide leben in Taschkent"], erklaerung: "о́ба = beide (männlich)." }
       ]
+    },
+    {
+      titel: "Zahlen in allen Fällen: с двумя́, о пяти́",
+      erklaerung: [
+        {
+          typ: "text",
+          html: "<p>Auch die Zahlen selbst haben Fälle. In diesen Fällen steht das Nomen danach im selben Fall in der Mehrzahl: <strong>с двумя́ сыновья́ми, о пяти́ кни́гах</strong>. Ab 5 gehen die Zahlen wie дверь (-и, -ью).</p>"
+        },
+        {
+          typ: "tabelle",
+          kopf: ["Fall", "2", "3", "4", "5"],
+          zeilen: [
+            ["Nominativ", "два / две", "три", "четы́ре", "пять"],
+            ["Genitiv", "двух", "трёх", "четырёх", "пяти́"],
+            ["Dativ", "двум", "трём", "четырём", "пяти́"],
+            ["Instrumental", "двумя́", "тремя́", "четырьмя́", "пятью́"],
+            ["Präpositiv", "о двух", "о трёх", "о четырёх", "о пяти́"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Der Akkusativ ist bei Sachen wie der Nominativ (Я купи́л две кни́ги). Bei Personen von 2 bis 4 wie der Genitiv: Я ви́жу двух бра́тьев.</p>"
+        }
+      ],
+      merke: [
+        "двух, двум, двумя́, о двух (трёх, трём, тремя́ …).",
+        "Ab 5 wie дверь: пяти́, пятью́.",
+        "Nomen im selben Fall, Mehrzahl: с двумя́ сыновья́ми, о пяти́ кни́гах."
+      ],
+      aufgaben: [
+        { typ: "raster", frage: "Setze два in den Fall.", kopf: ["Fall", "два"], zeilen: [["Genitiv", ["двух"]], ["Dativ", ["двум"]], ["Instrumental", ["двумя́"]], ["Präpositiv", ["двух"]]], erklaerung: "двух, двум, двумя́, о двух." },
+        { typ: "input", satz: "Он живёт с ___ сыновья́ми.", frage: "„Er wohnt mit zwei Söhnen.“ Ergänze.", antworten: ["двумя́"], erklaerung: "с + Instrumental: двумя́." },
+        { typ: "input", satz: "Мы говори́ли о ___ кни́гах.", frage: "„Wir sprachen über fünf Bücher.“ Ergänze.", antworten: ["пяти́"], erklaerung: "о + Präpositiv: пяти́." },
+        { typ: "input", satz: "Я звоню́ ___ друзья́м.", frage: "„Ich rufe drei Freunde an.“ (звони́ть + Dativ)", antworten: ["трём"], erklaerung: "Dativ: трём друзья́м." },
+        { typ: "mc", frage: "„mit vier Freunden“", optionen: ["с четырьмя́ друзья́ми", "с четы́ре друзья́ми", "с четырёх друзе́й"], richtig: 0, erklaerung: "с + Instrumental: четырьмя́ друзья́ми." }
+      ]
     }
   ],
   details: {},

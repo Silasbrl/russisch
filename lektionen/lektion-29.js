@@ -193,6 +193,37 @@
         { typ: "mc", frage: "Fehler finden: Welcher Satz ist falsch?", optionen: ["Я рабо́таю с мой брат.", "Я рабо́таю с мои́м бра́том.", "Я рабо́таю с мое́й сестро́й."], richtig: 0, wort: "мои́м", erklaerung: "с + Instrumental: с мои́м бра́том." },
         { typ: "input", satz: "Я ду́маю о ___ друзья́х.", frage: "„Ich denke an alle Freunde.“ Setze весь ein.", antworten: ["всех"], erklaerung: "о + Präpositiv Mehrzahl: о всех." }
       ]
+    },
+    {
+      titel: "Der beste, etwas billiger: лу́чший, подеше́вле",
+      erklaerung: [
+        {
+          typ: "tabelle",
+          kopf: ["Form", "Bedeutung", "Beispiel"],
+          zeilen: [
+            ["лу́чший / ху́дший", "der beste / der schlechteste", "мой лу́чший друг"],
+            ["по- + Komparativ", "etwas …", "побо́льше (etwas mehr), подеше́вле (etwas billiger)"],
+            ["как мо́жно + Komparativ", "so … wie möglich", "как мо́жно скоре́е (so schnell wie möglich)"],
+            ["-ейший / -айший", "äußerst, der …ste (eher schriftlich)", "интере́снейший, важне́йший"]
+          ]
+        },
+        {
+          typ: "text",
+          html: "<p>Auf dem Basar nützlich: <strong>А мо́жно подеше́вле?</strong> (Geht es etwas billiger?) Die Formen auf -ейший liest du vor allem in Texten, im Gespräch nimmt man са́мый.</p>"
+        }
+      ],
+      merke: [
+        "лу́чший = der beste: мой лу́чший друг.",
+        "по- + Komparativ = etwas …: побо́льше, подеше́вле.",
+        "как мо́жно скоре́е = so schnell wie möglich."
+      ],
+      aufgaben: [
+        { typ: "input", frage: "„mein bester Freund“ auf Russisch", antworten: ["мой лу́чший друг"], erklaerung: "лу́чший = der beste." },
+        { typ: "input", satz: "Да́йте, пожа́луйста, ___ .", frage: "„Geben Sie bitte etwas mehr.“ Ergänze.", antworten: ["побо́льше"], erklaerung: "по- + бо́льше = etwas mehr." },
+        { typ: "mc", frage: "Auf dem Basar: „Geht es etwas billiger?“", optionen: ["А мо́жно подеше́вле?", "А мо́жно деше́вле всех?", "А мо́жно са́мый дешёвый?"], richtig: 0, erklaerung: "подеше́вле = etwas billiger." },
+        { typ: "input", satz: "Приходи́ как мо́жно скоре́е!", frage: "Übersetze ins Deutsche.", antworten: ["Komm so schnell wie möglich", "Komm möglichst schnell", "Komm so bald wie möglich"], erklaerung: "как мо́жно + Komparativ = so … wie möglich." },
+        { typ: "input", wort: "интере́снейший", frage: "Was bedeutet das? (zwei Wörter)", antworten: ["sehr interessant", "höchst interessant", "äußerst interessant", "der interessanteste"], erklaerung: "-ейший = äußerst, der …ste." }
+      ]
     }
   ],
   details: {
