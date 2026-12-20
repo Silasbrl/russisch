@@ -8,7 +8,8 @@ window.LEHRPLAN = {
     { id: "m0", titel: "Modul 0: Vor A1" },
     { id: "m1", titel: "Modul 1: A1" },
     { id: "m2", titel: "Modul 2: A2" },
-    { id: "m3", titel: "Modul 3: B1" }
+    { id: "m3", titel: "Modul 3: B1" },
+    { id: "m4", titel: "Modul 4: B2" }
   ],
   lektionen: [
     { id: "1", modul: "m0", niveau: "Vor A1", block: 1, titel: "Alphabet und Lesen", ziel: "Du liest kyrillische Wörter und weißt, wie die Buchstaben klingen." },
@@ -64,7 +65,13 @@ window.LEHRPLAN = {
     { id: "38", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Aspekte sicher anwenden", ziel: "Du wählst den Aspekt bei Verneinung, нельзя́ und „war da, ist wieder weg“." },
     { id: "39", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Sätze ohne „ich“: unpersönlich und Passiv", ziel: "Du verstehst und bildest Мне не спи́тся, Говоря́т, что … und Дом постро́ен." },
     { id: "40", modul: "m3", niveau: "B1", ergaenzung: true, titel: "Meinung sagen und erzählen", ziel: "Du sagst deine Meinung, verbindest Sätze zu einer kleinen Erzählung und gibst wieder, was jemand gesagt hat." },
-    { id: "41", modul: "m3", niveau: "B1", ergaenzung: true, titel: "B1-Wiederholung", ziel: "Du festigst den Stoff von Modul 3 und schreibst eigene kleine Texte." }
+    { id: "41", modul: "m3", niveau: "B1", ergaenzung: true, titel: "B1-Wiederholung", ziel: "Du festigst den Stoff von Modul 3 und schreibst eigene kleine Texte." },
+    { id: "42", modul: "m4", niveau: "B2", ergaenzung: true, titel: "Partizipien bilden", ziel: "Du bildest Partizipien (чита́ющий, прочита́вший, прочи́танный) und ersetzt damit кото́рый-Sätze." },
+    { id: "43", modul: "m4", niveau: "B2", ergaenzung: true, titel: "Adverbialpartizipien", ziel: "Du bildest чита́я und прочита́в und verkürzt damit Nebensätze." },
+    { id: "44", modul: "m4", niveau: "B2", ergaenzung: true, titel: "Bewegungsverben übertragen", ziel: "Du verstehst und benutzt Wendungen wie идёт дождь, вы́йти за́муж, вести́ себя́." },
+    { id: "45", modul: "m4", niveau: "B2", ergaenzung: true, titel: "Gehobene Konjunktionen", ziel: "Du verbindest Sätze mit несмотря́ на, поско́льку, благодаря́, вме́сто того́ что́бы, как то́лько." },
+    { id: "46", modul: "m4", niveau: "B2", ergaenzung: true, titel: "Präpositionen mit Feinheiten", ziel: "Du unterscheidest от, из-за, благодаря́ und benutzt по, при, ме́жду, среди́, кро́ме sicher." },
+    { id: "47", modul: "m4", niveau: "B2", ergaenzung: true, titel: "B2-Wiederholung", ziel: "Du festigst den Stoff von Modul 4 und schreibst Texte im B2-Stil." }
   ],
   // Add-ons: nur vorbereitet, Aufträge in prompts/ (nur auf ausdrücklichen Befehl bauen)
   addons: [
